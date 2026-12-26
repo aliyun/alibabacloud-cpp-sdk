@@ -113,7 +113,7 @@ namespace Models
     shared_ptr<string> queryShrink_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The resource type. Note: This parameter is required. If it is not provided, the API returns ScanResultQueryFailed (HTTP 400). Valid value: image.
+    // The resource type. Note: This parameter is required. If it is not specified, the API returns ScanResultQueryFailed (HTTP 400). Valid value: image.
     shared_ptr<string> resourceType_ {};
     // The sort field.
     shared_ptr<string> sortShrink_ {};

@@ -78,6 +78,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(AttackLevel, attackLevel_);
           DARABONBA_PTR_TO_JSON(BailianRequestId, bailianRequestId_);
           DARABONBA_PTR_TO_JSON(Content, content_);
+          DARABONBA_PTR_TO_JSON(CoverLabels, coverLabels_);
+          DARABONBA_PTR_TO_JSON(CoverRiskLevel, coverRiskLevel_);
           DARABONBA_PTR_TO_JSON(DataId, dataId_);
           DARABONBA_PTR_TO_JSON(EndTime, endTime_);
           DARABONBA_PTR_TO_JSON(Ext, ext_);
@@ -122,6 +124,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(TextLabels, textLabels_);
           DARABONBA_PTR_TO_JSON(Thumbnail, thumbnail_);
           DARABONBA_PTR_TO_JSON(TimeStamp, timeStamp_);
+          DARABONBA_PTR_TO_JSON(TitleLabels, titleLabels_);
+          DARABONBA_PTR_TO_JSON(TitleRiskLevel, titleRiskLevel_);
           DARABONBA_PTR_TO_JSON(Url, url_);
           DARABONBA_PTR_TO_JSON(VoiceLabels, voiceLabels_);
           DARABONBA_PTR_TO_JSON(VoiceScanOpened, voiceScanOpened_);
@@ -138,6 +142,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(AttackLevel, attackLevel_);
           DARABONBA_PTR_FROM_JSON(BailianRequestId, bailianRequestId_);
           DARABONBA_PTR_FROM_JSON(Content, content_);
+          DARABONBA_PTR_FROM_JSON(CoverLabels, coverLabels_);
+          DARABONBA_PTR_FROM_JSON(CoverRiskLevel, coverRiskLevel_);
           DARABONBA_PTR_FROM_JSON(DataId, dataId_);
           DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
           DARABONBA_PTR_FROM_JSON(Ext, ext_);
@@ -182,6 +188,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(TextLabels, textLabels_);
           DARABONBA_PTR_FROM_JSON(Thumbnail, thumbnail_);
           DARABONBA_PTR_FROM_JSON(TimeStamp, timeStamp_);
+          DARABONBA_PTR_FROM_JSON(TitleLabels, titleLabels_);
+          DARABONBA_PTR_FROM_JSON(TitleRiskLevel, titleRiskLevel_);
           DARABONBA_PTR_FROM_JSON(Url, url_);
           DARABONBA_PTR_FROM_JSON(VoiceLabels, voiceLabels_);
           DARABONBA_PTR_FROM_JSON(VoiceScanOpened, voiceScanOpened_);
@@ -245,7 +253,7 @@ namespace Models
 
 
         protected:
-          // The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+          // The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.
           shared_ptr<string> confidence_ {};
           // The description of the Label field.
           shared_ptr<string> description_ {};
@@ -255,17 +263,18 @@ namespace Models
 
         virtual bool empty() const override { return this->accountId_ == nullptr
         && this->apiLabels_ == nullptr && this->apiRequestTime_ == nullptr && this->apiRiskLevel_ == nullptr && this->apiService_ == nullptr && this->apiTaskId_ == nullptr
-        && this->appId_ == nullptr && this->attackLevel_ == nullptr && this->bailianRequestId_ == nullptr && this->content_ == nullptr && this->dataId_ == nullptr
-        && this->endTime_ == nullptr && this->ext_ == nullptr && this->extFeedback_ == nullptr && this->extra_ == nullptr && this->frameCount_ == nullptr
-        && this->gmtCreate_ == nullptr && this->guardFileUrls_ == nullptr && this->guardImageUrls_ == nullptr && this->imageLabels_ == nullptr && this->imageService_ == nullptr
-        && this->imageUrl_ == nullptr && this->imageUrls_ == nullptr && this->labels_ == nullptr && this->liveId_ == nullptr && this->maliciousFileLevel_ == nullptr
-        && this->maliciousUrlLevel_ == nullptr && this->manualOnly_ == nullptr && this->noLabels_ == nullptr && this->offset_ == nullptr && this->pageNum_ == nullptr
-        && this->requestFrom_ == nullptr && this->requestId_ == nullptr && this->requestTime_ == nullptr && this->resourceType_ == nullptr && this->result_ == nullptr
-        && this->reviewLabels_ == nullptr && this->reviewRiskLevel_ == nullptr && this->reviewTime_ == nullptr && this->reviewUid_ == nullptr && this->reviewed_ == nullptr
-        && this->riskLevel_ == nullptr && this->riskTips_ == nullptr && this->riskWords_ == nullptr && this->scanResult_ == nullptr && this->score_ == nullptr
-        && this->sensitiveLevel_ == nullptr && this->serviceCode_ == nullptr && this->startTime_ == nullptr && this->suggestion_ == nullptr && this->taskId_ == nullptr
-        && this->textLabels_ == nullptr && this->thumbnail_ == nullptr && this->timeStamp_ == nullptr && this->url_ == nullptr && this->voiceLabels_ == nullptr
-        && this->voiceScanOpened_ == nullptr && this->voiceService_ == nullptr; };
+        && this->appId_ == nullptr && this->attackLevel_ == nullptr && this->bailianRequestId_ == nullptr && this->content_ == nullptr && this->coverLabels_ == nullptr
+        && this->coverRiskLevel_ == nullptr && this->dataId_ == nullptr && this->endTime_ == nullptr && this->ext_ == nullptr && this->extFeedback_ == nullptr
+        && this->extra_ == nullptr && this->frameCount_ == nullptr && this->gmtCreate_ == nullptr && this->guardFileUrls_ == nullptr && this->guardImageUrls_ == nullptr
+        && this->imageLabels_ == nullptr && this->imageService_ == nullptr && this->imageUrl_ == nullptr && this->imageUrls_ == nullptr && this->labels_ == nullptr
+        && this->liveId_ == nullptr && this->maliciousFileLevel_ == nullptr && this->maliciousUrlLevel_ == nullptr && this->manualOnly_ == nullptr && this->noLabels_ == nullptr
+        && this->offset_ == nullptr && this->pageNum_ == nullptr && this->requestFrom_ == nullptr && this->requestId_ == nullptr && this->requestTime_ == nullptr
+        && this->resourceType_ == nullptr && this->result_ == nullptr && this->reviewLabels_ == nullptr && this->reviewRiskLevel_ == nullptr && this->reviewTime_ == nullptr
+        && this->reviewUid_ == nullptr && this->reviewed_ == nullptr && this->riskLevel_ == nullptr && this->riskTips_ == nullptr && this->riskWords_ == nullptr
+        && this->scanResult_ == nullptr && this->score_ == nullptr && this->sensitiveLevel_ == nullptr && this->serviceCode_ == nullptr && this->startTime_ == nullptr
+        && this->suggestion_ == nullptr && this->taskId_ == nullptr && this->textLabels_ == nullptr && this->thumbnail_ == nullptr && this->timeStamp_ == nullptr
+        && this->titleLabels_ == nullptr && this->titleRiskLevel_ == nullptr && this->url_ == nullptr && this->voiceLabels_ == nullptr && this->voiceScanOpened_ == nullptr
+        && this->voiceService_ == nullptr; };
         // accountId Field Functions 
         bool hasAccountId() const { return this->accountId_ != nullptr;};
         void deleteAccountId() { this->accountId_ = nullptr;};
@@ -334,6 +343,20 @@ namespace Models
         void deleteContent() { this->content_ = nullptr;};
         inline string getContent() const { DARABONBA_PTR_GET_DEFAULT(content_, "") };
         inline Items& setContent(string content) { DARABONBA_PTR_SET_VALUE(content_, content) };
+
+
+        // coverLabels Field Functions 
+        bool hasCoverLabels() const { return this->coverLabels_ != nullptr;};
+        void deleteCoverLabels() { this->coverLabels_ = nullptr;};
+        inline string getCoverLabels() const { DARABONBA_PTR_GET_DEFAULT(coverLabels_, "") };
+        inline Items& setCoverLabels(string coverLabels) { DARABONBA_PTR_SET_VALUE(coverLabels_, coverLabels) };
+
+
+        // coverRiskLevel Field Functions 
+        bool hasCoverRiskLevel() const { return this->coverRiskLevel_ != nullptr;};
+        void deleteCoverRiskLevel() { this->coverRiskLevel_ = nullptr;};
+        inline string getCoverRiskLevel() const { DARABONBA_PTR_GET_DEFAULT(coverRiskLevel_, "") };
+        inline Items& setCoverRiskLevel(string coverRiskLevel) { DARABONBA_PTR_SET_VALUE(coverRiskLevel_, coverRiskLevel) };
 
 
         // dataId Field Functions 
@@ -660,6 +683,20 @@ namespace Models
         inline Items& setTimeStamp(string timeStamp) { DARABONBA_PTR_SET_VALUE(timeStamp_, timeStamp) };
 
 
+        // titleLabels Field Functions 
+        bool hasTitleLabels() const { return this->titleLabels_ != nullptr;};
+        void deleteTitleLabels() { this->titleLabels_ = nullptr;};
+        inline string getTitleLabels() const { DARABONBA_PTR_GET_DEFAULT(titleLabels_, "") };
+        inline Items& setTitleLabels(string titleLabels) { DARABONBA_PTR_SET_VALUE(titleLabels_, titleLabels) };
+
+
+        // titleRiskLevel Field Functions 
+        bool hasTitleRiskLevel() const { return this->titleRiskLevel_ != nullptr;};
+        void deleteTitleRiskLevel() { this->titleRiskLevel_ = nullptr;};
+        inline string getTitleRiskLevel() const { DARABONBA_PTR_GET_DEFAULT(titleRiskLevel_, "") };
+        inline Items& setTitleRiskLevel(string titleRiskLevel) { DARABONBA_PTR_SET_VALUE(titleRiskLevel_, titleRiskLevel) };
+
+
         // url Field Functions 
         bool hasUrl() const { return this->url_ != nullptr;};
         void deleteUrl() { this->url_ = nullptr;};
@@ -691,11 +728,11 @@ namespace Models
 
 
       protected:
-        // The AccountId input parameter.
+        // The AccountId parameter provided by the customer.
         shared_ptr<string> accountId_ {};
         // The machine-assisted moderation labels.
         shared_ptr<string> apiLabels_ {};
-        // The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.
+        // The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.
         shared_ptr<string> apiRequestTime_ {};
         // The machine-assisted moderation risk level.
         shared_ptr<string> apiRiskLevel_ {};
@@ -705,25 +742,33 @@ namespace Models
         shared_ptr<string> apiTaskId_ {};
         // The application ID.
         shared_ptr<string> appId_ {};
-        // The attack level, which is returned based on the configured risk score thresholds. Valid values:
+        // The attack level. The value is returned based on the configured high and low risk scores. Valid values:
+        // 
         // - high: High risk.
+        // 
         // - medium: Medium risk.
+        //  
         // - low: Low risk.
-        // - none: No risk detected.
+        // 
+        //  - none: No risk detected.
         shared_ptr<string> attackLevel_ {};
-        // The Model Studio RequestId.
+        // The Model Studio request ID.
         shared_ptr<string> bailianRequestId_ {};
         // The content.
         shared_ptr<string> content_ {};
+        // The cover labels.
+        shared_ptr<string> coverLabels_ {};
+        // The risk level of the cover.
+        shared_ptr<string> coverRiskLevel_ {};
         // The data ID.
         shared_ptr<string> dataId_ {};
-        // The end time of the segment, in seconds.
+        // The end time of the segment in seconds.
         shared_ptr<string> endTime_ {};
         // The extended information.
         shared_ptr<string> ext_ {};
         // The feedback information.
         shared_ptr<string> extFeedback_ {};
-        // The reserved parameters.
+        // The reserved parameter.
         Darabonba::Json extra_ {};
         // The number of frames.
         shared_ptr<int64_t> frameCount_ {};
@@ -743,13 +788,13 @@ namespace Models
         shared_ptr<vector<string>> imageUrls_ {};
         // The labels.
         shared_ptr<string> labels_ {};
-        // The LiveId input parameter.
+        // The LiveId parameter provided by the customer.
         shared_ptr<string> liveId_ {};
         // The risk level of the malicious file.
         shared_ptr<string> maliciousFileLevel_ {};
         // The risk level of the malicious URL.
         shared_ptr<string> maliciousUrlLevel_ {};
-        // Specifies whether the moderation is exclusively manual.
+        // Specifies whether only manual review is performed.
         shared_ptr<bool> manualOnly_ {};
         // No labels.
         shared_ptr<vector<string>> noLabels_ {};
@@ -765,33 +810,37 @@ namespace Models
         shared_ptr<string> requestTime_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};
-        // The returned result set.
+        // The returned collection.
         shared_ptr<vector<Items::Result>> result_ {};
-        // The manual review labels.
+        // The review labels.
         shared_ptr<string> reviewLabels_ {};
-        // The manual review status.
+        // The review status.
         shared_ptr<string> reviewRiskLevel_ {};
-        // The manual review time. The value is a UNIX timestamp in milliseconds.
+        // The review time. The value is a UNIX/POSIX timestamp in milliseconds.
         shared_ptr<string> reviewTime_ {};
-        // The manual reviewer.
+        // The reviewer.
         shared_ptr<string> reviewUid_ {};
-        // Specifies whether the task has been manually reviewed.
+        // Specifies whether the task has been reviewed.
         shared_ptr<bool> reviewed_ {};
-        // The risk level, which is returned based on the configured risk score thresholds. Valid values:
+        // The risk level. The value is returned based on the configured high and low risk scores. Valid values:
+        // 
         // - high: High risk.
+        // 
         // - medium: Medium risk.
+        //  
         // - low: Low risk.
-        // - none: No risk detected.
+        // 
+        //  - none: No risk detected.
         shared_ptr<string> riskLevel_ {};
-        // The details of the matched risk.
+        // The details of the hit risk.
         shared_ptr<string> riskTips_ {};
-        // The matched risk keywords.
+        // The hit risk keywords.
         shared_ptr<string> riskWords_ {};
         // The result details.
         shared_ptr<string> scanResult_ {};
         // The score.
         shared_ptr<float> score_ {};
-        // The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:
+        // The sensitivity level. The value is returned based on the configured high and low risk scores. Valid values:
         // - **S1**: Low sensitivity.
         // - **S2**: Medium sensitivity.
         // - **S3**: High sensitivity.
@@ -800,7 +849,7 @@ namespace Models
         shared_ptr<string> sensitiveLevel_ {};
         // The service code.
         shared_ptr<string> serviceCode_ {};
-        // The start time of the segment, in seconds.
+        // The start time of the segment in seconds.
         shared_ptr<string> startTime_ {};
         // The suggestion.
         shared_ptr<string> suggestion_ {};
@@ -812,11 +861,15 @@ namespace Models
         shared_ptr<string> thumbnail_ {};
         // The timestamp.
         shared_ptr<string> timeStamp_ {};
+        // The title labels.
+        shared_ptr<string> titleLabels_ {};
+        // The risk level of the title.
+        shared_ptr<string> titleRiskLevel_ {};
         // The task URL.
         shared_ptr<string> url_ {};
         // The audio labels.
         shared_ptr<vector<Darabonba::Json>> voiceLabels_ {};
-        // Specifies whether audio scanning is enabled.
+        // Specifies whether audio detection is enabled.
         shared_ptr<bool> voiceScanOpened_ {};
         // The audio service.
         shared_ptr<string> voiceService_ {};
@@ -859,7 +912,7 @@ namespace Models
       shared_ptr<int32_t> currentPage_ {};
       // The data on the current page.
       shared_ptr<vector<Data::Items>> items_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of records.
       shared_ptr<int64_t> totalCount_ {};

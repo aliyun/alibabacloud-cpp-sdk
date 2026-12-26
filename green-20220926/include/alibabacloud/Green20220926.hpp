@@ -1222,7 +1222,7 @@ namespace Green20220926
       Models::GetScanNumResponse getScanNum(const Models::GetScanNumRequest &request);
 
       /**
-       * @summary Queries the call results.
+       * @summary Queries the invocation results.
        *
        * @param tmpReq GetScanResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1231,7 +1231,7 @@ namespace Green20220926
       Models::GetScanResultResponse getScanResultWithOptions(const Models::GetScanResultRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the call results.
+       * @summary Queries the invocation results.
        *
        * @param request GetScanResultRequest
        * @return GetScanResultResponse

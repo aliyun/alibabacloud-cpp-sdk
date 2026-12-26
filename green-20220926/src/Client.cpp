@@ -4085,7 +4085,7 @@ GetScanNumResponse Client::getScanNum(const GetScanNumRequest &request) {
 }
 
 /**
- * @summary Queries the call results.
+ * @summary Queries the invocation results.
  *
  * @param tmpReq GetScanResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4156,7 +4156,7 @@ GetScanResultResponse Client::getScanResultWithOptions(const GetScanResultReques
 }
 
 /**
- * @summary Queries the call results.
+ * @summary Queries the invocation results.
  *
  * @param request GetScanResultRequest
  * @return GetScanResultResponse
