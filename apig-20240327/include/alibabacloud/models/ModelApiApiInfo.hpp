@@ -204,7 +204,7 @@ namespace Models
 
 
           protected:
-            // The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.
+            // The reason code. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, or PolicyUnsupported.
             shared_ptr<string> code_ {};
             // The display name of the filtered fallback.
             shared_ptr<string> name_ {};
@@ -213,12 +213,16 @@ namespace Models
           class PrimaryTargets : public Darabonba::Model {
           public:
             friend void to_json(Darabonba::Json& j, const PrimaryTargets& obj) { 
+              DARABONBA_PTR_TO_JSON(convertTo, convertTo_);
               DARABONBA_PTR_TO_JSON(name, name_);
+              DARABONBA_PTR_TO_JSON(protocolMode, protocolMode_);
               DARABONBA_PTR_TO_JSON(slot, slot_);
               DARABONBA_PTR_TO_JSON(weight, weight_);
             };
             friend void from_json(const Darabonba::Json& j, PrimaryTargets& obj) { 
+              DARABONBA_PTR_FROM_JSON(convertTo, convertTo_);
               DARABONBA_PTR_FROM_JSON(name, name_);
+              DARABONBA_PTR_FROM_JSON(protocolMode, protocolMode_);
               DARABONBA_PTR_FROM_JSON(slot, slot_);
               DARABONBA_PTR_FROM_JSON(weight, weight_);
             };
@@ -233,13 +237,27 @@ namespace Models
             };
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-            virtual bool empty() const override { return this->name_ == nullptr
-        && this->slot_ == nullptr && this->weight_ == nullptr; };
+            virtual bool empty() const override { return this->convertTo_ == nullptr
+        && this->name_ == nullptr && this->protocolMode_ == nullptr && this->slot_ == nullptr && this->weight_ == nullptr; };
+            // convertTo Field Functions 
+            bool hasConvertTo() const { return this->convertTo_ != nullptr;};
+            void deleteConvertTo() { this->convertTo_ = nullptr;};
+            inline string getConvertTo() const { DARABONBA_PTR_GET_DEFAULT(convertTo_, "") };
+            inline PrimaryTargets& setConvertTo(string convertTo) { DARABONBA_PTR_SET_VALUE(convertTo_, convertTo) };
+
+
             // name Field Functions 
             bool hasName() const { return this->name_ != nullptr;};
             void deleteName() { this->name_ = nullptr;};
             inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
             inline PrimaryTargets& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+            // protocolMode Field Functions 
+            bool hasProtocolMode() const { return this->protocolMode_ != nullptr;};
+            void deleteProtocolMode() { this->protocolMode_ = nullptr;};
+            inline string getProtocolMode() const { DARABONBA_PTR_GET_DEFAULT(protocolMode_, "") };
+            inline PrimaryTargets& setProtocolMode(string protocolMode) { DARABONBA_PTR_SET_VALUE(protocolMode_, protocolMode) };
 
 
             // slot Field Functions 
@@ -257,22 +275,30 @@ namespace Models
 
 
           protected:
+            // The target path, which is set to /v1/chat/completions only when converting new Messages.
+            shared_ptr<string> convertTo_ {};
             // The display name of the target.
             shared_ptr<string> name_ {};
+            // The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.
+            shared_ptr<string> protocolMode_ {};
             // The Auto slot.
             shared_ptr<string> slot_ {};
-            // The weight of the positive-weight target.
+            // The weight of the positive weight target.
             shared_ptr<int32_t> weight_ {};
           };
 
           class Fallbacks : public Darabonba::Model {
           public:
             friend void to_json(Darabonba::Json& j, const Fallbacks& obj) { 
+              DARABONBA_PTR_TO_JSON(convertTo, convertTo_);
               DARABONBA_PTR_TO_JSON(name, name_);
+              DARABONBA_PTR_TO_JSON(protocolMode, protocolMode_);
               DARABONBA_PTR_TO_JSON(source, source_);
             };
             friend void from_json(const Darabonba::Json& j, Fallbacks& obj) { 
+              DARABONBA_PTR_FROM_JSON(convertTo, convertTo_);
               DARABONBA_PTR_FROM_JSON(name, name_);
+              DARABONBA_PTR_FROM_JSON(protocolMode, protocolMode_);
               DARABONBA_PTR_FROM_JSON(source, source_);
             };
             Fallbacks() = default ;
@@ -286,13 +312,27 @@ namespace Models
             };
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-            virtual bool empty() const override { return this->name_ == nullptr
-        && this->source_ == nullptr; };
+            virtual bool empty() const override { return this->convertTo_ == nullptr
+        && this->name_ == nullptr && this->protocolMode_ == nullptr && this->source_ == nullptr; };
+            // convertTo Field Functions 
+            bool hasConvertTo() const { return this->convertTo_ != nullptr;};
+            void deleteConvertTo() { this->convertTo_ = nullptr;};
+            inline string getConvertTo() const { DARABONBA_PTR_GET_DEFAULT(convertTo_, "") };
+            inline Fallbacks& setConvertTo(string convertTo) { DARABONBA_PTR_SET_VALUE(convertTo_, convertTo) };
+
+
             // name Field Functions 
             bool hasName() const { return this->name_ != nullptr;};
             void deleteName() { this->name_ = nullptr;};
             inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
             inline Fallbacks& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+            // protocolMode Field Functions 
+            bool hasProtocolMode() const { return this->protocolMode_ != nullptr;};
+            void deleteProtocolMode() { this->protocolMode_ = nullptr;};
+            inline string getProtocolMode() const { DARABONBA_PTR_GET_DEFAULT(protocolMode_, "") };
+            inline Fallbacks& setProtocolMode(string protocolMode) { DARABONBA_PTR_SET_VALUE(protocolMode_, protocolMode) };
 
 
             // source Field Functions 
@@ -303,9 +343,13 @@ namespace Models
 
 
           protected:
+            // The target path, which is set to /v1/chat/completions only when converting new Messages.
+            shared_ptr<string> convertTo_ {};
             // The display name of the target.
             shared_ptr<string> name_ {};
-            // The source. Valid values: Explicit, Logical, and Platform.
+            // The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.
+            shared_ptr<string> protocolMode_ {};
+            // The source of the fallback target. Valid values: Explicit, Logical, or Platform.
             shared_ptr<string> source_ {};
           };
 
@@ -375,17 +419,17 @@ namespace Models
 
 
         protected:
-          // The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.
+          // The platform tail status. Valid values: Disabled, Unsupported, Appended, or Deduplicated.
           shared_ptr<string> directSupply_ {};
-          // The public platform tier selected during the last successful publication.
+          // The public platform tier selected in the last successful publication.
           shared_ptr<string> directSupplyModel_ {};
-          // The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.
+          // The fallback targets ordered by attempt sequence. The platform tail is deduplicated based on existing execution rules.
           shared_ptr<vector<Entries::Fallbacks>> fallbacks_ {};
-          // The selected entry model ID. You cannot infer consumer permissions based on this ID.
+          // The ID of the selected entry model. Do not use this to infer consumer permissions.
           shared_ptr<string> modelCardId_ {};
           // The display name of the entry model.
           shared_ptr<string> name_ {};
-          // The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.
+          // The entry policy. Valid values: Direct, Mapping, Weighted, or Auto.
           shared_ptr<string> policy_ {};
           // The primary targets or policy candidates, which do not represent the actual hit result of a specific request.
           shared_ptr<vector<Entries::PrimaryTargets>> primaryTargets_ {};
@@ -421,7 +465,7 @@ namespace Models
       protected:
         // The endpoint type. Valid values: standard and passthrough.
         shared_ptr<string> deliveryMode_ {};
-        // The built-in endpoint name.
+        // The name of the built-in endpoint.
         shared_ptr<string> endpoint_ {};
         // The entry models and exclusions under the endpoint.
         shared_ptr<vector<Endpoints::Entries>> entries_ {};
@@ -448,7 +492,7 @@ namespace Models
     protected:
       // The published endpoints.
       shared_ptr<vector<PublishedExecution::Endpoints>> endpoints_ {};
-      // The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.
+      // The availability status of the most recent successful publishing result. Valid values: Available, NeverPublished, Offline, and Unknown.
       shared_ptr<string> state_ {};
     };
 
@@ -494,7 +538,7 @@ namespace Models
     protected:
       // The name of the successfully published built-in endpoint.
       shared_ptr<string> endpoint_ {};
-      // The collection of successfully published executable ModelCard IDs for the path.
+      // The collection of executable ModelCard IDs successfully published for the path.
       shared_ptr<vector<string>> modelCardIds_ {};
     };
 
@@ -633,9 +677,9 @@ namespace Models
 
 
       protected:
-        // Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.
+        // Specifies whether the group expansion collection of the current configuration is completely read. The value is true and the array is empty for a completely empty group. The value is false for missing, illegal groups, or read failures. This does not represent the online publication or consumer permission status.
         shared_ptr<bool> complete_ {};
-        // The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.
+        // The model identities publicly selected in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. This is an empty array when complete is false, which cannot be interpreted as zero models.
         shared_ptr<vector<string>> modelCardIds_ {};
       };
 
@@ -681,13 +725,13 @@ namespace Models
 
 
     protected:
-      // The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
+      // The save state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
       shared_ptr<bool> directSupplyFallbackEnabled_ {};
       // The model exposure mode. Only SELECTED is supported in the first phase.
       shared_ptr<string> exposureMode_ {};
       // The model selection configuration.
       shared_ptr<ModelSelection> modelSelection_ {};
-      // The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.
+      // The read-only collection of public models in the current configuration. The edit source of modelSelection is retained, and the successful online collection is still subject to publishedEndpoints.
       shared_ptr<ModelApiInfo::ResolvedModelSelection> resolvedModelSelection_ {};
       // The routing mode. Only Direct is supported in the first phase.
       shared_ptr<string> routingMode_ {};
@@ -837,15 +881,15 @@ namespace Models
     protected:
       // The environment context.
       shared_ptr<IngressInfo::EnvironmentInfo> environmentInfo_ {};
-      // The listened ingress class.
+      // The ingress class to listen on.
       shared_ptr<string> ingressClass_ {};
       // The Kubernetes cluster information.
       shared_ptr<IngressInfo::K8sClusterInfo> k8sClusterInfo_ {};
-      // Specifies whether to update the address in the ingress status.
+      // Specifies whether to update the IP address in the ingress status.
       shared_ptr<bool> overrideIngressIp_ {};
       // The source ID.
       shared_ptr<string> sourceId_ {};
-      // The watched namespace.
+      // The namespace to watch.
       shared_ptr<string> watchNamespace_ {};
     };
 
@@ -1076,23 +1120,23 @@ namespace Models
     shared_ptr<vector<string>> agentProtocols_ {};
     // The API base path.
     shared_ptr<string> basePath_ {};
-    // The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
+    // The read-only association identifier for creation requests. Returned only within approximately 24 hours after the first persistence upon successful authentication and when uniquely associated with the same instance. Omitted for historical, expired, or ambiguous cases. Do not use this to determine whether publishing or authorization succeeded, and it does not replace idempotent creation records.
     shared_ptr<string> creationClientToken_ {};
-    // The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
+    // The read-only and optional deletion status of the new model API. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can retry the DeleteModelApi operation with the original clientToken. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
     shared_ptr<string> deleteStatus_ {};
     // The publication status of the API operation.
     shared_ptr<map<string, ModelApiApiInfoDeployCntMapValue>> deployCntMap_ {};
-    // The reason for the publishing or deletion failure. This field is read-only.
+    // The read-only reason for publishing or deletion failure.
     shared_ptr<string> deployErrorMessage_ {};
     // The API description.
     shared_ptr<string> description_ {};
     // The selected domain IDs.
     shared_ptr<vector<string>> domainIds_ {};
-    // The read-only details and default domain flag of the domain.
+    // The read-only domain name details and default domain name flag.
     shared_ptr<vector<ModelApiDomainInfo>> domainInfos_ {};
     // Specifies whether to enable authentication.
     shared_ptr<bool> enableAuth_ {};
-    // The default environment ID of the bound instance. This field is read-only.
+    // The read-only default environment ID of the bound instance.
     shared_ptr<string> environmentId_ {};
     // The ID of the gateway instance to which the API belongs.
     shared_ptr<string> gatewayId_ {};
@@ -1104,23 +1148,23 @@ namespace Models
     shared_ptr<ModelApiApiInfo::IngressInfo> ingressInfo_ {};
     // The public selection information of the model API.
     shared_ptr<ModelApiApiInfo::ModelApiInfo> modelApiInfo_ {};
-    // The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
+    // The read-only runtime diagnostics information of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
     shared_ptr<vector<ModelApiApiInfo::ModelCardRuntimeDiagnostics>> modelCardRuntimeDiagnostics_ {};
     // The model category of the model API.
     shared_ptr<string> modelCategory_ {};
     // The API name.
     shared_ptr<string> name_ {};
-    // The inline configuration for AI request logs and AI security protection.
+    // The inline configurations for AI request logs and AI security protection.
     shared_ptr<vector<ModelApiPolicyConfig>> policyConfigs_ {};
     // The list of API protocols.
     shared_ptr<vector<string>> protocols_ {};
-    // The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.
+    // The read-only collection of successfully published path-specific executable models. This collection is empty when the snapshot is missing and does not represent consumer permissions.
     shared_ptr<vector<ModelApiApiInfo::PublishedEndpoints>> publishedEndpoints_ {};
-    // The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.
+    // The read-only execution rules of the most recent successful publishing. Fallback order is not inferred when historical evidence is missing.
     shared_ptr<ModelApiApiInfo::PublishedExecution> publishedExecution_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
+    // The publishing status on the bound instance. In the new version, Undeploying indicates that deletion is in progress, and UndeployFailed indicates that deletion failed. Refer to deleteStatus to determine whether the operation is a deletion.
     shared_ptr<string> status_ {};
     // The API type.
     shared_ptr<string> type_ {};

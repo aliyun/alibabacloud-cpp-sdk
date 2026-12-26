@@ -405,7 +405,7 @@ namespace APIG20240327
       Models::CreateAiModelSourceResponse createAiModelSource(const Models::CreateAiModelSourceRequest &request);
 
       /**
-       * @summary Creates an AI model in a source.
+       * @summary Creates an AI model in a model source.
        *
        * @param request CreateAiModelSourceModelRequest
        * @param headers map
@@ -415,7 +415,7 @@ namespace APIG20240327
       Models::CreateAiModelSourceModelResponse createAiModelSourceModelWithOptions(const Models::CreateAiModelSourceModelRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an AI model in a source.
+       * @summary Creates an AI model in a model source.
        *
        * @param request CreateAiModelSourceModelRequest
        * @return CreateAiModelSourceModelResponse
@@ -1917,7 +1917,7 @@ namespace APIG20240327
       Models::GetAiModelSourceEditImpactResponse getAiModelSourceEditImpact(const string &modelSourceId, const Models::GetAiModelSourceEditImpactRequest &request);
 
       /**
-       * @summary Queries an AI model in a model source.
+       * @summary Queries AI models in a model source.
        *
        * @param request GetAiModelSourceModelRequest
        * @param headers map
@@ -1927,7 +1927,7 @@ namespace APIG20240327
       Models::GetAiModelSourceModelResponse getAiModelSourceModelWithOptions(const string &modelCardId, const Models::GetAiModelSourceModelRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries an AI model in a model source.
+       * @summary Queries AI models in a model source.
        *
        * @param request GetAiModelSourceModelRequest
        * @return GetAiModelSourceModelResponse
@@ -3729,7 +3729,7 @@ namespace APIG20240327
       Models::ListK8sClusterSourcesResponse listK8sClusterSources(const string &gatewayId, const Models::ListK8sClusterSourcesRequest &request);
 
       /**
-       * @summary Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+       * @summary Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
        *
        * @param request ListLogicalModelsRequest
        * @param headers map
@@ -3739,7 +3739,7 @@ namespace APIG20240327
       Models::ListLogicalModelsResponse listLogicalModelsWithOptions(const Models::ListLogicalModelsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+       * @summary Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
        *
        * @param request ListLogicalModelsRequest
        * @return ListLogicalModelsResponse
@@ -3823,7 +3823,7 @@ namespace APIG20240327
       Models::ListModelApisResponse listModelApis(const Models::ListModelApisRequest &request);
 
       /**
-       * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+       * @summary Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
        *
        * @param request ListModelCardsRequest
        * @param headers map
@@ -3833,7 +3833,7 @@ namespace APIG20240327
       Models::ListModelCardsResponse listModelCardsWithOptions(const Models::ListModelCardsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+       * @summary Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
        *
        * @param request ListModelCardsRequest
        * @return ListModelCardsResponse
@@ -4371,6 +4371,24 @@ namespace APIG20240327
        * @return LogoutDeveloperResponse
        */
       Models::LogoutDeveloperResponse logoutDeveloper(const Models::LogoutDeveloperRequest &request);
+
+      /**
+       * @summary Previews the available endpoints and invocation methods for models in a model source.
+       *
+       * @param request PreviewAiModelSourceModelEndpointsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PreviewAiModelSourceModelEndpointsResponse
+       */
+      Models::PreviewAiModelSourceModelEndpointsResponse previewAiModelSourceModelEndpointsWithOptions(const Models::PreviewAiModelSourceModelEndpointsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Previews the available endpoints and invocation methods for models in a model source.
+       *
+       * @param request PreviewAiModelSourceModelEndpointsRequest
+       * @return PreviewAiModelSourceModelEndpointsResponse
+       */
+      Models::PreviewAiModelSourceModelEndpointsResponse previewAiModelSourceModelEndpoints(const Models::PreviewAiModelSourceModelEndpointsRequest &request);
 
       /**
        * @summary Previews the impact of modifying a logical model.

@@ -84,11 +84,11 @@ namespace Models
 
 
     protected:
-      // The actual source model card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
+      // The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
       // 
       // This parameter is required.
       shared_ptr<string> modelCardId_ {};
-      // The weight. It must be an integer from 0 to 10000 and is saved as the original value. For Mapping, 0 is allowed.
+      // The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
       // 
       // This parameter is required.
       shared_ptr<int32_t> weight_ {};
@@ -145,7 +145,7 @@ namespace Models
 
 
       protected:
-        // The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
+        // The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -179,7 +179,7 @@ namespace Models
 
 
       protected:
-        // The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
+        // The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -213,7 +213,7 @@ namespace Models
 
 
       protected:
-        // The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
+        // The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -249,15 +249,15 @@ namespace Models
 
 
     protected:
-      // The complex slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The complex slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Complex>> complex_ {};
-      // The simple slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The simple slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Simple>> simple_ {};
-      // The standard slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The standard slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Standard>> standard_ {};
@@ -291,7 +291,7 @@ namespace Models
 
 
     protected:
-      // The actual source card ID within the same instance.
+      // The ID of the actual source card in the same instance.
       // 
       // This parameter is required.
       shared_ptr<string> modelCardId_ {};
@@ -372,15 +372,15 @@ namespace Models
   protected:
     // The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.
     shared_ptr<string> callStrategy_ {};
-    // The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.
+    // The ordered fallback targets. You can specify up to 5 fallback targets. The targets are deduplicated by actual card ID. This parameter can be an empty array.
     // 
     // This parameter is required.
     shared_ptr<vector<UpdateLogicalModelRequest::FallbackTargets>> fallbackTargets_ {};
-    // The client logical call name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.
+    // The client logical call name. The value can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The response model. Valid values: Actual and Logical. Actual returns the public name of the actual model. Logical returns the entry name, including Server-Sent Events (SSE).
+    // The response model. Actual returns the public name of the actual model, and Logical returns the entry name, including SSE.
     // 
     // This parameter is required.
     shared_ptr<string> responseModel_ {};
@@ -388,13 +388,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> routingPolicy_ {};
-    // The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping or Weighted.
+    // The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.
     shared_ptr<UpdateLogicalModelRequest::Slots> slots_ {};
     // The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
     // 
     // This parameter is required.
     shared_ptr<vector<UpdateLogicalModelRequest::Targets>> targets_ {};
-    // The confirmation token returned by the configuration update dry run. Pass this token as-is when you submit the update.
+    // The confirmation token returned by the configuration update dry run. Pass this token as is when you submit the update.
     shared_ptr<string> confirmationToken_ {};
     // The expected configuration revision number. Use the revision returned by the most recent query or dry run.
     // 

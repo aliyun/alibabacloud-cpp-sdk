@@ -42,6 +42,7 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(availablePaths, availablePaths_);
+        DARABONBA_PTR_TO_JSON(endpointSchemaVersion, endpointSchemaVersion_);
         DARABONBA_ANY_TO_JSON(features, features_);
         DARABONBA_PTR_TO_JSON(meta, meta_);
         DARABONBA_PTR_TO_JSON(modelName, modelName_);
@@ -53,6 +54,7 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(availablePaths, availablePaths_);
+        DARABONBA_PTR_FROM_JSON(endpointSchemaVersion, endpointSchemaVersion_);
         DARABONBA_ANY_FROM_JSON(features, features_);
         DARABONBA_PTR_FROM_JSON(meta, meta_);
         DARABONBA_PTR_FROM_JSON(modelName, modelName_);
@@ -108,10 +110,12 @@ namespace Models
       class AvailablePaths : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const AvailablePaths& obj) { 
+          DARABONBA_PTR_TO_JSON(convertTo, convertTo_);
           DARABONBA_PTR_TO_JSON(path, path_);
           DARABONBA_PTR_TO_JSON(type, type_);
         };
         friend void from_json(const Darabonba::Json& j, AvailablePaths& obj) { 
+          DARABONBA_PTR_FROM_JSON(convertTo, convertTo_);
           DARABONBA_PTR_FROM_JSON(path, path_);
           DARABONBA_PTR_FROM_JSON(type, type_);
         };
@@ -126,8 +130,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->path_ == nullptr
-        && this->type_ == nullptr; };
+        virtual bool empty() const override { return this->convertTo_ == nullptr
+        && this->path_ == nullptr && this->type_ == nullptr; };
+        // convertTo Field Functions 
+        bool hasConvertTo() const { return this->convertTo_ != nullptr;};
+        void deleteConvertTo() { this->convertTo_ = nullptr;};
+        inline string getConvertTo() const { DARABONBA_PTR_GET_DEFAULT(convertTo_, "") };
+        inline AvailablePaths& setConvertTo(string convertTo) { DARABONBA_PTR_SET_VALUE(convertTo_, convertTo) };
+
+
         // path Field Functions 
         bool hasPath() const { return this->path_ != nullptr;};
         void deletePath() { this->path_ = nullptr;};
@@ -143,15 +154,17 @@ namespace Models
 
 
       protected:
+        // Specifies /v1/chat/completions only when converting new Messages.
+        shared_ptr<string> convertTo_ {};
         // The request path of the API.
         shared_ptr<string> path_ {};
-        // The type identifier of the available path record. The set of valid values is not declared in the API definition.
+        // The type identifier of the available paths record. The set of valid values is not declared in the API definition.
         shared_ptr<string> type_ {};
       };
 
       virtual bool empty() const override { return this->availablePaths_ == nullptr
-        && this->features_ == nullptr && this->meta_ == nullptr && this->modelName_ == nullptr && this->pricing_ == nullptr && this->pricingPerMillionTokens_ == nullptr
-        && this->provider_ == nullptr && this->snapshots_ == nullptr && this->source_ == nullptr; };
+        && this->endpointSchemaVersion_ == nullptr && this->features_ == nullptr && this->meta_ == nullptr && this->modelName_ == nullptr && this->pricing_ == nullptr
+        && this->pricingPerMillionTokens_ == nullptr && this->provider_ == nullptr && this->snapshots_ == nullptr && this->source_ == nullptr; };
       // availablePaths Field Functions 
       bool hasAvailablePaths() const { return this->availablePaths_ != nullptr;};
       void deleteAvailablePaths() { this->availablePaths_ = nullptr;};
@@ -159,6 +172,13 @@ namespace Models
       inline vector<Data::AvailablePaths> getAvailablePaths() { DARABONBA_PTR_GET(availablePaths_, vector<Data::AvailablePaths>) };
       inline Data& setAvailablePaths(const vector<Data::AvailablePaths> & availablePaths) { DARABONBA_PTR_SET_VALUE(availablePaths_, availablePaths) };
       inline Data& setAvailablePaths(vector<Data::AvailablePaths> && availablePaths) { DARABONBA_PTR_SET_RVALUE(availablePaths_, availablePaths) };
+
+
+      // endpointSchemaVersion Field Functions 
+      bool hasEndpointSchemaVersion() const { return this->endpointSchemaVersion_ != nullptr;};
+      void deleteEndpointSchemaVersion() { this->endpointSchemaVersion_ = nullptr;};
+      inline int32_t getEndpointSchemaVersion() const { DARABONBA_PTR_GET_DEFAULT(endpointSchemaVersion_, 0) };
+      inline Data& setEndpointSchemaVersion(int32_t endpointSchemaVersion) { DARABONBA_PTR_SET_VALUE(endpointSchemaVersion_, endpointSchemaVersion) };
 
 
       // features Field Functions 
@@ -230,19 +250,21 @@ namespace Models
     protected:
       // The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
       shared_ptr<vector<Data::AvailablePaths>> availablePaths_ {};
-      // The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.
+      // The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+      shared_ptr<int32_t> endpointSchemaVersion_ {};
+      // The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
       Darabonba::Json features_ {};
       // The metadata container of the model card. The API definition in this document declares only the description member.
       shared_ptr<Data::Meta> meta_ {};
       // The model name.
       shared_ptr<string> modelName_ {};
-      // The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.
+      // The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
       Darabonba::Json pricing_ {};
       // The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.
       shared_ptr<map<string, DataPricingPerMillionTokensValue>> pricingPerMillionTokens_ {};
       // The model provider identifier corresponding to the model card.
       shared_ptr<string> provider_ {};
-      // The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
+      // The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
       shared_ptr<vector<Darabonba::Json>> snapshots_ {};
       // The source identifier of the model card. The set of valid values is not declared in the API definition.
       shared_ptr<string> source_ {};

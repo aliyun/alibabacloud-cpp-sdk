@@ -767,6 +767,9 @@
 #include <alibabacloud/models/LogoutDeveloperRequest.hpp>
 #include <alibabacloud/models/LogoutDeveloperResponseBody.hpp>
 #include <alibabacloud/models/LogoutDeveloperResponse.hpp>
+#include <alibabacloud/models/PreviewAiModelSourceModelEndpointsRequest.hpp>
+#include <alibabacloud/models/PreviewAiModelSourceModelEndpointsResponseBody.hpp>
+#include <alibabacloud/models/PreviewAiModelSourceModelEndpointsResponse.hpp>
 #include <alibabacloud/models/PreviewLogicalModelUpdateRequest.hpp>
 #include <alibabacloud/models/PreviewLogicalModelUpdateResponseBody.hpp>
 #include <alibabacloud/models/PreviewLogicalModelUpdateResponse.hpp>

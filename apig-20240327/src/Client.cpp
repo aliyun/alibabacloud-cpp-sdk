@@ -1162,7 +1162,7 @@ CreateAiModelSourceResponse Client::createAiModelSource(const CreateAiModelSourc
 }
 
 /**
- * @summary Creates an AI model in a source.
+ * @summary Creates an AI model in a model source.
  *
  * @param request CreateAiModelSourceModelRequest
  * @param headers map
@@ -1183,6 +1183,14 @@ CreateAiModelSourceModelResponse Client::createAiModelSourceModelWithOptions(con
 
   if (!!request.hasCredit()) {
     body["credit"] = request.getCredit();
+  }
+
+  if (!!request.hasEndpointSchemaVersion()) {
+    body["endpointSchemaVersion"] = request.getEndpointSchemaVersion();
+  }
+
+  if (!!request.hasExpectedEndpointBasis()) {
+    body["expectedEndpointBasis"] = request.getExpectedEndpointBasis();
   }
 
   if (!!request.hasFeatures()) {
@@ -1221,7 +1229,7 @@ CreateAiModelSourceModelResponse Client::createAiModelSourceModelWithOptions(con
 }
 
 /**
- * @summary Creates an AI model in a source.
+ * @summary Creates an AI model in a model source.
  *
  * @param request CreateAiModelSourceModelRequest
  * @return CreateAiModelSourceModelResponse
@@ -5396,7 +5404,7 @@ GetAiModelSourceEditImpactResponse Client::getAiModelSourceEditImpact(const stri
 }
 
 /**
- * @summary Queries an AI model in a model source.
+ * @summary Queries AI models in a model source.
  *
  * @param request GetAiModelSourceModelRequest
  * @param headers map
@@ -5423,7 +5431,7 @@ GetAiModelSourceModelResponse Client::getAiModelSourceModelWithOptions(const str
 }
 
 /**
- * @summary Queries an AI model in a model source.
+ * @summary Queries AI models in a model source.
  *
  * @param request GetAiModelSourceModelRequest
  * @return GetAiModelSourceModelResponse
@@ -10441,7 +10449,7 @@ ListK8sClusterSourcesResponse Client::listK8sClusterSources(const string &gatewa
 }
 
 /**
- * @summary Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+ * @summary Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
  *
  * @param request ListLogicalModelsRequest
  * @param headers map
@@ -10486,7 +10494,7 @@ ListLogicalModelsResponse Client::listLogicalModelsWithOptions(const ListLogical
 }
 
 /**
- * @summary Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+ * @summary Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
  *
  * @param request ListLogicalModelsRequest
  * @return ListLogicalModelsResponse
@@ -10728,7 +10736,7 @@ ListModelApisResponse Client::listModelApis(const ListModelApisRequest &request)
 }
 
 /**
- * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+ * @summary Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
  *
  * @param request ListModelCardsRequest
  * @param headers map
@@ -10765,7 +10773,7 @@ ListModelCardsResponse Client::listModelCardsWithOptions(const ListModelCardsReq
 }
 
 /**
- * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+ * @summary Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
  *
  * @param request ListModelCardsRequest
  * @return ListModelCardsResponse
@@ -12433,6 +12441,75 @@ LogoutDeveloperResponse Client::logoutDeveloper(const LogoutDeveloperRequest &re
 }
 
 /**
+ * @summary Previews the available endpoints and invocation methods for models in a model source.
+ *
+ * @param request PreviewAiModelSourceModelEndpointsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return PreviewAiModelSourceModelEndpointsResponse
+ */
+PreviewAiModelSourceModelEndpointsResponse Client::previewAiModelSourceModelEndpointsWithOptions(const PreviewAiModelSourceModelEndpointsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAddress()) {
+    body["address"] = request.getAddress();
+  }
+
+  if (!!request.hasGatewayId()) {
+    body["gatewayId"] = request.getGatewayId();
+  }
+
+  if (!!request.hasModelCardIds()) {
+    body["modelCardIds"] = request.getModelCardIds();
+  }
+
+  if (!!request.hasModelNames()) {
+    body["modelNames"] = request.getModelNames();
+  }
+
+  if (!!request.hasModelSourceId()) {
+    body["modelSourceId"] = request.getModelSourceId();
+  }
+
+  if (!!request.hasProvider()) {
+    body["provider"] = request.getProvider();
+  }
+
+  if (!!request.hasServiceId()) {
+    body["serviceId"] = request.getServiceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "PreviewAiModelSourceModelEndpoints"},
+    {"version" , "2024-03-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/ai-model-source-models/preview-endpoints")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<PreviewAiModelSourceModelEndpointsResponse>();
+}
+
+/**
+ * @summary Previews the available endpoints and invocation methods for models in a model source.
+ *
+ * @param request PreviewAiModelSourceModelEndpointsRequest
+ * @return PreviewAiModelSourceModelEndpointsResponse
+ */
+PreviewAiModelSourceModelEndpointsResponse Client::previewAiModelSourceModelEndpoints(const PreviewAiModelSourceModelEndpointsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return previewAiModelSourceModelEndpointsWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Previews the impact of modifying a logical model.
  *
  * @param request PreviewLogicalModelUpdateRequest
@@ -13641,6 +13718,14 @@ UpdateAiModelSourceModelResponse Client::updateAiModelSourceModelWithOptions(con
 
   if (!!request.hasCredit()) {
     body["credit"] = request.getCredit();
+  }
+
+  if (!!request.hasEndpointSchemaVersion()) {
+    body["endpointSchemaVersion"] = request.getEndpointSchemaVersion();
+  }
+
+  if (!!request.hasExpectedEndpointBasis()) {
+    body["expectedEndpointBasis"] = request.getExpectedEndpointBasis();
   }
 
   if (!!request.hasExpectedVersion()) {

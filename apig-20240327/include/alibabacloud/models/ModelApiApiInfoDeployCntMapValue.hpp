@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The number of published operations.
+    // The number of published API operations.
     shared_ptr<int64_t> deployedCnt_ {};
-    // The total number of operations.
+    // The total number of API operations.
     shared_ptr<int64_t> cnt_ {};
   };
 

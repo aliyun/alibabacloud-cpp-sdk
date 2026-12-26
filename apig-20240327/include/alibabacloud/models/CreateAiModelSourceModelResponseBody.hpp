@@ -42,6 +42,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(availablePaths, availablePaths_);
         DARABONBA_PTR_TO_JSON(callName, callName_);
         DARABONBA_PTR_TO_JSON(credit, credit_);
+        DARABONBA_PTR_TO_JSON(endpointSchemaVersion, endpointSchemaVersion_);
         DARABONBA_ANY_TO_JSON(features, features_);
         DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
         DARABONBA_PTR_TO_JSON(meta, meta_);
@@ -61,6 +62,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(availablePaths, availablePaths_);
         DARABONBA_PTR_FROM_JSON(callName, callName_);
         DARABONBA_PTR_FROM_JSON(credit, credit_);
+        DARABONBA_PTR_FROM_JSON(endpointSchemaVersion, endpointSchemaVersion_);
         DARABONBA_ANY_FROM_JSON(features, features_);
         DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
         DARABONBA_PTR_FROM_JSON(meta, meta_);
@@ -224,23 +226,25 @@ namespace Models
 
 
       protected:
-        // The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
+        // The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.
         shared_ptr<float> cacheCost_ {};
-        // The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
+        // The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.
         shared_ptr<float> inputCost_ {};
-        // The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
+        // The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.
         shared_ptr<float> outputCost_ {};
-        // The pricing method. Valid values: fixed (fixed credit pricing).
+        // The pricing method. Valid value: fixed (fixed credit pricing).
         shared_ptr<string> type_ {};
       };
 
       class AvailablePaths : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const AvailablePaths& obj) { 
+          DARABONBA_PTR_TO_JSON(convertTo, convertTo_);
           DARABONBA_PTR_TO_JSON(path, path_);
           DARABONBA_PTR_TO_JSON(type, type_);
         };
         friend void from_json(const Darabonba::Json& j, AvailablePaths& obj) { 
+          DARABONBA_PTR_FROM_JSON(convertTo, convertTo_);
           DARABONBA_PTR_FROM_JSON(path, path_);
           DARABONBA_PTR_FROM_JSON(type, type_);
         };
@@ -255,8 +259,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->path_ == nullptr
-        && this->type_ == nullptr; };
+        virtual bool empty() const override { return this->convertTo_ == nullptr
+        && this->path_ == nullptr && this->type_ == nullptr; };
+        // convertTo Field Functions 
+        bool hasConvertTo() const { return this->convertTo_ != nullptr;};
+        void deleteConvertTo() { this->convertTo_ = nullptr;};
+        inline string getConvertTo() const { DARABONBA_PTR_GET_DEFAULT(convertTo_, "") };
+        inline AvailablePaths& setConvertTo(string convertTo) { DARABONBA_PTR_SET_VALUE(convertTo_, convertTo) };
+
+
         // path Field Functions 
         bool hasPath() const { return this->path_ != nullptr;};
         void deletePath() { this->path_ = nullptr;};
@@ -272,17 +283,19 @@ namespace Models
 
 
       protected:
+        // Specify /v1/chat/completions only when you convert messages in the new version.
+        shared_ptr<string> convertTo_ {};
         // The invocation path of the model.
         shared_ptr<string> path_ {};
-        // The protocol type used by the invocation path.
+        // The protocol type used for the invocation path.
         shared_ptr<string> type_ {};
       };
 
       virtual bool empty() const override { return this->availablePaths_ == nullptr
-        && this->callName_ == nullptr && this->credit_ == nullptr && this->features_ == nullptr && this->gatewayId_ == nullptr && this->meta_ == nullptr
-        && this->modelCardId_ == nullptr && this->modelName_ == nullptr && this->modelProvider_ == nullptr && this->modelSourceId_ == nullptr && this->modelSourceName_ == nullptr
-        && this->modelSourceVersion_ == nullptr && this->pricingStatus_ == nullptr && this->serviceId_ == nullptr && this->source_ == nullptr && this->updateTime_ == nullptr
-        && this->version_ == nullptr; };
+        && this->callName_ == nullptr && this->credit_ == nullptr && this->endpointSchemaVersion_ == nullptr && this->features_ == nullptr && this->gatewayId_ == nullptr
+        && this->meta_ == nullptr && this->modelCardId_ == nullptr && this->modelName_ == nullptr && this->modelProvider_ == nullptr && this->modelSourceId_ == nullptr
+        && this->modelSourceName_ == nullptr && this->modelSourceVersion_ == nullptr && this->pricingStatus_ == nullptr && this->serviceId_ == nullptr && this->source_ == nullptr
+        && this->updateTime_ == nullptr && this->version_ == nullptr; };
       // availablePaths Field Functions 
       bool hasAvailablePaths() const { return this->availablePaths_ != nullptr;};
       void deleteAvailablePaths() { this->availablePaths_ = nullptr;};
@@ -306,6 +319,13 @@ namespace Models
       inline Data::Credit getCredit() { DARABONBA_PTR_GET(credit_, Data::Credit) };
       inline Data& setCredit(const Data::Credit & credit) { DARABONBA_PTR_SET_VALUE(credit_, credit) };
       inline Data& setCredit(Data::Credit && credit) { DARABONBA_PTR_SET_RVALUE(credit_, credit) };
+
+
+      // endpointSchemaVersion Field Functions 
+      bool hasEndpointSchemaVersion() const { return this->endpointSchemaVersion_ != nullptr;};
+      void deleteEndpointSchemaVersion() { this->endpointSchemaVersion_ = nullptr;};
+      inline int32_t getEndpointSchemaVersion() const { DARABONBA_PTR_GET_DEFAULT(endpointSchemaVersion_, 0) };
+      inline Data& setEndpointSchemaVersion(int32_t endpointSchemaVersion) { DARABONBA_PTR_SET_VALUE(endpointSchemaVersion_, endpointSchemaVersion) };
 
 
       // features Field Functions 
@@ -413,37 +433,39 @@ namespace Models
     protected:
       // The protocols and invocation paths supported by the model.
       shared_ptr<vector<Data::AvailablePaths>> availablePaths_ {};
-      // The full name used to invoke the model, in the format of valid invocation name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
+      // The full name used to call the model. The format is valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
       shared_ptr<string> callName_ {};
       // The credit pricing configuration for the model.
       shared_ptr<Data::Credit> credit_ {};
-      // The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
+      // The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.
+      shared_ptr<int32_t> endpointSchemaVersion_ {};
+      // The set of capabilities declared for the model. The key is the capability name, and the value indicates whether the capability is supported.
       Darabonba::Json features_ {};
       // The ID of the AI gateway instance to which the resource belongs.
       shared_ptr<string> gatewayId_ {};
-      // The token limits and input and output modality information of the model.
+      // The token limits and input and output modality information for the model.
       shared_ptr<Data::Meta> meta_ {};
-      // The model identifier. A standard model uses the source model card ID, and a logical model entry uses the vm- prefix.
+      // The model identifier. Regular models use the source model card ID. Logical model entries use the vm- prefix.
       shared_ptr<string> modelCardId_ {};
       // The actual model name used by the upstream service.
       shared_ptr<string> modelName_ {};
       // The stable identifier of the provider to which the model belongs.
       shared_ptr<string> modelProvider_ {};
-      // The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.
+      // The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.
       shared_ptr<string> modelSourceId_ {};
       // The display name of the model source.
       shared_ptr<string> modelSourceName_ {};
       // The current version of the associated model source.
       shared_ptr<int64_t> modelSourceVersion_ {};
-      // The synchronization status of the model pricing configuration. Valid values: Pending (the current version is not synchronized) and Ready (synchronized).
+      // The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
       shared_ptr<string> pricingStatus_ {};
       // The ID of the actual AI service bound to the model source.
       shared_ptr<string> serviceId_ {};
-      // The source of the model asset. Valid values: user (user model) and builtin (system built-in model).
+      // The source of the model asset. A value of user indicates a user model. A value of builtin indicates a system built-in model.
       shared_ptr<string> source_ {};
-      // The time of the last business update, in RFC 3339 format and the UTC time zone.
+      // The time of the last business update. The time is in RFC 3339 format and the UTC time zone.
       shared_ptr<string> updateTime_ {};
-      // The current version of the object, which is used for conditional validation during updates or deletions.
+      // The current version of the object. It is used for conditional checks during updates or deletions.
       shared_ptr<int64_t> version_ {};
     };
 
@@ -480,13 +502,13 @@ namespace Models
 
 
   protected:
-    // The response status code. A value of Ok indicates success. A specific business error code is returned upon failure.
+    // The response status code. A value of Ok indicates success. A specific business error code indicates failure.
     shared_ptr<string> code_ {};
-    // The business result returned by the operation on the AI model in the source.
+    // The business result returned by the in-source model operation.
     shared_ptr<CreateAiModelSourceModelResponseBody::Data> data_ {};
-    // The response message, which describes the request processing result.
+    // The response message. It describes the result of the request.
     shared_ptr<string> message_ {};
-    // The request ID, which is generated by the system to trace the call.
+    // The request ID. It is generated by the system and used to trace the call.
     shared_ptr<string> requestId_ {};
   };
 

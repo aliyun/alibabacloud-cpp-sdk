@@ -76,7 +76,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> maxResults_ {};
-    // The nextToken value returned in the response of the previous page. Omit this parameter for the first page. The last page does not return a nextToken value.
+    // The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken value is not returned on the last page.
     shared_ptr<string> nextToken_ {};
   };
 
