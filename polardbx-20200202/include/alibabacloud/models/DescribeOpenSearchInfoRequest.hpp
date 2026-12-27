@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The name of the instance.
+    // The ID of the Search instance.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceName_ {};
-    // The region where the instance resides. > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196841.html) operation to query the details of regions supported by PolarDB-X, including region IDs.
+    // The region ID of the Search instance.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

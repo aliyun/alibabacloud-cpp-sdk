@@ -206,7 +206,7 @@ namespace Models
         shared_ptr<int32_t> coordinatorNodeCount_ {};
         // The number of CPU cores per coordinator node.
         shared_ptr<int32_t> coordinatorNodeCpu_ {};
-        // Specifies whether the coordinator node is enabled.
+        // Specifies whether coordinator nodes are enabled.
         shared_ptr<bool> coordinatorNodeEnabled_ {};
         // The memory size per coordinator node, in GB.
         shared_ptr<int32_t> coordinatorNodeMemoryGB_ {};
@@ -216,18 +216,15 @@ namespace Models
         shared_ptr<int32_t> dataNodeCpu_ {};
         // The memory size per data node, in GB.
         shared_ptr<int32_t> dataNodeMemoryGB_ {};
-        // The master node type. Valid values:
-        // - **0**: The master node is a single node.
-        // - **2**: The master node is of the Cluster Edition.
+        // The number of dedicated master nodes.
         shared_ptr<int32_t> masterNodeCount_ {};
         // The number of CPU cores per dedicated master node.
         shared_ptr<int32_t> masterNodeCpu_ {};
-        // Specifies whether the dedicated master node is enabled.
+        // Specifies whether dedicated master nodes are enabled.
         shared_ptr<bool> masterNodeEnabled_ {};
         // The memory size per dedicated master node, in GB.
         shared_ptr<int32_t> masterNodeMemoryGB_ {};
-        // The number of secondary nodes in the primary zone.
-        // > The **ReplicaCount** and **SlaveReplicaCount** parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes per shard in the primary and secondary zones.
+        // The number of replicas.
         shared_ptr<int32_t> replicaCount_ {};
         // The storage space per data node, in GB.
         shared_ptr<int32_t> storageSizeGB_ {};
@@ -248,6 +245,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
           DARABONBA_PTR_TO_JSON(NetType, netType_);
           DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+          DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
           DARABONBA_PTR_TO_JSON(Status, status_);
           DARABONBA_PTR_TO_JSON(UpdateTime, updateTime_);
           DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
@@ -264,6 +262,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
           DARABONBA_PTR_FROM_JSON(NetType, netType_);
           DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+          DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
           DARABONBA_PTR_FROM_JSON(Status, status_);
           DARABONBA_PTR_FROM_JSON(UpdateTime, updateTime_);
           DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
@@ -282,8 +281,8 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->chargeType_ == nullptr
         && this->compatibleVersion_ == nullptr && this->createTime_ == nullptr && this->deployMode_ == nullptr && this->engineVersion_ == nullptr && this->expireTime_ == nullptr
-        && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->netType_ == nullptr && this->regionId_ == nullptr && this->status_ == nullptr
-        && this->updateTime_ == nullptr && this->vpcId_ == nullptr && this->vswitchId_ == nullptr; };
+        && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->netType_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->status_ == nullptr && this->updateTime_ == nullptr && this->vpcId_ == nullptr && this->vswitchId_ == nullptr; };
         // chargeType Field Functions 
         bool hasChargeType() const { return this->chargeType_ != nullptr;};
         void deleteChargeType() { this->chargeType_ = nullptr;};
@@ -354,6 +353,13 @@ namespace Models
         inline Instance& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+        // resourceGroupId Field Functions 
+        bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+        void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+        inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+        inline Instance& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
         // status Field Functions 
         bool hasStatus() const { return this->status_ != nullptr;};
         void deleteStatus() { this->status_ = nullptr;};
@@ -383,36 +389,31 @@ namespace Models
 
 
       protected:
-        // The billing method. Valid values:
-        // - **POSTPAY**: pay-as-you-go
-        // - **PREPAY**: subscription
+        // The billing method of the instance.
         shared_ptr<string> chargeType_ {};
         // The OpenSearch compatible version.
         shared_ptr<string> compatibleVersion_ {};
         // The creation time.
         shared_ptr<string> createTime_ {};
-        // The deployment mode. Valid values:
-        // - multiple: multi-zone deployment
-        // - single: single-zone deployment
+        // The zone deployment mode of the instance.
         shared_ptr<string> deployMode_ {};
-        // The DPI engine version. Default value: 2.0.
+        // The engine version of the Search instance.
         shared_ptr<string> engineVersion_ {};
-        // The expiration time.
+        // The expiration time of the instance.
         shared_ptr<string> expireTime_ {};
-        // The instance ID.
+        // The ID of the Search instance.
         shared_ptr<string> instanceId_ {};
-        // The instance name.
+        // The name of the Search instance.
         shared_ptr<string> instanceName_ {};
-        // The network type of the connection string. Valid values:
-        // * **Public**: public endpoint
-        // * **Private**: private endpoint
-        // * **Inner**: private endpoint (classic network)
+        // The network type of the instance.
         shared_ptr<string> netType_ {};
-        // The region ID.
+        // The region ID of the instance.
         shared_ptr<string> regionId_ {};
+        // The ID of the resource group to which the Search instance belongs.
+        shared_ptr<string> resourceGroupId_ {};
         // The instance status.
         shared_ptr<string> status_ {};
-        // The last task update time in timestamp format.
+        // The time when the instance was last updated.
         shared_ptr<string> updateTime_ {};
         // The ID of the virtual private cloud (VPC) where the access endpoint resides.
         shared_ptr<string> vpcId_ {};
@@ -579,7 +580,7 @@ namespace Models
     shared_ptr<DescribeOpenSearchInfoResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The returned result set.
     shared_ptr<DescribeOpenSearchInfoResponseBody::Data> data_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -6580,7 +6580,7 @@ DescribeOpenSearchConnectionInfoResponse Client::describeOpenSearchConnectionInf
 /**
  * @summary Queries the details of PolarDB-X Search instances.
  *
- * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
+ * @description Queries the basic information, resource group, and node specifications of PolarDB-X Search instances.
  *
  * @param request DescribeOpenSearchInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6617,7 +6617,7 @@ DescribeOpenSearchInfoResponse Client::describeOpenSearchInfoWithOptions(const D
 /**
  * @summary Queries the details of PolarDB-X Search instances.
  *
- * @description > * The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
+ * @description Queries the basic information, resource group, and node specifications of PolarDB-X Search instances.
  *
  * @param request DescribeOpenSearchInfoRequest
  * @return DescribeOpenSearchInfoResponse
@@ -6796,9 +6796,7 @@ DescribeOpenSearchResourceUsageResponse Client::describeOpenSearchResourceUsage(
 /**
  * @summary Queries the node topology of a PolarDB-X Search cluster.
  *
- * @description - Binary log files are retained for 15 days by default.
- * - The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.
- * - If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.
+ * @description Queries the current node and storage information of a PolarDB-X Search instance. To query historical nodes within a specified time range, specify both StartTime and EndTime.
  *
  * @param request DescribeOpenSearchTopologyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6811,8 +6809,16 @@ DescribeOpenSearchTopologyResponse Client::describeOpenSearchTopologyWithOptions
     query["DBInstanceName"] = request.getDBInstanceName();
   }
 
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -6835,9 +6841,7 @@ DescribeOpenSearchTopologyResponse Client::describeOpenSearchTopologyWithOptions
 /**
  * @summary Queries the node topology of a PolarDB-X Search cluster.
  *
- * @description - Binary log files are retained for 15 days by default.
- * - The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.
- * - If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.
+ * @description Queries the current node and storage information of a PolarDB-X Search instance. To query historical nodes within a specified time range, specify both StartTime and EndTime.
  *
  * @param request DescribeOpenSearchTopologyRequest
  * @return DescribeOpenSearchTopologyResponse
@@ -10662,7 +10666,7 @@ ModifyPxfsSecurityIpsResponse Client::modifyPxfsSecurityIps(const ModifyPxfsSecu
 /**
  * @summary Adjusts the quotas of a PXFS tenant.
  *
- * @description Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth of a specified PXFS tenant. Parameters that are not passed remain unchanged.
+ * @description Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth for a specified PXFS tenant. Unspecified parameters retain their original values.
  *
  * @param request ModifyPxfsTenantQuotaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10719,7 +10723,7 @@ ModifyPxfsTenantQuotaResponse Client::modifyPxfsTenantQuotaWithOptions(const Mod
 /**
  * @summary Adjusts the quotas of a PXFS tenant.
  *
- * @description Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth of a specified PXFS tenant. Parameters that are not passed remain unchanged.
+ * @description Adjusts the storage capacity quota, file count quota, maximum request rate, and maximum write bandwidth for a specified PXFS tenant. Unspecified parameters retain their original values.
  *
  * @param request ModifyPxfsTenantQuotaRequest
  * @return ModifyPxfsTenantQuotaResponse

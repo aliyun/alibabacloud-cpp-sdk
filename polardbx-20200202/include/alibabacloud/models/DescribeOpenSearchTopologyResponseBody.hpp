@@ -37,10 +37,12 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(HistoryNodes, historyNodes_);
         DARABONBA_PTR_TO_JSON(Nodes, nodes_);
         DARABONBA_PTR_TO_JSON(Storage, storage_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(HistoryNodes, historyNodes_);
         DARABONBA_PTR_FROM_JSON(Nodes, nodes_);
         DARABONBA_PTR_FROM_JSON(Storage, storage_);
       };
@@ -102,8 +104,7 @@ namespace Models
 
 
       protected:
-        // The number of secondary nodes in the primary zone.
-        // > The **ReplicaCount** and **SlaveReplicaCount** parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes in the primary and secondary zones for a **single shard**.
+        // The number of replicas.
         shared_ptr<int32_t> replicaCount_ {};
         // The total storage capacity of the node, in GB.
         shared_ptr<int32_t> storageTotalGB_ {};
@@ -120,6 +121,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(IsLeader, isLeader_);
           DARABONBA_PTR_TO_JSON(MemoryGB, memoryGB_);
           DARABONBA_PTR_TO_JSON(NodeId, nodeId_);
+          DARABONBA_PTR_TO_JSON(PhyInstanceName, phyInstanceName_);
           DARABONBA_PTR_TO_JSON(Role, role_);
           DARABONBA_PTR_TO_JSON(Status, status_);
         };
@@ -130,6 +132,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(IsLeader, isLeader_);
           DARABONBA_PTR_FROM_JSON(MemoryGB, memoryGB_);
           DARABONBA_PTR_FROM_JSON(NodeId, nodeId_);
+          DARABONBA_PTR_FROM_JSON(PhyInstanceName, phyInstanceName_);
           DARABONBA_PTR_FROM_JSON(Role, role_);
           DARABONBA_PTR_FROM_JSON(Status, status_);
         };
@@ -146,7 +149,7 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->availabilityZone_ == nullptr
         && this->cpu_ == nullptr && this->host_ == nullptr && this->isLeader_ == nullptr && this->memoryGB_ == nullptr && this->nodeId_ == nullptr
-        && this->role_ == nullptr && this->status_ == nullptr; };
+        && this->phyInstanceName_ == nullptr && this->role_ == nullptr && this->status_ == nullptr; };
         // availabilityZone Field Functions 
         bool hasAvailabilityZone() const { return this->availabilityZone_ != nullptr;};
         void deleteAvailabilityZone() { this->availabilityZone_ = nullptr;};
@@ -189,6 +192,13 @@ namespace Models
         inline Nodes& setNodeId(string nodeId) { DARABONBA_PTR_SET_VALUE(nodeId_, nodeId) };
 
 
+        // phyInstanceName Field Functions 
+        bool hasPhyInstanceName() const { return this->phyInstanceName_ != nullptr;};
+        void deletePhyInstanceName() { this->phyInstanceName_ = nullptr;};
+        inline string getPhyInstanceName() const { DARABONBA_PTR_GET_DEFAULT(phyInstanceName_, "") };
+        inline Nodes& setPhyInstanceName(string phyInstanceName) { DARABONBA_PTR_SET_VALUE(phyInstanceName_, phyInstanceName) };
+
+
         // role Field Functions 
         bool hasRole() const { return this->role_ != nullptr;};
         void deleteRole() { this->role_ = nullptr;};
@@ -204,38 +214,92 @@ namespace Models
 
 
       protected:
-        // The zone.
+        // The zone ID of the node.
         shared_ptr<string> availabilityZone_ {};
-        // The total number of CPU cores in the cluster.
+        // The number of CPU cores of the node.
         shared_ptr<int32_t> cpu_ {};
-        // The origin domain name that you configured in the DCDN console, including IPv4 addresses, IPv6 addresses, regular domain names, and OSS domain names.
+        // The host address of the node.
         shared_ptr<string> host_ {};
-        // Indicates whether the current node is the primary node.
+        // Indicates whether the current node is the leader node.
         shared_ptr<bool> isLeader_ {};
-        // The configured memory size.
+        // The memory capacity of the node, in GB.
         shared_ptr<int32_t> memoryGB_ {};
-        // The node ID.
+        // The logical ID of the node.
         shared_ptr<string> nodeId_ {};
-        // The role of a node in the three-node RDS architecture. Valid values:
-        // 
-        // - **leader**: primary node
-        // - **follower**: secondary node
-        // - **logger**: logger node
+        // The name of the physical sub-instance to which the data node belongs. This parameter is returned only when the mapping between the data node and the sub-instance can be determined.
+        shared_ptr<string> phyInstanceName_ {};
+        // The role of the current node.
         shared_ptr<string> role_ {};
-        // The node status. Valid values:
-        // 
-        // - **0**: running
-        // - **1**: creating
-        // - **2**: abnormal
-        // - **3**: expired
-        // - **4**: releasing
-        // - **5**: released
-        // - **6**: locked
+        // The current running status of the node.
         shared_ptr<string> status_ {};
       };
 
-      virtual bool empty() const override { return this->nodes_ == nullptr
-        && this->storage_ == nullptr; };
+      class HistoryNodes : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const HistoryNodes& obj) { 
+          DARABONBA_PTR_TO_JSON(AvailabilityZone, availabilityZone_);
+          DARABONBA_PTR_TO_JSON(NodeId, nodeId_);
+          DARABONBA_PTR_TO_JSON(Role, role_);
+        };
+        friend void from_json(const Darabonba::Json& j, HistoryNodes& obj) { 
+          DARABONBA_PTR_FROM_JSON(AvailabilityZone, availabilityZone_);
+          DARABONBA_PTR_FROM_JSON(NodeId, nodeId_);
+          DARABONBA_PTR_FROM_JSON(Role, role_);
+        };
+        HistoryNodes() = default ;
+        HistoryNodes(const HistoryNodes &) = default ;
+        HistoryNodes(HistoryNodes &&) = default ;
+        HistoryNodes(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~HistoryNodes() = default ;
+        HistoryNodes& operator=(const HistoryNodes &) = default ;
+        HistoryNodes& operator=(HistoryNodes &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->availabilityZone_ == nullptr
+        && this->nodeId_ == nullptr && this->role_ == nullptr; };
+        // availabilityZone Field Functions 
+        bool hasAvailabilityZone() const { return this->availabilityZone_ != nullptr;};
+        void deleteAvailabilityZone() { this->availabilityZone_ = nullptr;};
+        inline string getAvailabilityZone() const { DARABONBA_PTR_GET_DEFAULT(availabilityZone_, "") };
+        inline HistoryNodes& setAvailabilityZone(string availabilityZone) { DARABONBA_PTR_SET_VALUE(availabilityZone_, availabilityZone) };
+
+
+        // nodeId Field Functions 
+        bool hasNodeId() const { return this->nodeId_ != nullptr;};
+        void deleteNodeId() { this->nodeId_ = nullptr;};
+        inline string getNodeId() const { DARABONBA_PTR_GET_DEFAULT(nodeId_, "") };
+        inline HistoryNodes& setNodeId(string nodeId) { DARABONBA_PTR_SET_VALUE(nodeId_, nodeId) };
+
+
+        // role Field Functions 
+        bool hasRole() const { return this->role_ != nullptr;};
+        void deleteRole() { this->role_ = nullptr;};
+        inline string getRole() const { DARABONBA_PTR_GET_DEFAULT(role_, "") };
+        inline HistoryNodes& setRole(string role) { DARABONBA_PTR_SET_VALUE(role_, role) };
+
+
+      protected:
+        // The zone ID of the historical node.
+        shared_ptr<string> availabilityZone_ {};
+        // The logical ID of the historical node. The same node uses the same ID in both the current node list and the historical node list.
+        shared_ptr<string> nodeId_ {};
+        // The role of the historical node. A value of data indicates a data node, master indicates a master node, and dashboard indicates a dashboard node.
+        shared_ptr<string> role_ {};
+      };
+
+      virtual bool empty() const override { return this->historyNodes_ == nullptr
+        && this->nodes_ == nullptr && this->storage_ == nullptr; };
+      // historyNodes Field Functions 
+      bool hasHistoryNodes() const { return this->historyNodes_ != nullptr;};
+      void deleteHistoryNodes() { this->historyNodes_ = nullptr;};
+      inline const vector<Data::HistoryNodes> & getHistoryNodes() const { DARABONBA_PTR_GET_CONST(historyNodes_, vector<Data::HistoryNodes>) };
+      inline vector<Data::HistoryNodes> getHistoryNodes() { DARABONBA_PTR_GET(historyNodes_, vector<Data::HistoryNodes>) };
+      inline Data& setHistoryNodes(const vector<Data::HistoryNodes> & historyNodes) { DARABONBA_PTR_SET_VALUE(historyNodes_, historyNodes) };
+      inline Data& setHistoryNodes(vector<Data::HistoryNodes> && historyNodes) { DARABONBA_PTR_SET_RVALUE(historyNodes_, historyNodes) };
+
+
       // nodes Field Functions 
       bool hasNodes() const { return this->nodes_ != nullptr;};
       void deleteNodes() { this->nodes_ = nullptr;};
@@ -255,9 +319,11 @@ namespace Models
 
 
     protected:
-      // The node IDs.
+      // The list of nodes that existed within the queried time range. This list includes only the node ID, role, and zone.
+      shared_ptr<vector<Data::HistoryNodes>> historyNodes_ {};
+      // The list of current nodes.
       shared_ptr<vector<Data::Nodes>> nodes_ {};
-      // The configuration information of the Automatic storage scaling feature for instance storage.
+      // The storage information of the instance.
       shared_ptr<Data::Storage> storage_ {};
     };
 
@@ -347,15 +413,15 @@ namespace Models
     protected:
       // The authentication action.
       shared_ptr<string> authAction_ {};
-      // The name of the authentication principal.
+      // The display name of the authentication principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The OwnerId of the authentication principal.
+      // The owner ID of the authentication principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The description as above.
+      // The type of the authentication principal.
       shared_ptr<string> authPrincipalType_ {};
-      // The diagnostic information.
+      // The diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // NoPermissionType
+      // The type of the cause for insufficient permissions.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -389,11 +455,11 @@ namespace Models
 
 
   protected:
-    // The access denial details.
+    // The details of the access denial.
     shared_ptr<DescribeOpenSearchTopologyResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The data structure.
     shared_ptr<DescribeOpenSearchTopologyResponseBody::Data> data_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

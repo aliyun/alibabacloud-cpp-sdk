@@ -157,7 +157,7 @@ namespace Models
       shared_ptr<int64_t> dedupBytes_ {};
       // The current logical usage of the tenant, in bytes.
       shared_ptr<int64_t> logicalBytes_ {};
-      // The current number of logical files of the tenant.
+      // The current number of logical files for the tenant.
       shared_ptr<int64_t> logicalFiles_ {};
       // The actual physical storage space occupied by the tenant, in bytes.
       shared_ptr<int64_t> physicalBytes_ {};
@@ -263,18 +263,18 @@ namespace Models
     protected:
       // The name of the API operation.
       shared_ptr<string> authAction_ {};
-      // The display name of the authenticated principal.
+      // The display name of the authentication principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authenticated principal.
+      // The owner ID of the authentication principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The type of identity used for authentication in the request. Valid values:
       // - SubUser: RAM user.
       // - AssumedRoleUser: RAM role.
       // - Federated: SSO federated identity.
       shared_ptr<string> authPrincipalType_ {};
-      // The diagnostic message.
+      // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The type of the permission denial.
+      // The type of the no-permission error.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -308,7 +308,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denied error.
+    // The details of the access denial.
     shared_ptr<ModifyPxfsTenantQuotaResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The new connection string information.
     shared_ptr<ModifyPxfsTenantQuotaResponseBody::Data> data_ {};
