@@ -2,11 +2,13 @@
 #include <alibabacloud/SfmMultiModalApp20250909.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,6 +19,9 @@ namespace SfmMultiModalApp20250909
 {
 
 AlibabaCloud::SfmMultiModalApp20250909::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "SfmMultiModalApp";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "";
   checkConfig(config);
   this->_endpoint = getEndpoint("sfmmultimodalapp", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -33,6 +38,66 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
   }
 
   return Utils::Utils::getEndpointRules(productId, regionId, endpointRule, network, suffix);
+}
+
+/**
+ * @summary 创建端到端应用
+ *
+ * @param tmpReq CreateAudioAppRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAudioAppResponse
+ */
+CreateAudioAppResponse Client::createAudioAppWithOptions(const CreateAudioAppRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateAudioAppShrinkRequest request = CreateAudioAppShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasModelConfig()) {
+    request.setModelConfigShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getModelConfig(), "ModelConfig", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppName()) {
+    query["AppName"] = request.getAppName();
+  }
+
+  if (!!request.hasModelConfigShrink()) {
+    query["ModelConfig"] = request.getModelConfigShrink();
+  }
+
+  if (!!request.hasPrompt()) {
+    query["Prompt"] = request.getPrompt();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateAudioApp"},
+    {"version" , "2025-09-09"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAudioAppResponse>();
+}
+
+/**
+ * @summary 创建端到端应用
+ *
+ * @param request CreateAudioAppRequest
+ * @return CreateAudioAppResponse
+ */
+CreateAudioAppResponse Client::createAudioApp(const CreateAudioAppRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createAudioAppWithOptions(request, runtime);
 }
 
 /**
@@ -675,6 +740,10 @@ DevicePageResponse Client::devicePageWithOptions(const DevicePageRequest &reques
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1627,6 +1696,70 @@ QueryUserProfileResponse Client::queryUserProfileWithOptions(const QueryUserProf
 QueryUserProfileResponse Client::queryUserProfile(const QueryUserProfileRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return queryUserProfileWithOptions(request, runtime);
+}
+
+/**
+ * @summary 更新端到端应用和绑定信息
+ *
+ * @param tmpReq UpdateAudioAppAndBindingRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAudioAppAndBindingResponse
+ */
+UpdateAudioAppAndBindingResponse Client::updateAudioAppAndBindingWithOptions(const UpdateAudioAppAndBindingRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateAudioAppAndBindingShrinkRequest request = UpdateAudioAppAndBindingShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasModelConfig()) {
+    request.setModelConfigShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getModelConfig(), "ModelConfig", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppId()) {
+    query["AppId"] = request.getAppId();
+  }
+
+  if (!!request.hasAppName()) {
+    query["AppName"] = request.getAppName();
+  }
+
+  if (!!request.hasModelConfigShrink()) {
+    query["ModelConfig"] = request.getModelConfigShrink();
+  }
+
+  if (!!request.hasPrompt()) {
+    query["Prompt"] = request.getPrompt();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateAudioAppAndBinding"},
+    {"version" , "2025-09-09"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAudioAppAndBindingResponse>();
+}
+
+/**
+ * @summary 更新端到端应用和绑定信息
+ *
+ * @param request UpdateAudioAppAndBindingRequest
+ * @return UpdateAudioAppAndBindingResponse
+ */
+UpdateAudioAppAndBindingResponse Client::updateAudioAppAndBinding(const UpdateAudioAppAndBindingRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAudioAppAndBindingWithOptions(request, runtime);
 }
 
 /**

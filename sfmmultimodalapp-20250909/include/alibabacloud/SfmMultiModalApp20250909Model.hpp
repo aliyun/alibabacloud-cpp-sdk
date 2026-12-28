@@ -2,7 +2,13 @@
 #ifndef ALIBABACLOUD_SFMMULTIMODALAPP20250909MODEL_HPP_
 #define ALIBABACLOUD_SFMMULTIMODALAPP20250909MODEL_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/ModelConfigFunctionCallingFunctionParametersPropertiesValue.hpp>
+#include <alibabacloud/models/AppInfoListModelConfigFunctionCallingFunctionParametersPropertiesValue.hpp>
 #include <alibabacloud/models/BindingConfigAgentsIntentFewShotConfigValue.hpp>
+#include <alibabacloud/models/CreateAudioAppRequest.hpp>
+#include <alibabacloud/models/CreateAudioAppShrinkRequest.hpp>
+#include <alibabacloud/models/CreateAudioAppResponseBody.hpp>
+#include <alibabacloud/models/CreateAudioAppResponse.hpp>
 #include <alibabacloud/models/CreateCommandRequest.hpp>
 #include <alibabacloud/models/CreateCommandShrinkRequest.hpp>
 #include <alibabacloud/models/CreateCommandResponseBody.hpp>
@@ -94,6 +100,10 @@
 #include <alibabacloud/models/QueryUserProfileRequest.hpp>
 #include <alibabacloud/models/QueryUserProfileResponseBody.hpp>
 #include <alibabacloud/models/QueryUserProfileResponse.hpp>
+#include <alibabacloud/models/UpdateAudioAppAndBindingRequest.hpp>
+#include <alibabacloud/models/UpdateAudioAppAndBindingShrinkRequest.hpp>
+#include <alibabacloud/models/UpdateAudioAppAndBindingResponseBody.hpp>
+#include <alibabacloud/models/UpdateAudioAppAndBindingResponse.hpp>
 #include <alibabacloud/models/UpdateCommandRequest.hpp>
 #include <alibabacloud/models/UpdateCommandShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateCommandResponseBody.hpp>

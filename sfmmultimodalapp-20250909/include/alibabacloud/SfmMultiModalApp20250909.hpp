@@ -21,6 +21,23 @@ namespace SfmMultiModalApp20250909
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
+       * @summary 创建端到端应用
+       *
+       * @param tmpReq CreateAudioAppRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateAudioAppResponse
+       */
+      Models::CreateAudioAppResponse createAudioAppWithOptions(const Models::CreateAudioAppRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 创建端到端应用
+       *
+       * @param request CreateAudioAppRequest
+       * @return CreateAudioAppResponse
+       */
+      Models::CreateAudioAppResponse createAudioApp(const Models::CreateAudioAppRequest &request);
+
+      /**
        * @summary 指令创建
        *
        * @param tmpReq CreateCommandRequest
@@ -495,6 +512,23 @@ namespace SfmMultiModalApp20250909
        * @return QueryUserProfileResponse
        */
       Models::QueryUserProfileResponse queryUserProfile(const Models::QueryUserProfileRequest &request);
+
+      /**
+       * @summary 更新端到端应用和绑定信息
+       *
+       * @param tmpReq UpdateAudioAppAndBindingRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateAudioAppAndBindingResponse
+       */
+      Models::UpdateAudioAppAndBindingResponse updateAudioAppAndBindingWithOptions(const Models::UpdateAudioAppAndBindingRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 更新端到端应用和绑定信息
+       *
+       * @param request UpdateAudioAppAndBindingRequest
+       * @return UpdateAudioAppAndBindingResponse
+       */
+      Models::UpdateAudioAppAndBindingResponse updateAudioAppAndBinding(const Models::UpdateAudioAppAndBindingRequest &request);
 
       /**
        * @summary 指令更新
