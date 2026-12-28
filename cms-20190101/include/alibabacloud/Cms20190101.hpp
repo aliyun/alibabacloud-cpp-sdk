@@ -21,6 +21,23 @@ namespace Cms20190101
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
+       * @summary Activates the corresponding alert notification method by using the site identifier and verification code.
+       *
+       * @param request ActiveContactChannelRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ActiveContactChannelResponse
+       */
+      Models::ActiveContactChannelResponse activeContactChannelWithOptions(const Models::ActiveContactChannelRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Activates the corresponding alert notification method by using the site identifier and verification code.
+       *
+       * @param request ActiveContactChannelRequest
+       * @return ActiveContactChannelResponse
+       */
+      Models::ActiveContactChannelResponse activeContactChannel(const Models::ActiveContactChannelRequest &request);
+
+      /**
        * @summary Attaches tags to a specified application group.
        *
        * @description This topic provides an example to attach a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
@@ -499,7 +516,7 @@ namespace Cms20190101
       Models::CreateSiteMonitorResponse createSiteMonitor(const Models::CreateSiteMonitorRequest &request);
 
       /**
-       * @summary 用户在云监控注册其他云的AK信息
+       * @summary Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
        *
        * @param request CreateUserCloudAccessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -508,7 +525,7 @@ namespace Cms20190101
       Models::CreateUserCloudAccessResponse createUserCloudAccessWithOptions(const Models::CreateUserCloudAccessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 用户在云监控注册其他云的AK信息
+       * @summary Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
        *
        * @param request CreateUserCloudAccessRequest
        * @return CreateUserCloudAccessResponse
@@ -545,6 +562,23 @@ namespace Cms20190101
        * @return CursorResponse
        */
       Models::CursorResponse cursor(const Models::CursorRequest &request);
+
+      /**
+       * @summary Dissociates an alert from a notification policy.
+       *
+       * @param request DeleteAlertStrategyRelationRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteAlertStrategyRelationResponse
+       */
+      Models::DeleteAlertStrategyRelationResponse deleteAlertStrategyRelationWithOptions(const Models::DeleteAlertStrategyRelationRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Dissociates an alert from a notification policy.
+       *
+       * @param request DeleteAlertStrategyRelationRequest
+       * @return DeleteAlertStrategyRelationResponse
+       */
+      Models::DeleteAlertStrategyRelationResponse deleteAlertStrategyRelation(const Models::DeleteAlertStrategyRelationRequest &request);
 
       /**
        * @summary Deletes an alert contact.
@@ -981,7 +1015,7 @@ namespace Cms20190101
       Models::DeleteMonitoringAgentProcessResponse deleteMonitoringAgentProcess(const Models::DeleteMonitoringAgentProcessRequest &request);
 
       /**
-       * @summary Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+       * @summary Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
        *
        * @param request DeleteResourceReportTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -990,7 +1024,7 @@ namespace Cms20190101
       Models::DeleteResourceReportTaskResponse deleteResourceReportTaskWithOptions(const Models::DeleteResourceReportTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+       * @summary Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
        *
        * @param request DeleteResourceReportTaskRequest
        * @return DeleteResourceReportTaskResponse
@@ -1143,6 +1177,23 @@ namespace Cms20190101
        * @return DescribeAlertLogListResponse
        */
       Models::DescribeAlertLogListResponse describeAlertLogList(const Models::DescribeAlertLogListRequest &request);
+
+      /**
+       * @summary Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+       *
+       * @param request DescribeAlertStrategyRelationAttributeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeAlertStrategyRelationAttributeResponse
+       */
+      Models::DescribeAlertStrategyRelationAttributeResponse describeAlertStrategyRelationAttributeWithOptions(const Models::DescribeAlertStrategyRelationAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+       *
+       * @param request DescribeAlertStrategyRelationAttributeRequest
+       * @return DescribeAlertStrategyRelationAttributeResponse
+       */
+      Models::DescribeAlertStrategyRelationAttributeResponse describeAlertStrategyRelationAttribute(const Models::DescribeAlertStrategyRelationAttributeRequest &request);
 
       /**
        * @summary Queries the resources that are triggering alerts for a specified alert rule.
@@ -1555,6 +1606,23 @@ namespace Cms20190101
        * @return DescribeHybridMonitorTaskListResponse
        */
       Models::DescribeHybridMonitorTaskListResponse describeHybridMonitorTaskList(const Models::DescribeHybridMonitorTaskListRequest &request);
+
+      /**
+       * @summary Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+       *
+       * @param request DescribeIntelligentGuardTaskInstanceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeIntelligentGuardTaskInstanceResponse
+       */
+      Models::DescribeIntelligentGuardTaskInstanceResponse describeIntelligentGuardTaskInstanceWithOptions(const Models::DescribeIntelligentGuardTaskInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+       *
+       * @param request DescribeIntelligentGuardTaskInstanceRequest
+       * @return DescribeIntelligentGuardTaskInstanceResponse
+       */
+      Models::DescribeIntelligentGuardTaskInstanceResponse describeIntelligentGuardTaskInstance(const Models::DescribeIntelligentGuardTaskInstanceRequest &request);
 
       /**
        * @summary Queries a Log Monitoring task.
@@ -2140,6 +2208,23 @@ namespace Cms20190101
       Models::DescribeMonitoringConfigResponse describeMonitoringConfig(const Models::DescribeMonitoringConfigRequest &request);
 
       /**
+       * @summary Lists alert policies.
+       *
+       * @param request DescribeNotificationStrategyListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeNotificationStrategyListResponse
+       */
+      Models::DescribeNotificationStrategyListResponse describeNotificationStrategyListWithOptions(const Models::DescribeNotificationStrategyListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists alert policies.
+       *
+       * @param request DescribeNotificationStrategyListRequest
+       * @return DescribeNotificationStrategyListResponse
+       */
+      Models::DescribeNotificationStrategyListResponse describeNotificationStrategyList(const Models::DescribeNotificationStrategyListRequest &request);
+
+      /**
        * @summary Call the DescribeProductResourceTagKeyList operation to query all tag keys of cloud resources in a specified region.
        *
        * @param request DescribeProductResourceTagKeyListRequest
@@ -2696,7 +2781,7 @@ namespace Cms20190101
       Models::EnableSiteMonitorsResponse enableSiteMonitors(const Models::EnableSiteMonitorsRequest &request);
 
       /**
-       * @summary 获取拨测使用的文件的上传URL
+       * @summary Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
        *
        * @param request GetSyntheticFileUploadURLRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2705,7 +2790,7 @@ namespace Cms20190101
       Models::GetSyntheticFileUploadURLResponse getSyntheticFileUploadURLWithOptions(const Models::GetSyntheticFileUploadURLRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取拨测使用的文件的上传URL
+       * @summary Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
        *
        * @param request GetSyntheticFileUploadURLRequest
        * @return GetSyntheticFileUploadURLResponse
@@ -2980,6 +3065,23 @@ namespace Cms20190101
        * @return OpenCmsServiceResponse
        */
       Models::OpenCmsServiceResponse openCmsService(const Models::OpenCmsServiceRequest &request);
+
+      /**
+       * @summary upsert 报警通知策略关联
+       *
+       * @param request PutAlertStrategyRelationRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PutAlertStrategyRelationResponse
+       */
+      Models::PutAlertStrategyRelationResponse putAlertStrategyRelationWithOptions(const Models::PutAlertStrategyRelationRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary upsert 报警通知策略关联
+       *
+       * @param request PutAlertStrategyRelationRequest
+       * @return PutAlertStrategyRelationResponse
+       */
+      Models::PutAlertStrategyRelationResponse putAlertStrategyRelation(const Models::PutAlertStrategyRelationRequest &request);
 
       /**
        * @summary Creates or modifies an alert contact.
@@ -3377,7 +3479,7 @@ namespace Cms20190101
       Models::RemoveTagsResponse removeTags(const Models::RemoveTagsRequest &request);
 
       /**
-       * @summary Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+       * @summary Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
        *
        * @param request ReportSyntheticFileUploadedRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3386,7 +3488,7 @@ namespace Cms20190101
       Models::ReportSyntheticFileUploadedResponse reportSyntheticFileUploadedWithOptions(const Models::ReportSyntheticFileUploadedRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+       * @summary Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
        *
        * @param request ReportSyntheticFileUploadedRequest
        * @return ReportSyntheticFileUploadedResponse

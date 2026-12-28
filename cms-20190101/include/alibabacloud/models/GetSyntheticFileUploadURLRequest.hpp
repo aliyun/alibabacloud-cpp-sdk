@@ -57,8 +57,12 @@ namespace Models
 
 
   protected:
+    // The original name of the file to be uploaded, which can include an extension.
+    // 
     // This parameter is required.
     shared_ptr<string> fileName_ {};
+    // The type code of the file to be uploaded. The server recognizes `0` (`NOOP`), `1` (CA certificate), and `2` (user certificate).
+    // 
     // This parameter is required.
     shared_ptr<int32_t> fileType_ {};
     shared_ptr<string> regionId_ {};

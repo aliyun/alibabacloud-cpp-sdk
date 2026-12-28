@@ -81,7 +81,7 @@ namespace Models
 
 
       protected:
-        // The download link for the packet capture file.
+        // The download link for a packet capture file.
         shared_ptr<string> url_ {};
       };
 
@@ -128,9 +128,9 @@ namespace Models
   protected:
     // The data returned for the packet capture query, which includes a list of download links for the packet capture files.
     shared_ptr<DescribeSiteMonitorExecutionPackageResponseBody::Data> data_ {};
-    // The ID of the request, which is used to troubleshoot issues.
+    // The ID of the request. You can use the ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.
+    // Indicates whether the request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.
     shared_ptr<bool> success_ {};
   };
 

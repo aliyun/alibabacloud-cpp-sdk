@@ -94,17 +94,29 @@ namespace Models
 
 
   protected:
+    // The description of the third-party cloud access record. The description must not contain an AccessKey ID or AccessKey Secret.
     shared_ptr<string> cloudAccessDesc_ {};
+    // The AccessKey ID issued by the third-party cloud, paired with CloudAccessSecret.
+    // 
     // This parameter is required.
     shared_ptr<string> cloudAccessKey_ {};
+    // The AccessKey Secret of the third-party cloud, paired with CloudAccessKey.
+    // 
     // This parameter is required.
     shared_ptr<string> cloudAccessSecret_ {};
+    // The identifier of the third-party cloud vendor. `aws` indicates Amazon Web Services.
+    // 
     // This parameter is required.
     shared_ptr<string> cloudType_ {};
+    // The identifier of the third-party cloud user, used to distinguish different access identities.
+    // 
     // This parameter is required.
     shared_ptr<string> cloudUserId_ {};
+    // The region ID of the Alibaba Cloud KMS master key. The CloudMonitor monitoring service invokes KMS in this region to generate a data key (DK).
+    // 
     // This parameter is required.
     shared_ptr<string> kmsKeyRegion_ {};
+    // The key ID of the Alibaba Cloud KMS master key used to protect the data key (DK). The data key (DK) is used to encrypt the third-party cloud access keys.
     shared_ptr<string> kmsMainKeyId_ {};
   };
 

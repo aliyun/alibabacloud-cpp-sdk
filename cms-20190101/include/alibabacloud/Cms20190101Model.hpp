@@ -14,6 +14,9 @@
 #include <alibabacloud/models/NotificationTemplate.hpp>
 #include <alibabacloud/models/PushingTarget.hpp>
 #include <alibabacloud/models/Subscription.hpp>
+#include <alibabacloud/models/ActiveContactChannelRequest.hpp>
+#include <alibabacloud/models/ActiveContactChannelResponseBody.hpp>
+#include <alibabacloud/models/ActiveContactChannelResponse.hpp>
 #include <alibabacloud/models/AddTagsRequest.hpp>
 #include <alibabacloud/models/AddTagsResponseBody.hpp>
 #include <alibabacloud/models/AddTagsResponse.hpp>
@@ -88,6 +91,9 @@
 #include <alibabacloud/models/CursorShrinkRequest.hpp>
 #include <alibabacloud/models/CursorResponseBody.hpp>
 #include <alibabacloud/models/CursorResponse.hpp>
+#include <alibabacloud/models/DeleteAlertStrategyRelationRequest.hpp>
+#include <alibabacloud/models/DeleteAlertStrategyRelationResponseBody.hpp>
+#include <alibabacloud/models/DeleteAlertStrategyRelationResponse.hpp>
 #include <alibabacloud/models/DeleteContactRequest.hpp>
 #include <alibabacloud/models/DeleteContactResponseBody.hpp>
 #include <alibabacloud/models/DeleteContactResponse.hpp>
@@ -184,6 +190,9 @@
 #include <alibabacloud/models/DescribeAlertLogListRequest.hpp>
 #include <alibabacloud/models/DescribeAlertLogListResponseBody.hpp>
 #include <alibabacloud/models/DescribeAlertLogListResponse.hpp>
+#include <alibabacloud/models/DescribeAlertStrategyRelationAttributeRequest.hpp>
+#include <alibabacloud/models/DescribeAlertStrategyRelationAttributeResponseBody.hpp>
+#include <alibabacloud/models/DescribeAlertStrategyRelationAttributeResponse.hpp>
 #include <alibabacloud/models/DescribeAlertingMetricRuleResourcesRequest.hpp>
 #include <alibabacloud/models/DescribeAlertingMetricRuleResourcesResponseBody.hpp>
 #include <alibabacloud/models/DescribeAlertingMetricRuleResourcesResponse.hpp>
@@ -244,6 +253,9 @@
 #include <alibabacloud/models/DescribeHybridMonitorTaskListRequest.hpp>
 #include <alibabacloud/models/DescribeHybridMonitorTaskListResponseBody.hpp>
 #include <alibabacloud/models/DescribeHybridMonitorTaskListResponse.hpp>
+#include <alibabacloud/models/DescribeIntelligentGuardTaskInstanceRequest.hpp>
+#include <alibabacloud/models/DescribeIntelligentGuardTaskInstanceResponseBody.hpp>
+#include <alibabacloud/models/DescribeIntelligentGuardTaskInstanceResponse.hpp>
 #include <alibabacloud/models/DescribeLogMonitorAttributeRequest.hpp>
 #include <alibabacloud/models/DescribeLogMonitorAttributeResponseBody.hpp>
 #include <alibabacloud/models/DescribeLogMonitorAttributeResponse.hpp>
@@ -325,6 +337,9 @@
 #include <alibabacloud/models/DescribeMonitoringConfigRequest.hpp>
 #include <alibabacloud/models/DescribeMonitoringConfigResponseBody.hpp>
 #include <alibabacloud/models/DescribeMonitoringConfigResponse.hpp>
+#include <alibabacloud/models/DescribeNotificationStrategyListRequest.hpp>
+#include <alibabacloud/models/DescribeNotificationStrategyListResponseBody.hpp>
+#include <alibabacloud/models/DescribeNotificationStrategyListResponse.hpp>
 #include <alibabacloud/models/DescribeProductResourceTagKeyListRequest.hpp>
 #include <alibabacloud/models/DescribeProductResourceTagKeyListResponseBody.hpp>
 #include <alibabacloud/models/DescribeProductResourceTagKeyListResponse.hpp>
@@ -457,6 +472,9 @@
 #include <alibabacloud/models/OpenCmsServiceRequest.hpp>
 #include <alibabacloud/models/OpenCmsServiceResponseBody.hpp>
 #include <alibabacloud/models/OpenCmsServiceResponse.hpp>
+#include <alibabacloud/models/PutAlertStrategyRelationRequest.hpp>
+#include <alibabacloud/models/PutAlertStrategyRelationResponseBody.hpp>
+#include <alibabacloud/models/PutAlertStrategyRelationResponse.hpp>
 #include <alibabacloud/models/PutContactRequest.hpp>
 #include <alibabacloud/models/PutContactResponseBody.hpp>
 #include <alibabacloud/models/PutContactResponse.hpp>

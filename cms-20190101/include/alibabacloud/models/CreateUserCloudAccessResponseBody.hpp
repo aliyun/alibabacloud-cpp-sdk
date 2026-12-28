@@ -130,13 +130,21 @@ namespace Models
 
 
     protected:
+      // The description provided when the access record was created.
       shared_ptr<string> cloudAccessDesc_ {};
+      // The ID assigned by CloudMonitor to the new access record.
       shared_ptr<string> cloudAccessId_ {};
+      // The desensitized display value of the third-party cloud AccessKey ID.
       shared_ptr<string> cloudAccessKeyIdDigest_ {};
+      // The desensitized display value of the third-party cloud AccessKey Secret.
       shared_ptr<string> cloudAccessSecretDigest_ {};
+      // The identifier of the third-party cloud vendor specified when the access record was created.
       shared_ptr<string> cloudType_ {};
+      // The identifier of the third-party cloud user corresponding to this access record.
       shared_ptr<string> cloudUserId_ {};
+      // The region ID of the Alibaba Cloud KMS master key used when the access record was created.
       shared_ptr<string> kmsKeyRegion_ {};
+      // The desensitized value of the Alibaba Cloud KMS master key ID used when the access record was created.
       shared_ptr<string> kmsMainKeyId_ {};
     };
 
@@ -180,10 +188,15 @@ namespace Models
 
 
   protected:
+    // The business status code for this call. `200` indicates that the call succeeded.
     shared_ptr<string> code_ {};
+    // The third-party cloud access record returned after a successful call.
     shared_ptr<CreateUserCloudAccessResponseBody::Data> data_ {};
+    // The result message for this call. `success` is returned if the call succeeds.
     shared_ptr<string> message_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the call succeeded. `true` indicates success, and `false` indicates failure.
     shared_ptr<string> success_ {};
   };
 

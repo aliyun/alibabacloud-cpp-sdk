@@ -88,6 +88,52 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary Activates the corresponding alert notification method by using the site identifier and verification code.
+ *
+ * @param request ActiveContactChannelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ActiveContactChannelResponse
+ */
+ActiveContactChannelResponse Client::activeContactChannelWithOptions(const ActiveContactChannelRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasActiveCode()) {
+    query["ActiveCode"] = request.getActiveCode();
+  }
+
+  if (!!request.hasChannel()) {
+    query["Channel"] = request.getChannel();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ActiveContactChannel"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ActiveContactChannelResponse>();
+}
+
+/**
+ * @summary Activates the corresponding alert notification method by using the site identifier and verification code.
+ *
+ * @param request ActiveContactChannelRequest
+ * @return ActiveContactChannelResponse
+ */
+ActiveContactChannelResponse Client::activeContactChannel(const ActiveContactChannelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return activeContactChannelWithOptions(request, runtime);
+}
+
+/**
  * @summary Attaches tags to a specified application group.
  *
  * @description This topic provides an example to attach a tag to the application group `7301****`. The tag key is `key1` and the tag value is `value1`.
@@ -1530,7 +1576,7 @@ CreateSiteMonitorResponse Client::createSiteMonitor(const CreateSiteMonitorReque
 }
 
 /**
- * @summary 用户在云监控注册其他云的AK信息
+ * @summary Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
  *
  * @param request CreateUserCloudAccessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1585,7 +1631,7 @@ CreateUserCloudAccessResponse Client::createUserCloudAccessWithOptions(const Cre
 }
 
 /**
- * @summary 用户在云监控注册其他云的AK信息
+ * @summary Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
  *
  * @param request CreateUserCloudAccessRequest
  * @return CreateUserCloudAccessResponse
@@ -1675,6 +1721,48 @@ CursorResponse Client::cursorWithOptions(const CursorRequest &tmpReq, const Dara
 CursorResponse Client::cursor(const CursorRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return cursorWithOptions(request, runtime);
+}
+
+/**
+ * @summary Dissociates an alert from a notification policy.
+ *
+ * @param request DeleteAlertStrategyRelationRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteAlertStrategyRelationResponse
+ */
+DeleteAlertStrategyRelationResponse Client::deleteAlertStrategyRelationWithOptions(const DeleteAlertStrategyRelationRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAlertName()) {
+    query["AlertName"] = request.getAlertName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteAlertStrategyRelation"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteAlertStrategyRelationResponse>();
+}
+
+/**
+ * @summary Dissociates an alert from a notification policy.
+ *
+ * @param request DeleteAlertStrategyRelationRequest
+ * @return DeleteAlertStrategyRelationResponse
+ */
+DeleteAlertStrategyRelationResponse Client::deleteAlertStrategyRelation(const DeleteAlertStrategyRelationRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteAlertStrategyRelationWithOptions(request, runtime);
 }
 
 /**
@@ -2800,7 +2888,7 @@ DeleteMonitoringAgentProcessResponse Client::deleteMonitoringAgentProcess(const 
 }
 
 /**
- * @summary Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+ * @summary Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
  *
  * @param request DeleteResourceReportTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2831,7 +2919,7 @@ DeleteResourceReportTaskResponse Client::deleteResourceReportTaskWithOptions(con
 }
 
 /**
- * @summary Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+ * @summary Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
  *
  * @param request DeleteResourceReportTaskRequest
  * @return DeleteResourceReportTaskResponse
@@ -3413,6 +3501,48 @@ DescribeAlertLogListResponse Client::describeAlertLogListWithOptions(const Descr
 DescribeAlertLogListResponse Client::describeAlertLogList(const DescribeAlertLogListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeAlertLogListWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+ *
+ * @param request DescribeAlertStrategyRelationAttributeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeAlertStrategyRelationAttributeResponse
+ */
+DescribeAlertStrategyRelationAttributeResponse Client::describeAlertStrategyRelationAttributeWithOptions(const DescribeAlertStrategyRelationAttributeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAlertName()) {
+    query["AlertName"] = request.getAlertName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeAlertStrategyRelationAttribute"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeAlertStrategyRelationAttributeResponse>();
+}
+
+/**
+ * @summary Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+ *
+ * @param request DescribeAlertStrategyRelationAttributeRequest
+ * @return DescribeAlertStrategyRelationAttributeResponse
+ */
+DescribeAlertStrategyRelationAttributeResponse Client::describeAlertStrategyRelationAttribute(const DescribeAlertStrategyRelationAttributeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeAlertStrategyRelationAttributeWithOptions(request, runtime);
 }
 
 /**
@@ -4589,6 +4719,64 @@ DescribeHybridMonitorTaskListResponse Client::describeHybridMonitorTaskListWithO
 DescribeHybridMonitorTaskListResponse Client::describeHybridMonitorTaskList(const DescribeHybridMonitorTaskListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeHybridMonitorTaskListWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+ *
+ * @param request DescribeIntelligentGuardTaskInstanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeIntelligentGuardTaskInstanceResponse
+ */
+DescribeIntelligentGuardTaskInstanceResponse Client::describeIntelligentGuardTaskInstanceWithOptions(const DescribeIntelligentGuardTaskInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasGuardType()) {
+    query["GuardType"] = request.getGuardType();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasTaskId()) {
+    query["TaskId"] = request.getTaskId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeIntelligentGuardTaskInstance"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeIntelligentGuardTaskInstanceResponse>();
+}
+
+/**
+ * @summary Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+ *
+ * @param request DescribeIntelligentGuardTaskInstanceRequest
+ * @return DescribeIntelligentGuardTaskInstanceResponse
+ */
+DescribeIntelligentGuardTaskInstanceResponse Client::describeIntelligentGuardTaskInstance(const DescribeIntelligentGuardTaskInstanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeIntelligentGuardTaskInstanceWithOptions(request, runtime);
 }
 
 /**
@@ -6222,6 +6410,60 @@ DescribeMonitoringConfigResponse Client::describeMonitoringConfig(const Describe
 }
 
 /**
+ * @summary Lists alert policies.
+ *
+ * @param request DescribeNotificationStrategyListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeNotificationStrategyListResponse
+ */
+DescribeNotificationStrategyListResponse Client::describeNotificationStrategyListWithOptions(const DescribeNotificationStrategyListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasPage()) {
+    query["Page"] = request.getPage();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasUuid()) {
+    query["Uuid"] = request.getUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeNotificationStrategyList"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeNotificationStrategyListResponse>();
+}
+
+/**
+ * @summary Lists alert policies.
+ *
+ * @param request DescribeNotificationStrategyListRequest
+ * @return DescribeNotificationStrategyListResponse
+ */
+DescribeNotificationStrategyListResponse Client::describeNotificationStrategyList(const DescribeNotificationStrategyListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeNotificationStrategyListWithOptions(request, runtime);
+}
+
+/**
  * @summary Call the DescribeProductResourceTagKeyList operation to query all tag keys of cloud resources in a specified region.
  *
  * @param request DescribeProductResourceTagKeyListRequest
@@ -7835,7 +8077,7 @@ EnableSiteMonitorsResponse Client::enableSiteMonitors(const EnableSiteMonitorsRe
 }
 
 /**
- * @summary 获取拨测使用的文件的上传URL
+ * @summary Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
  *
  * @param request GetSyntheticFileUploadURLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7870,7 +8112,7 @@ GetSyntheticFileUploadURLResponse Client::getSyntheticFileUploadURLWithOptions(c
 }
 
 /**
- * @summary 获取拨测使用的文件的上传URL
+ * @summary Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
  *
  * @param request GetSyntheticFileUploadURLRequest
  * @return GetSyntheticFileUploadURLResponse
@@ -8669,6 +8911,52 @@ OpenCmsServiceResponse Client::openCmsServiceWithOptions(const OpenCmsServiceReq
 OpenCmsServiceResponse Client::openCmsService(const OpenCmsServiceRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return openCmsServiceWithOptions(request, runtime);
+}
+
+/**
+ * @summary upsert 报警通知策略关联
+ *
+ * @param request PutAlertStrategyRelationRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return PutAlertStrategyRelationResponse
+ */
+PutAlertStrategyRelationResponse Client::putAlertStrategyRelationWithOptions(const PutAlertStrategyRelationRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAlertName()) {
+    query["AlertName"] = request.getAlertName();
+  }
+
+  if (!!request.hasStrategyUuid()) {
+    query["StrategyUuid"] = request.getStrategyUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "PutAlertStrategyRelation"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<PutAlertStrategyRelationResponse>();
+}
+
+/**
+ * @summary upsert 报警通知策略关联
+ *
+ * @param request PutAlertStrategyRelationRequest
+ * @return PutAlertStrategyRelationResponse
+ */
+PutAlertStrategyRelationResponse Client::putAlertStrategyRelation(const PutAlertStrategyRelationRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return putAlertStrategyRelationWithOptions(request, runtime);
 }
 
 /**
@@ -10028,7 +10316,7 @@ RemoveTagsResponse Client::removeTags(const RemoveTagsRequest &request) {
 }
 
 /**
- * @summary Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+ * @summary Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
  *
  * @param request ReportSyntheticFileUploadedRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10063,7 +10351,7 @@ ReportSyntheticFileUploadedResponse Client::reportSyntheticFileUploadedWithOptio
 }
 
 /**
- * @summary Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+ * @summary Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
  *
  * @param request ReportSyntheticFileUploadedRequest
  * @return ReportSyntheticFileUploadedResponse

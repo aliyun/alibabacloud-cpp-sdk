@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // The business return code. `200` is returned if the deletion is successful.
+    // The business return code. `200` is returned if the deletion succeeds.
     shared_ptr<string> code_ {};
-    // The operation result message. `success` is returned if the deletion is successful, and an error message is returned if the deletion fails.
+    // The operation result message. `success` is returned if the deletion succeeds, and an error message is returned if the deletion fails.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

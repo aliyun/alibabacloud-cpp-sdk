@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The name of the alert rule.
     shared_ptr<string> alertName_ {};
+    // The UUID of the notification policy.
     shared_ptr<string> strategyUuid_ {};
   };
 

@@ -139,8 +139,11 @@ namespace Models
 
 
         protected:
+          // The field.
           shared_ptr<string> field_ {};
+          // The comparison operator.
           shared_ptr<string> op_ {};
+          // The comparison value.
           shared_ptr<string> value_ {};
         };
 
@@ -163,7 +166,9 @@ namespace Models
 
 
       protected:
+        // The routing conditions.
         shared_ptr<vector<Routes::Conditions>> conditions_ {};
+        // The route notification configuration.
         shared_ptr<string> escalationUuid_ {};
       };
 
@@ -178,6 +183,7 @@ namespace Models
 
 
     protected:
+      // The list of routing branches.
       shared_ptr<vector<RouteSetting::Routes>> routes_ {};
     };
 
@@ -239,9 +245,13 @@ namespace Models
 
 
     protected:
+      // The push message format.
       shared_ptr<string> pushingDataFormat_ {};
+      // The data range.
       shared_ptr<string> range_ {};
+      // The list of push target UUIDs.
       shared_ptr<vector<string>> targetUuids_ {};
+      // The UUID of the template.
       shared_ptr<string> templateUuid_ {};
     };
 
@@ -312,7 +322,9 @@ namespace Models
 
 
       protected:
+        // The grouping keys.
         shared_ptr<vector<string>> keys_ {};
+        // The grouping type.
         shared_ptr<string> type_ {};
       };
 
@@ -356,10 +368,15 @@ namespace Models
 
 
     protected:
+      // Specifies whether to enable direct forwarding of raw alert data.
       shared_ptr<bool> enableRawAlertDispatching_ {};
+      // The grouping items.
       shared_ptr<vector<GroupingSetting::GroupingItems>> groupingItems_ {};
+      // The check period in minutes.
       shared_ptr<int32_t> periodMin_ {};
+      // The silence duration in seconds.
       shared_ptr<int32_t> silenceSec_ {};
+      // The number of triggers.
       shared_ptr<int32_t> times_ {};
     };
 
@@ -405,7 +422,9 @@ namespace Models
 
 
     protected:
+      // The blacklist.
       shared_ptr<vector<vector<FilterSetting::BlackList>>> blackList_ {};
+      // The whitelist.
       shared_ptr<vector<vector<FilterSetting::WhiteList>>> whiteList_ {};
     };
 
@@ -487,9 +506,13 @@ namespace Models
 
 
       protected:
+        // The channel type.
+        // 
         // This parameter is required.
         shared_ptr<string> channelType_ {};
+        // The severity list.
         shared_ptr<vector<string>> severities_ {};
+        // The UUID of the notification template.
         shared_ptr<string> templateUuid_ {};
       };
 
@@ -540,11 +563,17 @@ namespace Models
 
 
     protected:
+      // The auto-resolve duration in minutes.
       shared_ptr<int64_t> autoResolveMin_ {};
+      // The custom notification channels.
       shared_ptr<vector<EscalationSetting::CustomChannels>> customChannels_ {};
+      // The minimum escalation level.
       shared_ptr<string> escalationLevel_ {};
+      // The UUID of the escalation rule.
       shared_ptr<string> escalationUuid_ {};
+      // The data range.
       shared_ptr<string> range_ {};
+      // The retrigger interval in minutes.
       shared_ptr<int64_t> retriggerMin_ {};
     };
 
@@ -647,18 +676,31 @@ namespace Models
 
 
   protected:
+    // The creation time.
     shared_ptr<string> createTime_ {};
+    // The description.
     shared_ptr<string> description_ {};
+    // The escalation settings.
     shared_ptr<NotificationStrategy::EscalationSetting> escalationSetting_ {};
+    // The filter settings.
     shared_ptr<NotificationStrategy::FilterSetting> filterSetting_ {};
+    // The grouping settings.
     shared_ptr<NotificationStrategy::GroupingSetting> groupingSetting_ {};
+    // The name.
+    // 
     // This parameter is required.
     shared_ptr<string> name_ {};
+    // The associated product.
     shared_ptr<string> product_ {};
+    // The push settings.
     shared_ptr<NotificationStrategy::PushingSetting> pushingSetting_ {};
+    // The routing settings.
     shared_ptr<NotificationStrategy::RouteSetting> routeSetting_ {};
+    // The update time.
     shared_ptr<string> updateTime_ {};
+    // The user ID.
     shared_ptr<string> userId_ {};
+    // The universally unique identifier (UUID) of the notification policy.
     shared_ptr<string> uuid_ {};
   };
 

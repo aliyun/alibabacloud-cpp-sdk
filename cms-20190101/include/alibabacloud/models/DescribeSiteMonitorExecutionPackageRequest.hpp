@@ -75,11 +75,11 @@ namespace Models
 
 
   protected:
-    // The end time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.
+    // The end time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.
     shared_ptr<int64_t> endTime_ {};
     // The source IP address of the detection point used for the task execution.
     shared_ptr<string> probeIp_ {};
-    // The start time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.
+    // The start time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.
     shared_ptr<int64_t> startTime_ {};
     // The ID of the site monitoring task to query.
     shared_ptr<string> taskId_ {};

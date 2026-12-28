@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The file name corresponding to the upload URL. If a non-empty file name is provided, the server removes the extension and appends a UUID and a millisecond timestamp to generate this name.
     shared_ptr<string> fileName_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // The OSS pre-signed URL used to upload the file. The URL is valid for 900 seconds. Use the `PUT` method to upload the file and set `Content-Type` to `application/x-www-form-urlencoded`. The example omits signature parameters. Use the complete temporary URL returned by the API operation for actual uploads.
     shared_ptr<string> uploadURL_ {};
   };
 
