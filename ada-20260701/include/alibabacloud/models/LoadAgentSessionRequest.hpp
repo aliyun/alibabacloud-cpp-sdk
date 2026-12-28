@@ -59,7 +59,7 @@ namespace Models
 
 
   protected:
-    // The client call identifier used to associate the current response. It does not provide idempotency guarantees.
+    // The client call identifier used to associate the current response. It does not provide idempotence guarantees.
     shared_ptr<string> id_ {};
     // The JSON-RPC version. Set this parameter to `2.0`.
     shared_ptr<string> jsonrpc_ {};

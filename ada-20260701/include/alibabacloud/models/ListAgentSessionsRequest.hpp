@@ -80,11 +80,11 @@ namespace Models
 
 
     protected:
-      // Optional. Filters sessions by agent name. The maximum length is 64 characters.
+      // Optional. Filters sessions by agent name. The maximum length is 64.
       shared_ptr<string> agentName_ {};
       // The maximum number of entries per page. Valid values: 1 to 100. Default value: 50. Keep the page size and filter conditions consistent for subsequent pages.
       shared_ptr<int32_t> maxResults_ {};
-      // The NextToken returned from the previous page. Do not pass this parameter on the first page. In the first phase, the default uses a native opaque cursor. Keep the same filter conditions and pass the token back as is.
+      // The NextToken returned in the previous response. Do not specify this parameter for the first page. In Phase 1, native opaque cursors are used by default. Keep the same filter conditions and pass the token back unchanged.
       shared_ptr<string> nextToken_ {};
     };
 
@@ -114,9 +114,9 @@ namespace Models
 
 
   protected:
-    // The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.
+    // The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.
     shared_ptr<string> id_ {};
-    // The JSON-RPC protocol version. Set this parameter to 2.0.
+    // The JSON-RPC protocol version. Set the value to `2.0`.
     shared_ptr<string> jsonrpc_ {};
     // The business parameter object. The public fields are only AgentName, MaxResults, and NextToken.
     // 

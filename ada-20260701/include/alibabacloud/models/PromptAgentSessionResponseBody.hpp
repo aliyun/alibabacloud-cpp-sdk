@@ -110,7 +110,7 @@ namespace Models
     shared_ptr<string> method_ {};
     // The Params field in the frame. This is the notification payload, which is an object.
     Darabonba::Json params_ {};
-    // The request diagnostic identifier. This identifier is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.
+    // The request diagnostic identifier. This field is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.
     shared_ptr<string> requestId_ {};
     // The Result field in the frame. This is the normal result, which is an object.
     Darabonba::Json result_ {};

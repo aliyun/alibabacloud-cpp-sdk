@@ -2,6 +2,10 @@
 #ifndef ALIBABACLOUD_ADA20260701MODEL_HPP_
 #define ALIBABACLOUD_ADA20260701MODEL_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/BatchSaveDataPermissionCustomerIdentitiesRequest.hpp>
+#include <alibabacloud/models/BatchSaveDataPermissionCustomerIdentitiesShrinkRequest.hpp>
+#include <alibabacloud/models/BatchSaveDataPermissionCustomerIdentitiesResponseBody.hpp>
+#include <alibabacloud/models/BatchSaveDataPermissionCustomerIdentitiesResponse.hpp>
 #include <alibabacloud/models/CancelAgentSessionRequest.hpp>
 #include <alibabacloud/models/CancelAgentSessionShrinkRequest.hpp>
 #include <alibabacloud/models/CancelAgentSessionResponseBody.hpp>
@@ -41,6 +45,10 @@
 #include <alibabacloud/models/DeleteDashboardRequest.hpp>
 #include <alibabacloud/models/DeleteDashboardResponseBody.hpp>
 #include <alibabacloud/models/DeleteDashboardResponse.hpp>
+#include <alibabacloud/models/DeleteDataPermissionGranularityRowsRequest.hpp>
+#include <alibabacloud/models/DeleteDataPermissionGranularityRowsShrinkRequest.hpp>
+#include <alibabacloud/models/DeleteDataPermissionGranularityRowsResponseBody.hpp>
+#include <alibabacloud/models/DeleteDataPermissionGranularityRowsResponse.hpp>
 #include <alibabacloud/models/DeleteSkillRequest.hpp>
 #include <alibabacloud/models/DeleteSkillResponseBody.hpp>
 #include <alibabacloud/models/DeleteSkillResponse.hpp>
@@ -93,6 +101,12 @@
 #include <alibabacloud/models/ListDashboardsRequest.hpp>
 #include <alibabacloud/models/ListDashboardsResponseBody.hpp>
 #include <alibabacloud/models/ListDashboardsResponse.hpp>
+#include <alibabacloud/models/ListDataPermissionCustomerIdentitiesRequest.hpp>
+#include <alibabacloud/models/ListDataPermissionCustomerIdentitiesResponseBody.hpp>
+#include <alibabacloud/models/ListDataPermissionCustomerIdentitiesResponse.hpp>
+#include <alibabacloud/models/ListDataPermissionGranularityRowsRequest.hpp>
+#include <alibabacloud/models/ListDataPermissionGranularityRowsResponseBody.hpp>
+#include <alibabacloud/models/ListDataPermissionGranularityRowsResponse.hpp>
 #include <alibabacloud/models/ListEmbodiedOperatorTasksRequest.hpp>
 #include <alibabacloud/models/ListEmbodiedOperatorTasksResponseBody.hpp>
 #include <alibabacloud/models/ListEmbodiedOperatorTasksResponse.hpp>
@@ -113,6 +127,10 @@
 #include <alibabacloud/models/PublishDashboardVersionRequest.hpp>
 #include <alibabacloud/models/PublishDashboardVersionResponseBody.hpp>
 #include <alibabacloud/models/PublishDashboardVersionResponse.hpp>
+#include <alibabacloud/models/ReplaceDataPermissionUserGranularityRowsRequest.hpp>
+#include <alibabacloud/models/ReplaceDataPermissionUserGranularityRowsShrinkRequest.hpp>
+#include <alibabacloud/models/ReplaceDataPermissionUserGranularityRowsResponseBody.hpp>
+#include <alibabacloud/models/ReplaceDataPermissionUserGranularityRowsResponse.hpp>
 #include <alibabacloud/models/ReplyAgentSessionRequest.hpp>
 #include <alibabacloud/models/ReplyAgentSessionShrinkRequest.hpp>
 #include <alibabacloud/models/ReplyAgentSessionResponseBody.hpp>
@@ -140,5 +158,9 @@
 #include <alibabacloud/models/UpdateSkillRequest.hpp>
 #include <alibabacloud/models/UpdateSkillResponseBody.hpp>
 #include <alibabacloud/models/UpdateSkillResponse.hpp>
+#include <alibabacloud/models/UpsertDataPermissionGranularityRowsRequest.hpp>
+#include <alibabacloud/models/UpsertDataPermissionGranularityRowsShrinkRequest.hpp>
+#include <alibabacloud/models/UpsertDataPermissionGranularityRowsResponseBody.hpp>
+#include <alibabacloud/models/UpsertDataPermissionGranularityRowsResponse.hpp>
 
 #endif

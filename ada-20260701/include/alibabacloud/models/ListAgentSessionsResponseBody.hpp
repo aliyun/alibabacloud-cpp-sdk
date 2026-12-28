@@ -105,7 +105,7 @@ namespace Models
       protected:
         // The effective page size for the current page.
         shared_ptr<int32_t> maxResults_ {};
-        // The credential for querying the next page. Pass this value as is to Params.NextToken. Pagination ends when this value is not returned or is empty.
+        // The token for querying the next page. Pass it as is to Params.NextToken. Pagination ends when it is not returned or is empty.
         shared_ptr<string> nextToken_ {};
         // The array of session summaries for the current page. If no matching records are found, an empty array [] is returned. The type is any. The fields of array elements retain the original backend names. For the structure, see the supplementary description of response parameters.
         Darabonba::Json sessionList_ {};
@@ -137,11 +137,11 @@ namespace Models
 
 
     protected:
-      // The Id from the request, echoed as is.
+      // The Id in the request, echoed as is.
       shared_ptr<string> id_ {};
       // The fixed value 2.0.
       shared_ptr<string> jsonrpc_ {};
-      // The paginated result.
+      // The paged result.
       shared_ptr<JsonRpcResponse::Result> result_ {};
     };
 
@@ -166,7 +166,7 @@ namespace Models
   protected:
     // The JSON-RPC response object. The business result is located in Result.
     shared_ptr<ListAgentSessionsResponseBody::JsonRpcResponse> jsonRpcResponse_ {};
-    // The server-side request ID used to troubleshoot this call.
+    // The server-side request ID. It is used to troubleshoot this call.
     shared_ptr<string> requestId_ {};
   };
 

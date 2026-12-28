@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> id_ {};
     // The JSON-RPC version. Set this parameter to 2.0.
     shared_ptr<string> jsonrpc_ {};
-    // The structure of the business parameters. For core nested fields, refer to the supplementary instructions.
+    // The business parameter structure. For core nested fields, see the supplementary description.
     // 
     // This parameter is required.
     shared_ptr<string> paramsShrink_ {};
