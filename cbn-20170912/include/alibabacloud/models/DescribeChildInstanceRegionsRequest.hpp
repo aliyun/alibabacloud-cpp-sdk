@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The supported language. Valid values: Chinese: zh-CN (default) English: en-US Japanese: ja.
+    // The supported language. Valid values: zh-CN (Chinese, default), en-US (English), and ja (Japanese).
     shared_ptr<string> acceptLanguage_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The type of the network instance. Valid values:
     // 
-    // - **VPC**: virtual private cloud (VPC) instance.
+    // - **VPC**: VPC-connected instance.
     // 
     // - **VBR**: virtual border router (VBR) instance.
     // 

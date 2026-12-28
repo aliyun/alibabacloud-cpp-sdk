@@ -105,18 +105,18 @@ namespace Models
   protected:
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can generate the value from your client and ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
+    // You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
     // 
     // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
     shared_ptr<string> clientToken_ {};
     // The detailed description of the rule. The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
     shared_ptr<string> description_ {};
-    // Specifies whether to perform a dry run of the request. Valid values:
+    // Specifies whether to only precheck the request. Valid values:
     // 
-    // - **true**: performs a dry run without creating the route map rule. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-    // - **false** (default): performs a normal request. If the request passes the dry run, the route map rule is created.
+    // - **true**: prechecks the request without creating the route map rule. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
+    // - **false** (default): sends a normal request and creates the route map rule directly after the request passes the precheck.
     shared_ptr<bool> dryRun_ {};
-    // The match conditions of the route map rule. The system performs the actions defined in **SetActions** only when a route meets all the match conditions defined in this parameter.
+    // The match conditions of the route map rule. The system performs the actions defined in **SetActions** only after a route meets all the match conditions defined in this parameter.
     shared_ptr<string> matchConditionsShrink_ {};
     // The name of the rule for easy identification. The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
     shared_ptr<string> name_ {};
@@ -128,7 +128,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> routeMapId_ {};
-    // The actions to be performed for the route map rule. After a route meets all the match conditions defined in **MatchConditions**, the system processes the route based on the actions defined in this parameter.
+    // The actions to be performed by the route map rule. After a route meets all the match conditions defined in **MatchConditions**, the system processes the route according to the actions defined in this parameter.
     shared_ptr<string> setActionsShrink_ {};
   };
 

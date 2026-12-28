@@ -112,25 +112,23 @@ namespace Models
 
 
   protected:
-    // The region ID from which the Alibaba Cloud service is accessed.
+    // The region ID from which the cloud service is accessed.
     // 
     // This parameter is required.
     shared_ptr<string> accessRegionId_ {};
-    // The ID of the Cloud Enterprise Network (CEN) instance.
+    // The Cloud Enterprise Network (CEN) instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> cenId_ {};
-    // The IP address or CIDR block of the Alibaba Cloud service.
+    // The IP address or CIDR block of the cloud service.
     // 
     // This parameter is required.
     shared_ptr<string> host_ {};
-    // The region ID of the Alibaba Cloud service.
-    // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+    // The region ID of the cloud service. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> hostRegionId_ {};
-    // The ID of the VPC that is associated with the Alibaba Cloud service.
+    // The VPC-connected instance ID associated with the cloud service.
     shared_ptr<string> hostVpcId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};

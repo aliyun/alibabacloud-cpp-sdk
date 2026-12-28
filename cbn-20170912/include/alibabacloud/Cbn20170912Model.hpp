@@ -381,6 +381,9 @@
 #include <alibabacloud/models/ListTransitRoutersRequest.hpp>
 #include <alibabacloud/models/ListTransitRoutersResponseBody.hpp>
 #include <alibabacloud/models/ListTransitRoutersResponse.hpp>
+#include <alibabacloud/models/ListVpcRelatedTransitRouterAttachmentsRequest.hpp>
+#include <alibabacloud/models/ListVpcRelatedTransitRouterAttachmentsResponseBody.hpp>
+#include <alibabacloud/models/ListVpcRelatedTransitRouterAttachmentsResponse.hpp>
 #include <alibabacloud/models/ModifyCenAttributeRequest.hpp>
 #include <alibabacloud/models/ModifyCenAttributeResponseBody.hpp>
 #include <alibabacloud/models/ModifyCenAttributeResponse.hpp>

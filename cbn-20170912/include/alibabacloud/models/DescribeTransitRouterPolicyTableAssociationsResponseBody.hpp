@@ -98,7 +98,7 @@ namespace Models
       shared_ptr<string> associationId_ {};
       // The ID of the network instance connection.
       shared_ptr<string> attachmentId_ {};
-      // The policy routing table instance ID.
+      // The instance ID of the policy route table.
       shared_ptr<string> policyTableId_ {};
       // The status of the association. Valid values:
       // 
@@ -148,11 +148,11 @@ namespace Models
 
 
   protected:
-    // The associate relationships between the policy routing table and network connectivity instances.
+    // The associate relationships between the policy route table and network connectivity instances.
     shared_ptr<vector<DescribeTransitRouterPolicyTableAssociationsResponseBody::Associations>> associations_ {};
-    // The number of entries returned per page.
+    // The number of entries returned per page in a paged query.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query.
+    // The token for the next query in a paged query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

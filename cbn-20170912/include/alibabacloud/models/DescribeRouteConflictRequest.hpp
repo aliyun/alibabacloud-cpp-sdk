@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The instance ID of the network instance to query.
+    // The ID of the network instance to query.
     // 
     // This parameter is required.
     shared_ptr<string> childInstanceId_ {};
@@ -140,17 +140,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> childInstanceRegionId_ {};
-    // The route table ID of the network instance to query.
+    // The ID of the route table of the network instance to query.
     // 
     // This parameter is required.
     shared_ptr<string> childInstanceRouteTableId_ {};
     // The type of the network instance. Valid values:
     // 
-    // - **VPC**: VPC.
+    // - **VPC**: virtual private cloud (VPC).
     // 
-    // - **VBR**: VBR.
+    // - **VBR**: virtual border router (VBR).
     // 
-    // - **CCN**: Cloud Connect Network.
+    // - **CCN**: Cloud Connect Network (CCN).
     // 
     // This parameter is required.
     shared_ptr<string> childInstanceType_ {};
@@ -160,7 +160,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return per page in a paged query. This parameter is used for paging. Default value: **10**. Valid values: **1** to **50**.
+    // The number of entries to return on each page. Default value: **10**. Valid values: **1** to **50**.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

@@ -88,17 +88,9 @@ namespace Models
 
 
     protected:
-      // The tag key of the resource.
-      // 
-      // This parameter cannot be an empty string once specified. It can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
-      // 
-      // You can specify up to 20 tag keys at a time.
+      // The tag key of the resource. If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. You can specify up to 20 tag keys at a time.
       shared_ptr<string> key_ {};
-      // The tag value of the resource.
-      // 
-      // The tag value can be empty or a string of up to 128 characters. It cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
-      // 
-      // Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
+      // The tag value of the resource. The tag value can be empty or a string of up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`. Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
       shared_ptr<string> value_ {};
     };
 
@@ -142,22 +134,21 @@ namespace Models
 
 
     protected:
-      // The filter condition.
-      // You can use filter conditions to filter the bandwidth plan instances to be viewed. The system supports the following filter conditions:
+      // The filter condition. You can use filter conditions to filter the bandwidth plan instances to view. The system supports the following filter conditions:
       // 
       // - **CenId**: The ID of the Cloud Enterprise Network (CEN) instance.
       // 
       // - **Status**: The status of the bandwidth plan instance. Valid values:
       // 
-      //     - **Idle**: Unbound.
-      //     - **InUse**: Bound.
+      //     - **Idle**: Not associated.
+      //     - **InUse**: Associated.
       // 
       // - **CenBandwidthPackageId**: The ID of the bandwidth plan.
       // 
       // - **Name**: The name of the bandwidth plan.
       // You can specify one or more filter conditions. The maximum value of **N** is **5**.
       shared_ptr<string> key_ {};
-      // The filter value specified based on **Key**. You can specify multiple filter values for a single **Key**. The filter values have an **OR** relationship. A match occurs when any of the filter values is met.
+      // The filter value specified based on **Key**. A single **Key** supports multiple filter values. The relationship between multiple filter values is **OR**. If a value matches any of the filter values, the filter condition is met.
       shared_ptr<vector<string>> value_ {};
     };
 
@@ -246,7 +237,7 @@ namespace Models
 
 
   protected:
-    // The filter conditions.
+    // The filter information.
     shared_ptr<vector<DescribeCenBandwidthPackagesRequest::Filter>> filter_ {};
     // Specifies whether to include renewal data. Valid values:
     // 
@@ -254,25 +245,23 @@ namespace Models
     // 
     // - **false**: Does not include renewal data.
     shared_ptr<bool> includeReservationData_ {};
-    // The logical relationship between filter conditions. Valid values:
+    // The relationship between filter conditions. Valid values:
     // 
-    // - **false** (default): The filter conditions have an **AND** relationship. A match occurs only when all filter conditions are met.
+    // - **false** (default): The relationship between filter conditions is **AND**. A result is considered a match only if it meets all filter conditions.
     // 
-    // - **true**: The filter conditions have an **OR** relationship. A match occurs when any of the filter conditions is met.
+    // - **true**: The relationship between filter conditions is **OR**. A result is considered a match if it meets any of the filter conditions.
     shared_ptr<bool> isOrKey_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The page number of the list. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for a paged query. Maximum value: **50**. Default value: **10**.
+    // The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The list of tag information.
-    // 
-    // You can specify up to 20 tags at a time.
+    // The list of tag information. You can specify up to 20 tags at a time.
     shared_ptr<vector<DescribeCenBandwidthPackagesRequest::Tag>> tag_ {};
   };
 

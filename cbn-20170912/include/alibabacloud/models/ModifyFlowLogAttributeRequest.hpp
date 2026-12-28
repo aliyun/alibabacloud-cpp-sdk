@@ -130,33 +130,33 @@ namespace Models
 
 
   protected:
-    // The Cloud Enterprise Network (CEN) instance ID.
+    // The instance ID of the Cloud Enterprise Network (CEN).
     shared_ptr<string> cenId_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The ClientToken value can contain only ASCII characters.
+    // You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+    // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
     shared_ptr<string> clientToken_ {};
     // The new description of the flow log.
     // 
-    // The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+    // The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
     shared_ptr<string> description_ {};
-    // The flow log ID.
+    // The ID of the flow log.
     // 
     // This parameter is required.
     shared_ptr<string> flowLogId_ {};
     // The new name of the flow log.
     // 
-    // The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.
+    // The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.
     shared_ptr<string> flowLogName_ {};
-    // The capture window duration for the flow log. Unit: seconds. Valid values: **60** or **600**. Default value: **600**.
+    // The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** and **600**. Default value: **600**.
     shared_ptr<int64_t> interval_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The region ID of the flow log.
     // 
-    // You can call the [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) operation to query the region ID.
+    // You can call the [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) operation to query region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

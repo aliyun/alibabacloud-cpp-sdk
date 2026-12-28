@@ -163,17 +163,15 @@ namespace Models
     // - IPv4
     // - IPv6
     shared_ptr<string> addressFamily_ {};
-    // The client token that is used to ensure the idempotence of the request.
-    // 
-    // You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
+    // The client token that is used to ensure the idempotence of the request. You can generate the token value in your client. Make sure that the token value is unique across different requests. The client token can contain only ASCII characters.
     // 
     // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
     shared_ptr<string> clientToken_ {};
-    // The description of the policy-based routing rule.
+    // The description of the policy-based route entry.
     shared_ptr<string> description_ {};
     // The destination port. Valid values: **-1** or **1** to **65535**.
     // 
-    // Matches traffic whose port number falls within the destination port range. If this parameter is not specified, traffic to any destination port is matched.
+    // This parameter matches traffic whose destination port falls within the specified range. If you do not specify this parameter, traffic to any destination port is matched.
     // 
     // The port range is specified in the following formats:
     // 
@@ -184,32 +182,32 @@ namespace Models
     shared_ptr<string> destPortRange_ {};
     // The destination CIDR block of the route entry. Both IPv4 and IPv6 addresses are supported.
     shared_ptr<string> destinationCidr_ {};
-    // Specifies whether to perform a dry run on the request. Valid values:
+    // Specifies whether to only precheck the request. Valid values:
     // 
-    // - **true**: performs a dry run and does not create the routing rule entry in the policy route table. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-    // - **false** (default): performs a dry run and creates the routing rule entry in the policy route table if the request passes the dry run.
+    // - **true**: prechecks the request without creating the route entry in the policy-based route table. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+    // - **false** (default): sends the request. If the request passes the precheck, the route entry is created in the policy-based route table.
     shared_ptr<bool> dryRun_ {};
-    // The Differentiated Services Code Point (DSCP) value of the traffic packet to be matched. Valid values: **0** to **63**.
+    // The Differentiated Services Code Point (DSCP) value of the traffic packets to match. Valid values: **0** to **63**.
     // 
-    // The DSCP value range is specified in the following formats:
+    // The DSCP value is specified in the following formats:
     // 
     // - 1: matches traffic with a DSCP value of 1.
     // - 1/10: matches traffic with a DSCP value from 1 to 10.
     // - -1/-1: matches traffic with any DSCP value.
     shared_ptr<string> dscp_ {};
-    // The name of the policy-based routing rule.
+    // The name of the policy-based route entry.
     shared_ptr<string> name_ {};
     // The instance ID of the policy-based routing table.
     // 
     // This parameter is required.
     shared_ptr<string> policyTableId_ {};
-    // The priority of the policy-based routing rule. Valid values: **1** to **100**.
+    // The priority of the policy-based route entry. Valid values: **1** to **100**.
     // 
-    // The priority of each policy-based routing rule in a policy route table of a transit router must be unique. A smaller value indicates a higher priority.
+    // The priority of each policy-based route entry in a policy-based route table of a transit router must be unique. A smaller value indicates a higher priority.
     // 
     // This parameter is required.
     shared_ptr<int32_t> priority_ {};
-    // The protocol type of the traffic packet.
+    // The protocol type of the traffic packets.
     // 
     // Traffic classification rules support matching traffic of various protocol types, such as **HTTP**, **HTTPS**, **TCP**, **UDP**, **SSH**, and **Telnet**. For more protocol types, log on to the [Cloud Enterprise Network (CEN) console](https://cen.console.aliyun.com/cen/list).
     shared_ptr<string> protocol_ {};
@@ -217,7 +215,7 @@ namespace Models
     shared_ptr<string> sourceCidr_ {};
     // The source port. Valid values: **-1** or **1** to **65535**.
     // 
-    // Matches traffic whose port number falls within the source port range. If this parameter is not specified, traffic from any source port is matched.
+    // This parameter matches traffic whose source port falls within the specified range. If you do not specify this parameter, traffic from any source port is matched.
     // 
     // The port range is specified in the following formats:
     // 

@@ -182,7 +182,7 @@ namespace Models
     // 
     // - If this is the first query or no next query is required, leave this parameter empty.
     // 
-    // - If a next query is required, set the value to the NextToken value returned from the previous API call.
+    // - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -190,39 +190,39 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the resource instance.
     // 
-    // This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for other resource types.
+    // This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.
     shared_ptr<string> regionId_ {};
-    // The ID of the CEN instance.
+    // The list of resource IDs.
     // 
-    // You can specify up to 20 CEN instance IDs at a time.
+    // You can specify up to 20 resource IDs at a time.
     shared_ptr<vector<string>> resourceId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The resource type. Valid values:
     // 
-    // **Cen**: CEN instance
+    // **Cen**: CEN instance.
     // 
-    // **BandwidthPackage**: bandwidth plan instance
+    // **BandwidthPackage**: bandwidth plan.
     // 
-    // **TransitRouter**: transit router instance
+    // **TransitRouter**: transit router.
     // 
-    // **TransitRouterVpcAttachment**: VPC connection instance
+    // **TransitRouterVpcAttachment**: VPC connection.
     // 
-    // **TransitRouterVbrAttachment**: VBR connection instance
+    // **TransitRouterVbrAttachment**: VBR connection.
     // 
-    // **TransitRouterPeerAttachment**: inter-region connection instance
+    // **TransitRouterPeerAttachment**: inter-region connection.
     // 
-    // **TransitRouterVpnAttachment**: VPN connection instance
+    // **TransitRouterVpnAttachment**: VPN connection.
     // 
-    // **TransitRouterRouteTable**: route table instance
+    // **TransitRouterRouteTable**: route table.
     // 
-    // **Flowlog**: flow log instance
+    // **Flowlog**: flow log.
     // 
-    // **TransitRouterMulticastDomain**: multicast domain instance
+    // **TransitRouterMulticastDomain**: multicast domain.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tag information of the CEN instance.
+    // The list of tags attached to the resource.
     // 
     // You can query up to 20 tags at a time.
     shared_ptr<vector<ListTagResourcesRequest::Tag>> tag_ {};

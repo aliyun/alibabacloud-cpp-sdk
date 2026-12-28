@@ -190,7 +190,9 @@ namespace Models
     protected:
       // The attachments associated with the policy route table.
       shared_ptr<vector<string>> attachments_ {};
-      // The time when the policy route table was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
+      // The time when the policy route table was created.
+      // 
+      // The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> creationTime_ {};
@@ -198,7 +200,7 @@ namespace Models
       shared_ptr<string> description_ {};
       // The name of the policy route table.
       shared_ptr<string> name_ {};
-      // The ID of the policy route table instance.
+      // The policy routing table instance ID.
       shared_ptr<string> policyTableId_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
@@ -260,8 +262,8 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The token that is used to retrieve the next page of results. Valid values:
     // 
-    // If NextToken is empty, no next query is to be sent.
-    // If NextToken is returned, the value indicates the token that is used to start the next query.
+    // If NextToken is empty, no subsequent query is available.
+    // If NextToken is returned, the value is the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The policy route tables.
     shared_ptr<vector<DescribeTransitRouterPolicyTablesResponseBody::PolicyTables>> policyTables_ {};

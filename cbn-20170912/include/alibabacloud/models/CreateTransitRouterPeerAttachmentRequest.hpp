@@ -106,15 +106,15 @@ namespace Models
     protected:
       // The tag key of the resource.
       // 
-      // Once specified, the tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+      // The tag key cannot be an empty string. It can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       // 
       // You can specify up to 20 tag keys at a time.
       shared_ptr<string> key_ {};
       // The tag value of the resource.
       // 
-      // Once specified, the tag value cannot be empty. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+      // The tag value cannot be empty. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
       // 
-      // Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.
+      // Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
       shared_ptr<string> value_ {};
     };
 
@@ -259,24 +259,24 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow the Enterprise Edition transit router to automatically advertise routes of the inter-region connection to the peer region.
+    // Specifies whether to enable the Enterprise Edition transit router to automatically publish the routes of the cross-region connection to the peer region. Valid values:
     // 
     // - **false** (default): no.
     // - **true**: yes.
     shared_ptr<bool> autoPublishRouteEnabled_ {};
-    // The bandwidth value of the inter-region connection. Unit: Mbit/s.
+    // The bandwidth of the cross-inter-region connection. Unit: Mbit/s.
     // 
-    // - If **BandwidthType** is set to **BandwidthPackage**, this parameter specifies the bandwidth that can be used by the inter-region connection.
+    // - If **BandwidthType** is set to **BandwidthPackage**, this parameter specifies the bandwidth available for the cross-inter-region connection.
     // 
-    // - If **BandwidthType** is set to **DataTransfer**, this parameter specifies the bandwidth limit of the inter-region connection.
+    // - If **BandwidthType** is set to **DataTransfer**, this parameter specifies the bandwidth limit for the cross-inter-region connection.
     shared_ptr<int32_t> bandwidth_ {};
-    // The bandwidth allocation method of the inter-region connection. Valid values:
+    // The bandwidth allocation method for the cross-inter-region connection. Valid values:
     // 
-    // - **BandwidthPackage**: allocates bandwidth from a bandwidth package.
+    // - **BandwidthPackage**: allocates bandwidth from a bandwidth plan.
     // 
-    // - **DataTransfer**: does not allocate bandwidth to the inter-region connection. The system charges you based on the actual traffic.
+    // - **DataTransfer**: does not allocate bandwidth for the cross-inter-region connection and bills based on data transfer.
     shared_ptr<string> bandwidthType_ {};
-    // The ID of the bandwidth package to be associated with the inter-region connection.
+    // The ID of the bandwidth plan to associate with the cross-region connection.
     // 
     // > If **BandwidthType** is set to **DataTransfer**, you do not need to configure this parameter.
     shared_ptr<string> cenBandwidthPackageId_ {};
@@ -284,20 +284,18 @@ namespace Models
     shared_ptr<string> cenId_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+    // You can generate the token on your client and ensure that it is unique across different requests. The token can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** is different for each API request.
     shared_ptr<string> clientToken_ {};
-    // The default link type.
+    // The default link type. Valid values: Platinum and Gold. Default value: Gold.
     // 
-    // Valid values: Platinum and Gold. Default value: Gold.
-    // 
-    // The link type can be set to Platinum only when the bandwidth allocation method is pay-by-data-transfer.
+    // You can set this parameter to Platinum only when the bandwidth allocation method is pay-by-data-transfer.
     shared_ptr<string> defaultLinkType_ {};
-    // Specifies whether to perform a dry run, including permission and instance status verification. Valid values:
+    // Specifies whether to perform a dry run on the request, including permission and instance status checks. Valid values:
     // 
-    // - **false** (default): sends a normal request. If the request passes the verification, the inter-region connection is created.
-    // - **true**: sends a check request. Only the verification is performed. No inter-region connection is created. The system checks whether the required parameters are specified, and validates the request format. If the check fails, the corresponding error is returned. If the check succeeds, the corresponding request ID is returned.
+    // - **false** (default): sends a normal request and creates the cross-inter-region connection after the check passes.
+    // - **true**: sends a dry run request and performs only the check without creating the cross-inter-region connection. The check items include whether required parameters are specified and the request format. If the check fails, an error is returned. If the check passes, the request ID is returned.
     shared_ptr<bool> dryRun_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -309,7 +307,7 @@ namespace Models
     shared_ptr<string> peerTransitRouterRegionId_ {};
     // The region ID of the local Enterprise Edition transit router instance.
     // 
-    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+    // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
@@ -317,13 +315,13 @@ namespace Models
     // 
     // You can specify up to 20 tags at a time.
     shared_ptr<vector<CreateTransitRouterPeerAttachmentRequest::Tag>> tag_ {};
-    // The description of the inter-region connection.
+    // The description of the cross-region connection.
     // 
-    // The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
+    // The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
     shared_ptr<string> transitRouterAttachmentDescription_ {};
-    // The name of the inter-region connection.
+    // The name of the cross-region connection.
     // 
-    // The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
+    // The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.
     shared_ptr<string> transitRouterAttachmentName_ {};
     // The ID of the local Enterprise Edition transit router instance.
     shared_ptr<string> transitRouterId_ {};

@@ -115,6 +115,9 @@ namespace Models
 
 
       protected:
+        // The zone ID.
+        // 
+        // You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query the information about the zone that corresponds to the zone ID.
         shared_ptr<string> zoneId_ {};
       };
 
@@ -156,7 +159,9 @@ namespace Models
 
 
       protected:
+        // The tag key.
         shared_ptr<string> key_ {};
+        // The tag value.
         shared_ptr<string> value_ {};
       };
 
@@ -281,21 +286,55 @@ namespace Models
 
 
     protected:
+      // Specifies whether to allow the transit router instance, which is used to forward traffic and manage routing, to automatically publish route entry to the IPsec connection. Valid values:
+      // 
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> autoPublishRouteEnabled_ {};
+      // The instance ID of the Cloud Enterprise Network (CEN).
       shared_ptr<string> cenId_ {};
+      // The billing method of the VPN connection.
+      // 
+      // Set the value to POSTPAY, which indicates pay-as-you-go.
       shared_ptr<string> chargeType_ {};
+      // The time when the VPN connection was created.
+      // 
+      // The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.
       shared_ptr<string> creationTime_ {};
+      // The payer of the network instance. Valid values:
+      // 
+      // - **PayByCenOwner**: The Alibaba Cloud account to which the CEN instance belongs pays the fees.
+      // - **PayByResourceOwner**: The Alibaba Cloud account to which the network instance belongs pays the fees.
       shared_ptr<string> orderType_ {};
+      // The resource type of the VPN connection.
+      // 
+      // Set the value to **VPN**, which indicates that the transit router is connected to an IPsec connection.
       shared_ptr<string> resourceType_ {};
+      // The status of the VPN connection. Valid values:
+      // 
+      // - **Attached**: Attached.
+      // - **Attaching**: Attaching.
+      // - **Detaching**: Detaching.
       shared_ptr<string> status_ {};
+      // The list of tags.
       shared_ptr<vector<TransitRouterAttachments::Tags>> tags_ {};
+      // The description of the VPN connection.
       shared_ptr<string> transitRouterAttachmentDescription_ {};
+      // The ID of the VPN connection.
       shared_ptr<string> transitRouterAttachmentId_ {};
+      // The name of the VPN connection.
       shared_ptr<string> transitRouterAttachmentName_ {};
+      // The instance ID of the transit router, which is used to forward traffic and manage routing.
       shared_ptr<string> transitRouterId_ {};
+      // The ID of the IPsec connection.
       shared_ptr<string> vpnId_ {};
+      // The ID of the Alibaba Cloud account to which the IPsec connection belongs.
       shared_ptr<int64_t> vpnOwnerId_ {};
+      // The region ID of the IPsec connection.
+      // 
+      // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
       shared_ptr<string> vpnRegionId_ {};
+      // The list of zones where the VPN connection is deployed.
       shared_ptr<vector<TransitRouterAttachments::Zones>> zones_ {};
     };
 
@@ -339,10 +378,17 @@ namespace Models
 
 
   protected:
+    // The number of entries returned per page in a paging query.
     shared_ptr<int32_t> maxResults_ {};
+    // The token that is used for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is required.
+    // - If **NextToken** is returned, the value indicates the token that is used to start the next query.
     shared_ptr<string> nextToken_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
+    // The list of VPN connections.
     shared_ptr<vector<ListTransitRouterVpnAttachmentsResponseBody::TransitRouterAttachments>> transitRouterAttachments_ {};
   };
 

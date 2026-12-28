@@ -199,14 +199,14 @@ namespace Models
       // 
       // The port range format is described as follows:
       // 
-      // - 80: specifies port 80.
-      // - 80/80: specifies port 80.
-      // - 1/200: specifies ports 1 to 200.
-      // - -1/-1: specifies all ports.
+      // - 80: indicates port 80.
+      // - 80/80: indicates port 80.
+      // - 1/200: indicates ports 1 to 200.
+      // - -1/-1: indicates all ports.
       shared_ptr<string> destPortRange_ {};
       // The destination CIDR block.
       shared_ptr<string> destinationCidr_ {};
-      // The Differentiated Services Code Point (DSCP) value of the traffic packets to match. Valid values: **0** to **63**.
+      // The Differentiated Services Code Point (DSCP) value of the traffic packet to match. Valid values: **0** to **63**.
       // 
       // The input format is described as follows:
       // 
@@ -220,13 +220,13 @@ namespace Models
       shared_ptr<string> name_ {};
       // The instance ID of the policy-based routing rule.
       shared_ptr<string> policyBasedRouteId_ {};
-      // The instance ID of the policy routing table.
+      // The instance ID of the policy-based routing table.
       shared_ptr<string> policyTableId_ {};
       // The priority of the policy-based route. Valid values: **1** to **100**.
       // 
       // The priority of each policy-based route in a transit router policy route table must be unique. A smaller value indicates a higher priority.
       shared_ptr<int32_t> priority_ {};
-      // The protocol type of the traffic packets.
+      // The protocol type of the traffic packet.
       // 
       // Traffic classification rules support matching traffic of various protocol types, such as **HTTP**, **HTTPS**, **TCP**, **UDP**, **SSH**, and **Telnet**. For more protocol types, log on to the [Cloud Enterprise Network (CEN) console](https://cen.console.aliyun.com/cen/list).
       shared_ptr<string> protocol_ {};
@@ -238,16 +238,16 @@ namespace Models
       // 
       // The port range format is described as follows:
       // 
-      // - 80: specifies port 80.
-      // - 80/80: specifies port 80.
-      // - 1/200: specifies ports 1 to 200.
-      // - -1/-1: specifies all ports.
+      // - 80: indicates port 80.
+      // - 80/80: indicates port 80.
+      // - 1/200: indicates ports 1 to 200.
+      // - -1/-1: indicates all ports.
       shared_ptr<string> sourcePortRange_ {};
       // The status of the policy-based route. Valid values:
       // 
-      // - **Creating**: creating
-      // - **Active**: available
-      // - **Deleting**: deleting
+      // - **Creating**: The route is being created.
+      // - **Active**: The route is available.
+      // - **Deleting**: The route is being deleted.
       shared_ptr<string> status_ {};
       // The target route table.
       shared_ptr<string> targetRouteTableId_ {};
@@ -295,14 +295,14 @@ namespace Models
   protected:
     // The number of entries returned on each page. Default value: **20**.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results. Valid values:
+    // The token for the next query. Valid values:
     // 
-    // - If **NextToken** is empty, no more results are available.
+    // - If **NextToken** is empty, no next query is available.
     // - If **NextToken** returns a value, the value is the token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The policy-based route rules.
+    // The list of policy-based route rules.
     shared_ptr<vector<DescribeTransitRouterPolicyBasedRoutesResponseBody::PolicyBasedRoutes>> policyBasedRoutes_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};

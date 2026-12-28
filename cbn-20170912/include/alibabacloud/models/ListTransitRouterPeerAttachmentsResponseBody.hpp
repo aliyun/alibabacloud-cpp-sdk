@@ -280,23 +280,24 @@ namespace Models
     protected:
       // Specifies whether the Enterprise Edition transit router automatically advertises routes of the inter-region connection to the peer region. Valid values:
       // 
-      // - **false** (default): no.
-      // - **true**: yes.
+      // - **false** (default): No.
+      // - **true**: Yes.
       shared_ptr<bool> autoPublishRouteEnabled_ {};
       // The bandwidth of the inter-region connection. Unit: Mbit/s.
       // 
-      // - If **BandwidthType** is set to **BandwidthPackage**, this parameter indicates the bandwidth available for the inter-region connection.
+      // 
+      // - If **BandwidthType** is set to **BandwidthPackage**, this parameter indicates the bandwidth that is available for the inter-region connection.
       // - If **BandwidthType** is set to **DataTransfer**, this parameter indicates the bandwidth limit of the inter-region connection.
       shared_ptr<int32_t> bandwidth_ {};
       // The bandwidth allocation method. Valid values:
       // 
       // - **BandwidthPackage**: Bandwidth is allocated from a bandwidth plan.
       // 
-      // - **DataTransfer**: No bandwidth is allocated to the inter-region connection. You are charged based on the data transfer.
+      // - **DataTransfer**: No bandwidth is allocated to the inter-region connection, and you are charged based on the data transfer.
       shared_ptr<string> bandwidthType_ {};
       // The ID of the bandwidth plan that is associated with the inter-region connection.
       shared_ptr<string> cenBandwidthPackageId_ {};
-      // The Cloud Enterprise Network (CEN) instance ID.
+      // The CEN instance ID.
       shared_ptr<string> cenId_ {};
       // The time when the inter-region connection was created.
       // 
@@ -304,12 +305,12 @@ namespace Models
       shared_ptr<string> creationTime_ {};
       // The default link type. Valid values:
       // 
-      // - **Gold** (default): gold.
-      // - **Platinum**: platinum.
+      // - **Gold** (default): Gold.
+      // - **Platinum**: Platinum.
       shared_ptr<string> defaultLinkType_ {};
       // The connected areas of the bandwidth plan.
       shared_ptr<string> geographicSpanId_ {};
-      // The instance ID of the peer transit router, which is used to forward traffic and manage routing.
+      // The peer transit router instance ID. The transit router is used to forward routing traffic.
       shared_ptr<string> peerTransitRouterId_ {};
       // The ID of the Alibaba Cloud account to which the peer transit router belongs.
       shared_ptr<int64_t> peerTransitRouterOwnerId_ {};
@@ -319,10 +320,10 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The type of the resource that is associated with the connection. Valid values:
       // 
-      // - **VPC**: virtual private cloud (VPC).
+      // - **VPC**: Virtual private cloud (VPC).
       // - **CCN**: Cloud Connect Network (CCN).
-      // - **VBR**: virtual border router (VBR).
-      // - **TR**: transit router.
+      // - **VBR**: Virtual border router (VBR).
+      // - **TR**: Transit router.
       shared_ptr<string> resourceType_ {};
       // The status of the inter-region connection. Valid values:
       // 
@@ -339,7 +340,7 @@ namespace Models
       shared_ptr<string> transitRouterAttachmentId_ {};
       // The name of the inter-region connection.
       shared_ptr<string> transitRouterAttachmentName_ {};
-      // The instance ID of the Enterprise Edition transit router, which is used to forward traffic and manage routing.
+      // The Enterprise Edition transit router instance ID. The transit router is used to forward routing traffic.
       shared_ptr<string> transitRouterId_ {};
     };
 

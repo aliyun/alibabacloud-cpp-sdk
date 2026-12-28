@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ID of the association between the policy route table and the network instance connection.
     shared_ptr<string> associationId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

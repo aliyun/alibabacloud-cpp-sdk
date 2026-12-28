@@ -137,7 +137,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> accessRegionIds_ {};
-    // The instance ID of the CEN.
+    // The instance ID of the Cloud Enterprise Network (CEN).
     // 
     // This parameter is required.
     shared_ptr<string> cenId_ {};

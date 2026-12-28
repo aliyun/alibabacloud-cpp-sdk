@@ -158,15 +158,15 @@ namespace Models
     protected:
       // The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to absolute value mode.
       // 
-      // For example, a value of **1** indicates that traffic packets matching the current queue can use up to 1 Mbit/s of inter-region bandwidth.
+      // For example, **1** indicates that traffic packets that match the current queue can use at most 1 Mbit/s of the inter-region bandwidth.
       shared_ptr<string> bandwidth_ {};
       // The DSCP values matched by the current queue.
       shared_ptr<vector<int32_t>> dscps_ {};
-      // The actual effective bandwidth value of the current queue.
+      // The actual effective bandwidth of the current queue.
       shared_ptr<string> effectiveBandwidth_ {};
-      // The percentage of inter-region bandwidth that the current queue can use when the bandwidth guarantee type is set to percentage mode.
+      // The percentage of the inter-region bandwidth that can be used by the current queue when the bandwidth guarantee type is set to percentage mode.
       // 
-      // For example, a value of **1** indicates that traffic packets matching the current queue can use up to 1% of the inter-region bandwidth.
+      // For example, **1** indicates that traffic packets that match the current queue can use at most 1% of the inter-region bandwidth.
       shared_ptr<int32_t> remainBandwidthPercent_ {};
       // The status of the queue. Valid values:
       // 
@@ -184,7 +184,7 @@ namespace Models
       shared_ptr<string> trafficQosQueueName_ {};
       // The ID of the inter-region connection.
       shared_ptr<string> transitRouterAttachmentId_ {};
-      // The ID of the transit router instance.
+      // The ID of the transit router instance used for forward routing.
       shared_ptr<string> transitRouterId_ {};
     };
 
@@ -214,14 +214,14 @@ namespace Models
 
 
   protected:
-    // The token that determines the start point of the next query. Valid values:
+    // The token for the next query. Valid values:
     // 
-    // - If **NextToken** is empty, no next query exists.
-    // - If a value is returned for **NextToken**, the value indicates the token that is used for the next query.
+    // - If **NextToken** is empty, no next query is available.
+    // - If **NextToken** returns a value, the value is the token used for the next query.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The queue information of the traffic scheduling policy.
+    // The queues of the traffic scheduling policy.
     shared_ptr<vector<ListCenInterRegionTrafficQosQueuesResponseBody::TrafficQosQueues>> trafficQosQueues_ {};
   };
 

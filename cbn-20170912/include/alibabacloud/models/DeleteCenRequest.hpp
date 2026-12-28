@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The instance ID of the CEN instance.
+    // The CEN instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> cenId_ {};

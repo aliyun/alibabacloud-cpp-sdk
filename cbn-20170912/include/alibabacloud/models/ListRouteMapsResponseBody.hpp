@@ -197,15 +197,16 @@ namespace Models
     protected:
       // The time when the route map was created.
       // 
-      // The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mmZ` format. The time is displayed in UTC.
+      // The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
       shared_ptr<string> creationTime_ {};
       // The description of the route map.
       shared_ptr<string> description_ {};
-      // The direction of the route map. Valid values: 
-      // - **Inbound**: inbound.
-      // - **Outbound**: outbound.
+      // The direction of the route map. Valid values:
+      // 
+      // - Inbound: inbound.
+      // - Outbound: outbound.
       shared_ptr<string> direction_ {};
       // The name of the route map.
       shared_ptr<string> name_ {};
@@ -217,14 +218,15 @@ namespace Models
       shared_ptr<string> routeMapId_ {};
       // The status of the route map. Valid values:
       // 
-      // - **Creating**: creating.
-      // - **Updating**: updating.
-      // - **Active**: active.
-      // - **Deleting**: deleting.
+      // - **Creating**: The route map is being created.
+      // - **Updating**: The route map is being updated.
+      // - **Active**: The route map is available.
+      // - **Deleting**: The route map is being deleted.
       shared_ptr<string> status_ {};
       // The list of tags.
       shared_ptr<vector<RouteMaps::Tag>> tag_ {};
       // The version number of the route map configuration.
+      // 
       // The version number increases each time the route map and its associated route map rules are modified.
       shared_ptr<int32_t> version_ {};
     };
@@ -271,14 +273,14 @@ namespace Models
   protected:
     // The number of entries returned on each page. Default value: **20**.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results. Valid values:
+    // The token for the next query. Valid values:
     // 
-    // - If NextToken is empty, no subsequent query is to be sent.
-    // - If NextToken is returned, the value indicates the token used to start the next query.
+    // - If **NextToken** is empty, no next query is available.
+    // - If **NextToken** returns a value, the value is the token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The information about the route maps.
+    // The route map information.
     shared_ptr<vector<ListRouteMapsResponseBody::RouteMaps>> routeMaps_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};

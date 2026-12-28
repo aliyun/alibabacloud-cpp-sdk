@@ -157,11 +157,11 @@ namespace Models
 
 
       protected:
-        // The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to the absolute value mode.
+        // The inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the absolute value mode.
         shared_ptr<string> bandwidth_ {};
         // The DSCP values of the traffic packets to be matched by the current queue.
         shared_ptr<vector<int32_t>> dscps_ {};
-        // The actual effective bandwidth of the current queue.
+        // The effective bandwidth of the current queue.
         shared_ptr<string> effectiveBandwidth_ {};
         // The description of the queue.
         shared_ptr<string> qosQueueDescription_ {};
@@ -169,7 +169,7 @@ namespace Models
         shared_ptr<string> qosQueueId_ {};
         // The name of the queue.
         shared_ptr<string> qosQueueName_ {};
-        // The percentage of inter-region bandwidth occupied by the current queue when the bandwidth guarantee type is set to the percentage mode.
+        // The percentage of the inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the percentage mode.
         shared_ptr<int32_t> remainBandwidthPercent_ {};
       };
 
@@ -235,9 +235,9 @@ namespace Models
 
 
     protected:
-      // The bandwidth guarantee type. Valid values:
-      // - **byBandwidth**: configures QoS queues by absolute bandwidth value.
-      // - **byBandwidthPercent**: configures QoS queues by bandwidth percentage.
+      // The bandwidth guarantee mode.
+      // - **byBandwidth**: Configures QoS queues based on the absolute bandwidth value.
+      // - **byBandwidthPercent**: Configures QoS queues based on the bandwidth percentage.
       shared_ptr<string> bandwidthGuaranteeMode_ {};
       // The description of the traffic scheduling policy.
       shared_ptr<string> trafficQosPolicyDescription_ {};
@@ -247,16 +247,16 @@ namespace Models
       shared_ptr<string> trafficQosPolicyName_ {};
       // The status of the traffic scheduling policy.
       // 
-      // - **Creating**: being created.
-      // - **Active**: active.
-      // - **Modifying**: being modified.
-      // - **Deleting**: being deleted.
+      // - **Creating**: The policy is being created.
+      // - **Active**: The policy is available.
+      // - **Modifying**: The policy is being modified.
+      // - **Deleting**: The policy is being deleted.
       shared_ptr<string> trafficQosPolicyStatus_ {};
       // The list of queues.
       shared_ptr<vector<TrafficQosPolicies::TrafficQosQueues>> trafficQosQueues_ {};
       // The ID of the network instance connection.
       shared_ptr<string> transitRouterAttachmentId_ {};
-      // The transit router instance ID.
+      // The ID of the transit router instance, which is used to forward routing traffic.
       shared_ptr<string> transitRouterId_ {};
     };
 
@@ -300,16 +300,16 @@ namespace Models
 
 
   protected:
-    // The number of entries per page for a paged query.
+    // The number of entries returned on each page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results.
+    // The token used to start the next query.
     // 
-    // - If **NextToken** is empty, no next query exists.
-    // - If **NextToken** is returned, the value indicates the token for the next query.
+    // - If **NextToken** is empty, no subsequent query is available.
+    // - If **NextToken** has a return value, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
     // The list of traffic scheduling policies.
     shared_ptr<vector<ListCenInterRegionTrafficQosPoliciesResponseBody::TrafficQosPolicies>> trafficQosPolicies_ {};
