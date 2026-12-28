@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ListTlsInspectRulesRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AssociationStatus, associationStatus_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
+      DARABONBA_PTR_TO_JSON(InspectMode, inspectMode_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(TlsInspectRuleDescription, tlsInspectRuleDescription_);
@@ -26,6 +27,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, ListTlsInspectRulesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AssociationStatus, associationStatus_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
+      DARABONBA_PTR_FROM_JSON(InspectMode, inspectMode_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(TlsInspectRuleDescription, tlsInspectRuleDescription_);
@@ -46,8 +48,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->associationStatus_ == nullptr
-        && this->currentPage_ == nullptr && this->pageSize_ == nullptr && this->source_ == nullptr && this->tlsInspectRuleDescription_ == nullptr && this->tlsInspectRuleId_ == nullptr
-        && this->tlsInspectRuleName_ == nullptr && this->tlsInspectRuleStatus_ == nullptr && this->tlsInspectScopeId_ == nullptr; };
+        && this->currentPage_ == nullptr && this->inspectMode_ == nullptr && this->pageSize_ == nullptr && this->source_ == nullptr && this->tlsInspectRuleDescription_ == nullptr
+        && this->tlsInspectRuleId_ == nullptr && this->tlsInspectRuleName_ == nullptr && this->tlsInspectRuleStatus_ == nullptr && this->tlsInspectScopeId_ == nullptr; };
     // associationStatus Field Functions 
     bool hasAssociationStatus() const { return this->associationStatus_ != nullptr;};
     void deleteAssociationStatus() { this->associationStatus_ = nullptr;};
@@ -60,6 +62,13 @@ namespace Models
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
     inline int32_t getCurrentPage() const { DARABONBA_PTR_GET_DEFAULT(currentPage_, 0) };
     inline ListTlsInspectRulesRequest& setCurrentPage(int32_t currentPage) { DARABONBA_PTR_SET_VALUE(currentPage_, currentPage) };
+
+
+    // inspectMode Field Functions 
+    bool hasInspectMode() const { return this->inspectMode_ != nullptr;};
+    void deleteInspectMode() { this->inspectMode_ = nullptr;};
+    inline string getInspectMode() const { DARABONBA_PTR_GET_DEFAULT(inspectMode_, "") };
+    inline ListTlsInspectRulesRequest& setInspectMode(string inspectMode) { DARABONBA_PTR_SET_VALUE(inspectMode_, inspectMode) };
 
 
     // pageSize Field Functions 
@@ -112,13 +121,19 @@ namespace Models
 
 
   protected:
-    // The firewall association status of the TLS inspection policy. Valid values:
+    // The association status of the firewall for the TLS inspection policy. Valid values:
     // - **associated**: Associated.
     // - **unassociated**: Unassociated.
     shared_ptr<string> associationStatus_ {};
-    // The page number for paging during a paged query. Default value: 1.
+    // The page number for the paging query. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The Settings for paging in a paged query, specifying the number of entries to return on each page. Default value: 20, which indicates 20 entries per page. Maximum value: 50.
+    // The TLS inspection mode. Valid values:
+    // - **offload**: TLS offload decryption inspection (default).
+    // - **certOnly**: Certificate inspection only. Service traffic is not decrypted.
+    shared_ptr<string> inspectMode_ {};
+    // The settings for the number of entries to return per page in a paging query.
+    // 
+    // Default value: 20, which indicates 20 entries per page. Maximum value: 50.
     shared_ptr<int32_t> pageSize_ {};
     // The source address for TLS inspection.
     shared_ptr<string> source_ {};

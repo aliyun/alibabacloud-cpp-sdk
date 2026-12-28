@@ -43,6 +43,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Direction, direction_);
         DARABONBA_PTR_TO_JSON(DstIP, dstIP_);
         DARABONBA_PTR_TO_JSON(DstPort, dstPort_);
+        DARABONBA_PTR_TO_JSON(HandleMsg, handleMsg_);
+        DARABONBA_PTR_TO_JSON(HandleRes, handleRes_);
+        DARABONBA_PTR_TO_JSON(HandshakeMsg, handshakeMsg_);
         DARABONBA_PTR_TO_JSON(HitContent, hitContent_);
         DARABONBA_PTR_TO_JSON(HitType, hitType_);
         DARABONBA_PTR_TO_JSON(IpProtocol, ipProtocol_);
@@ -70,6 +73,9 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Direction, direction_);
         DARABONBA_PTR_FROM_JSON(DstIP, dstIP_);
         DARABONBA_PTR_FROM_JSON(DstPort, dstPort_);
+        DARABONBA_PTR_FROM_JSON(HandleMsg, handleMsg_);
+        DARABONBA_PTR_FROM_JSON(HandleRes, handleRes_);
+        DARABONBA_PTR_FROM_JSON(HandshakeMsg, handshakeMsg_);
         DARABONBA_PTR_FROM_JSON(HitContent, hitContent_);
         DARABONBA_PTR_FROM_JSON(HitType, hitType_);
         DARABONBA_PTR_FROM_JSON(IpProtocol, ipProtocol_);
@@ -103,10 +109,11 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->applicationName_ == nullptr
         && this->attackApp_ == nullptr && this->attackType_ == nullptr && this->direction_ == nullptr && this->dstIP_ == nullptr && this->dstPort_ == nullptr
-        && this->hitContent_ == nullptr && this->hitType_ == nullptr && this->ipProtocol_ == nullptr && this->memberUid_ == nullptr && this->ruleId_ == nullptr
-        && this->ruleName_ == nullptr && this->ruleResult_ == nullptr && this->ruleSource_ == nullptr && this->sni_ == nullptr && this->srcIP_ == nullptr
-        && this->srcPort_ == nullptr && this->sslCipher_ == nullptr && this->sslErrorIndex_ == nullptr && this->sslErrorMsg_ == nullptr && this->sslHandshakeRes_ == nullptr
-        && this->sslProtocol_ == nullptr && this->startTime_ == nullptr && this->url_ == nullptr && this->vulLevel_ == nullptr; };
+        && this->handleMsg_ == nullptr && this->handleRes_ == nullptr && this->handshakeMsg_ == nullptr && this->hitContent_ == nullptr && this->hitType_ == nullptr
+        && this->ipProtocol_ == nullptr && this->memberUid_ == nullptr && this->ruleId_ == nullptr && this->ruleName_ == nullptr && this->ruleResult_ == nullptr
+        && this->ruleSource_ == nullptr && this->sni_ == nullptr && this->srcIP_ == nullptr && this->srcPort_ == nullptr && this->sslCipher_ == nullptr
+        && this->sslErrorIndex_ == nullptr && this->sslErrorMsg_ == nullptr && this->sslHandshakeRes_ == nullptr && this->sslProtocol_ == nullptr && this->startTime_ == nullptr
+        && this->url_ == nullptr && this->vulLevel_ == nullptr; };
       // applicationName Field Functions 
       bool hasApplicationName() const { return this->applicationName_ != nullptr;};
       void deleteApplicationName() { this->applicationName_ = nullptr;};
@@ -147,6 +154,27 @@ namespace Models
       void deleteDstPort() { this->dstPort_ = nullptr;};
       inline int32_t getDstPort() const { DARABONBA_PTR_GET_DEFAULT(dstPort_, 0) };
       inline DataList& setDstPort(int32_t dstPort) { DARABONBA_PTR_SET_VALUE(dstPort_, dstPort) };
+
+
+      // handleMsg Field Functions 
+      bool hasHandleMsg() const { return this->handleMsg_ != nullptr;};
+      void deleteHandleMsg() { this->handleMsg_ = nullptr;};
+      inline string getHandleMsg() const { DARABONBA_PTR_GET_DEFAULT(handleMsg_, "") };
+      inline DataList& setHandleMsg(string handleMsg) { DARABONBA_PTR_SET_VALUE(handleMsg_, handleMsg) };
+
+
+      // handleRes Field Functions 
+      bool hasHandleRes() const { return this->handleRes_ != nullptr;};
+      void deleteHandleRes() { this->handleRes_ = nullptr;};
+      inline string getHandleRes() const { DARABONBA_PTR_GET_DEFAULT(handleRes_, "") };
+      inline DataList& setHandleRes(string handleRes) { DARABONBA_PTR_SET_VALUE(handleRes_, handleRes) };
+
+
+      // handshakeMsg Field Functions 
+      bool hasHandshakeMsg() const { return this->handshakeMsg_ != nullptr;};
+      void deleteHandshakeMsg() { this->handshakeMsg_ = nullptr;};
+      inline string getHandshakeMsg() const { DARABONBA_PTR_GET_DEFAULT(handshakeMsg_, "") };
+      inline DataList& setHandshakeMsg(string handshakeMsg) { DARABONBA_PTR_SET_VALUE(handshakeMsg_, handshakeMsg) };
 
 
       // hitContent Field Functions 
@@ -298,7 +326,7 @@ namespace Models
       // - **SSH**
       // - **SSL**
       // - **VNC**
-      // - **ANY** (all application types)
+      // - **ANY**: All application types.
       shared_ptr<string> applicationName_ {};
       // The name of the attacked application.
       shared_ptr<string> attackApp_ {};
@@ -308,12 +336,12 @@ namespace Models
       // - **3**: Brute-force attack.
       // - **4**: Scan.
       // - **5**: Other.
-      // - **6**: Information leak.
+      // - **6**: Information leakage.
       // - **7**: DoS attack.
       // - **8**: Overflow attack.
       // - **9**: Web attack.
       // - **10**: Trojan backdoor.
-      // - **11**: Virus and worm.
+      // - **11**: Virus or worm.
       // - **12**: Mining behavior.
       // - **13**: Reverse shell.
       shared_ptr<int64_t> attackType_ {};
@@ -325,9 +353,15 @@ namespace Models
       shared_ptr<string> dstIP_ {};
       // The destination port.
       shared_ptr<int32_t> dstPort_ {};
-      // The matched content.
+      // The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+      shared_ptr<string> handleMsg_ {};
+      // The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+      shared_ptr<string> handleRes_ {};
+      // The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+      shared_ptr<string> handshakeMsg_ {};
+      // The hit content.
       shared_ptr<string> hitContent_ {};
-      // The match type.
+      // The hit type.
       shared_ptr<string> hitType_ {};
       // The protocol type.
       shared_ptr<string> ipProtocol_ {};
@@ -346,7 +380,7 @@ namespace Models
       // - **2**: Virtual Patches.
       // - **4**: Threat intelligence.
       shared_ptr<int64_t> ruleSource_ {};
-      // The Server Name Indication (SNI) used when the TLS connection is established.
+      // The SNI used when the TLS connection is established.
       shared_ptr<string> sni_ {};
       // The queried source IP address. This indicates that the intrusion prevention event involves this source IP address.
       shared_ptr<string> srcIP_ {};
@@ -358,7 +392,7 @@ namespace Models
       shared_ptr<string> sslErrorIndex_ {};
       // The cause of the TLS handshake failure, such as BAD_PACKET_LENGTH.
       shared_ptr<string> sslErrorMsg_ {};
-      // The TLS handshake result. For example, success indicates that the handshake is successful.
+      // The TLS handshake result. For example, success indicates a successful handshake.
       shared_ptr<string> sslHandshakeRes_ {};
       // The TLS version, such as TLSv1.3.
       shared_ptr<string> sslProtocol_ {};
@@ -366,10 +400,10 @@ namespace Models
       shared_ptr<int64_t> startTime_ {};
       // The document path.
       shared_ptr<string> url_ {};
-      // The severity level of the intrusion prevention event. Valid values:
-      // - **1**: Low.
-      // - **2**: Medium.
-      // - **3**: High.
+      // The security level of the intrusion prevention event. Valid values:
+      // - **1**: Low risk.
+      // - **2**: Medium risk.
+      // - **3**: High risk.
       shared_ptr<int64_t> vulLevel_ {};
     };
 

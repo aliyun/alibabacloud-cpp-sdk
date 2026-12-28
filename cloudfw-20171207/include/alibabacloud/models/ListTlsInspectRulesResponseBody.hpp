@@ -43,9 +43,11 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CertVerifyMode, certVerifyMode_);
         DARABONBA_PTR_TO_JSON(DomainMatchMode, domainMatchMode_);
         DARABONBA_PTR_TO_JSON(Domains, domains_);
+        DARABONBA_PTR_TO_JSON(EchAction, echAction_);
         DARABONBA_PTR_TO_JSON(ExcludeBuiltInDomains, excludeBuiltInDomains_);
         DARABONBA_PTR_TO_JSON(HandshakeFailBypassTtl, handshakeFailBypassTtl_);
         DARABONBA_PTR_TO_JSON(HandshakeFailPolicy, handshakeFailPolicy_);
+        DARABONBA_PTR_TO_JSON(InspectMode, inspectMode_);
         DARABONBA_PTR_TO_JSON(ModifyTime, modifyTime_);
         DARABONBA_PTR_TO_JSON(Product, product_);
         DARABONBA_PTR_TO_JSON(SniVerifyMode, sniVerifyMode_);
@@ -63,9 +65,11 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CertVerifyMode, certVerifyMode_);
         DARABONBA_PTR_FROM_JSON(DomainMatchMode, domainMatchMode_);
         DARABONBA_PTR_FROM_JSON(Domains, domains_);
+        DARABONBA_PTR_FROM_JSON(EchAction, echAction_);
         DARABONBA_PTR_FROM_JSON(ExcludeBuiltInDomains, excludeBuiltInDomains_);
         DARABONBA_PTR_FROM_JSON(HandshakeFailBypassTtl, handshakeFailBypassTtl_);
         DARABONBA_PTR_FROM_JSON(HandshakeFailPolicy, handshakeFailPolicy_);
+        DARABONBA_PTR_FROM_JSON(InspectMode, inspectMode_);
         DARABONBA_PTR_FROM_JSON(ModifyTime, modifyTime_);
         DARABONBA_PTR_FROM_JSON(Product, product_);
         DARABONBA_PTR_FROM_JSON(SniVerifyMode, sniVerifyMode_);
@@ -134,9 +138,9 @@ namespace Models
 
       virtual bool empty() const override { return this->aliUid_ == nullptr
         && this->associationFirewalls_ == nullptr && this->caCertId_ == nullptr && this->certVerifyMode_ == nullptr && this->domainMatchMode_ == nullptr && this->domains_ == nullptr
-        && this->excludeBuiltInDomains_ == nullptr && this->handshakeFailBypassTtl_ == nullptr && this->handshakeFailPolicy_ == nullptr && this->modifyTime_ == nullptr && this->product_ == nullptr
-        && this->sniVerifyMode_ == nullptr && this->source_ == nullptr && this->spreadCnt_ == nullptr && this->tlsInspectRuleDescription_ == nullptr && this->tlsInspectRuleId_ == nullptr
-        && this->tlsInspectRuleName_ == nullptr && this->tlsInspectRuleStatus_ == nullptr; };
+        && this->echAction_ == nullptr && this->excludeBuiltInDomains_ == nullptr && this->handshakeFailBypassTtl_ == nullptr && this->handshakeFailPolicy_ == nullptr && this->inspectMode_ == nullptr
+        && this->modifyTime_ == nullptr && this->product_ == nullptr && this->sniVerifyMode_ == nullptr && this->source_ == nullptr && this->spreadCnt_ == nullptr
+        && this->tlsInspectRuleDescription_ == nullptr && this->tlsInspectRuleId_ == nullptr && this->tlsInspectRuleName_ == nullptr && this->tlsInspectRuleStatus_ == nullptr; };
       // aliUid Field Functions 
       bool hasAliUid() const { return this->aliUid_ != nullptr;};
       void deleteAliUid() { this->aliUid_ = nullptr;};
@@ -183,6 +187,13 @@ namespace Models
       inline TlsInspectRules& setDomains(vector<string> && domains) { DARABONBA_PTR_SET_RVALUE(domains_, domains) };
 
 
+      // echAction Field Functions 
+      bool hasEchAction() const { return this->echAction_ != nullptr;};
+      void deleteEchAction() { this->echAction_ = nullptr;};
+      inline string getEchAction() const { DARABONBA_PTR_GET_DEFAULT(echAction_, "") };
+      inline TlsInspectRules& setEchAction(string echAction) { DARABONBA_PTR_SET_VALUE(echAction_, echAction) };
+
+
       // excludeBuiltInDomains Field Functions 
       bool hasExcludeBuiltInDomains() const { return this->excludeBuiltInDomains_ != nullptr;};
       void deleteExcludeBuiltInDomains() { this->excludeBuiltInDomains_ = nullptr;};
@@ -202,6 +213,13 @@ namespace Models
       void deleteHandshakeFailPolicy() { this->handshakeFailPolicy_ = nullptr;};
       inline string getHandshakeFailPolicy() const { DARABONBA_PTR_GET_DEFAULT(handshakeFailPolicy_, "") };
       inline TlsInspectRules& setHandshakeFailPolicy(string handshakeFailPolicy) { DARABONBA_PTR_SET_VALUE(handshakeFailPolicy_, handshakeFailPolicy) };
+
+
+      // inspectMode Field Functions 
+      bool hasInspectMode() const { return this->inspectMode_ != nullptr;};
+      void deleteInspectMode() { this->inspectMode_ = nullptr;};
+      inline string getInspectMode() const { DARABONBA_PTR_GET_DEFAULT(inspectMode_, "") };
+      inline TlsInspectRules& setInspectMode(string inspectMode) { DARABONBA_PTR_SET_VALUE(inspectMode_, inspectMode) };
 
 
       // modifyTime Field Functions 
@@ -278,25 +296,37 @@ namespace Models
       shared_ptr<string> caCertId_ {};
       // The server certificate verification mode of the policy. Valid values: enable (enables verification) and disable (disables verification).
       shared_ptr<string> certVerifyMode_ {};
-      // The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS decryption only for the remaining domain names) and inclusion (performs TLS decryption only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not decrypt any domain names in inclusion mode.
+      // The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.
       shared_ptr<string> domainMatchMode_ {};
-      // The list of custom domain names configured for the policy, which are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.
+      // The list of custom domain names configured for the policy. The domain names are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.
       shared_ptr<vector<string>> domains_ {};
-      // Specifies whether to add built-in domain names to the TLS decryption exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). This parameter takes effect only when DomainMatchMode is set to exclusion.
+      // The handling method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:
+      // - **block**: Blocks the connection.
+      // - **bypass**: Allows the connection and skips TLS inspection.
+      // When InspectMode is set to offload, only block is supported.
+      shared_ptr<string> echAction_ {};
+      // Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:
+      // - **true**: Excludes built-in domain names.
+      // - **false**: Does not automatically exclude built-in domain names.
+      // This parameter takes effect only when DomainMatchMode is set to exclusion.
       shared_ptr<bool> excludeBuiltInDomains_ {};
       // The bypass validity period after a TLS handshake failure, in seconds. Valid values: 0 to 3153600000. When HandshakeFailPolicy is set to businessFirst, this value must be greater than 0.
       shared_ptr<int64_t> handshakeFailBypassTtl_ {};
-      // The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS decryption for subsequent requests within the bypass validity period).
+      // The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period).
       shared_ptr<string> handshakeFailPolicy_ {};
+      // The TLS inspection mode. Valid values:
+      // - **offload**: TLS offload decryption inspection.
+      // - **certOnly**: Certificate inspection only. Service traffic is not decrypted.
+      shared_ptr<string> inspectMode_ {};
       // The timestamp when the policy was modified.
       shared_ptr<int64_t> modifyTime_ {};
-      // The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent firewall).
+      // The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent Firewall).
       shared_ptr<string> product_ {};
-      // The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when they are inconsistent), and strict (disconnects the session when they are inconsistent). The strict mode requires CertVerifyMode to be set to enable.
+      // The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). The strict mode requires CertVerifyMode to be set to enable.
       shared_ptr<string> sniVerifyMode_ {};
       // The list of source IP addresses for all TLS inspection scopes under the current policy.
       shared_ptr<vector<string>> source_ {};
-      // The number of TLS inspection policy quotas consumed by the current policy, which is the sum of the quotas consumed by each scope in the policy. The number of quotas consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.
+      // The number of TLS inspection policy specifications consumed by the current policy. This value is the sum of the specifications consumed by each scope in the policy. The number of specifications consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.
       shared_ptr<int64_t> spreadCnt_ {};
       // The description of the TLS inspection policy.
       shared_ptr<string> tlsInspectRuleDescription_ {};
@@ -305,7 +335,6 @@ namespace Models
       // The Policy Name of the TLS inspection policy.
       shared_ptr<string> tlsInspectRuleName_ {};
       // The status of the policy. Valid values:
-      // 
       // - **enabled**: Enabled.
       // - **disabled**: Disabled.
       shared_ptr<string> tlsInspectRuleStatus_ {};

@@ -103,29 +103,27 @@ namespace Models
 
 
   protected:
-    // The list of member accounts for the asset address book.
+    // The list of member accounts in the asset address book.
     shared_ptr<string> assetMemberUidsShrink_ {};
-    // Queries address books that contain the specified port. This parameter takes effect only when the **GroupType** parameter is set to **port**.
+    // The port contained in the address books to query. This parameter takes effect only when the **GroupType** parameter is set to **port**.
     shared_ptr<string> containPort_ {};
-    // The page number in a paged query.
+    // The Settings for the page number of the current page during paging in a paged query.
     // 
-    // Default value: 1, which indicates that the first page of data is returned.
+    // Default value: 1. This value indicates that data on the first page is returned.
     shared_ptr<string> currentPage_ {};
     // The type of the address book.
     // 
-    // > If you do not set this parameter, IP address books and ECS tag-based address books are queried.
+    // > If you do not specify this parameter, IP address books and ECS tag-based address books are queried.
     shared_ptr<string> groupType_ {};
     // The unique ID of the address book.
     shared_ptr<string> groupUuid_ {};
-    // The language type for the address book description. Valid values:
-    // - **en**: English.
-    // - **zh**: Chinese (default).
+    // The language of the address book description.
     shared_ptr<string> lang_ {};
-    // The number of address books on each page in a paged query.
+    // The Settings for the number of address books contained on each page during paging in a paged query.
     // 
-    // Default value: 10, which indicates that each page contains 10 results. Maximum value: 50.
+    // Default value: 10. This value indicates that 10 results are returned on each page. Maximum value: 50.
     shared_ptr<string> pageSize_ {};
-    // The search condition. Enter the address book information that you want to query.
+    // The search condition. Enter the information about the address book that you want to query.
     shared_ptr<string> query_ {};
   };
 

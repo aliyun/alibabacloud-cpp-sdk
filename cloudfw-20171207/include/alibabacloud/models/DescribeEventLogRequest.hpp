@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DstIP, dstIP_);
       DARABONBA_PTR_TO_JSON(EndTime, endTime_);
       DARABONBA_PTR_TO_JSON(FirewallType, firewallType_);
+      DARABONBA_PTR_TO_JSON(HandleRes, handleRes_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(LogType, logType_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DstIP, dstIP_);
       DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
       DARABONBA_PTR_FROM_JSON(FirewallType, firewallType_);
+      DARABONBA_PTR_FROM_JSON(HandleRes, handleRes_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(LogType, logType_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
@@ -58,9 +60,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->attackType_ == nullptr
-        && this->currentPage_ == nullptr && this->dstIP_ == nullptr && this->endTime_ == nullptr && this->firewallType_ == nullptr && this->lang_ == nullptr
-        && this->logType_ == nullptr && this->pageSize_ == nullptr && this->ruleId_ == nullptr && this->ruleResult_ == nullptr && this->sourceCode_ == nullptr
-        && this->sourceIp_ == nullptr && this->srcIP_ == nullptr && this->sslHandshakeRes_ == nullptr && this->startTime_ == nullptr; };
+        && this->currentPage_ == nullptr && this->dstIP_ == nullptr && this->endTime_ == nullptr && this->firewallType_ == nullptr && this->handleRes_ == nullptr
+        && this->lang_ == nullptr && this->logType_ == nullptr && this->pageSize_ == nullptr && this->ruleId_ == nullptr && this->ruleResult_ == nullptr
+        && this->sourceCode_ == nullptr && this->sourceIp_ == nullptr && this->srcIP_ == nullptr && this->sslHandshakeRes_ == nullptr && this->startTime_ == nullptr; };
     // attackType Field Functions 
     bool hasAttackType() const { return this->attackType_ != nullptr;};
     void deleteAttackType() { this->attackType_ = nullptr;};
@@ -94,6 +96,13 @@ namespace Models
     void deleteFirewallType() { this->firewallType_ = nullptr;};
     inline string getFirewallType() const { DARABONBA_PTR_GET_DEFAULT(firewallType_, "") };
     inline DescribeEventLogRequest& setFirewallType(string firewallType) { DARABONBA_PTR_SET_VALUE(firewallType_, firewallType) };
+
+
+    // handleRes Field Functions 
+    bool hasHandleRes() const { return this->handleRes_ != nullptr;};
+    void deleteHandleRes() { this->handleRes_ = nullptr;};
+    inline string getHandleRes() const { DARABONBA_PTR_GET_DEFAULT(handleRes_, "") };
+    inline DescribeEventLogRequest& setHandleRes(string handleRes) { DARABONBA_PTR_SET_VALUE(handleRes_, handleRes) };
 
 
     // lang Field Functions 
@@ -173,20 +182,20 @@ namespace Models
     // - **3**: Brute-force attack.
     // - **4**: Scan.
     // - **5**: Other.
-    // - **6**: Information leak.
+    // - **6**: Information leakage.
     // - **7**: DoS attack.
     // - **8**: Overflow attack.
     // - **9**: Web attack.
     // - **10**: Trojan backdoor.
-    // - **11**: Virus and worm.
+    // - **11**: Virus or worm.
     // - **12**: Mining behavior.
     // - **13**: Reverse shell.
     // 
-    // > If you do not specify this parameter, events of all attack types are queried.
+    // > If you do not specify this parameter, all attack types are queried.
     shared_ptr<int64_t> attackType_ {};
-    // The page number.
+    // The page number for a paged query.
     shared_ptr<string> currentPage_ {};
-    // The destination IP address to query. If you specify this parameter, the intrusion prevention events that involve this destination IP address are queried.
+    // The destination IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this destination IP address.
     shared_ptr<string> dstIP_ {};
     // The end time of the query. The value is a UNIX timestamp in seconds.
     // 
@@ -194,13 +203,15 @@ namespace Models
     shared_ptr<string> endTime_ {};
     // The type of Cloud Firewall. Valid values:
     // - **VpcFirewall**: VPC firewall.
-    // - **InternetFirewall** (default): Internet border firewall.
+    // - **InternetFirewall** (default): Internet firewall.
     shared_ptr<string> firewallType_ {};
+    // Filters logs precisely by TLS handshake result. This parameter takes effect only when LogType is set to tls and is ignored for other types. Valid values: bypass, alert, and failed. If you do not specify this parameter, records of the bypass, alert, and failed types are returned. Normal traffic with a successful handshake (success) is not returned.
+    shared_ptr<string> handleRes_ {};
     // The language in which you want to receive messages.
     shared_ptr<string> lang_ {};
     // The log type.
     shared_ptr<string> logType_ {};
-    // The number of entries to return on each page.
+    // The number of entries to return per page.
     // 
     // Default value: **6**, which indicates that 6 entries are returned on each page. Maximum value: **10**.
     shared_ptr<string> pageSize_ {};
@@ -210,7 +221,7 @@ namespace Models
     // - **1**: Alert.
     // - **2**: Block.
     // 
-    // > If you do not specify this parameter, events in all defense statuses are queried.
+    // > If you do not specify this parameter, all defense statuses are queried.
     shared_ptr<string> ruleResult_ {};
     // The tracing code.
     // 
@@ -218,7 +229,7 @@ namespace Models
     shared_ptr<string> sourceCode_ {};
     // The source IP address of the visitor.
     shared_ptr<string> sourceIp_ {};
-    // The source IP address to query. If you specify this parameter, the intrusion prevention events that involve this source IP address are queried.
+    // The source IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this source IP address.
     shared_ptr<string> srcIP_ {};
     // The TLS handshake result.
     shared_ptr<string> sslHandshakeRes_ {};

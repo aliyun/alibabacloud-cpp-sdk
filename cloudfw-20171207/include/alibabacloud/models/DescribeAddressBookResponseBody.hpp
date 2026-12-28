@@ -270,21 +270,21 @@ namespace Models
 
 
           protected:
-            // The asset type: AIGatewayEIPv6.
+            // The AIGatewayEIPv6 asset type.
             shared_ptr<bool> aiGatewayEIPv6_ {};
-            // The asset type: AlbIPv6.
+            // The AlbIPv6 asset type.
             shared_ptr<bool> albIPv6_ {};
-            // The asset type: ApigEIPv6.
+            // The ApigEIPv6 asset type.
             shared_ptr<bool> apiGatewayEIPv6_ {};
-            // The asset type: EcsIPv6.
+            // The EcsIPv6 asset type.
             shared_ptr<bool> ecsIPv6_ {};
-            // The asset type: EniEIPv6.
+            // The EniEIPv6 asset type.
             shared_ptr<bool> eniEIPv6_ {};
-            // The asset type: GaEIPv6.
+            // The GaEIPv6 asset type.
             shared_ptr<bool> gaEIPv6_ {};
-            // The asset type: NlbIPv6.
+            // The NlbIPv6 asset type.
             shared_ptr<bool> nlbIPv6_ {};
-            // The asset type: SlbIPv6.
+            // The SlbIPv6 asset type.
             shared_ptr<bool> slbIPv6_ {};
           };
 
@@ -464,39 +464,39 @@ namespace Models
 
 
           protected:
-            // The asset type: AIGatewayEIP.
+            // The AIGatewayEIP asset type.
             shared_ptr<bool> aiGatewayEIP_ {};
-            // The asset type: AlbEIP.
+            // The AlbEIP asset type.
             shared_ptr<bool> albEIP_ {};
-            // The asset type: ApigEIP.
+            // The ApigEIP asset type.
             shared_ptr<bool> apiGatewayEIP_ {};
-            // The asset type: BastionHostEgressIP.
+            // The BastionHostEgressIP asset type.
             shared_ptr<bool> bastionHostEgressIP_ {};
-            // The asset type: BastionHostIP.
+            // The BastionHostIP asset type.
             shared_ptr<bool> bastionHostIP_ {};
-            // The asset type: BastionHostIngressIP.
+            // The BastionHostIngressIP asset type.
             shared_ptr<bool> bastionHostIngressIP_ {};
-            // The asset type: EIP.
+            // The EIP asset type.
             shared_ptr<bool> EIP_ {};
-            // The asset type: EcsEIP.
+            // The EcsEIP asset type.
             shared_ptr<bool> ecsEIP_ {};
-            // The asset type: EcsPublicIP.
+            // The EcsPublicIP asset type.
             shared_ptr<bool> ecsPublicIP_ {};
-            // The asset type: EniEIP.
+            // The EniEIP asset type.
             shared_ptr<bool> eniEIP_ {};
-            // The asset type: GaEIP.
+            // The GaEIP asset type.
             shared_ptr<bool> gaEIP_ {};
-            // The asset type: HAVIP.
+            // The HAVIP asset type.
             shared_ptr<bool> HAVIP_ {};
-            // The asset type: NatEIP.
+            // The NatEIP asset type.
             shared_ptr<bool> natEIP_ {};
-            // The asset type: NatPublicIP.
+            // The NatPublicIP asset type.
             shared_ptr<bool> natPublicIP_ {};
-            // The asset type: NlbEIP.
+            // The NlbEIP asset type.
             shared_ptr<bool> nlbEIP_ {};
-            // The asset type: SlbEIP.
+            // The SlbEIP asset type.
             shared_ptr<bool> slbEIP_ {};
-            // The asset type: SlbPublicIP.
+            // The SlbPublicIP asset type.
             shared_ptr<bool> slbPublicIP_ {};
           };
 
@@ -546,7 +546,7 @@ namespace Models
 
 
       protected:
-        // The region ID of the asset.
+        // The ID of the asset region.
         shared_ptr<string> assetRegionId_ {};
         // The asset type.
         shared_ptr<AssetRegionResourceTypes::ResourceType> resourceType_ {};
@@ -590,9 +590,9 @@ namespace Models
 
 
       protected:
-        // The address information of the address book.
+        // The address information in the address book.
         shared_ptr<string> address_ {};
-        // The description of the individual address.
+        // The single address description.
         shared_ptr<string> note_ {};
       };
 
@@ -634,9 +634,9 @@ namespace Models
 
 
       protected:
-        // The key of the pod label in the ACK cluster.
+        // The key of the ACK cluster pod label.
         shared_ptr<string> key_ {};
-        // The value of the pod label in the ACK cluster.
+        // The value of the ACK cluster pod label.
         shared_ptr<string> value_ {};
       };
 
@@ -790,23 +790,36 @@ namespace Models
       shared_ptr<string> ackClusterConnectorId_ {};
       // The name of the ACK cluster connector.
       shared_ptr<string> ackClusterConnectorName_ {};
-      // The list of pod labels in the ACK cluster.
+      // The list of ACK cluster pod labels.
       shared_ptr<vector<Acls::AckLabels>> ackLabels_ {};
-      // The list of pod namespaces in the ACK cluster.
+      // The list of ACK cluster pod namespaces.
       shared_ptr<vector<string>> ackNamespaces_ {};
-      // The address list of the address book.
+      // The list of addresses in the address book.
+      // 
+      // When GroupType is `port`:
+      // 
+      // - Elements are uniformly formatted as `start port/end port`. A single port is returned as an identical range. For example, if you enter `443`, `443/443` is returned. If you enter `80`, `80/80` is returned, regardless of whether a range format was used during input.
+      // - Elements are returned in ascending order of start ports. **The order is not guaranteed to match the input order**. Multiple ranges with the same start port are returned adjacently, and their relative order is not guaranteed by the API.
+      // - Equivalent formats (such as `80` and `80/80`) are deduplicated, and only one entry is returned.
+      // 
+      // Input and readback comparison examples:
+      // 
+      // | Input AddressList | Returned AddressList |
+      // | --- | --- |
+      // | `443,8100/8110` | `["443/443","8100/8110"]` |
+      // | `8100/8110,443,9,1000,80,80/80,80/90` | `["9/9","80/80","80/90","443/443","1000/1000","8100/8110"]` |
+      // 
+      // When comparing port sets, callers must use set semantics (ignore element order and normalize single ports to the `start/end` format before comparison). Do not rely on element order or original formats. Otherwise, differences may be detected even when the content remains unchanged.
       shared_ptr<vector<string>> addressList_ {};
       // The number of addresses in the address book.
       shared_ptr<int32_t> addressListCount_ {};
-      // The address list of the address book that includes descriptions for individual addresses.
+      // The list of addresses with single address descriptions in the address book.
       shared_ptr<vector<Acls::Addresses>> addresses_ {};
-      // The list of member accounts for the asset address book.
+      // The list of member accounts in the asset address book.
       shared_ptr<vector<int64_t>> assetMemberUids_ {};
       // The list of regions and resource types for the asset address book.
       shared_ptr<vector<Acls::AssetRegionResourceTypes>> assetRegionResourceTypes_ {};
-      // Indicates whether the public IP addresses of ECS instances that match new tags are automatically added to the address book. Valid values:
-      // - **0**: The public IP addresses are not automatically added.
-      // - **1**: The public IP addresses are automatically added.
+      // Specifies whether to automatically add the public IP addresses of ECS instances that match new tags to the address book. This includes newly purchased ECS instances with tags configured and ECS instances with modified tags.
       shared_ptr<int32_t> autoAddTagEcs_ {};
       // The description of the address book.
       shared_ptr<string> description_ {};
@@ -818,13 +831,11 @@ namespace Models
       shared_ptr<string> groupUuid_ {};
       // The number of times the address book is referenced.
       shared_ptr<int32_t> referenceCount_ {};
-      // The region of the ACK cluster connector to which the address book belongs when GroupType is an ACK address book.
+      // The region of the ACK cluster connector to which the address book belongs when GroupType is set to an ACK address book.
       shared_ptr<string> regionNo_ {};
       // The list of ECS tags.
       shared_ptr<vector<Acls::TagList>> tagList_ {};
-      // The relationship between multiple ECS tags. Valid values:
-      // - **or**: The relationship between multiple tags is OR. The public IP address of an ECS instance that matches any tag is added to the address book.
-      // - **and**: The relationship between multiple tags is AND. The public IP address of an ECS instance that matches all tags is added to the address book.
+      // The relationship between multiple ECS tags.
       shared_ptr<string> tagRelation_ {};
     };
 
@@ -868,7 +879,7 @@ namespace Models
 
 
   protected:
-    // The list of address books.
+    // The address books.
     shared_ptr<vector<DescribeAddressBookResponseBody::Acls>> acls_ {};
     // The page number of the current page.
     shared_ptr<string> pageNo_ {};

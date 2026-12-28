@@ -235,21 +235,21 @@ namespace Models
 
 
         protected:
-          // The AIGatewayEIPv6 asset type.
+          // The asset type: AIGatewayEIPv6.
           shared_ptr<bool> aiGatewayEIPv6_ {};
-          // The AlbIPv6 asset type.
+          // The asset type: AlbIPv6.
           shared_ptr<bool> albIPv6_ {};
-          // The ApigEIPv6 asset type.
+          // The asset type: ApigEIPv6.
           shared_ptr<bool> apiGatewayEIPv6_ {};
-          // The EcsIPv6 asset type.
+          // The asset type: EcsIPv6.
           shared_ptr<bool> ecsIPv6_ {};
-          // The EniEIPv6 asset type.
+          // The asset type: EniEIPv6.
           shared_ptr<bool> eniEIPv6_ {};
-          // The GaEIPv6 asset type.
+          // The asset type: GaEIPv6.
           shared_ptr<bool> gaEIPv6_ {};
-          // The NlbIPv6 asset type.
+          // The asset type: NlbIPv6.
           shared_ptr<bool> nlbIPv6_ {};
-          // The SlbIPv6 asset type.
+          // The asset type: SlbIPv6.
           shared_ptr<bool> slbIPv6_ {};
         };
 
@@ -674,31 +674,33 @@ namespace Models
 
 
   protected:
-    // The ID of the ACK cluster connector. You can obtain the value from the following operation:
-    // - [DescribeAckClusterConnectors](~~DescribeAckClusterConnectors~~): Queries the list of ACK cluster connectors.
+    // The ID of the ACK cluster connector. You can obtain the value from the following API operation:
+    // - [DescribeAckClusterConnectors](~~DescribeAckClusterConnectors~~): Lists ACK cluster connectors.
     shared_ptr<string> ackClusterConnectorId_ {};
     // The list of ACK cluster pod labels.
     // 
-    // > A maximum of 10 labels are supported.
+    // > A maximum of 10 labels can be specified.
     shared_ptr<vector<AddAddressBookRequest::AckLabels>> ackLabels_ {};
     // The list of ACK cluster pod namespaces.
-    // > A maximum of 10 namespaces are supported.
+    // > A maximum of 10 namespaces can be specified.
     shared_ptr<vector<string>> ackNamespaces_ {};
-    // The list of addresses in the address book. Separate multiple addresses with commas (,). For each address element, separate the address and the description with a space.
+    // The list of addresses in the address book. Separate multiple addresses with commas (,). In each address element, separate the address and the description with a space.
     // 
     // > This parameter is required when GroupType is set to `ip`, `port`, or `domain`.
     // 
-    // - When GroupType is set to `ip`, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block,10.0.0.X/24,192.0.XX.XX/24 Test CIDR block.
+    // - When GroupType is set to `ip`, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block, 10.0.0.X/24, 192.0.XX.XX/24 Test CIDR block.
     // 
-    // - When GroupType is set to `port`, enter ports or port ranges in the address list. Example: 80 HTTP port,100/200,3306 Database port.
+    // - When GroupType is set to `port`, enter ports or port ranges in the address list. Example: 80 HTTP port, 100/200, 3306 Database port.
     // 
-    // - When GroupType is set to `domain`, enter domain names in the address list. Example: example.com Test domain name,aliyundoc.com,www.aliyun.com Alibaba Cloud official website.
+    //   A single port is equivalent to a port range with the same start and end ports. For example, `80` and `80/80` represent the same port. Duplicate or equivalent formats in the same request are deduplicated, and only one is retained. Ports are stored in the `Start port/End port` format. When you query a single port, a range with the same start and end ports is returned. For example, if you enter `80`, DescribeAddressBook returns `80/80`.
+    // 
+    // - When GroupType is set to `domain`, enter domain names in the address list. Example: example.com Test domain name, aliyundoc.com, www.aliyun.com Alibaba Cloud official website.
     shared_ptr<string> addressList_ {};
     // The list of member accounts for the asset address book.
     shared_ptr<vector<int64_t>> assetMemberUids_ {};
     // The asset address book, region, and resource type list.
     shared_ptr<vector<AddAddressBookRequest::AssetRegionResourceTypes>> assetRegionResourceTypes_ {};
-    // Specifies whether the address book is automatically updated to include the public IP addresses of Elastic Compute Service (ECS) instances that match new labels.
+    // Specifies whether it is set to automatically add the public IP addresses of Elastic Compute Service (ECS) instances that match a new label to the address book.
     shared_ptr<string> autoAddTagEcs_ {};
     // The description of the address book.
     // 
@@ -718,7 +720,7 @@ namespace Models
     shared_ptr<string> sourceIp_ {};
     // The list of ECS tags.
     shared_ptr<vector<AddAddressBookRequest::TagList>> tagList_ {};
-    // The relationship between multiple ECS tags to be matched.
+    // The relationship among multiple ECS tags to be matched.
     shared_ptr<string> tagRelation_ {};
   };
 
