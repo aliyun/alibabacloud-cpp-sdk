@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The original name of the metadata object.
     shared_ptr<string> originalName_ {};
-    // The new name of the metadata object in the target namespace.
+    // The new name of the metadata object in the target project namespace.
     shared_ptr<string> newName_ {};
   };
 

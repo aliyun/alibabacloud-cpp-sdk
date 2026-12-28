@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The request ID for updating the monitoring type.
+    // The request ID for the monitoring type update.
     shared_ptr<string> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
   };
 

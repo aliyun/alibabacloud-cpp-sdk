@@ -95,9 +95,7 @@ namespace Models
 
 
     protected:
-      // The list of deployments selected for inspection.
       shared_ptr<vector<string>> deploymentIds_ {};
-      // The tag configuration selected for inspection.
       shared_ptr<map<string, vector<string>>> tags_ {};
     };
 
@@ -148,11 +146,8 @@ namespace Models
 
 
     protected:
-      // The ID of the associated item.
       shared_ptr<string> id_ {};
-      // The type of the associated item.
       shared_ptr<string> kind_ {};
-      // The name of the associated item.
       shared_ptr<string> name_ {};
     };
 
@@ -249,29 +244,17 @@ namespace Models
 
 
   protected:
-    // The associated items of the intelligent assistant, such as jobs and deployments.
     shared_ptr<vector<TokenUsageDetailDTO::BizObjects>> bizObjects_ {};
-    // namespace
     shared_ptr<string> namespace_ {};
-    // The time when the request is initiated, in epoch milliseconds.
     shared_ptr<int64_t> occurredAt_ {};
-    // The inspection configuration.
     shared_ptr<TokenUsageDetailDTO::ScopeConfig> scopeConfig_ {};
-    // The inspection type.
     shared_ptr<string> scopeType_ {};
-    // The session ID shared across multiple requests in the same session.
     shared_ptr<string> sessionId_ {};
-    // The request status.
     shared_ptr<string> status_ {};
-    // The number of jobs covered by the inspection.
     shared_ptr<int32_t> totalJobs_ {};
-    // The number of tokens consumed by this request.
     shared_ptr<int64_t> totalTokens_ {};
-    // The request trigger type, such as cron or manual.
     shared_ptr<string> triggerSource_ {};
-    // The token consumption scenario.
     shared_ptr<string> usageType_ {};
-    // workspace
     shared_ptr<string> workspace_ {};
   };
 

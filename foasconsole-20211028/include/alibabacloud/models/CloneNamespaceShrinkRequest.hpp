@@ -149,7 +149,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to clone stream jobs with their state.
+    // Specifies whether to clone stream jobs with state.
     shared_ptr<bool> cloneDeploymentWithState_ {};
     // The clone type.
     shared_ptr<string> cloneType_ {};
@@ -167,7 +167,7 @@ namespace Models
     shared_ptr<string> region_ {};
     // The clone mode for running stream jobs. Valid values: SKIP, DO_NOT_SKIP.
     shared_ptr<string> runningStreamDeploymentCloneMode_ {};
-    // The list of resource types to clone.
+    // The list of resource types selected for cloning.
     shared_ptr<string> selectedCloneTypesShrink_ {};
     // The ID of the source workspace.
     // 

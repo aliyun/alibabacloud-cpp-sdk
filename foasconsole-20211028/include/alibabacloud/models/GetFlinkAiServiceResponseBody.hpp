@@ -36,6 +36,7 @@ namespace Models
     class FlinkAiServiceDTO : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const FlinkAiServiceDTO& obj) { 
+        DARABONBA_PTR_TO_JSON(BillingMode, billingMode_);
         DARABONBA_PTR_TO_JSON(DeletionProtection, deletionProtection_);
         DARABONBA_PTR_TO_JSON(FlinkAiInstanceStatus, flinkAiInstanceStatus_);
         DARABONBA_PTR_TO_JSON(MainInstanceId, mainInstanceId_);
@@ -43,6 +44,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ResourceCreateTime, resourceCreateTime_);
       };
       friend void from_json(const Darabonba::Json& j, FlinkAiServiceDTO& obj) { 
+        DARABONBA_PTR_FROM_JSON(BillingMode, billingMode_);
         DARABONBA_PTR_FROM_JSON(DeletionProtection, deletionProtection_);
         DARABONBA_PTR_FROM_JSON(FlinkAiInstanceStatus, flinkAiInstanceStatus_);
         DARABONBA_PTR_FROM_JSON(MainInstanceId, mainInstanceId_);
@@ -60,8 +62,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->deletionProtection_ == nullptr
-        && this->flinkAiInstanceStatus_ == nullptr && this->mainInstanceId_ == nullptr && this->region_ == nullptr && this->resourceCreateTime_ == nullptr; };
+      virtual bool empty() const override { return this->billingMode_ == nullptr
+        && this->deletionProtection_ == nullptr && this->flinkAiInstanceStatus_ == nullptr && this->mainInstanceId_ == nullptr && this->region_ == nullptr && this->resourceCreateTime_ == nullptr; };
+      // billingMode Field Functions 
+      bool hasBillingMode() const { return this->billingMode_ != nullptr;};
+      void deleteBillingMode() { this->billingMode_ = nullptr;};
+      inline string getBillingMode() const { DARABONBA_PTR_GET_DEFAULT(billingMode_, "") };
+      inline FlinkAiServiceDTO& setBillingMode(string billingMode) { DARABONBA_PTR_SET_VALUE(billingMode_, billingMode) };
+
+
       // deletionProtection Field Functions 
       bool hasDeletionProtection() const { return this->deletionProtection_ != nullptr;};
       void deleteDeletionProtection() { this->deletionProtection_ = nullptr;};
@@ -98,11 +107,17 @@ namespace Models
 
 
     protected:
-      // Indicates whether deletion protection is enabled.
+      // The billing method. Valid values:
+      // 
+      //  * POSTPAID: Pay-as-you-go by token.
+      // 
+      //  * POSTPAID_CREDIT: Pay-as-you-go by credit.
+      shared_ptr<string> billingMode_ {};
+      // Indicates whether release protection is enabled.
       shared_ptr<bool> deletionProtection_ {};
       // The status of the Flink AI instance. Valid values:
       // - CLOSED: Closed or not activated.
-      // - WAITING: Waiting for activation after successful payment.
+      // - WAITING: Waiting (waiting for activation after successful payment).
       // - OPENING: Activating.
       // - RUNNING: Activated.
       // - CLOSING: Closing.
@@ -112,7 +127,7 @@ namespace Models
       shared_ptr<string> mainInstanceId_ {};
       // The region ID.
       shared_ptr<string> region_ {};
-      // The activation time of the AI service. The value is a UNIX timestamp in milliseconds.
+      // The activation time of the AI service, in timestamp format (milliseconds).
       shared_ptr<int64_t> resourceCreateTime_ {};
     };
 
@@ -142,7 +157,7 @@ namespace Models
 
 
   protected:
-    // The data transfer object of the Flink AI service.
+    // The data transfer object for the Flink AI service.
     shared_ptr<GetFlinkAiServiceResponseBody::FlinkAiServiceDTO> flinkAiServiceDTO_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

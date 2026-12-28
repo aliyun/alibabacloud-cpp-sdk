@@ -176,7 +176,7 @@ namespace Models
           shared_ptr<map<string, string>> failures_ {};
           // The resource count of successfully cloned resources.
           shared_ptr<int32_t> success_ {};
-          // The total number of cloned resources for the resource kind.
+          // The total number of resources for the resource kind.
           shared_ptr<int32_t> total_ {};
         };
 
@@ -285,9 +285,9 @@ namespace Models
 
 
           protected:
-            // The ID of the job in the target namespace.
+            // The ID of the job in the target project namespace.
             shared_ptr<string> targetId_ {};
-            // The name of the job in the target namespace.
+            // The name of the job in the target project namespace.
             shared_ptr<string> targetName_ {};
           };
 
@@ -329,9 +329,9 @@ namespace Models
 
 
           protected:
-            // The ID of the job in the target namespace.
+            // The ID of the job in the target project namespace.
             shared_ptr<string> targetId_ {};
-            // The name of the job in the target namespace.
+            // The name of the job in the target project namespace.
             shared_ptr<string> targetName_ {};
           };
 
@@ -597,19 +597,19 @@ namespace Models
     protected:
       // The reason for the cloning failure.
       shared_ptr<string> failure_ {};
-      // The namespace cloning configuration.
+      // The project namespace cloning configuration.
       shared_ptr<CloneNamespaces::NamespaceCloneConf> namespaceCloneConf_ {};
       // The renaming and job status information during the cloning process.
       shared_ptr<CloneNamespaces::NamespaceCloneContext> namespaceCloneContext_ {};
-      // The ID of the namespace cloning record.
+      // The ID of the project namespace cloning record.
       shared_ptr<string> namespaceCloneId_ {};
       // The cloning progress for each resource kind.
       shared_ptr<vector<CloneNamespaces::NamespaceCloneProgress>> namespaceCloneProgress_ {};
-      // The ID of the source workspace instance.
+      // The instance ID of the source workspace.
       shared_ptr<string> sourceInstanceId_ {};
       // The name of the source workspace.
       shared_ptr<string> sourceInstanceName_ {};
-      // The name of the source namespace.
+      // The name of the source project namespace.
       shared_ptr<string> sourceNamespace_ {};
       // The ID of the source workspace.
       shared_ptr<string> sourceWorkspace_ {};
@@ -617,11 +617,11 @@ namespace Models
       shared_ptr<string> state_ {};
       // The current status.
       shared_ptr<string> status_ {};
-      // The ID of the target workspace instance.
+      // The instance ID of the target workspace.
       shared_ptr<string> targetInstanceId_ {};
       // The name of the target workspace.
       shared_ptr<string> targetInstanceName_ {};
-      // The name of the target namespace.
+      // The name of the target project namespace.
       shared_ptr<string> targetNamespace_ {};
       // The ID of the target workspace.
       shared_ptr<string> targetWorkspace_ {};
@@ -682,7 +682,7 @@ namespace Models
 
 
   protected:
-    // The list of namespace cloning records.
+    // The list of project namespace cloning records.
     shared_ptr<vector<DescribeCloneNamespaceResponseBody::CloneNamespaces>> cloneNamespaces_ {};
     // The current page number.
     shared_ptr<int32_t> pageIndex_ {};

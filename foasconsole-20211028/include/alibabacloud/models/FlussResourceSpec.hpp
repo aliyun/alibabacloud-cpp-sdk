@@ -77,13 +77,13 @@ namespace Models
   protected:
     // The disk capacity of a single TabletServer node, in GiB.
     shared_ptr<int64_t> diskSizeInGB_ {};
-    // The node specifications of the TabletServer.
+    // The TabletServer node specifications.
     shared_ptr<string> slaveModel_ {};
     // The number of TabletServer nodes.
     shared_ptr<int64_t> slaveNum_ {};
-    // The maximum number of elastic compute resources for the lake-stream synchronization service, in CUs.
+    // The maximum amount of elastic compute resources for the lake-streaming synchronization service, in CUs.
     shared_ptr<int64_t> tieringPostCu_ {};
-    // The baseline resource count of the lake-stream synchronization service, in CUs.
+    // The baseline compute resource count for the lake-streaming synchronization service, in CUs.
     shared_ptr<int64_t> tieringPreCu_ {};
   };
 

@@ -211,13 +211,13 @@ namespace Models
 
 
   protected:
-    // The running state information of the cluster.
+    // The running status information of the cluster.
     shared_ptr<ClusterState> clusterState_ {};
     // The status of the Fluss cluster.
     shared_ptr<string> clusterStatus_ {};
-    // The console access URL of the Fluss instance.
+    // The console URL of the Fluss instance.
     shared_ptr<string> consoleUrl_ {};
-    // The disk size of a single TabletServer node, in GiB.
+    // The disk capacity of a single TabletServer node, in GiB.
     shared_ptr<int64_t> diskSize_ {};
     // Specifies whether multi-zone high availability is enabled.
     shared_ptr<bool> ha_ {};
@@ -227,21 +227,21 @@ namespace Models
     shared_ptr<string> instanceName_ {};
     // The order status of the instance.
     shared_ptr<string> orderState_ {};
-    // The ID of the region where the instance resides.
+    // The region ID of the instance.
     shared_ptr<string> regionId_ {};
-    // The creation time of the instance, represented as a UNIX timestamp in milliseconds.
+    // The time when the instance was created. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> resourceCreateTime_ {};
-    // The time when the instance expires, represented as a UNIX timestamp in milliseconds.
+    // The time when the instance expires. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> resourceExpiredTime_ {};
-    // The TabletServer node specifications.
+    // The node specifications of the TabletServer.
     shared_ptr<string> tabletServerModel_ {};
     // The number of TabletServer nodes.
     shared_ptr<int64_t> tabletServerNum_ {};
     // The type of TabletServer node specifications.
     shared_ptr<string> tabletServerType_ {};
-    // The upper limit of elastic compute resources for the lake-stream synchronization service, in CUs.
+    // The maximum number of elastic compute resources for the tiering service, in CUs.
     shared_ptr<int64_t> tieringPostCu_ {};
-    // The base compute resource count for the lake-stream synchronization service, in CUs.
+    // The baseline compute resource count for the lake-stream synchronization service, in CUs.
     shared_ptr<int64_t> tieringPreCu_ {};
     // The UID of the Alibaba Cloud account to which the instance belongs.
     shared_ptr<string> uid_ {};

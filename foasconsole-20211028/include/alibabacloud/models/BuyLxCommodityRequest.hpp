@@ -105,7 +105,7 @@ namespace Models
     protected:
       // The commodity name.
       shared_ptr<string> commodityName_ {};
-      // The order quantity.
+      // The purchase quantity.
       // 
       // This parameter is required.
       shared_ptr<int32_t> commodityNum_ {};
@@ -115,7 +115,7 @@ namespace Models
       shared_ptr<string> commodityType_ {};
       // The number of cycles.
       shared_ptr<int32_t> duration_ {};
-      // The subscription cycle.
+      // The billing cycle.
       shared_ptr<string> pricingCycle_ {};
     };
 
@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The parameters for ordering Lingxiao resources.
+    // The request parameters for purchasing Lingxiao resources.
     shared_ptr<BuyLxCommodityRequest::BuyLxCommodityRequestItem> buyLxCommodityRequest_ {};
   };
 

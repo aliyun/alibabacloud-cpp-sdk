@@ -205,16 +205,17 @@ namespace Models
 
 
   protected:
-    // Specifies whether the workspace has cross-zone high-availability resources.
+    // Specifies whether the workspace has zone-disaster recovery resources.
     shared_ptr<bool> ha_ {};
-    // The description of the cross-zone high-availability resources.
+    // The description of zone-disaster recovery resources.
     shared_ptr<ModifyInstanceSpecRequest::HaResourceSpec> haResourceSpec_ {};
-    // The vSwitch group in the secondary zone for cross-zone high availability.
+    // The vSwitch group in the secondary zone for zone-disaster recovery.
     shared_ptr<vector<string>> haVSwitchIds_ {};
     // The instance ID of the order.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The coupon code used for this workspace specification change.
     shared_ptr<string> promotionCode_ {};
     // The region ID.
     // 
@@ -224,6 +225,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<ModifyInstanceSpecRequest::ResourceSpec> resourceSpec_ {};
+    // Specifies whether to use a coupon for this workspace specification change. Valid values:
+    // - true: Uses a coupon.
+    // - false: Does not use a coupon.
     shared_ptr<bool> usePromotionCode_ {};
   };
 

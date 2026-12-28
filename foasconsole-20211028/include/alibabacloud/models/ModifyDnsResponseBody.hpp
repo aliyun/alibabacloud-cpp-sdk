@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned data for the domain name configuration modification.
+    // The returned data for the domain name configuration update.
     shared_ptr<string> result_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

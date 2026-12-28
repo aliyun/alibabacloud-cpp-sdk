@@ -38,7 +38,7 @@ namespace Foasconsole20211028
       Models::BuyLxCommodityResponse buyLxCommodity(const Models::BuyLxCommodityRequest &request);
 
       /**
-       * @summary Cancels cross-workspace project replication.
+       * @summary Cancels cross-workspace project space replication.
        *
        * @param request CancelCloneNamespaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -47,7 +47,7 @@ namespace Foasconsole20211028
       Models::CancelCloneNamespaceResponse cancelCloneNamespaceWithOptions(const Models::CancelCloneNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Cancels cross-workspace project replication.
+       * @summary Cancels cross-workspace project space replication.
        *
        * @param request CancelCloneNamespaceRequest
        * @return CancelCloneNamespaceResponse
@@ -276,7 +276,7 @@ namespace Foasconsole20211028
       Models::DeleteNamespaceResponse deleteNamespace(const Models::DeleteNamespaceRequest &request);
 
       /**
-       * @summary Queries the details of namespace cloning history for a workspace.
+       * @summary Queries the historical project namespace cloning details for a workspace.
        *
        * @param request DescribeCloneNamespaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -285,7 +285,7 @@ namespace Foasconsole20211028
       Models::DescribeCloneNamespaceResponse describeCloneNamespaceWithOptions(const Models::DescribeCloneNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of namespace cloning history for a workspace.
+       * @summary Queries the historical project namespace cloning details for a workspace.
        *
        * @param request DescribeCloneNamespaceRequest
        * @return DescribeCloneNamespaceResponse
@@ -403,7 +403,7 @@ namespace Foasconsole20211028
        * @summary Retrieves the status of the Flink AI service.
        *
        * @description Retrieves the status of the Flink AI service.
-       * > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request GetFlinkAiServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -415,7 +415,7 @@ namespace Foasconsole20211028
        * @summary Retrieves the status of the Flink AI service.
        *
        * @description Retrieves the status of the Flink AI service.
-       * > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
        *
        * @param request GetFlinkAiServiceRequest
        * @return GetFlinkAiServiceResponse
@@ -564,7 +564,7 @@ namespace Foasconsole20211028
       Models::ModifyInstanceMetadataResponse modifyInstanceMetadata(const Models::ModifyInstanceMetadataRequest &request);
 
       /**
-       * @summary Updates the monitoring type.
+       * @summary Modifies the monitoring type.
        *
        * @param request ModifyInstanceMonitorTypeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -573,7 +573,7 @@ namespace Foasconsole20211028
       Models::ModifyInstanceMonitorTypeResponse modifyInstanceMonitorTypeWithOptions(const Models::ModifyInstanceMonitorTypeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the monitoring type.
+       * @summary Modifies the monitoring type.
        *
        * @param request ModifyInstanceMonitorTypeRequest
        * @return ModifyInstanceMonitorTypeResponse
@@ -581,7 +581,7 @@ namespace Foasconsole20211028
       Models::ModifyInstanceMonitorTypeResponse modifyInstanceMonitorType(const Models::ModifyInstanceMonitorTypeRequest &request);
 
       /**
-       * @summary Scales the resources of a workspace.
+       * @summary Scales the resources of a workspace up or down.
        *
        * @description Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/flink/user-guide/reconfigure-resources#task-2507532) and pricing of Realtime Compute for Apache Flink before you call this operation.
        *
@@ -592,7 +592,7 @@ namespace Foasconsole20211028
       Models::ModifyInstanceSpecResponse modifyInstanceSpecWithOptions(const Models::ModifyInstanceSpecRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Scales the resources of a workspace.
+       * @summary Scales the resources of a workspace up or down.
        *
        * @description Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/flink/user-guide/reconfigure-resources#task-2507532) and pricing of Realtime Compute for Apache Flink before you call this operation.
        *
@@ -697,7 +697,7 @@ namespace Foasconsole20211028
        * @summary Activates the Flink AI service.
        *
        * @description Activates the Flink AI service.
-       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request OpenFlinkAiServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -709,7 +709,7 @@ namespace Foasconsole20211028
        * @summary Activates the Flink AI service.
        *
        * @description Activates the Flink AI service.
-       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+       * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
        *
        * @param request OpenFlinkAiServiceRequest
        * @return OpenFlinkAiServiceResponse

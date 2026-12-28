@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The ID of the target workspace.
+    // The ID of the target workspace for which to query the cloning history.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

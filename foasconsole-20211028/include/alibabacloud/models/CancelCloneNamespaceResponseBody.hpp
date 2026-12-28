@@ -72,7 +72,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request to stop the cloning task was successfully submitted.
+    // Indicates whether the request to stop cloning was successfully submitted.
     shared_ptr<bool> result_ {};
   };
 
