@@ -148,7 +148,7 @@ namespace Models
 
 
       protected:
-        // The ID of the demo audio media asset.
+        // The media asset ID of the demo audio.
         shared_ptr<string> demoAudioMediaId_ {};
         // The gender. Valid values:
         // - female: Female.
@@ -162,8 +162,9 @@ namespace Models
         // - navigation: Navigation.
         shared_ptr<string> scenario_ {};
         // The voice type. Valid values:
-        //   - Basic: Basic edition.
-        //   - Standard: Standard edition.
+        //   - Basic: Basic Edition.
+        //   - Standard: Standard Edition.
+        //   - CosyVoice: CosyVoice Edition.
         shared_ptr<string> type_ {};
         // The voice description.
         shared_ptr<string> voiceDesc_ {};
@@ -194,7 +195,7 @@ namespace Models
     protected:
       // The list of personalized voices.
       shared_ptr<vector<Data::CustomizedVoiceList>> customizedVoiceList_ {};
-      // The total number of entries.
+      // The total number of records.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -224,7 +225,7 @@ namespace Models
 
 
   protected:
-    // The returned result.
+    // The returned data.
     shared_ptr<ListCustomizedVoicesResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

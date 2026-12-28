@@ -156,19 +156,19 @@ namespace Models
     protected:
       // The template configuration of the agent.
       shared_ptr<AIAgentConfig> agentConfig_ {};
-      // The PSTN call details. This parameter may be empty if the call has not ended.
+      // The PSTN call details. This may be empty if the call has not ended.
       shared_ptr<AIAgentCallInfo> callInfo_ {};
       // The URL of the call log.
       shared_ptr<string> callLogUrl_ {};
       // The creation time (UTC).
       shared_ptr<string> gmtCreate_ {};
-      // The modification time (UTC).
+      // The update time (UTC).
       shared_ptr<string> gmtModified_ {};
       // The runtime configuration of the agent.
       shared_ptr<AIAgentRuntimeConfig> runtimeConfig_ {};
       // The unique identifier of the conversation. Default value: none.
       shared_ptr<string> sessionId_ {};
-      // The status of the agent instance, such as Finished and Executing.
+      // The status of the agent instance, such as Finished or Executing.
       shared_ptr<string> status_ {};
       // The template configuration of the agent.
       shared_ptr<AIAgentTemplateConfig> templateConfig_ {};

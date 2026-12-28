@@ -268,6 +268,9 @@
 #include <alibabacloud/models/DeleteCustomTemplateRequest.hpp>
 #include <alibabacloud/models/DeleteCustomTemplateResponseBody.hpp>
 #include <alibabacloud/models/DeleteCustomTemplateResponse.hpp>
+#include <alibabacloud/models/DeleteCustomizedVoiceRequest.hpp>
+#include <alibabacloud/models/DeleteCustomizedVoiceResponseBody.hpp>
+#include <alibabacloud/models/DeleteCustomizedVoiceResponse.hpp>
 #include <alibabacloud/models/DeleteCustomizedVoiceJobRequest.hpp>
 #include <alibabacloud/models/DeleteCustomizedVoiceJobResponseBody.hpp>
 #include <alibabacloud/models/DeleteCustomizedVoiceJobResponse.hpp>

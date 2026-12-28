@@ -126,7 +126,7 @@ namespace Models
 
 
     protected:
-      // The name of the channel.
+      // The channel name.
       shared_ptr<string> channelName_ {};
       // The format.
       shared_ptr<string> format_ {};
@@ -136,7 +136,7 @@ namespace Models
       shared_ptr<string> manifestSettings_ {};
       // The playback URL.
       shared_ptr<string> playbackUrl_ {};
-      // The name of the source group.
+      // The source group name.
       shared_ptr<string> sourceGroupName_ {};
     };
 
@@ -231,29 +231,31 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable access control.
+    // Specifies whether access control is enabled.
     shared_ptr<bool> accessPolicy_ {};
-    // The token for accessing the channel.
+    // The authentication token for channel playback.
+    // This field takes effect when access control is enabled (AccessPolicy is set to **true**). The token carried in the playback request must exactly match this field. Otherwise, authentication fails. If AccessPolicy is set to **false**, no validation is performed.
+    // Limits: The value cannot be empty. It supports only uppercase and lowercase letters, digits, and the following characters: - . : + @ = % _. The length cannot exceed 64 characters.
     shared_ptr<string> accessToken_ {};
-    // The ARN of the channel.
+    // The ARN of the resource.
     shared_ptr<string> arn_ {};
-    // The name of the channel.
+    // The channel name.
     shared_ptr<string> channelName_ {};
-    // The tier of the channel.
+    // The channel tier.
     shared_ptr<string> channelTier_ {};
-    // The source location of the filler slate.
+    // The filler source location name.
     shared_ptr<string> fillerSourceLocationName_ {};
-    // The source name of the filler slate.
+    // The filler source name.
     shared_ptr<string> fillerSourceName_ {};
     // The creation time.
     shared_ptr<string> gmtCreate_ {};
-    // The modification time.
+    // The modification date.
     shared_ptr<string> gmtModified_ {};
-    // The output configurations.
+    // The output configuration list.
     shared_ptr<vector<Channel::OutPutConfigList>> outPutConfigList_ {};
     // The playback mode.
     shared_ptr<string> playbackMode_ {};
-    // The state of the channel.
+    // The channel state.
     shared_ptr<int32_t> state_ {};
   };
 

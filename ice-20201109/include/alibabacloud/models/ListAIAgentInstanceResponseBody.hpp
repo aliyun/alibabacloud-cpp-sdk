@@ -117,17 +117,17 @@ namespace Models
     protected:
       // The template configuration used by the agent instance.
       shared_ptr<AIAgentConfig> agentConfig_ {};
-      // The URL of the conversation call log file for the agent. The file contains the CallLog struct in JSON format.
+      // The URL of the agent conversation call log file. The file contains the CallLog struct in JSON format.
       shared_ptr<string> callLogUrl_ {};
-      // The runtime configuration required for the agent.
+      // The configuration required for the agent runtime.
       shared_ptr<AIAgentRuntimeConfig> runtimeConfig_ {};
       // The instance status. Valid values:
       // 
-      // - Created: The call is initiated, but the connection between the two parties is not established.
+      // - Created: The call is initiated but the connection between both ends is not established.
       // 
-      // - Executing: The call is being executed, and the connection between the two parties is established.
+      // - Executing: The call is in progress and the connection between both ends is established.
       // 
-      // - Finished: The call is finished.
+      // - Finished: The call is ended.
       shared_ptr<string> status_ {};
       // The template configuration used by the agent instance.
       shared_ptr<AIAgentTemplateConfig> templateConfig_ {};
@@ -154,7 +154,7 @@ namespace Models
 
 
   protected:
-    // The list of agent instance structs.
+    // The list of agent instances.
     shared_ptr<vector<ListAIAgentInstanceResponseBody::Instances>> instances_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

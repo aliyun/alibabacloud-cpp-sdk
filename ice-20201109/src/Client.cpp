@@ -4091,6 +4091,48 @@ DeleteCustomTemplateResponse Client::deleteCustomTemplate(const DeleteCustomTemp
 }
 
 /**
+ * @summary Deletes a user\\"s custom voice.
+ *
+ * @param request DeleteCustomizedVoiceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteCustomizedVoiceResponse
+ */
+DeleteCustomizedVoiceResponse Client::deleteCustomizedVoiceWithOptions(const DeleteCustomizedVoiceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasVoiceId()) {
+    query["VoiceId"] = request.getVoiceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteCustomizedVoice"},
+    {"version" , "2020-11-09"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteCustomizedVoiceResponse>();
+}
+
+/**
+ * @summary Deletes a user\\"s custom voice.
+ *
+ * @param request DeleteCustomizedVoiceRequest
+ * @return DeleteCustomizedVoiceResponse
+ */
+DeleteCustomizedVoiceResponse Client::deleteCustomizedVoice(const DeleteCustomizedVoiceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteCustomizedVoiceWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes a voice cloning task that is not in the "Training" or "Training Succeeded" state.
  *
  * @param request DeleteCustomizedVoiceJobRequest
@@ -6004,7 +6046,7 @@ DeleteYikeAssetMediaInfosResponse Client::deleteYikeAssetMediaInfos(const Delete
  * @summary Queries an instance.
  *
  * @description - **Feature description**: This operation queries the details of a specified agent instance.
- * - **Scenarios**: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.
+ * - **Scenarios**: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the agent configuration.
  *
  * @param request DescribeAIAgentInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6038,7 +6080,7 @@ DescribeAIAgentInstanceResponse Client::describeAIAgentInstanceWithOptions(const
  * @summary Queries an instance.
  *
  * @description - **Feature description**: This operation queries the details of a specified agent instance.
- * - **Scenarios**: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.
+ * - **Scenarios**: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the agent configuration.
  *
  * @param request DescribeAIAgentInstanceRequest
  * @return DescribeAIAgentInstanceResponse
@@ -10557,10 +10599,10 @@ ListAIAgentDialoguesResponse Client::listAIAgentDialogues(const ListAIAgentDialo
 }
 
 /**
- * @summary Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.
+ * @summary Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.
  *
- * @description Queries a list of AI agent instances based on a specified agent ID (`AIAgentId`), an optional time range (`StartTime` and `EndTime`), page size (`PageSize`), and page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
- * >Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice>
+ * @description This operation allows you to query a list of AI agent instances based on a specified agent ID (AIAgentId), and optional time range (StartTime and EndTime), page size (PageSize), and page number (PageNumber). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
+ * >Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.
  *
  * @param request ListAIAgentInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10607,10 +10649,10 @@ ListAIAgentInstanceResponse Client::listAIAgentInstanceWithOptions(const ListAIA
 }
 
 /**
- * @summary Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.
+ * @summary Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.
  *
- * @description Queries a list of AI agent instances based on a specified agent ID (`AIAgentId`), an optional time range (`StartTime` and `EndTime`), page size (`PageSize`), and page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
- * >Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice>
+ * @description This operation allows you to query a list of AI agent instances based on a specified agent ID (AIAgentId), and optional time range (StartTime and EndTime), page size (PageSize), and page number (PageNumber). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
+ * >Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.
  *
  * @param request ListAIAgentInstanceRequest
  * @return ListAIAgentInstanceResponse
@@ -18319,8 +18361,8 @@ SubmitCopyrightJobResponse Client::submitCopyrightJob(const SubmitCopyrightJobRe
 /**
  * @summary Submits a CosyVoice voice cloning training job.
  *
- * @description - During training, you can call the [GetCustomizedVoiceJob - Query a voice cloning job](https://help.aliyun.com/document_detail/2384473.html) operation to check the job completion and training status.
- * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call [Query a voice cloning job](https://help.aliyun.com/document_detail/2384473.html) to query the job status and obtain the final result.
+ * @description - During training, you can call the [GetCustomizedVoiceJob - Query voice cloning jobs](https://help.aliyun.com/document_detail/2384473.html) operation to check whether the current job is completed and obtain information such as the training status.
+ * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, a job ID is returned. The job is not completed at this point and enters the background queue for asynchronous execution. You can query the job status by calling [Query voice cloning jobs](https://help.aliyun.com/document_detail/2384473.html) to obtain the final result.
  * - Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.
  *
  * @param request SubmitCosyVoiceCustomizedVoiceJobRequest
@@ -18370,8 +18412,8 @@ SubmitCosyVoiceCustomizedVoiceJobResponse Client::submitCosyVoiceCustomizedVoice
 /**
  * @summary Submits a CosyVoice voice cloning training job.
  *
- * @description - During training, you can call the [GetCustomizedVoiceJob - Query a voice cloning job](https://help.aliyun.com/document_detail/2384473.html) operation to check the job completion and training status.
- * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call [Query a voice cloning job](https://help.aliyun.com/document_detail/2384473.html) to query the job status and obtain the final result.
+ * @description - During training, you can call the [GetCustomizedVoiceJob - Query voice cloning jobs](https://help.aliyun.com/document_detail/2384473.html) operation to check whether the current job is completed and obtain information such as the training status.
+ * - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, a job ID is returned. The job is not completed at this point and enters the background queue for asynchronous execution. You can query the job status by calling [Query voice cloning jobs](https://help.aliyun.com/document_detail/2384473.html) to obtain the final result.
  * - Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.
  *
  * @param request SubmitCosyVoiceCustomizedVoiceJobRequest

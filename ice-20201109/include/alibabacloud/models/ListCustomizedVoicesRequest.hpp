@@ -62,9 +62,10 @@ namespace Models
     // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
     // The voice type. Valid values:
-    //   - Basic: Basic edition.
-    //   - Standard: Standard edition.
-    // Default value: Basic. If you do not specify this parameter, voices of the basic edition are queried.
+    //   - Basic: Basic Edition.
+    //   - Standard: Standard Edition.
+    //   - CosyVoice: CosyVoice Edition.
+    // Default value: Basic. If this parameter is not specified, voices of the Basic Edition are queried.
     shared_ptr<string> type_ {};
   };
 

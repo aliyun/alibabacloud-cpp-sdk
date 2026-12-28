@@ -243,27 +243,27 @@ namespace Models
 
 
     protected:
-      // Indicates whether ad markers are passed through.
+      // Indicates whether ad marker passthrough is enabled.
       shared_ptr<string> adMarkerPassthrough_ {};
-      // The URL of the ad decision server.
+      // The ad decision server URL.
       shared_ptr<string> adsUrl_ {};
       // The CDN configuration.
       shared_ptr<Config::CdnConfig> cdnConfig_ {};
       // The dynamic configuration aliases.
       shared_ptr<string> configAliases_ {};
-      // The prefix of the content URL.
+      // The content URL prefix.
       shared_ptr<string> contentUrlPrefix_ {};
-      // The time when the configuration was created. The time follows the ISO 8601 standard and is in UTC (ending with Z).
+      // The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
       shared_ptr<string> createTime_ {};
-      // The time when the configuration was last modified.
+      // The last modified time.
       shared_ptr<string> lastModified_ {};
       // The manifest endpoint configuration.
       shared_ptr<Config::ManifestEndpointConfig> manifestEndpointConfig_ {};
       // The name of the ad insertion configuration.
       shared_ptr<string> name_ {};
-      // The personalization threshold.
+      // The personalization configuration threshold.
       shared_ptr<int32_t> personalizationThreshold_ {};
-      // The URL of the slate ad.
+      // The slate ad URL.
       shared_ptr<string> slateAdUrl_ {};
     };
 
