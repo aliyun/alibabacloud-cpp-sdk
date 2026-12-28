@@ -17244,7 +17244,7 @@ SetWebAuthnConfigurationResponse Client::setWebAuthnConfiguration(const SetWebAu
 }
 
 /**
- * @summary Disassociates the TOTP from a specified user.
+ * @summary Unbinds the TOTP of a specified user.
  *
  * @param request UnbindTotpAuthenticatorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17255,6 +17255,10 @@ UnbindTotpAuthenticatorResponse Client::unbindTotpAuthenticatorWithOptions(const
   json query = {};
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasTotpAuthenticatorId()) {
+    query["TotpAuthenticatorId"] = request.getTotpAuthenticatorId();
   }
 
   if (!!request.hasUserId()) {
@@ -17279,7 +17283,7 @@ UnbindTotpAuthenticatorResponse Client::unbindTotpAuthenticatorWithOptions(const
 }
 
 /**
- * @summary Disassociates the TOTP from a specified user.
+ * @summary Unbinds the TOTP of a specified user.
  *
  * @param request UnbindTotpAuthenticatorRequest
  * @return UnbindTotpAuthenticatorResponse

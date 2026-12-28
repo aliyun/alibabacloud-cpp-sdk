@@ -5658,7 +5658,7 @@ namespace Eiam20211201
       Models::SetWebAuthnConfigurationResponse setWebAuthnConfiguration(const Models::SetWebAuthnConfigurationRequest &request);
 
       /**
-       * @summary Disassociates the TOTP from a specified user.
+       * @summary Unbinds the TOTP of a specified user.
        *
        * @param request UnbindTotpAuthenticatorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5667,7 +5667,7 @@ namespace Eiam20211201
       Models::UnbindTotpAuthenticatorResponse unbindTotpAuthenticatorWithOptions(const Models::UnbindTotpAuthenticatorRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Disassociates the TOTP from a specified user.
+       * @summary Unbinds the TOTP of a specified user.
        *
        * @param request UnbindTotpAuthenticatorRequest
        * @return UnbindTotpAuthenticatorResponse
