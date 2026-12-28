@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The time when the chunk was last modified.
+    // The knowledge chunk modification time.
     shared_ptr<string> chunkMtime_ {};
-    // The title of the chunk.
+    // The knowledge chunk title.
     shared_ptr<string> chunkTitle_ {};
-    // The content of the chunk.
+    // The knowledge chunk content.
     shared_ptr<string> content_ {};
-    // The name of the document.
+    // The document name.
     shared_ptr<string> docName_ {};
-    // The unique identifier for the chunk.
+    // The knowledge chunk ID.
     shared_ptr<string> id_ {};
   };
 

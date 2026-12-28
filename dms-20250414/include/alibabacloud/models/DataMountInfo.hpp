@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The name of the mount directory. The actual mount path is prefixed with /Workspace/data/.
+    // The directory where data is mounted. The actual mount directory is prefixed with /Workspace/data/.
     shared_ptr<string> mountFolderName_ {};
-    // The name of the OSS bucket.
+    // The OSS bucket.
     shared_ptr<string> ossBucket_ {};
-    // The prefix. If this parameter is not specified, the root directory is used.
+    // The path prefix. The root directory is queried by default.
     shared_ptr<string> prefix_ {};
-    // Whether to mount the data volume as read-only.
+    // Specifies whether the data volume is read-only.
     // 
     // Default value: false.
     shared_ptr<bool> readOnly_ {};

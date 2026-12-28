@@ -195,7 +195,7 @@ namespace Models
         shared_ptr<string> databaseKey_ {};
         // The list of column names that are denied access in this row and column permission record. Wildcard `*` is supported. An empty value indicates that this list is not configured.
         shared_ptr<vector<string>> deniedColumns_ {};
-        // The row filter condition for this row and column permission. For example, `month=\"b\"` indicates filtering by the month field. An empty value indicates that no row filtering is performed.
+        // The row filter condition for this row and column permission. For example, `month=\"b\"` indicates filtering by the month field. An empty value indicates that no row filtering is applied.
         shared_ptr<string> rowFilter_ {};
         // The table name for this row and column permission. Wildcard `*` is supported.
         shared_ptr<string> tableName_ {};

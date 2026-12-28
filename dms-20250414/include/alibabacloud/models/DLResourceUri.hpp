@@ -48,12 +48,7 @@ namespace Models
 
 
   protected:
-    // The type of the resource. Valid values:
-    // - ARCHIVE
-    // - JAR
-    // - FILE
     shared_ptr<string> resourceType_ {};
-    // The URL used to access the resource.
     shared_ptr<string> uri_ {};
   };
 

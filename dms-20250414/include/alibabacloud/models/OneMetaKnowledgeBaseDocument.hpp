@@ -151,39 +151,35 @@ namespace Models
   protected:
     // The document description.
     shared_ptr<string> description_ {};
-    // The number of chunks.
+    // The number of knowledge chunks.
     shared_ptr<int32_t> docsCount_ {};
-    // The name of the document loader.
+    // The document loader name.
     shared_ptr<string> documentLoaderName_ {};
-    // The file extension.
+    // The document extension type.
     shared_ptr<string> fileExt_ {};
-    // The file size, in bytes.
+    // The document size in bytes.
     shared_ptr<int64_t> fileSize_ {};
-    // When the document was created.
+    // The document creation time.
     shared_ptr<string> gmtCreate_ {};
-    // When the document was last modified.
+    // The document modification time.
     shared_ptr<string> gmtModified_ {};
     // The knowledge base ID.
     shared_ptr<string> kbUuid_ {};
-    // Keywords extracted from the document.
+    // The document keywords.
     shared_ptr<string> keywords_ {};
     // The document name.
     shared_ptr<string> name_ {};
-    // The document status. Valid values are:
+    // The document status. Valid values:
     // 
-    // - **0**: Complete.
-    // 
-    // - **-1**: Unprocessed.
-    // 
-    // - **-2**: Parsing.
-    // 
-    // - **-3**: Failed.
-    // 
-    // - **-4**: Canceled.
+    // - **0**: The document is parsed.
+    // - **-1**: The document is not parsed.
+    // - **-2**: The document is being parsed.
+    // - **-3**: The document parsing failed.
+    // - **-4**: The document parsing is canceled.
     shared_ptr<int32_t> state_ {};
-    // The summary of the document.
+    // The document summary.
     shared_ptr<string> summary_ {};
-    // The name of the text splitter.
+    // The document tokenizer name.
     shared_ptr<string> textSplitterName_ {};
   };
 

@@ -58,6 +58,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Error, error_);
         DARABONBA_PTR_TO_JSON(ExecutedSql, executedSql_);
         DARABONBA_PTR_TO_JSON(ExecutionStatus, executionStatus_);
+        DARABONBA_PTR_TO_JSON(NetworkType, networkType_);
         DARABONBA_PTR_TO_JSON(OriginalSql, originalSql_);
         DARABONBA_PTR_TO_JSON(QueryId, queryId_);
         DARABONBA_PTR_TO_JSON(ReturnedRows, returnedRows_);
@@ -82,6 +83,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Error, error_);
         DARABONBA_PTR_FROM_JSON(ExecutedSql, executedSql_);
         DARABONBA_PTR_FROM_JSON(ExecutionStatus, executionStatus_);
+        DARABONBA_PTR_FROM_JSON(NetworkType, networkType_);
         DARABONBA_PTR_FROM_JSON(OriginalSql, originalSql_);
         DARABONBA_PTR_FROM_JSON(QueryId, queryId_);
         DARABONBA_PTR_FROM_JSON(ReturnedRows, returnedRows_);
@@ -104,9 +106,9 @@ namespace Models
       virtual bool empty() const override { return this->actorId_ == nullptr
         && this->actorName_ == nullptr && this->actorType_ == nullptr && this->affectedRows_ == nullptr && this->agentOwnerId_ == nullptr && this->apiId_ == nullptr
         && this->apiName_ == nullptr && this->catalogUuid_ == nullptr && this->clientIp_ == nullptr && this->cost_ == nullptr && this->databaseSearchName_ == nullptr
-        && this->databaseUuid_ == nullptr && this->error_ == nullptr && this->executedSql_ == nullptr && this->executionStatus_ == nullptr && this->originalSql_ == nullptr
-        && this->queryId_ == nullptr && this->returnedRows_ == nullptr && this->scenario_ == nullptr && this->sqlType_ == nullptr && this->startTime_ == nullptr
-        && this->workflowId_ == nullptr; };
+        && this->databaseUuid_ == nullptr && this->error_ == nullptr && this->executedSql_ == nullptr && this->executionStatus_ == nullptr && this->networkType_ == nullptr
+        && this->originalSql_ == nullptr && this->queryId_ == nullptr && this->returnedRows_ == nullptr && this->scenario_ == nullptr && this->sqlType_ == nullptr
+        && this->startTime_ == nullptr && this->workflowId_ == nullptr; };
       // actorId Field Functions 
       bool hasActorId() const { return this->actorId_ != nullptr;};
       void deleteActorId() { this->actorId_ = nullptr;};
@@ -212,6 +214,13 @@ namespace Models
       inline Data& setExecutionStatus(string executionStatus) { DARABONBA_PTR_SET_VALUE(executionStatus_, executionStatus) };
 
 
+      // networkType Field Functions 
+      bool hasNetworkType() const { return this->networkType_ != nullptr;};
+      void deleteNetworkType() { this->networkType_ = nullptr;};
+      inline string getNetworkType() const { DARABONBA_PTR_GET_DEFAULT(networkType_, "") };
+      inline Data& setNetworkType(string networkType) { DARABONBA_PTR_SET_VALUE(networkType_, networkType) };
+
+
       // originalSql Field Functions 
       bool hasOriginalSql() const { return this->originalSql_ != nullptr;};
       void deleteOriginalSql() { this->originalSql_ = nullptr;};
@@ -262,13 +271,11 @@ namespace Models
 
 
     protected:
-      // The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.
+      // The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.
       shared_ptr<string> actorId_ {};
-      // The name of the actor.
+      // The name of the executor.
       shared_ptr<string> actorName_ {};
-      // The type of the actor. Valid values:
-      // - HUMAN: User.
-      // - AGENT: Agent.
+      // The type of the executor. Valid values: HUMAN, which indicates a user, and AGENT, which indicates an agent.
       shared_ptr<string> actorType_ {};
       // The number of affected rows.
       shared_ptr<int64_t> affectedRows_ {};
@@ -278,34 +285,31 @@ namespace Models
       shared_ptr<string> apiId_ {};
       // The name of the data service API.
       shared_ptr<string> apiName_ {};
-      // The catalog UUID to which this execution belongs.
+      // The catalog UUID to which the current execution belongs.
       shared_ptr<string> catalogUuid_ {};
-      // The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
+      // The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when the IP address is not recorded.
       shared_ptr<string> clientIp_ {};
       // The execution duration of the SQL statement.
       shared_ptr<int64_t> cost_ {};
       // The search name of the database.
       shared_ptr<string> databaseSearchName_ {};
-      // The database UUID to which this execution belongs.
+      // The database UUID to which the current execution belongs.
       shared_ptr<string> databaseUuid_ {};
-      // The error message when the execution fails.
+      // The error message returned when the execution fails.
       shared_ptr<string> error_ {};
       // The actually executed SQL statement.
       shared_ptr<string> executedSql_ {};
-      // The execution status. Valid values:
-      // - SUCCESS: The execution succeeded.
-      // - FAILED: The execution failed.
-      // - BLOCKED: The execution was blocked or not actually executed.
+      // The execution status. Valid values: SUCCESS, FAILED, and BLOCKED. A value of BLOCKED indicates that the execution was intercepted or not actually executed.
       shared_ptr<string> executionStatus_ {};
+      // The network type of the client for the current execution. Valid values: public, private, and internal. This parameter is empty when the network type is not recorded or cannot be identified. It is not inferred from the client IP address.
+      shared_ptr<string> networkType_ {};
       // The original SQL statement.
       shared_ptr<string> originalSql_ {};
-      // The query ID of this execution.
+      // The query ID of the current execution.
       shared_ptr<string> queryId_ {};
       // The number of returned rows.
       shared_ptr<int64_t> returnedRows_ {};
-      // The execution scenario. Valid values:
-      // - AGENT_QUERY: The agent directly executes the SQL statement.
-      // - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+      // The execution scenario. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow.
       shared_ptr<string> scenario_ {};
       // The SQL type.
       shared_ptr<string> sqlType_ {};
@@ -370,9 +374,7 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // - true: The request is successful.
-    // - false: The request fails.
+    // Indicates whether the request is successful. Valid values: true and false.
     shared_ptr<bool> success_ {};
     // The total number of entries that meet the conditions.
     shared_ptr<int64_t> totalCount_ {};

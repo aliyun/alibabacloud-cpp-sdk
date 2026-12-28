@@ -75,15 +75,10 @@ namespace Models
 
 
   protected:
-    // The expiration time of the agreement in ISO 8601 UTC string format. This field is omitted if the agreement is unsigned. The agreement expires when this time is reached. The default validity period is 10 calendar years from the signing date.
     shared_ptr<string> expiresAt_ {};
-    // The region of the workspace to which the agreement belongs.
     shared_ptr<string> regionId_ {};
-    // The signing time in ISO 8601 UTC string format. This field is omitted if the agreement is unsigned. Repeated signing within the validity period retains the original time, and re-signing after expiration updates the time.
     shared_ptr<string> signedAt_ {};
-    // The agreement status. Valid values: NOT_SIGNED (unsigned), EXPIRED (expired), and SIGNED (signed and valid). Both NOT_SIGNED and EXPIRED are business statuses returned upon a successful query.
     shared_ptr<string> status_ {};
-    // The stable identifier of the workspace to which the agreement belongs.
     shared_ptr<string> workspaceId_ {};
   };
 

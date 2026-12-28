@@ -4683,7 +4683,7 @@ ListAgenticSecurityPoliciesResponse Client::listAgenticSecurityPolicies(const Li
 }
 
 /**
- * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
+ * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
  *
  * @param request ListAgenticSqlExecutionHistoriesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4758,7 +4758,7 @@ ListAgenticSqlExecutionHistoriesResponse Client::listAgenticSqlExecutionHistorie
 }
 
 /**
- * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
+ * @summary Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
  *
  * @param request ListAgenticSqlExecutionHistoriesRequest
  * @return ListAgenticSqlExecutionHistoriesResponse
