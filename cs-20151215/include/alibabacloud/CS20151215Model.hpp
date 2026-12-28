@@ -97,6 +97,9 @@
 #include <alibabacloud/models/DeletePolicyInstanceRequest.hpp>
 #include <alibabacloud/models/DeletePolicyInstanceResponseBody.hpp>
 #include <alibabacloud/models/DeletePolicyInstanceResponse.hpp>
+#include <alibabacloud/models/DeleteSessionRequest.hpp>
+#include <alibabacloud/models/DeleteSessionResponseBody.hpp>
+#include <alibabacloud/models/DeleteSessionResponse.hpp>
 #include <alibabacloud/models/DeleteTemplateResponse.hpp>
 #include <alibabacloud/models/DeleteTriggerResponse.hpp>
 #include <alibabacloud/models/DeployPolicyInstanceRequest.hpp>
@@ -185,6 +188,12 @@
 #include <alibabacloud/models/DescribeRegionsResponse.hpp>
 #include <alibabacloud/models/DescribeResourcesDeleteProtectionRequest.hpp>
 #include <alibabacloud/models/DescribeResourcesDeleteProtectionResponse.hpp>
+#include <alibabacloud/models/DescribeSessionRequest.hpp>
+#include <alibabacloud/models/DescribeSessionResponseBody.hpp>
+#include <alibabacloud/models/DescribeSessionResponse.hpp>
+#include <alibabacloud/models/DescribeSessionMessagesRequest.hpp>
+#include <alibabacloud/models/DescribeSessionMessagesResponseBody.hpp>
+#include <alibabacloud/models/DescribeSessionMessagesResponse.hpp>
 #include <alibabacloud/models/DescribeSubaccountK8sClusterUserConfigRequest.hpp>
 #include <alibabacloud/models/DescribeSubaccountK8sClusterUserConfigResponseBody.hpp>
 #include <alibabacloud/models/DescribeSubaccountK8sClusterUserConfigResponse.hpp>

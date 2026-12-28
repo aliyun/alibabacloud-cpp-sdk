@@ -2211,6 +2211,45 @@ DeletePolicyInstanceResponse Client::deletePolicyInstance(const string &clusterI
 }
 
 /**
+ * @summary Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+ *
+ * @param request DeleteSessionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteSessionResponse
+ */
+DeleteSessionResponse Client::deleteSessionWithOptions(const string &SessionID, const DeleteSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteSession"},
+    {"version" , "2015-12-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/intelligence/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionID))},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteSessionResponse>();
+}
+
+/**
+ * @summary Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+ *
+ * @param request DeleteSessionRequest
+ * @return DeleteSessionResponse
+ */
+DeleteSessionResponse Client::deleteSession(const string &SessionID, const DeleteSessionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteSessionWithOptions(SessionID, request, headers, runtime);
+}
+
+/**
  * @summary Deletes an orchestration template that is no longer needed.
  *
  * @param headers map
@@ -4154,6 +4193,94 @@ DescribeResourcesDeleteProtectionResponse Client::describeResourcesDeleteProtect
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return describeResourcesDeleteProtectionWithOptions(ClusterId, ResourceType, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+ *
+ * @param request DescribeSessionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeSessionResponse
+ */
+DescribeSessionResponse Client::describeSessionWithOptions(const string &SessionID, const DescribeSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeSession"},
+    {"version" , "2015-12-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/intelligence/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionID))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeSessionResponse>();
+}
+
+/**
+ * @summary Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+ *
+ * @param request DescribeSessionRequest
+ * @return DescribeSessionResponse
+ */
+DescribeSessionResponse Client::describeSession(const string &SessionID, const DescribeSessionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return describeSessionWithOptions(SessionID, request, headers, runtime);
+}
+
+/**
+ * @summary Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+ *
+ * @param request DescribeSessionMessagesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeSessionMessagesResponse
+ */
+DescribeSessionMessagesResponse Client::describeSessionMessagesWithOptions(const string &SessionID, const DescribeSessionMessagesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["max_results"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["next_token"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeSessionMessages"},
+    {"version" , "2015-12-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/intelligence/sessions/" , Darabonba::Encode::Encoder::percentEncode(SessionID) , "/messages")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeSessionMessagesResponse>();
+}
+
+/**
+ * @summary Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+ *
+ * @param request DescribeSessionMessagesRequest
+ * @return DescribeSessionMessagesResponse
+ */
+DescribeSessionMessagesResponse Client::describeSessionMessages(const string &SessionID, const DescribeSessionMessagesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return describeSessionMessagesWithOptions(SessionID, request, headers, runtime);
 }
 
 /**

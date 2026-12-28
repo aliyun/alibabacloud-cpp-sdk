@@ -649,6 +649,24 @@ namespace CS20151215
       Models::DeletePolicyInstanceResponse deletePolicyInstance(const string &clusterId, const string &policyName, const Models::DeletePolicyInstanceRequest &request);
 
       /**
+       * @summary Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+       *
+       * @param request DeleteSessionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteSessionResponse
+       */
+      Models::DeleteSessionResponse deleteSessionWithOptions(const string &SessionID, const Models::DeleteSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+       *
+       * @param request DeleteSessionRequest
+       * @return DeleteSessionResponse
+       */
+      Models::DeleteSessionResponse deleteSession(const string &SessionID, const Models::DeleteSessionRequest &request);
+
+      /**
        * @summary Deletes an orchestration template that is no longer needed.
        *
        * @param headers map
@@ -1371,6 +1389,42 @@ namespace CS20151215
        * @return DescribeResourcesDeleteProtectionResponse
        */
       Models::DescribeResourcesDeleteProtectionResponse describeResourcesDeleteProtection(const string &ClusterId, const string &ResourceType, const Models::DescribeResourcesDeleteProtectionRequest &request);
+
+      /**
+       * @summary Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+       *
+       * @param request DescribeSessionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeSessionResponse
+       */
+      Models::DescribeSessionResponse describeSessionWithOptions(const string &SessionID, const Models::DescribeSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+       *
+       * @param request DescribeSessionRequest
+       * @return DescribeSessionResponse
+       */
+      Models::DescribeSessionResponse describeSession(const string &SessionID, const Models::DescribeSessionRequest &request);
+
+      /**
+       * @summary Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+       *
+       * @param request DescribeSessionMessagesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeSessionMessagesResponse
+       */
+      Models::DescribeSessionMessagesResponse describeSessionMessagesWithOptions(const string &SessionID, const Models::DescribeSessionMessagesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+       *
+       * @param request DescribeSessionMessagesRequest
+       * @return DescribeSessionMessagesResponse
+       */
+      Models::DescribeSessionMessagesResponse describeSessionMessages(const string &SessionID, const Models::DescribeSessionMessagesRequest &request);
 
       /**
        * @summary Issues or retrieves the KubeConfig credentials for a specified Resource Access Management (RAM) user or RAM role within an Alibaba Cloud account. As an administrator responsible for cluster permission management, you can use an Alibaba Cloud account to issue KubeConfig credentials that contain identity information and are used to connect to an ACK cluster. You can invoke the DescribeSubaccountK8sClusterUserConfig operation to issue or obtain the KubeConfig for any RAM user or role within the account.

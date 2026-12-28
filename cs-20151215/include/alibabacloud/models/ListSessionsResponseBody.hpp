@@ -142,23 +142,23 @@ namespace Models
 
 
     protected:
-      // The session summary. The content varies depending on the session source and may be empty if no summary is generated.
+      // The session summary. The content varies based on the session source and may be empty if no summary is generated.
       Darabonba::Json abstract_ {};
       // The ID of the cluster associated with the session. This field may not be returned if the session is not associated with a cluster or if the cluster information cannot be obtained.
       shared_ptr<string> clusterId_ {};
-      // The session context. The specific content varies depending on the session scenario.
+      // The session context. The specific content varies based on the session scenario.
       Darabonba::Json context_ {};
-      // The time when the session was created, in RFC 3339 format and the UTC time zone.
+      // The time when the session was created. The time follows the RFC 3339 standard and is displayed in UTC.
       shared_ptr<string> createTime_ {};
       // The session mode. agent indicates the agent mode, and chat indicates the conversation mode.
       shared_ptr<string> mode_ {};
-      // The ID of the session.
+      // The session ID, which is used to identify a session.
       shared_ptr<string> sessionId_ {};
       // The source of the session. For example, user indicates that the session is initiated by a user, and aiops-guard indicates that the session is initiated by AIOps Guard.
       shared_ptr<string> source_ {};
       // The session title.
       shared_ptr<string> title_ {};
-      // The time when the session was last updated, in RFC 3339 format and the UTC time zone.
+      // The time when the session was last updated. The time follows the RFC 3339 standard and is displayed in UTC.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -195,7 +195,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of sessions returned per page for this query.
+    // The maximum number of sessions to return per page for this query.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. An empty value indicates that no more pages are available.
     shared_ptr<string> nextToken_ {};
