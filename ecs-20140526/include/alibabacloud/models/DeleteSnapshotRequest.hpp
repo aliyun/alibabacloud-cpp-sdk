@@ -13,6 +13,7 @@ namespace Models
   class DeleteSnapshotRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DeleteSnapshotRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(Force, force_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
@@ -21,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(SnapshotId, snapshotId_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteSnapshotRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(Force, force_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
@@ -39,8 +41,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->force_ == nullptr
-        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->snapshotId_ == nullptr; };
+    virtual bool empty() const override { return this->dryRun_ == nullptr
+        && this->force_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr
+        && this->snapshotId_ == nullptr; };
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline DeleteSnapshotRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
     // force Field Functions 
     bool hasForce() const { return this->force_ != nullptr;};
     void deleteForce() { this->force_ = nullptr;};
@@ -84,11 +94,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether to force delete a snapshot that has been used to create a disk. Valid values:
+    // Specifies whether to only perform a dry run for this request. Valid values: - true: sends a check request, and the operation is not actually performed. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned. - false (default): sends a normal request, and the request is directly executed after the check succeeds.
+    shared_ptr<bool> dryRun_ {};
+    // Specifies whether to force delete a snapshot that has been used to create a cloud disk. Valid values:
     // 
-    // - true: Force deletes the snapshot. After the snapshot is force deleted, the disk cannot be reinitialized.
+    // - true: force deletes the snapshot. After the snapshot is force deleted, the cloud disk cannot be reinitialized.
     // 
-    // - false: Does not force delete the snapshot.
+    // - false: does not force delete the snapshot.
     // 
     // Default value: false.
     shared_ptr<bool> force_ {};

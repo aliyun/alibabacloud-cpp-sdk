@@ -654,6 +654,9 @@
 #include <alibabacloud/models/DescribeSnapshotPackageRequest.hpp>
 #include <alibabacloud/models/DescribeSnapshotPackageResponseBody.hpp>
 #include <alibabacloud/models/DescribeSnapshotPackageResponse.hpp>
+#include <alibabacloud/models/DescribeSnapshotWarmupsRequest.hpp>
+#include <alibabacloud/models/DescribeSnapshotWarmupsResponseBody.hpp>
+#include <alibabacloud/models/DescribeSnapshotWarmupsResponse.hpp>
 #include <alibabacloud/models/DescribeSnapshotsRequest.hpp>
 #include <alibabacloud/models/DescribeSnapshotsResponseBody.hpp>
 #include <alibabacloud/models/DescribeSnapshotsResponse.hpp>
@@ -738,6 +741,9 @@
 #include <alibabacloud/models/DisableNetworkInterfaceQoSRequest.hpp>
 #include <alibabacloud/models/DisableNetworkInterfaceQoSResponseBody.hpp>
 #include <alibabacloud/models/DisableNetworkInterfaceQoSResponse.hpp>
+#include <alibabacloud/models/DisableSnapshotWarmupRequest.hpp>
+#include <alibabacloud/models/DisableSnapshotWarmupResponseBody.hpp>
+#include <alibabacloud/models/DisableSnapshotWarmupResponse.hpp>
 #include <alibabacloud/models/EnableDiskEncryptionByDefaultRequest.hpp>
 #include <alibabacloud/models/EnableDiskEncryptionByDefaultResponseBody.hpp>
 #include <alibabacloud/models/EnableDiskEncryptionByDefaultResponse.hpp>
@@ -747,6 +753,9 @@
 #include <alibabacloud/models/EnablePhysicalConnectionRequest.hpp>
 #include <alibabacloud/models/EnablePhysicalConnectionResponseBody.hpp>
 #include <alibabacloud/models/EnablePhysicalConnectionResponse.hpp>
+#include <alibabacloud/models/EnableSnapshotWarmupRequest.hpp>
+#include <alibabacloud/models/EnableSnapshotWarmupResponseBody.hpp>
+#include <alibabacloud/models/EnableSnapshotWarmupResponse.hpp>
 #include <alibabacloud/models/EndTerminalSessionRequest.hpp>
 #include <alibabacloud/models/EndTerminalSessionResponseBody.hpp>
 #include <alibabacloud/models/EndTerminalSessionResponse.hpp>
