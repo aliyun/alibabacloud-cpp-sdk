@@ -86,11 +86,17 @@ namespace Models
 
 
   protected:
+    // The diagnostic information returned when partial permission verification fails, used to troubleshoot denied operations. Restrict access scope and mask sensitive information when logging.
     shared_ptr<string> accessDeniedDetail_ {};
+    // The request processing result code. Returns OK when accepted successfully. If the call fails, troubleshoot the cause based on the error code. For example, InvalidParameter indicates invalid request parameters.
     shared_ptr<string> code_ {};
+    // The description of the request processing result for troubleshooting reference. Determine the acceptance result based on Success and Code.
     shared_ptr<string> message_ {};
+    // The business result returned when the request is accepted successfully. Save the original value of the messageId field to associate subsequent message status receipts. If a successful response lacks this field, keep the RequestId for verification to avoid automatic resending.
     Darabonba::Json model_ {};
+    // The request ID of this API call. Save this value for troubleshooting. Use Model.messageId to associate message receipts.
     shared_ptr<string> requestId_ {};
+    // Specifies whether the send request has been accepted. A value of true and a Code of OK indicate that the platform has accepted the request. Refer to the corresponding status receipt to check whether the message is delivered or read.
     shared_ptr<bool> success_ {};
   };
 
