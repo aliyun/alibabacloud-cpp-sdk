@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the subscription and notification policy to be queried, which corresponds to the `uuid` field of the policy object.
+    // The ID of the subscription and notification policy to query, which corresponds to the uuid field of the policy object.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};
-    // The identifier of the workspace where the policy resides.
+    // The identifier of the workspace where the policy is located.
     // 
     // This parameter is required.
     shared_ptr<string> workspace_ {};

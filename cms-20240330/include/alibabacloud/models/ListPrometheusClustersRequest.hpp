@@ -126,7 +126,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The query token.
     shared_ptr<string> nextToken_ {};
-    // The name of the instance. Partial matching is supported.
+    // The name of the instance. Partial match is supported.
     shared_ptr<string> prometheusClusterName_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};

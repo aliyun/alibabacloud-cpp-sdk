@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // The key is the name of the field used for grouping.
+    // The key is the name of the group-by field.
     shared_ptr<map<string, Darabonba::Json>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of rules that meet the query conditions.
+    // The total number of rules that match the query conditions.
     shared_ptr<string> totalCount_ {};
   };
 

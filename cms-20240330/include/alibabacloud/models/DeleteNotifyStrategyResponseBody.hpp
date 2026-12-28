@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the notification policy returned upon successful deletion. The value is the same as the notifyStrategyId request parameter.
+    // The ID of the notification policy returned upon successful deletion, which is the same as the notifyStrategyId request parameter.
     shared_ptr<string> notifyStrategyId_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

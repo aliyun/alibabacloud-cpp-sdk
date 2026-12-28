@@ -51,11 +51,11 @@ namespace Models
 
 
   protected:
-    // The list of alert rule IDs to export. This query parameter uses a JSON array, and each element is a string.
+    // The list of alert rule IDs to be exported. The query parameter uses a JSON array, and each element is a string.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> alertRuleIds_ {};
-    // The export format for alert rules. The value is case-insensitive. By default, `json` is used to export rules. If you specify `yaml`, an empty list is returned. Other values result in a parameter error.
+    // The export format of the alert rules. The value is case-insensitive. By default, `json` is used to export rules. If you set this parameter to `yaml`, an empty list is returned. Other values result in a parameter error.
     shared_ptr<string> format_ {};
   };
 

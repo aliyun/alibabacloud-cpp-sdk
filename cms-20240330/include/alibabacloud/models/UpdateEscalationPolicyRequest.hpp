@@ -51,7 +51,10 @@ namespace Models
 
 
   protected:
+    // The update configuration for the incident escalation policy. For field definitions, see `IncidentEscalationPolicyForModify`.
     shared_ptr<IncidentEscalationPolicyForModify> body_ {};
+    // The name of the workspace to which the incident escalation policy to be updated belongs.
+    // 
     // This parameter is required.
     shared_ptr<string> workspace_ {};
   };

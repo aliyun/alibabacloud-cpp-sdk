@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The list of the most recent raw events reported for the custom event integration, sorted by receive time in descending order.
+    // The list of most recent raw events reported for the custom event integration, sorted by receive time in descending order.
     shared_ptr<vector<string>> eventList_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

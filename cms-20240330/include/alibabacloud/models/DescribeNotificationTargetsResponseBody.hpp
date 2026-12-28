@@ -104,8 +104,11 @@ namespace Models
 
 
       protected:
+        // The notification address of the channel. Email channels return email addresses, SMS and call channels return phone numbers, and webhook channels return webhook URLs.
         shared_ptr<string> address_ {};
+        // The type of the channel. The valid values are the same as the enum values of the `channelType` request parameter.
         shared_ptr<string> channelType_ {};
+        // Indicates whether the channel address is verified. This field is returned only for email, SMS, and call channels. A value of `true` indicates that the address is verified. A value of `false` indicates that the address is not verified.
         shared_ptr<bool> verified_ {};
       };
 
@@ -135,8 +138,11 @@ namespace Models
 
 
     protected:
+      // The list of notification channels returned in this query. If `channelType` is specified, only channels of that type are returned for each target.
       shared_ptr<vector<Targets::Channels>> channels_ {};
+      // The identifier of the notification target. You can use this value to specify the receiving target when sending notifications.
       shared_ptr<string> identifier_ {};
+      // The display name of the notification target.
       shared_ptr<string> name_ {};
     };
 
@@ -166,8 +172,11 @@ namespace Models
 
 
   protected:
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // The list of notification targets returned in this query. Each target includes an identifier, a display name, and a list of channels.
     shared_ptr<vector<DescribeNotificationTargetsResponseBody::Targets>> targets_ {};
+    // The number of notification targets returned in this request, which is equal to the number of elements in `targets`.
     shared_ptr<int32_t> totalCount_ {};
   };
 

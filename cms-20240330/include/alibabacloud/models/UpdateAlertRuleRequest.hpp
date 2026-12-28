@@ -143,7 +143,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> displayName_ {};
-    // The alert check interval, in seconds.
+    // The alert check interval. Unit: seconds.
     shared_ptr<int64_t> interval_ {};
     // The labels.
     shared_ptr<map<string, string>> labels_ {};
@@ -155,9 +155,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<AlertRuleQuery> query_ {};
-    // The alert sending configuration. If you do not specify this parameter, only alert events are generated.
+    // The alert sending configuration. If not specified, only alert events are generated.
     shared_ptr<AlertRuleSend> send_ {};
-    // The partition key of the alert rule. When specified, it is used together with `alertRuleId` to locate the rule to be updated. Use the existing partition key of the rule.
+    // The partition key to which the alert rule belongs. When specified, it is used together with `alertRuleId` to locate the rule to be updated. Use the existing partition key of the rule.
     shared_ptr<string> partitionKey_ {};
   };
 

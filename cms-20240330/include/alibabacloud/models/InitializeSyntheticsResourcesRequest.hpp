@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The name of the CloudMonitor 2.0 workspace for which to initialize synthetic monitoring resources.
+    // The name of the CloudMonitor 2.0 workspace where you want to initialize the synthetic monitoring resources.
     shared_ptr<string> workspace_ {};
     // The ID of the Alibaba Cloud region where the destination workspace resides.
     shared_ptr<string> workspaceRegion_ {};

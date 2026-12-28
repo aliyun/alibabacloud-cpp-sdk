@@ -60,10 +60,11 @@ namespace Models
 
 
   protected:
+    // The properties.
     shared_ptr<map<string, string>> attributes_ {};
-    // The status of the session.
+    // The session status.
     shared_ptr<string> status_ {};
-    // The title of the session.
+    // The session title.
     shared_ptr<string> title_ {};
   };
 

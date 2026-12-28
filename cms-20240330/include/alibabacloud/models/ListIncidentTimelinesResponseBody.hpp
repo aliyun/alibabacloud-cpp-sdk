@@ -79,7 +79,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of records returned for the current request.
+    // The maximum number of records returned for this request.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token used to retrieve the next page of results. To query the next page, pass this value as the nextToken request parameter.
     shared_ptr<string> nextToken_ {};

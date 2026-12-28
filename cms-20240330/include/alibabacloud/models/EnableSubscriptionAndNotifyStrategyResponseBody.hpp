@@ -57,9 +57,11 @@ namespace Models
 
 
   protected:
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the enable operation was successful. A value of `true` indicates success, and a value of `false` indicates failure.
     shared_ptr<bool> success_ {};
-    // 已启用的 SNS uuid
+    // The ID of the subscription and notification policy enabled in this request, which is the same as the `uuid` in the request path.
     shared_ptr<string> uuid_ {};
   };
 

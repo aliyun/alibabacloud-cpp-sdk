@@ -79,7 +79,7 @@ namespace Models
 
 
     protected:
-      // The value of the sub-grouping query field. If the value is null, it represents the total count at the time point.
+      // The value of the sub-grouping query field. If the value is null, it represents the total count at this point in time.
       shared_ptr<string> subGroupFieldValue_ {};
       // The timestamp corresponding to the statistical data point.
       shared_ptr<int64_t> ts_ {};
@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The list of time series statistical data. Each element represents the data at a specific time point.
+    // The list of time series statistical data. Each element represents the data at a specific point in time.
     shared_ptr<vector<CountAlertHistoriesByTimeResponseBody::Data>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

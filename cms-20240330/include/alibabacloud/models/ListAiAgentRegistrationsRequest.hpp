@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of registration records to return per page. If you omit this parameter or specify a non-positive number, the default value 20 is used. If you specify a value greater than 100, the value 100 is used.
+    // The maximum number of registration records to return per page. If you omit this parameter or specify a non-positive number, the value defaults to 20. If the value exceeds 100, it is capped at 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Omit this parameter for the first query. For subsequent queries, pass the non-empty nextToken value returned in the previous response.
+    // The pagination token. Omit this parameter for the first query. For subsequent queries, pass the non-empty `nextToken` value returned in the previous response.
     shared_ptr<string> nextToken_ {};
     // The workspace identifier in the query context.
     shared_ptr<string> workspace_ {};

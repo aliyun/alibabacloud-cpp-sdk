@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The add-on version.
+    // The version of the add-on.
     shared_ptr<string> addonVersion_ {};
-    // The language. Valid values: zh, en. Default value: zh.
+    // The language. Default value: zh. Valid values: zh, en.
     shared_ptr<string> aliyunLang_ {};
     // The environment.
     shared_ptr<string> environmentType_ {};

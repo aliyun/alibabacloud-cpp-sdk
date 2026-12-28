@@ -72,9 +72,9 @@ namespace Models
 
 
     protected:
-      // The Simple Log Service project name.
+      // The name of the Simple Log Service project.
       shared_ptr<string> project_ {};
-      // The workspace name.
+      // The name of the workspace.
       shared_ptr<string> workspace_ {};
     };
 
@@ -108,9 +108,9 @@ namespace Models
   protected:
     // The attribute content.
     shared_ptr<map<string, string>> attributes_ {};
-    // The session title.
+    // The title of the session.
     shared_ptr<string> title_ {};
-    // The session properties.
+    // The session attributes.
     shared_ptr<CreateThreadRequest::Variables> variables_ {};
   };
 

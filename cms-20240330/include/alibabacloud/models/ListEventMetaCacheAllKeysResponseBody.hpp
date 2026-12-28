@@ -69,7 +69,7 @@ namespace Models
 
 
   protected:
-    // The lists of keys grouped by field type.
+    // The keys grouped by field type.
     shared_ptr<ListEventMetaCacheAllKeysDataResult> data_ {};
     // The actual maximum number of cache keys applied to each type in the current query.
     shared_ptr<int32_t> maxResults_ {};

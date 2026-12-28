@@ -2,6 +2,8 @@
 #ifndef ALIBABACLOUD_MODELS_ALERTRULETEMPLATE_HPP_
 #define ALIBABACLOUD_MODELS_ALERTRULETEMPLATE_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
+#include <alibabacloud/models/Tag.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -25,12 +27,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(labels, labels_);
       DARABONBA_PTR_TO_JSON(namespace, namespace_);
       DARABONBA_PTR_TO_JSON(productCategory, productCategory_);
+      DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(ruleConfigs, ruleConfigs_);
       DARABONBA_PTR_TO_JSON(scenes, scenes_);
       DARABONBA_PTR_TO_JSON(schemaVersion, schemaVersion_);
       DARABONBA_PTR_TO_JSON(sourceType, sourceType_);
       DARABONBA_PTR_TO_JSON(status, status_);
       DARABONBA_PTR_TO_JSON(subType, subType_);
+      DARABONBA_PTR_TO_JSON(tags, tags_);
       DARABONBA_PTR_TO_JSON(templateName, templateName_);
       DARABONBA_PTR_TO_JSON(userId, userId_);
       DARABONBA_PTR_TO_JSON(uuid, uuid_);
@@ -48,12 +52,14 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(labels, labels_);
       DARABONBA_PTR_FROM_JSON(namespace, namespace_);
       DARABONBA_PTR_FROM_JSON(productCategory, productCategory_);
+      DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(ruleConfigs, ruleConfigs_);
       DARABONBA_PTR_FROM_JSON(scenes, scenes_);
       DARABONBA_PTR_FROM_JSON(schemaVersion, schemaVersion_);
       DARABONBA_PTR_FROM_JSON(sourceType, sourceType_);
       DARABONBA_PTR_FROM_JSON(status, status_);
       DARABONBA_PTR_FROM_JSON(subType, subType_);
+      DARABONBA_PTR_FROM_JSON(tags, tags_);
       DARABONBA_PTR_FROM_JSON(templateName, templateName_);
       DARABONBA_PTR_FROM_JSON(userId, userId_);
       DARABONBA_PTR_FROM_JSON(uuid, uuid_);
@@ -72,8 +78,9 @@ namespace Models
     virtual bool empty() const override { return this->alertType_ == nullptr
         && this->applyCount_ == nullptr && this->bizType_ == nullptr && this->datasource_ == nullptr && this->description_ == nullptr && this->gmtCreate_ == nullptr
         && this->gmtModified_ == nullptr && this->id_ == nullptr && this->isSystem_ == nullptr && this->labels_ == nullptr && this->namespace_ == nullptr
-        && this->productCategory_ == nullptr && this->ruleConfigs_ == nullptr && this->scenes_ == nullptr && this->schemaVersion_ == nullptr && this->sourceType_ == nullptr
-        && this->status_ == nullptr && this->subType_ == nullptr && this->templateName_ == nullptr && this->userId_ == nullptr && this->uuid_ == nullptr; };
+        && this->productCategory_ == nullptr && this->resourceGroupId_ == nullptr && this->ruleConfigs_ == nullptr && this->scenes_ == nullptr && this->schemaVersion_ == nullptr
+        && this->sourceType_ == nullptr && this->status_ == nullptr && this->subType_ == nullptr && this->tags_ == nullptr && this->templateName_ == nullptr
+        && this->userId_ == nullptr && this->uuid_ == nullptr; };
     // alertType Field Functions 
     bool hasAlertType() const { return this->alertType_ != nullptr;};
     void deleteAlertType() { this->alertType_ = nullptr;};
@@ -158,6 +165,13 @@ namespace Models
     inline AlertRuleTemplate& setProductCategory(string productCategory) { DARABONBA_PTR_SET_VALUE(productCategory_, productCategory) };
 
 
+    // resourceGroupId Field Functions 
+    bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+    void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+    inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+    inline AlertRuleTemplate& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
     // ruleConfigs Field Functions 
     bool hasRuleConfigs() const { return this->ruleConfigs_ != nullptr;};
     void deleteRuleConfigs() { this->ruleConfigs_ = nullptr;};
@@ -200,6 +214,15 @@ namespace Models
     inline AlertRuleTemplate& setSubType(string subType) { DARABONBA_PTR_SET_VALUE(subType_, subType) };
 
 
+    // tags Field Functions 
+    bool hasTags() const { return this->tags_ != nullptr;};
+    void deleteTags() { this->tags_ = nullptr;};
+    inline const vector<Tag> & getTags() const { DARABONBA_PTR_GET_CONST(tags_, vector<Tag>) };
+    inline vector<Tag> getTags() { DARABONBA_PTR_GET(tags_, vector<Tag>) };
+    inline AlertRuleTemplate& setTags(const vector<Tag> & tags) { DARABONBA_PTR_SET_VALUE(tags_, tags) };
+    inline AlertRuleTemplate& setTags(vector<Tag> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
+
+
     // templateName Field Functions 
     bool hasTemplateName() const { return this->templateName_ != nullptr;};
     void deleteTemplateName() { this->templateName_ = nullptr;};
@@ -224,29 +247,31 @@ namespace Models
   protected:
     // The alert type.
     shared_ptr<string> alertType_ {};
-    // The number of rules that have been applied from this template.
+    // The number of applied rules.
     shared_ptr<int64_t> applyCount_ {};
     // The business type.
     shared_ptr<string> bizType_ {};
-    // The data source, in JSON string format.
+    // The data source (JSON string).
     shared_ptr<string> datasource_ {};
     // The template description.
     shared_ptr<string> description_ {};
-    // The creation time, in UNIX millisecond timestamp format.
+    // The creation time (UNIX timestamp in milliseconds).
     shared_ptr<int64_t> gmtCreate_ {};
-    // The last modified time, in UNIX millisecond timestamp format.
+    // The last modification time (UNIX timestamp in milliseconds).
     shared_ptr<int64_t> gmtModified_ {};
     // The template ID.
     shared_ptr<int64_t> id_ {};
-    // Indicates whether the template is a system template. Valid values: 1: yes. 0: no.
+    // Specifies whether the template is a system template. Valid values: 1: Yes. 0: No.
     shared_ptr<int32_t> isSystem_ {};
-    // The labels, in JSON string format.
+    // The labels (JSON string).
     shared_ptr<string> labels_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
     // The cloud service category.
     shared_ptr<string> productCategory_ {};
-    // The rule configurations, in JSON string format.
+    // The resource group to which the custom v2 template belongs, projected from labels. This field is not returned for system or runbook templates.
+    shared_ptr<string> resourceGroupId_ {};
+    // The rule configurations (JSON string).
     shared_ptr<string> ruleConfigs_ {};
     // The applicable scenarios.
     shared_ptr<string> scenes_ {};
@@ -254,13 +279,15 @@ namespace Models
     shared_ptr<string> schemaVersion_ {};
     // The source type.
     shared_ptr<string> sourceType_ {};
-    // The template status. Valid values: 1: enabled. 0: disabled.
+    // The template status. Valid values: 1: Enabled. 0: Disabled.
     shared_ptr<int32_t> status_ {};
     // The subtype.
     shared_ptr<string> subType_ {};
+    // The user tags for custom v2 templates, projected from labels. This field does not include tags with the _ prefix or acs:rm:rgId. This field is not returned for system or runbook templates.
+    shared_ptr<vector<Tag>> tags_ {};
     // The template name.
     shared_ptr<string> templateName_ {};
-    // The ID of the user to whom the template belongs.
+    // The ID of the owner user.
     shared_ptr<string> userId_ {};
     // The template UUID.
     shared_ptr<string> uuid_ {};

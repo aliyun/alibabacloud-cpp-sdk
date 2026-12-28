@@ -168,33 +168,33 @@ namespace Models
 
 
     protected:
-      // The alert identifier associated with a task that is directly triggered by an alert. The format is `alert rule ID:alert flow ID`. This field is empty in incident scenarios.
+      // The alert identifier associated with the task that is directly triggered by an alert. The format is alert rule ID:alert flow ID. This field is empty in incident scenarios.
       shared_ptr<string> alertId_ {};
-      // The summary of the root cause analysis results, returned as a JSON string. hasDiagnosisReport indicates whether a diagnostic report is included. notificationContent is returned when text is available, and the content is the diagnostic report or analysis text.
+      // The summary of the root cause analysis results, returned as a JSON string. The hasDiagnosisReport field indicates whether a diagnostic report is included. The notificationContent field is returned when text is available, and the content is the diagnostic report or analysis text.
       shared_ptr<string> analysisResult_ {};
       // The name of the digital employee that executes the root cause analysis task.
       shared_ptr<string> digitalEmployeeName_ {};
       // The error message recorded when the root cause analysis task fails.
       shared_ptr<string> errorMessage_ {};
-      // The incident identifier associated with the task. For tasks directly triggered by an alert, the associated identifier is in the format of `alert-<alert rule ID>:<alert flow ID>`.
+      // The incident identifier associated with the task. For tasks directly triggered by alerts, the associated identifier is in the format of alert-<alert rule ID>:<alert flow ID>.
       shared_ptr<string> incidentUuid_ {};
       // The region ID of the root cause analysis task.
       shared_ptr<string> regionId_ {};
       // The status of the root cause analysis task. Valid values:
-      // - pending: Pending.
-      // - analyzing: Analyzing.
-      // - completed: Completed.
-      // - failed: Failed.
+      // - pending: The task is pending.
+      // - analyzing: The task is being analyzed.
+      // - completed: The task is completed.
+      // - failed: The task failed.
       shared_ptr<string> status_ {};
-      // The ID of the root cause analysis task. You can use this value as the taskId request parameter to query the corresponding task.
+      // The ID of the root cause analysis task. You can use this value as the taskId request parameter to query the task.
       shared_ptr<string> taskId_ {};
       // The ID of the session used by the digital employee to perform root cause analysis.
       shared_ptr<string> threadId_ {};
-      // The creation time of the task. The value is a UNIX timestamp in milliseconds.
+      // The time when the task was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> time_ {};
       // The trigger method of the task. Valid values:
-      // - manual: Manually triggered.
-      // - auto: Automatically triggered.
+      // - manual: The task is manually triggered.
+      // - auto: The task is automatically triggered.
       shared_ptr<string> triggerSource_ {};
       // The name of the workspace to which the root cause analysis task belongs.
       shared_ptr<string> workspace_ {};
@@ -240,15 +240,15 @@ namespace Models
 
 
   protected:
-    // The maxResults setting returned for the current paged query. If a single task is queried by taskId, 1 is returned.
+    // The maxResults Settings value returned for the current paged query when paging is used. If you query a single node by taskId, 1 is returned.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor for the next page. If a value is returned, pass it as is to the nextToken parameter in the next request.
+    // The pagination cursor for the next page. If a value is returned, pass it as the nextToken parameter in the next request.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The list of root cause analysis tasks returned by this query. Each element corresponds to a task.
+    // The list of root cause analysis tasks returned in the current query. Each element represents a task.
     shared_ptr<vector<ListRcaTasksResponseBody::TaskList>> taskList_ {};
-    // The total number of tasks that meet the query conditions. If a single task is queried by taskId and found, 1 is returned.
+    // The total number of tasks that meet the query conditions. If you query a task by taskId and the task is found, the value 1 is returned.
     shared_ptr<int64_t> total_ {};
   };
 

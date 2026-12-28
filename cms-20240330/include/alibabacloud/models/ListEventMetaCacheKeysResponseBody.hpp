@@ -73,7 +73,7 @@ namespace Models
     shared_ptr<vector<string>> data_ {};
     // The maximum number of results returned per page by the server for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor used to query the next page. If a value is returned, pass this value as is in the nextToken parameter of the next request. If the cursor is empty, the pagination for the current query ends.
+    // The pagination cursor used to query the next page. If a value is present, pass it exactly as the nextToken in the next request. If the cursor is empty, pagination for the current query ends.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

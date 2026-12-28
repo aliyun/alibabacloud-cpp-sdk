@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The number of access event records for the specified integration access policy over the last 24 hours. The value is `0` if no matching records are found or if the event count query fails.
     shared_ptr<int32_t> data_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

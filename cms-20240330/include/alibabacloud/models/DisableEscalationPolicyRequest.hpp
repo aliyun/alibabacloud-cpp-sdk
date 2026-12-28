@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // The name of the workspace where the upgrade policy is located.
     shared_ptr<string> workspace_ {};
   };
 

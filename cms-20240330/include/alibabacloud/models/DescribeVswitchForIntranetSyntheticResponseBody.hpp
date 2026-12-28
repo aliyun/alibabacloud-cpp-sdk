@@ -98,13 +98,13 @@ namespace Models
 
 
     protected:
-      // Indicates whether the zone where the vSwitch resides supports internal network probing. A value of `true` indicates that internal network probing is supported, and a value of `false` indicates that internal network probing is not supported.
+      // Indicates whether the zone where the vSwitch resides supports internal network probing. A value of `true` indicates that internal network probing is supported. A value of `false` indicates that internal network probing is not supported.
       shared_ptr<bool> available_ {};
       // The ID of the vSwitch.
       shared_ptr<string> vswitchId_ {};
       // The name of the vSwitch.
       shared_ptr<string> vswitchName_ {};
-      // The ID of the zone where the vSwitch resides.
+      // The zone ID of the vSwitch.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -165,17 +165,17 @@ namespace Models
   protected:
     // The message returned by the API operation.
     shared_ptr<string> message_ {};
-    // The page number of the query result. If `queryAll=true` and pagination information is returned, the value is 1.
+    // The page number of the query result. When `queryAll=true` and pagination information is returned, this value is 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page in a paged query. If `queryAll=true`, this value indicates the number of vSwitches returned in the current request.
+    // The number of entries per page in a paged query. When `queryAll=true`, this value is the number of vSwitches returned in the current response.
     shared_ptr<int64_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
     // The processing status returned by the API operation. A value of `true` indicates success, and a value of `false` indicates failure.
     shared_ptr<bool> success_ {};
-    // The total number of vSwitches that meet the query conditions. If `queryAll=true`, this value indicates the number of vSwitches returned in the current request.
+    // The total number of vSwitches that meet the query conditions. When `queryAll=true`, this value is the number of vSwitches returned in the current response.
     shared_ptr<int64_t> totalCount_ {};
-    // The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and internal network probing availability status.
+    // The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and availability status for internal network probing.
     shared_ptr<vector<DescribeVswitchForIntranetSyntheticResponseBody::Vswitches>> vswitches_ {};
   };
 

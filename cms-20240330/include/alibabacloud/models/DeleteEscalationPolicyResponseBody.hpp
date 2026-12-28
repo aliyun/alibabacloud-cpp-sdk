@@ -50,7 +50,7 @@ namespace Models
   protected:
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The ID of the deleted escalation policy, which is the same as the `uuid` in the request.
+    // The ID of the deleted escalation policy, which is the same as the uuid in the request.
     shared_ptr<string> uuid_ {};
   };
 

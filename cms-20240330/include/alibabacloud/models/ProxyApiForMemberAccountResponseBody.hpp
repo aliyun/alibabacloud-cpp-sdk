@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The response content of the proxied API, returned as a JSON string. Exceptions captured during proxy execution are also serialized into this field.
+    // The response content of the proxied API, returned as a JSON string. Exceptions caught during proxy execution are also serialized into this field.
     shared_ptr<string> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

@@ -122,13 +122,13 @@ namespace Models
 
 
     protected:
-      // The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
+      // The time when the instance was created. The time is in UTC+0 and formatted as yyyy-MM-ddTHH:mmZ.
       shared_ptr<string> createTime_ {};
       // The ETL hash algorithm.
       shared_ptr<string> etlVersion_ {};
       // The billing method. Valid values:
-      // - POSTPAY: pay-as-you-go based on metric volume.
-      // - POSTPAY_GB: pay-as-you-go based on write volume.
+      // - POSTPAY: Pay-as-you-go based on the number of metrics.
+      // - POSTPAY_GB: Pay-as-you-go based on the amount of written data.
       shared_ptr<string> paymentType_ {};
       // The name of the Prometheus cluster.
       shared_ptr<string> prometheusClusterName_ {};

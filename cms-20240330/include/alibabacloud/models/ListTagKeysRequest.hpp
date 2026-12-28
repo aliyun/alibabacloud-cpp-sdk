@@ -70,7 +70,7 @@ namespace Models
     shared_ptr<string> category_ {};
     // The maximum number of tag keys to return for this query. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The paging token for the paged query. Leave this parameter empty for the first query. To query the next page, use the nextToken returned in the previous response and keep resourceType and category unchanged.
+    // The paging token for the paged query. Leave this parameter empty for the first request. To retrieve the next page, use the nextToken value returned in the previous response and keep the resourceType and category parameters unchanged.
     shared_ptr<string> nextToken_ {};
     // The resource type for which to query tag keys.
     // 

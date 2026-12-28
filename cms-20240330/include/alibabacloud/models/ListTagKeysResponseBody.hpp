@@ -104,11 +104,11 @@ namespace Models
 
 
   protected:
-    // The list of tag keys.
+    // The list of tag key information.
     shared_ptr<vector<ListTagKeysResponseBody::Keys>> keys_ {};
-    // The maximum number of entries returned per page for this query.
+    // The maximum number of results returned per page for the current query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.
+    // The pagination token for the next page. Use this value as the nextToken in subsequent requests. An empty string indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
   };
 

@@ -72,9 +72,9 @@ namespace Models
   protected:
     // The description.
     shared_ptr<string> description_ {};
-    // Indicates whether the policy is enabled.
+    // Specifies whether it is enabled.
     shared_ptr<bool> enable_ {};
-    // The list of escalation stages. This list defines multiple progressive escalation steps. Each stage contains trigger conditions and notification targets.
+    // The list of upgrade stages that defines multiple progressive upgrade steps. Each stage includes trigger conditions and notification targets.
     shared_ptr<vector<IncidentEscalationStageForView>> escalationStageList_ {};
     // The name.
     // 

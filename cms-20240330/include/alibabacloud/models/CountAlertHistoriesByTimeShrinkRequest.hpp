@@ -186,37 +186,37 @@ namespace Models
 
 
   protected:
-    // The ID of the alert rule used to filter historical records.
+    // The ID of the alert rule used to filter the history of a specific rule.
     shared_ptr<string> alertRuleId_ {};
-    // The business source, such as CI--CloudInsight.
+    // The business source, such as CI for CloudInsight.
     shared_ptr<string> bizSource_ {};
-    // The keyword in the display name of the alert rule.
+    // The keyword used to filter the display name of the alert rule.
     shared_ptr<string> displayNameKeyWord_ {};
     // The unique identifier of the alert object.
     shared_ptr<string> instanceKey_ {};
     // The statistical time interval, in seconds. Default value: 300.
     shared_ptr<int32_t> interval_ {};
-    // The tag filter conditions.
+    // The label filter conditions.
     shared_ptr<string> labelFilterShrink_ {};
     // The latest alert level of the alert records.
     shared_ptr<string> latestLevel_ {};
     // The maximum alert level of the alert records.
     shared_ptr<string> maxLevel_ {};
-    // Filters the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.
+    // The filter used for the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.
     shared_ptr<string> notificationFilterShrink_ {};
-    // The filtering method for the monitored resource scope. If set to `true`, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If set to `false`, the records are filtered by instance ID. In this case, you must also specify `observeResourceInstanceId`. Alerts triggered by global rules that match the instance conditions are also counted.
+    // The filtering method for the monitored resource scope. If you set this parameter to `true`, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If you set this parameter to `false`, alert records are filtered by instance ID. In this case, you must also specify `observeResourceInstanceId`. Alert records triggered by global rules that meet the instance conditions are also counted.
     shared_ptr<bool> observeResourceGlobalScope_ {};
-    // The IDs of the monitored resource instances used to filter alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify `observeResourceGlobalScope`. If `observeResourceGlobalScope` is set to `false`, the records are filtered by instance. If it is set to `true`, the instance IDs are ignored.
+    // The ID of the monitored resource instance used to filter the alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify `observeResourceGlobalScope`. If `observeResourceGlobalScope` is set to `false`, the system filters by instance. If it is set to `true`, the system ignores the instance IDs.
     shared_ptr<string> observeResourceInstanceId_ {};
-    // The identifier of the monitored resource type used to filter alert history. For example, `apm.service` indicates the application monitoring service.
+    // The identifier of the monitored resource type used to filter the alert history. For example, `apm.service` indicates the application monitoring service.
     shared_ptr<string> observeResourceType_ {};
-    // The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 1 hour ago.
+    // The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the time one hour ago.
     shared_ptr<int64_t> startTimeFrom_ {};
-    // The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.
+    // The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.
     shared_ptr<int64_t> startTimeTo_ {};
-    // The status used to filter alert history.
+    // The status used to filter the alert history.
     shared_ptr<string> status_ {};
-    // The name of the sub-grouping query field. If specified, the system groups and counts the data by this field.
+    // The name of the sub-grouping query field. If you specify this parameter, you can group and count the results by this field.
     shared_ptr<string> subGroupByField_ {};
     // The name of the workspace.
     shared_ptr<string> workspace_ {};

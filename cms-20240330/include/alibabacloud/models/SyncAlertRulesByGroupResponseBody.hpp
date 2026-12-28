@@ -114,7 +114,7 @@ namespace Models
       shared_ptr<bool> enabled_ {};
       // The name of the group to which the alert rule belongs.
       shared_ptr<string> group_ {};
-      // The severity level of the alert rule. For example, `WARNING` indicates a warning alert.
+      // The severity level of the alert rule. For example, `WARNING` indicates a warning.
       shared_ptr<string> level_ {};
       // The status of the alert rule. The initial status of a newly created rule is `Ok`.
       shared_ptr<string> status_ {};
@@ -139,7 +139,7 @@ namespace Models
 
 
   protected:
-    // The list of alert rules that are created or updated in the current synchronization.
+    // The list of alert rules created or updated in this synchronization.
     shared_ptr<vector<SyncAlertRulesByGroupResponseBody::Data>> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

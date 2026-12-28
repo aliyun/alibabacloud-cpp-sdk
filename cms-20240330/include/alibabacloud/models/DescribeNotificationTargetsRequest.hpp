@@ -66,9 +66,13 @@ namespace Models
 
 
   protected:
+    // The channel address used to filter notification targets. When an address is provided, `channelType` must also be specified. Email channels use email addresses, SMS and call channels use phone numbers, and webhook channels use webhook URLs.
     shared_ptr<string> address_ {};
+    // The channel type used to filter notification targets. If not specified, both contacts and webhooks are queried. Valid values: `EMAIL` (email), `SMS` (text message), `CALL` (phone call), `WEBHOOK` (custom webhook), `DINGTALK` (DingTalk chatbot), `FEISHU` (Lark chatbot), `WECHAT` (WeCom chatbot), and `SLACK` (Slack).
     shared_ptr<string> channelType_ {};
+    // The maximum number of notification targets to return. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
+    // The name used for fuzzy matching of notification targets. If both `name` and `address` are specified, the results must meet both filter conditions.
     shared_ptr<string> name_ {};
   };
 

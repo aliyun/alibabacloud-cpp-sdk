@@ -75,7 +75,11 @@ namespace Models
 
 
   protected:
-    // The tag category used for filtering. Valid values: all for all tags, custom for custom tags, and system for system tags. Default value: all.
+    // The tag category used for filtering. Valid values:
+    // - all: All tags.
+    // - custom: Custom tags.
+    // - system: System tags.
+    // Default value: all.
     shared_ptr<string> category_ {};
     // The tag key for which to list values.
     // 
@@ -83,7 +87,7 @@ namespace Models
     shared_ptr<string> key_ {};
     // The maximum number of tag values to return per page. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value returned in the previous response as is, and keep the resourceType, key, and category parameters unchanged.
+    // The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value from the previous response as is, and keep the resourceType, key, and category parameters unchanged.
     shared_ptr<string> nextToken_ {};
     // The resource type for which to query tag values, such as Workspace.
     // 

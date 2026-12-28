@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the deletion operation is successful. A value of `true` indicates success, and a value of `false` indicates failure.
     shared_ptr<bool> success_ {};
-    // The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the uuid request parameter.
+    // The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the `uuid` request parameter.
     shared_ptr<string> uuid_ {};
   };
 

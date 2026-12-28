@@ -110,13 +110,13 @@ namespace Models
 
 
     protected:
-      // The ID of the Alibaba Cloud region where the VPC resources used for internal network probing are located.
+      // The ID of the Alibaba Cloud region where the VPC resources used for internal network detection are located.
       shared_ptr<string> region_ {};
-      // The ID of the security group used when connecting to the VPC for internal network probing.
+      // The ID of the security group used when connecting to the VPC for internal network detection.
       shared_ptr<string> securityGroupId_ {};
-      // The ID of the virtual private cloud (VPC) used for internal network probing.
+      // The ID of the virtual private cloud (VPC) used for internal network detection.
       shared_ptr<string> vpcId_ {};
-      // The ID of the vSwitch used when connecting to the VPC for internal network probing.
+      // The ID of the vSwitch used when connecting to the VPC for internal network detection.
       shared_ptr<string> vswitchId_ {};
     };
 
@@ -277,13 +277,13 @@ namespace Models
 
 
     protected:
-      // The list of days of the week when probing is executed. Specify the days by using day-of-week codes.
+      // The list of days of the week to perform detection, specified by using day-of-week codes.
       shared_ptr<vector<int32_t>> days_ {};
-      // The end time of the custom probing period, in hours.
+      // The end time of the custom detection period, in hours.
       shared_ptr<int32_t> endHour_ {};
-      // The start time of the custom probing period, in hours.
+      // The start time of the custom detection period, in hours.
       shared_ptr<int32_t> startHour_ {};
-      // The time zone used for the custom probing period.
+      // The time zone used for the custom detection period.
       shared_ptr<string> timeZone_ {};
     };
 
@@ -391,37 +391,37 @@ namespace Models
 
 
   protected:
-    // The address of the monitored object. For HTTP probing, you can specify an HTTP or HTTPS URL.
+    // The address of the monitored object. For HTTP detection, specify an HTTP or HTTPS URL.
     // 
     // This parameter is required.
     shared_ptr<string> address_ {};
-    // The detection point group used by the probing task. For example, `PC` indicates the PC client, and `FC` indicates VPC internal network probing.
+    // The detection point group used by the detection task. For example, `PC` indicates the PC client, and `FC` indicates internal network detection in a VPC.
     shared_ptr<string> agentGroup_ {};
-    // The custom probing period. You can set when to execute probing by day of the week, start and end hours, and time zone.
+    // The custom detection period. You can set when to perform detection by day of the week, start and end hours, and time zone.
     shared_ptr<CreateSiteMonitorRequest::CustomSchedule> customSchedule_ {};
-    // The polling interval. For scheduled probing, the unit is determined by the server based on the value. For example, `1` indicates probing once per minute. For one-time public network probing, you can set this parameter to `0`. For VPC internal network probing, the interval must be a non-zero value.
+    // The detection interval. For scheduled detection, the unit is determined based on the numeric value. For example, `1` indicates detection once per minute. For one-time detection over the public network, you can set this parameter to `0`. For internal network detection in a VPC, the interval must be a non-zero value.
     shared_ptr<int32_t> interval_ {};
-    // The unit of the polling interval. `min` indicates minutes, and `ms` indicates milliseconds. For scheduled probing, the actual unit is determined by the server based on the value of `interval`.
+    // The unit of the detection interval. `min` indicates minutes, and `ms` indicates milliseconds. For scheduled detection, the actual unit is determined by the server based on the value of interval.
     shared_ptr<string> intervalUnit_ {};
-    // The list of detection points used for probing. Each detection point can be specified by city, carrier, and network type.
+    // The list of detection points used for detection. Each detection point can be specified by city, carrier, and network type.
     shared_ptr<vector<CreateSiteMonitorRequest::IspCities>> ispCities_ {};
-    // The advanced options corresponding to the probe type. Pass a JSON object string. The options vary depending on `taskType`.
+    // The advanced options corresponding to the detection type. Specify a JSON object string. The options vary depending on taskType.
     shared_ptr<string> option_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // The resource tags.
     shared_ptr<vector<CreateSiteMonitorRequest::Tags>> tags_ {};
-    // The labels of the site monitoring task. Pass a JSON object string consisting of string keys and values. When specifying a workspace, you must provide both `workspace` and `workspace_region`.
+    // The labels of the site monitoring task. Specify a JSON object string that consists of string keys and values. When you specify a workspace, you must provide both workspace and workspace_region.
     shared_ptr<string> taskLabels_ {};
-    // The name of the site monitoring task to be created.
+    // The name of the site monitoring task to create.
     // 
     // This parameter is required.
     shared_ptr<string> taskName_ {};
-    // The type of probe to execute, such as `HTTP`.
+    // The type of detection to perform, such as `HTTP`.
     // 
     // This parameter is required.
     shared_ptr<string> taskType_ {};
-    // The network configuration used for VPC internal network probing. When performing internal network probing, you must provide the region, VPC, vSwitch, and security group at the same time.
+    // The network configuration used for internal network detection in a VPC. When you perform internal network detection, you must specify the region, VPC, vSwitch, and security group.
     shared_ptr<CreateSiteMonitorRequest::VpcConfig> vpcConfig_ {};
   };
 

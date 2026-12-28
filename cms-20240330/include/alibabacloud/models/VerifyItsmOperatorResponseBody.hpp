@@ -69,7 +69,9 @@ namespace Models
 
 
     protected:
+      // The name of the contact who passed the verification code check.
       shared_ptr<string> operator_ {};
+      // The operation token issued after the verification code is verified. This token is used to identify the operator in subsequent event operations.
       shared_ptr<string> token_ {};
     };
 
@@ -92,7 +94,9 @@ namespace Models
 
 
   protected:
+    // The operator information returned after the verification code is verified. The information includes the operator name and operation token.
     shared_ptr<VerifyItsmOperatorResponseBody::Data> data_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The optional language identifier. The number of templates is calculated based on the current account and the ARMS source region.
     shared_ptr<string> lang_ {};
-    // The ID of the source region where the ARMS alert rule templates to be queried are located. If this parameter is not specified, `cn-hangzhou` is used.
+    // The ID of the source region where the ARMS alert rule templates to be queried reside. If this parameter is omitted, `cn-hangzhou` is queried.
     shared_ptr<string> syncRegionId_ {};
   };
 

@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The name of the digital employee. If you specify a non-empty value, missions are exactly filtered by this name. If you omit this parameter or specify an empty string, missions are not filtered by digital employee.
+    // The name of the digital employee. If you specify a non-empty value, missions are filtered by exact match of the name. If you omit this parameter or specify an empty string, missions are not filtered by digital employee.
     shared_ptr<string> digitalEmployeeName_ {};
-    // The maximum number of missions to return per page. Valid values: 1 to 100. Default value: 20.
+    // The maximum number of missions to return per page. Minimum value: 1. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination cursor. You can omit this parameter for the first query. To query the next page, pass the nextToken value from the previous response as is.
     shared_ptr<string> nextToken_ {};

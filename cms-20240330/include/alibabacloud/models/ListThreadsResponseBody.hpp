@@ -268,7 +268,7 @@ namespace Models
     shared_ptr<string> threadId_ {};
     // The sessions.
     shared_ptr<vector<ListThreadsResponseBody::Threads>> threads_ {};
-    // The total number of entries.
+    // The total count.
     shared_ptr<int64_t> total_ {};
   };
 

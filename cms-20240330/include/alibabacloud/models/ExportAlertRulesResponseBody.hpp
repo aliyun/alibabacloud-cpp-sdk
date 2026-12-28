@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The list of exported alert rules. Each element is a JSON object that represents a rule. If no rules are found, an empty array is returned.
+    // The list of exported alert rules. Each element is a JSON object of a rule. If no rules are matched, an empty array is returned.
     shared_ptr<vector<Darabonba::Json>> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

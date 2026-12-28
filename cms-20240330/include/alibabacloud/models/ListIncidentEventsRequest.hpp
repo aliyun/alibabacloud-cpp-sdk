@@ -204,19 +204,19 @@ namespace Models
 
 
   protected:
-    // The array index used for filtering.
+    // Filters by array index.
     shared_ptr<string> arrayIndex_ {};
-    // The dimension. Valid values: 1 (bill ID), 2 (order number), 3 (approval ticket), and 4 (invoice title).
+    // The dimension. Valid values: `1` (bill ID), `2` (order number), `3` (approval ticket), or `4` (invoice title).
     shared_ptr<string> dimension_ {};
-    // The end time of the query time range, inclusive. Use a UNIX timestamp in milliseconds. The maximum time span between the start time and end time is 30 days.
+    // The end time of the query time range, inclusive. Use a UNIX timestamp in milliseconds. The maximum time range is 30 days.
     shared_ptr<int64_t> endTime_ {};
     // The field path.
     shared_ptr<string> groupBy_ {};
-    // The UUID of the associated incident used for filtering.
+    // Filters by the UUID of the associated incident.
     shared_ptr<string> incidentUuid_ {};
-    // Filters resources by labels. The available labels are described as follows:
+    // Filters resources by label. Existing labels are described as follows:
     // - metricCategory: the description of the metric category.
-    // - alertEnable: specifies whether to enable alerting.
+    // - alertEnable: specifies whether alerting is required.
     // - alertUnit: the recommended alert unit.
     // - unitFactor: the unit conversion factor.
     // - minAlertPeriod: the minimum alert period.
@@ -240,9 +240,9 @@ namespace Models
     shared_ptr<string> severity_ {};
     // The start time of the query time range, inclusive. Use a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // Filters events by status. Valid values: `1` (alert event), `2` (one-time event), and `100` (alert recovery event).
+    // Filters by event status. Valid values: `1` (alert event), `2` (one-time event), or `100` (alert recovery event).
     shared_ptr<int32_t> status_ {};
-    // The text index used for filtering.
+    // Filters by text index.
     shared_ptr<string> textIndex_ {};
     // The session title.
     shared_ptr<string> title_ {};

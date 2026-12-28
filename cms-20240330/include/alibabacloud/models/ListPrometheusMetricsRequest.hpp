@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The language. Default value: zh. Valid values: zh, en.
+    // The locale. Default value: zh. Valid values: zh, en.
     shared_ptr<string> aliyunLang_ {};
-    // The end time, in seconds. Default value: the current time. Limit: endTime - startTime <= 10 minutes.
+    // The end time in seconds. Default value: the current time. Limit: endTime - startTime <= 10 minutes.
     shared_ptr<int32_t> endTime_ {};
     // The maximum number of records to return. Maximum value: 3000.
     shared_ptr<int32_t> maxResults_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The start time, in seconds. Default value: 10 minutes before the end time.
+    // The start time in seconds. Default value: 10 minutes before the end time.
     shared_ptr<int32_t> startTime_ {};
   };
 

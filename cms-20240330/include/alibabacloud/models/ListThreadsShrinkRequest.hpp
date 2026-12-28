@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The filter conditions for the query. If this parameter is not specified, all threads under the instance are queried.
+    // The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.
     shared_ptr<string> filterShrink_ {};
     // Specifies whether to include threads created by missions.
     shared_ptr<bool> includeMission_ {};

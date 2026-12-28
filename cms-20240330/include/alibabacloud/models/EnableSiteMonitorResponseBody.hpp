@@ -82,7 +82,7 @@ namespace Models
 
 
   protected:
-    // The result of the start operation, including the number of site monitoring tasks updated in this operation.
+    // The result of the start operation, including the number of site monitoring tasks updated.
     shared_ptr<EnableSiteMonitorResponseBody::Data> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

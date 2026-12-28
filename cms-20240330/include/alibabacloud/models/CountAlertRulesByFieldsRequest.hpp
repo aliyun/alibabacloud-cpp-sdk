@@ -158,21 +158,21 @@ namespace Models
 
 
   protected:
-    // The business source, which is the monitoring type. The valid values are the same as the app codes in CloudMonitor 2.0.
+    // The business source (monitoring type). The valid values are the same as the app codes of CloudMonitor 2.0.
     shared_ptr<string> bizSource_ {};
     // Filters alert rules by data source type. For example, `ENTITY_DS` indicates an entity data source.
     shared_ptr<string> datasourceType_ {};
     // The keyword contained in the display name of the rule.
     shared_ptr<string> displayNameKeyWord_ {};
-    // Specifies whether the rule is enabled.
+    // The enabled status of the rule.
     shared_ptr<bool> enabled_ {};
     // The names of the fields used for aggregation. Valid values: status, level, workspace, enabled, and bizSource.
     shared_ptr<vector<string>> fieldList_ {};
-    // The filter condition for rule tags.
+    // The tag filter conditions for rules.
     shared_ptr<AlertRuleLabelFilter> labelFilter_ {};
     // The filter list for notification recipients.
     shared_ptr<AlertRuleNotificationFilter> notificationFilter_ {};
-    // Filters alert rules by the scope of monitored resources. A value of `true` includes only rules that monitor all resources. A value of `false` includes only rules that monitor specific resources, and you must also specify observeResourceInstanceId. If observeResourceInstanceId is specified, this parameter is processed as `false`.
+    // Filters alert rules by the scope of monitored resources. A value of `true` includes only rules that monitor all resources. A value of `false` includes only rules that monitor specified resources, and you must also specify `observeResourceInstanceId`. If `observeResourceInstanceId` is specified, this parameter is processed as `false`.
     shared_ptr<bool> observeResourceGlobalScope_ {};
     // Filters alert rules by resource instance ID. If specified, only rules that do not monitor all resources and include this ID in the monitored resource list are included in the statistics.
     shared_ptr<string> observeResourceInstanceId_ {};

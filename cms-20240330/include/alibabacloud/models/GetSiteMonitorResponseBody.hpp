@@ -262,7 +262,7 @@ namespace Models
         shared_ptr<string> isp_ {};
         // The name of the carrier to which the detection point belongs.
         shared_ptr<string> ispName_ {};
-        // The node type of the detection point. For example, `IDC` indicates a data center detection node.
+        // The node type of the detection point. For example, IDC indicates a data center detection node.
         shared_ptr<string> type_ {};
       };
 
@@ -324,11 +324,11 @@ namespace Models
 
 
       protected:
-        // The list of day numbers of the week when probing is executed.
+        // The list of day numbers in a week when probes are executed.
         shared_ptr<vector<int32_t>> days_ {};
-        // The end hour of the daily probing period, interpreted in the time zone specified by `timeZone`.
+        // The end hour of the daily probing period, interpreted in the time zone specified by timeZone.
         shared_ptr<int32_t> endHour_ {};
-        // The start hour of the daily probing period, interpreted in the time zone specified by `timeZone`.
+        // The start hour of the daily probing period, interpreted in the time zone specified by timeZone.
         shared_ptr<int32_t> startHour_ {};
         // The time zone used for the daily probing period.
         shared_ptr<string> timeZone_ {};
@@ -452,35 +452,35 @@ namespace Models
 
 
     protected:
-      // The target address for task probing. HTTP(S) probing uses a URL, and PING probing uses a domain name or an IP address.
+      // The target address for task probing. HTTP(S) probes use URLs, and PING probes use domain names or IP addresses.
       shared_ptr<string> address_ {};
-      // The type of detection points used by the task. For example, `PC` indicates PC-based detection.
+      // The type of detection points used by the task. For example, PC indicates PC-based detection.
       shared_ptr<string> agentGroup_ {};
-      // The scheduling configuration for executing probing on specified days of the week and daily time periods.
+      // The scheduling configuration for executing probes on specified days of the week and daily time slots.
       shared_ptr<SiteMonitor::CustomSchedule> customSchedule_ {};
-      // The probing interval value configured for the task. The `intervalUnit` parameter returns the unit marker.
+      // The probing interval value configured for the task. The intervalUnit field returns the unit marker.
       shared_ptr<int32_t> interval_ {};
-      // The unit marker of the probing interval returned by the API operation. `min` indicates minutes, and `ms` indicates milliseconds.
+      // The unit marker of the probing interval returned by the API. min indicates minutes, and ms indicates milliseconds.
       shared_ptr<string> intervalUnit_ {};
       // The list of detection points used by the task, including the city, carrier, and node type of each detection point.
       shared_ptr<vector<SiteMonitor::IspCities>> ispCities_ {};
       // The extended probing configuration of the task, returned as a JSON string. The configuration items vary depending on the task type.
       shared_ptr<string> option_ {};
-      // The region of the resource.
+      // The resource region.
       shared_ptr<string> regionId_ {};
       // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
       // The resource tags.
       shared_ptr<vector<SiteMonitor::Tags>> tags_ {};
-      // The returned ID of the site monitoring task, which corresponds to the `taskId` in the request path.
+      // The returned ID of the site monitoring task, which corresponds to the taskId in the request path.
       shared_ptr<string> taskId_ {};
       // The name of the site monitoring task.
       shared_ptr<string> taskName_ {};
-      // The status code of the site monitoring task. For example, `1` indicates that the task is enabled.
+      // The status code of the site monitoring task. For example, 1 indicates that the task is enabled.
       shared_ptr<int32_t> taskState_ {};
-      // The probing type of the site monitoring task. For example, `PING` indicates Ping probing.
+      // The probe type of the site monitoring task. For example, PING indicates a Ping probe.
       shared_ptr<string> taskType_ {};
-      // The internal network probing configuration in a VPC, including the VPC, vSwitch, security group, and region.
+      // The internal network probing configuration for the VPC, including the VPC, vSwitch, security group, and region.
       shared_ptr<SiteMonitor::VpcConfig> vpcConfig_ {};
     };
 
@@ -503,7 +503,7 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the API request, which can be used to locate the call.
+    // The unique identifier of the API request. You can use it to trace the call.
     shared_ptr<string> requestId_ {};
     // The details of the site monitoring task, including the probing configuration, scheduling settings, and task status.
     shared_ptr<GetSiteMonitorResponseBody::SiteMonitor> siteMonitor_ {};

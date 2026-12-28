@@ -124,9 +124,9 @@ namespace Models
       protected:
         // The HIL IM notification channels.
         shared_ptr<map<string, vector<MissionConnectorTarget>>> hilChannels_ {};
-        // The ID of the region used for the notification policy. An empty string is returned if no region is configured.
+        // The ID of the region used by the notification policy. An empty string is returned if it is not configured.
         shared_ptr<string> region_ {};
-        // The name of the workspace used for the notification policy. An empty string is returned if no workspace is configured.
+        // The name of the workspace used by the notification policy. An empty string is returned if it is not configured.
         shared_ptr<string> workspace_ {};
       };
 
@@ -194,7 +194,7 @@ namespace Models
 
 
     protected:
-      // The creation time of the mission in ISO 8601 format.
+      // The time when the mission was created. The time is in the ISO 8601 format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> createTime_ {};
@@ -202,17 +202,17 @@ namespace Models
       shared_ptr<string> digitalEmployeeName_ {};
       // The display name of the mission.
       shared_ptr<string> displayName_ {};
-      // The enabled status of the mission. A value of true indicates that the mission is enabled, and a value of false indicates that the mission is disabled.
+      // Indicates whether the mission is enabled. A value of true indicates that the mission is enabled. A value of false indicates that the mission is disabled.
       shared_ptr<bool> enabled_ {};
       // The resource name of the mission.
       shared_ptr<string> name_ {};
-      // The notification policy of the mission, including the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.
+      // The notification policy of the mission, which includes the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.
       shared_ptr<Missions::NotificationPolicy> notificationPolicy_ {};
-      // The last updated time of the mission in ISO 8601 format.
+      // The time when the mission was last updated. The time is in the ISO 8601 format.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> updateTime_ {};
-      // The runtime variables of the mission. The variables are returned as an object consisting of variable names and string values.
+      // The runtime variables of the mission, returned as an object consisting of variable names and string values.
       Darabonba::Json variables_ {};
     };
 
@@ -256,15 +256,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of results returned per page in this query.
+    // The maximum number of items returned per page in this query.
     shared_ptr<int32_t> maxResults_ {};
     // The list of missions returned on the current page.
     shared_ptr<vector<ListMissionsResponseBody::Missions>> missions_ {};
-    // The pagination cursor for the next page. If more results are available, pass this value as is to the nextToken parameter in the next request. If no more results are available, an empty string is returned.
+    // The pagination cursor for the next page. If more results are available, pass this value as the nextToken parameter in the next request. If no more results are available, an empty string is returned.
     shared_ptr<string> nextToken_ {};
-    // The request ID. You can use this ID to locate and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate and troubleshoot call issues.
     shared_ptr<string> requestId_ {};
-    // The total number of missions that meet the filter conditions and are visible to the caller across all pages.
+    // The total number of missions that meet the filter conditions and are visible to the caller, including all pages.
     shared_ptr<int32_t> total_ {};
   };
 

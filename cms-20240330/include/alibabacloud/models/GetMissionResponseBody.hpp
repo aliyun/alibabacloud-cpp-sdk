@@ -107,9 +107,9 @@ namespace Models
     protected:
       // The HIL IM notification channels.
       shared_ptr<map<string, vector<MissionConnectorTarget>>> hilChannels_ {};
-      // The ID of the region associated with the notification policy, paired with `workspace`.
+      // The ID of the region associated with the notification policy, paired with workspace.
       shared_ptr<string> region_ {};
-      // The name of the observability workspace associated with the notification policy, paired with `region`.
+      // The name of the observability workspace associated with the notification policy, paired with region.
       shared_ptr<string> workspace_ {};
     };
 
@@ -244,23 +244,23 @@ namespace Models
 
 
     protected:
-      // Reserved field. The IDs of voice notification recipients.
+      // Reserved field. The list of IDs of voice notification recipients.
       shared_ptr<vector<string>> call_ {};
       // The IM connector notification targets.
       shared_ptr<map<string, vector<MissionConnectorTarget>>> connector_ {};
-      // Reserved field. The IDs of CloudMonitor contact groups.
+      // Reserved field. The list of IDs of CloudMonitor contact groups.
       shared_ptr<vector<string>> contactGroup_ {};
       // The list of CloudMonitor DingTalk chatbot IDs.
       shared_ptr<vector<string>> dingtalk_ {};
-      // The IDs of CloudMonitor contacts configured with email addresses.
+      // The list of IDs of CloudMonitor contacts configured with email addresses.
       shared_ptr<vector<string>> email_ {};
-      // The IDs of CloudMonitor Lark chatbots.
+      // The list of IDs of CloudMonitor Lark chatbots.
       shared_ptr<vector<string>> feishu_ {};
       // The list of CloudMonitor Slack bot IDs.
       shared_ptr<vector<string>> slack_ {};
-      // The IDs of CloudMonitor contacts configured with phone numbers.
+      // The list of IDs of CloudMonitor contacts configured with phone numbers.
       shared_ptr<vector<string>> sms_ {};
-      // The IDs of CloudMonitor custom webhook objects.
+      // The list of IDs of CloudMonitor custom webhook objects.
       shared_ptr<vector<string>> webhook_ {};
       // The list of CloudMonitor WeCom bot IDs.
       shared_ptr<vector<string>> wechat_ {};
@@ -333,13 +333,13 @@ namespace Models
 
 
     protected:
-      // The reserved credit limit for the long-term task, echoed based on the saved configuration value.
+      // The reserved credit limit for the long-term task, echoed according to the saved configuration value.
       shared_ptr<int32_t> credits_ {};
       // The user-defined extended configuration object, where all values are strings.
       Darabonba::Json customConfig_ {};
-      // Specifies whether to enable a login-free sharing link for task report artifacts.
+      // Indicates whether to enable a login-free sharing link for task report artifacts.
       shared_ptr<bool> enableShareToken_ {};
-      // The model configuration, returned as a JSON string. When a model is specified, `provider` and `modelId` appear in pairs.
+      // The model configuration, returned as a JSON string. When a model is specified, provider and modelId appear in pairs.
       shared_ptr<string> modelConfig_ {};
       // The execution plan of the long-term task, returned as Markdown text.
       shared_ptr<string> plan_ {};
@@ -527,7 +527,7 @@ namespace Models
 
 
       protected:
-        // The concurrency control policy for event triggers. Valid values: `skip` and `queue`.
+        // The concurrency control policy for event triggers. Valid values: skip and queue.
         shared_ptr<string> concurrencyPolicy_ {};
         // The window length in seconds used to aggregate events after the first event enters the waiting state.
         shared_ptr<int32_t> debounceSeconds_ {};
@@ -539,21 +539,21 @@ namespace Models
         shared_ptr<bool> enabled_ {};
         // The unique identifier of the blueprint in the current long-term task.
         shared_ptr<string> id_ {};
-        // The name of the Simple Log Service Logstore where the custom event source is located, paired with `project`.
+        // The name of the Simple Log Service Logstore where the custom event source is located, paired with project.
         shared_ptr<string> logstore_ {};
-        // The maximum number of event-triggered tasks allowed to run concurrently for the blueprint.
+        // The maximum number of event-triggered items allowed to run concurrently for the blueprint.
         shared_ptr<int32_t> maxConcurrency_ {};
-        // The scheduling priority configuration when the blueprint triggers a task.
+        // The scheduling priority configuration when the blueprint triggers an item.
         shared_ptr<int32_t> priority_ {};
-        // The name of the Simple Log Service project where the custom event source is located, paired with `logstore`.
+        // The name of the Simple Log Service project where the custom event source is located, paired with logstore.
         shared_ptr<string> project_ {};
-        // The execution instruction passed to the digital employee when the blueprint triggers a task.
+        // The execution instructions provided to the digital employee when the blueprint triggers an item.
         shared_ptr<string> prompt_ {};
-        // The SPL filter statement executed before events enter the trigger log. It starts with `*` and can include filter conditions added through pipes.
+        // The SPL filtering statement executed before events enter the trigger log. It starts with * and can include filtering conditions added through pipes.
         shared_ptr<string> spl_ {};
-        // The timeout configuration in seconds for the event blueprint. When triggered manually, it is used to check whether unfinished tasks exist within the specified time.
+        // The timeout configuration in seconds for the event blueprint. When triggered manually, it is used to check whether there are unfinished items within the specified time.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+        // The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
         Darabonba::Json variables_ {};
         // The name of the observability workspace associated with the event blueprint, returned with the blueprint if configured.
         shared_ptr<string> workspace_ {};
@@ -700,9 +700,11 @@ namespace Models
 
 
       protected:
-        // The concurrent execution policy of the blueprint. A value of `skip` indicates that the current trigger is skipped if a task is already running. A value of `queue` indicates that the task is queued.
+        // The concurrent execution policy of the blueprint. Valid values:
+        // - skip: Skips the current trigger if an item is already running.
+        // - queue: Queues the trigger for later execution.
         shared_ptr<string> concurrencyPolicy_ {};
-        // The Cron expression used to determine the trigger time of the scheduled task.
+        // The Cron expression used to determine the trigger time of the scheduled item.
         shared_ptr<string> cronExpression_ {};
         // The delay in seconds after the scheduled trigger time for the blueprint.
         shared_ptr<int32_t> delay_ {};
@@ -714,17 +716,17 @@ namespace Models
         shared_ptr<bool> enabled_ {};
         // The unique identifier of the blueprint in the current long-term task.
         shared_ptr<string> id_ {};
-        // The scheduling priority configuration when the blueprint triggers a task.
+        // The scheduling priority configuration when the blueprint triggers an item.
         shared_ptr<int32_t> priority_ {};
-        // The execution instruction passed to the digital employee when the blueprint triggers a task.
+        // The execution instructions provided to the digital employee when the blueprint triggers an item.
         shared_ptr<string> prompt_ {};
-        // Indicates whether the task is configured to run immediately when the schedule is created or enabled.
+        // Indicates whether to execute the item immediately when the schedule is created or enabled.
         shared_ptr<bool> runImmediately_ {};
-        // The scheduling time zone of the blueprint, represented as a `±HHMM` offset from UTC.
+        // The scheduling time zone of the blueprint, represented as a ±HHMM offset from UTC.
         shared_ptr<string> timeZone_ {};
-        // The timeout configuration in seconds for a single task triggered by the blueprint.
+        // The timeout configuration in seconds for a single item triggered by the blueprint.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+        // The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
         Darabonba::Json variables_ {};
       };
 
@@ -869,7 +871,7 @@ namespace Models
 
 
       protected:
-        // The concurrency policy configuration saved for the calendar blueprint. Valid values: `skip` and `queue`.
+        // The concurrent execution policy configuration saved for the calendar blueprint. Valid values: skip and queue.
         shared_ptr<string> concurrencyPolicy_ {};
         // The delay in seconds after the scheduled trigger time for the blueprint.
         shared_ptr<int32_t> delay_ {};
@@ -881,19 +883,19 @@ namespace Models
         shared_ptr<bool> enabled_ {};
         // The unique identifier of the blueprint in the current long-term task.
         shared_ptr<string> id_ {};
-        // The scheduling priority configuration when the blueprint triggers a task.
+        // The scheduling priority configuration when the blueprint triggers an item.
         shared_ptr<int32_t> priority_ {};
-        // The execution instruction passed to the digital employee when the blueprint triggers a task.
+        // The execution instructions provided to the digital employee when the blueprint triggers an item.
         shared_ptr<string> prompt_ {};
         // The iCalendar RRULE recurrence rule for calendar scheduling.
         shared_ptr<string> rrule_ {};
-        // Indicates whether the task is configured to run immediately when the schedule is created or enabled.
+        // Indicates whether to execute the item immediately when the schedule is created or enabled.
         shared_ptr<bool> runImmediately_ {};
-        // The scheduling time zone of the blueprint, represented as a `±HHMM` offset from UTC.
+        // The scheduling time zone of the blueprint, represented as a ±HHMM offset from UTC.
         shared_ptr<string> timeZone_ {};
-        // The timeout configuration in seconds for a single task triggered by the blueprint.
+        // The timeout configuration in seconds for a single item triggered by the blueprint.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+        // The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
         Darabonba::Json variables_ {};
       };
 
@@ -1045,7 +1047,7 @@ namespace Models
     shared_ptr<GetMissionResponseBody::Blueprint> blueprint_ {};
     // The runtime configuration of the long-term task, including the execution plan, model configuration, and user-defined configuration.
     shared_ptr<GetMissionResponseBody::Configuration> configuration_ {};
-    // The creation time of the long-term task, returned in the `YYYY-MM-DD HH:mm:ss` format.
+    // The creation time of the long-term task, returned in the YYYY-MM-DD HH:mm:ss format.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> createTime_ {};
@@ -1059,13 +1061,13 @@ namespace Models
     shared_ptr<bool> enabled_ {};
     // The name of the long-term task, which identifies the task within the associated account.
     shared_ptr<string> name_ {};
-    // The notification recipient configuration for the long-term task, including CloudMonitor notification recipient IDs and IM connector receiving targets.
+    // The notification receiving configuration of the long-term task, including the CloudMonitor notification recipient IDs and IM connector receiving targets.
     shared_ptr<GetMissionResponseBody::Notification> notification_ {};
     // The notification policy configuration for the long-term task, including the associated region, workspace, and human-in-the-loop (HIL) notification channels.
     shared_ptr<GetMissionResponseBody::NotificationPolicy> notificationPolicy_ {};
-    // The request ID for the current query, used to trace call records.
+    // The request ID of the query, used to trace the call record.
     shared_ptr<string> requestId_ {};
-    // The last update time of the long-term task, returned in the `YYYY-MM-DD HH:mm:ss` format.
+    // The last update time of the long-term task, returned in the YYYY-MM-DD HH:mm:ss format.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mmZ
     shared_ptr<string> updateTime_ {};

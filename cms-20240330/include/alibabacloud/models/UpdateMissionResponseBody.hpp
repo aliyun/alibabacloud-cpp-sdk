@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // The unique identifier of the update request. You can use this ID to track and troubleshoot the call.
     shared_ptr<string> requestId_ {};
   };
 

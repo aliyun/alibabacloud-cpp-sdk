@@ -81,7 +81,7 @@ namespace Models
   protected:
     // The list of events associated with the incident.
     shared_ptr<vector<IncidentEventForView>> eventList_ {};
-    // The maximum number of records returned for the current request.
+    // The maximum number of records returned for this request.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};

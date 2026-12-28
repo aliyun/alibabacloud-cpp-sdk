@@ -62,7 +62,7 @@ namespace Models
   protected:
     // The maximum number of tag values returned per page in this query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next page. To query the next page, pass this value as is to the nextToken parameter in the request. If no next page exists, the value is an empty string.
+    // The pagination token for the next page. To query the next page, pass this value as the nextToken parameter in the request. If no next page exists, the value is an empty string.
     shared_ptr<string> nextToken_ {};
     // The list of tag values returned on the current page. Each element corresponds to a value of the queried tag key.
     shared_ptr<vector<string>> values_ {};

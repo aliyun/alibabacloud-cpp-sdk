@@ -51,7 +51,10 @@ namespace Models
 
 
   protected:
+    // The configuration of the escalation policy, passed as a JSON object that contains the policy name and a list of escalation stages.
     shared_ptr<IncidentEscalationPolicyForModify> body_ {};
+    // The name of the CloudMonitor workspace where the escalation policy is to be created. The workspace must belong to the current account.
+    // 
     // This parameter is required.
     shared_ptr<string> workspace_ {};
   };

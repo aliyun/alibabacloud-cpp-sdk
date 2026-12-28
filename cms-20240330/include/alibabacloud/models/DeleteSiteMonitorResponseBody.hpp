@@ -82,9 +82,9 @@ namespace Models
 
 
   protected:
-    // The deletion result, including the number of site monitoring task records affected by the deletion operation.
+    // The deletion result, which includes the number of site monitoring task records affected by the deletion operation.
     shared_ptr<DeleteSiteMonitorResponseBody::Data> data_ {};
-    // The ID of the request, used to locate call logs and troubleshoot issues.
+    // The ID of the request. You can use this ID to locate call logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

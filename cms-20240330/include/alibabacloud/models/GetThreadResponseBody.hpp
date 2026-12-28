@@ -186,7 +186,7 @@ namespace Models
     shared_ptr<string> title_ {};
     // The update time.
     shared_ptr<string> updateTime_ {};
-    // The session variables.
+    // The session properties.
     shared_ptr<GetThreadResponseBody::Variables> variables_ {};
     // The version.
     shared_ptr<int64_t> version_ {};

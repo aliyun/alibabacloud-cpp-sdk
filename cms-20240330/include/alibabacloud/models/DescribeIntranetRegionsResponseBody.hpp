@@ -119,7 +119,7 @@ namespace Models
     shared_ptr<vector<DescribeIntranetRegionsResponseBody::Regions>> regions_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the region query is successful. A value of `true` indicates success, and `false` indicates failure.
+    // Indicates whether the region query was successful. `true` indicates success, and `false` indicates failure.
     shared_ptr<bool> success_ {};
   };
 

@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // The ID of the successfully disabled upgrade policy, which is the same as the `uuid` in the request path.
     shared_ptr<string> uuid_ {};
   };
 

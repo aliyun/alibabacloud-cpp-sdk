@@ -59,6 +59,7 @@ namespace Models
 
 
     protected:
+      // The number of site monitoring task records updated by this disable operation.
       shared_ptr<int32_t> count_ {};
     };
 
@@ -81,7 +82,9 @@ namespace Models
 
 
   protected:
+    // The result of disabling the site monitoring task, including the number of task records updated by this operation.
     shared_ptr<DisableSiteMonitorResponseBody::Data> data_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

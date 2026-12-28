@@ -84,17 +84,20 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return for this request.
+    // The maximum number of entries to return for the request.
     shared_ptr<int32_t> maxResults_ {};
-    // The keyword for fuzzy filtering by policy name.
+    // The keyword used to fuzzy filter policy names.
     shared_ptr<string> name_ {};
-    // The pagination token. Leave this parameter empty for the first request. For subsequent requests, pass the nextToken value returned from the previous response.
+    // The pagination token. Leave this parameter empty for the first page. For subsequent pages, pass the nextToken value returned from the previous page.
     shared_ptr<string> nextToken_ {};
-    // The field by which to sort the results. Valid values: createTime, updateTime, and name.
+    // The field by which to sort the results. Valid values include createTime, updateTime, and name.
     shared_ptr<string> orderBy_ {};
-    // Specifies whether to sort the results in descending order. A value of true indicates descending order, and a value of false indicates ascending order.
+    // Specifies the sort order of the query results. Valid values:
+    // 
+    // - `asc`: Ascending order.
+    // - `desc`: Descending order.
     shared_ptr<string> orderDesc_ {};
-    // The workspace ID, which is used to isolate notification policy resources across different business workspaces.
+    // The workspace ID, which is used to isolate notification policy resources for different business workspaces.
     // 
     // This parameter is required.
     shared_ptr<string> workspace_ {};

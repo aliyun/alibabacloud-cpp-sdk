@@ -79,7 +79,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned for this request.
+    // The maximum number of entries returned for the request.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. This parameter is empty if no more data is available.
     shared_ptr<string> nextToken_ {};

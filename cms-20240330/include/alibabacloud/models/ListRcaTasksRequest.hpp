@@ -98,9 +98,9 @@ namespace Models
     shared_ptr<string> alertRuleId_ {};
     // incidentUuid
     shared_ptr<string> incidentUuid_ {};
-    // The maximum number of tasks to return per page in a paged query. Default value: 20.
+    // The maximum number of nodes to return per page when paging is used in a paged query. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The cursor used in a paged query by event or alert. You can omit this parameter for the first query. To query the next page, pass the nextToken value from the previous response as is.
+    // The paging cursor used for a paged query by event or alert. You can omit this parameter for the first query. To query the next page, pass the nextToken value from the previous response.
     shared_ptr<string> nextToken_ {};
     // taskId
     shared_ptr<string> taskId_ {};

@@ -69,11 +69,11 @@ namespace Models
 
 
   protected:
-    // The value list.
+    // The list of values.
     shared_ptr<vector<string>> data_ {};
     // The maximum number of entries returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor used to query the next page. If this parameter is empty, the query is complete.
+    // The pagination token used to query the next page. An empty value indicates that the query is complete.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

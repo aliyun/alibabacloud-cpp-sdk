@@ -75,10 +75,15 @@ namespace Models
 
 
   protected:
+    // The ID of the contact in the CloudMonitor Event Center, which is used to look up the mobile phone number that receives the verification code based on the contact.
     shared_ptr<string> contactId_ {};
+    // The mobile phone number used for H5 verification. The number must be the same as the registered and verified mobile phone number of the contact. The country or region code is specified by `phoneCode`.
     shared_ptr<string> phone_ {};
+    // The country code of the phone number, such as 86, 852, or 65. If this parameter is not specified or is set to 86, the number is considered a phone number in the Chinese mainland. If the value is not 86, the downstream service concatenates the number in the 00<country code><phone number> format.
     shared_ptr<string> phoneCode_ {};
+    // The H5 session credential in the event notification. This parameter must be passed together with `phone` when verification is performed by using a mobile phone number.
     shared_ptr<string> session_ {};
+    // The workspace identifier of the CloudMonitor Event Center.
     shared_ptr<string> workspace_ {};
   };
 

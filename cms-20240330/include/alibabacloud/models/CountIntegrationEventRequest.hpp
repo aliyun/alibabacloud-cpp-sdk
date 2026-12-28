@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // The name of the workspace where the integration access policy resides.
     shared_ptr<string> workspace_ {};
   };
 

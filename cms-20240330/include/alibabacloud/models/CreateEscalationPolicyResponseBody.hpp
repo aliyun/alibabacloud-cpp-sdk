@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // The unique identifier of the newly created event escalation policy.
     shared_ptr<string> uuid_ {};
   };
 

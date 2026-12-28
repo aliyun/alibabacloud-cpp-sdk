@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The keyword used to filter cache keys by name. You can enter a partial key name.
+    // The keyword used to filter cache keys by name. You can specify a partial key name.
     shared_ptr<string> keyword_ {};
-    // The maximum number of cache keys to return for each type. Default value: 100. If you specify a value greater than 200, the value is processed as 200.
+    // The maximum number of cache keys to return for each type. Default value: 100. If you specify a value greater than 200, the value is treated as 200.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. This operation ignores the provided token. You can omit this parameter when you call the operation.
+    // The pagination token. This operation ignores the specified token. You can omit this parameter when you call the operation.
     shared_ptr<string> nextToken_ {};
     // The workspace identity. If specified, cache keys are filtered exactly by this identity. If omitted, a conditional query is performed based on other conditions.
     shared_ptr<string> workspace_ {};
