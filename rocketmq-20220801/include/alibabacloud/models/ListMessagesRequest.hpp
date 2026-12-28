@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The end time of the query time range. Format: YYYY-MM-DD HH:mm:ss.
+    // The end time of the query time range, in the YYYY-MM-DD HH:mm:ss format.
     shared_ptr<string> endTime_ {};
     // The lite topic name.
     shared_ptr<string> liteTopicName_ {};
@@ -113,13 +113,13 @@ namespace Models
     shared_ptr<string> messageKey_ {};
     // The current page number, starting from 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size. The maximum number of results to return per page.
+    // The page size, which specifies the maximum number of entries to return per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The scroll ID for the request.
+    // The scroll ID of the request.
     // 
-    // You do not need to specify this parameter for the first page request. For subsequent page requests, specify this parameter based on the value returned from the first page.
+    // This parameter is not required for the first page. For subsequent pagination requests, include this parameter obtained from the response of the first page.
     shared_ptr<string> scrollId_ {};
-    // The start time of the query time range. Format: YYYY-MM-DD HH:mm:ss.
+    // The start time of the query time range, in the YYYY-MM-DD HH:mm:ss format.
     shared_ptr<string> startTime_ {};
   };
 

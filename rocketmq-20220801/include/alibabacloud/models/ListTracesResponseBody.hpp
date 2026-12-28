@@ -73,6 +73,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const List& obj) { 
           DARABONBA_PTR_TO_JSON(bornTime, bornTime_);
+          DARABONBA_PTR_TO_JSON(bornTimestamp, bornTimestamp_);
           DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
           DARABONBA_PTR_TO_JSON(messageId, messageId_);
           DARABONBA_PTR_TO_JSON(messageKeys, messageKeys_);
@@ -82,6 +83,7 @@ namespace Models
         };
         friend void from_json(const Darabonba::Json& j, List& obj) { 
           DARABONBA_PTR_FROM_JSON(bornTime, bornTime_);
+          DARABONBA_PTR_FROM_JSON(bornTimestamp, bornTimestamp_);
           DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
           DARABONBA_PTR_FROM_JSON(messageId, messageId_);
           DARABONBA_PTR_FROM_JSON(messageKeys, messageKeys_);
@@ -101,13 +103,20 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->bornTime_ == nullptr
-        && this->instanceId_ == nullptr && this->messageId_ == nullptr && this->messageKeys_ == nullptr && this->messageTag_ == nullptr && this->regionId_ == nullptr
-        && this->topicName_ == nullptr; };
+        && this->bornTimestamp_ == nullptr && this->instanceId_ == nullptr && this->messageId_ == nullptr && this->messageKeys_ == nullptr && this->messageTag_ == nullptr
+        && this->regionId_ == nullptr && this->topicName_ == nullptr; };
         // bornTime Field Functions 
         bool hasBornTime() const { return this->bornTime_ != nullptr;};
         void deleteBornTime() { this->bornTime_ = nullptr;};
         inline string getBornTime() const { DARABONBA_PTR_GET_DEFAULT(bornTime_, "") };
         inline List& setBornTime(string bornTime) { DARABONBA_PTR_SET_VALUE(bornTime_, bornTime) };
+
+
+        // bornTimestamp Field Functions 
+        bool hasBornTimestamp() const { return this->bornTimestamp_ != nullptr;};
+        void deleteBornTimestamp() { this->bornTimestamp_ = nullptr;};
+        inline int64_t getBornTimestamp() const { DARABONBA_PTR_GET_DEFAULT(bornTimestamp_, 0L) };
+        inline List& setBornTimestamp(int64_t bornTimestamp) { DARABONBA_PTR_SET_VALUE(bornTimestamp_, bornTimestamp) };
 
 
         // instanceId Field Functions 
@@ -155,13 +164,15 @@ namespace Models
 
 
       protected:
-        // The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+        // The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> bornTime_ {};
+        // The time when the message was generated.
+        shared_ptr<int64_t> bornTimestamp_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
         // The message ID.
         shared_ptr<string> messageId_ {};
-        // The message key.
+        // The message keys.
         shared_ptr<vector<string>> messageKeys_ {};
         // The list of tags.
         shared_ptr<string> messageTag_ {};
@@ -208,7 +219,7 @@ namespace Models
       shared_ptr<vector<Data::List>> list_ {};
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
-      // The page size.
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
       // The total number of returned results.
       shared_ptr<int64_t> totalCount_ {};
@@ -290,7 +301,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

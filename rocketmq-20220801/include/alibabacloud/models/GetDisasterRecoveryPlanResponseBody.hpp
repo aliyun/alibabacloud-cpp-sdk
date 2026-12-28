@@ -52,6 +52,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(autoSyncCheckpoint, autoSyncCheckpoint_);
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
+        DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_TO_JSON(extInfo, extInfo_);
         DARABONBA_PTR_TO_JSON(instances, instances_);
         DARABONBA_PTR_TO_JSON(planDesc, planDesc_);
@@ -61,10 +62,12 @@ namespace Models
         DARABONBA_PTR_TO_JSON(planType, planType_);
         DARABONBA_PTR_TO_JSON(syncCheckpointEnabled, syncCheckpointEnabled_);
         DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(autoSyncCheckpoint, autoSyncCheckpoint_);
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+        DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_FROM_JSON(extInfo, extInfo_);
         DARABONBA_PTR_FROM_JSON(instances, instances_);
         DARABONBA_PTR_FROM_JSON(planDesc, planDesc_);
@@ -74,6 +77,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(planType, planType_);
         DARABONBA_PTR_FROM_JSON(syncCheckpointEnabled, syncCheckpointEnabled_);
         DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -292,7 +296,7 @@ namespace Models
         shared_ptr<string> instanceRole_ {};
         // The type of the instance.
         shared_ptr<string> instanceType_ {};
-        // The message filtering property.
+        // The message filtering properties.
         shared_ptr<Instances::MessageProperty> messageProperty_ {};
         // The network type.
         shared_ptr<string> networkType_ {};
@@ -311,8 +315,9 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->autoSyncCheckpoint_ == nullptr
-        && this->createTime_ == nullptr && this->extInfo_ == nullptr && this->instances_ == nullptr && this->planDesc_ == nullptr && this->planId_ == nullptr
-        && this->planName_ == nullptr && this->planStatus_ == nullptr && this->planType_ == nullptr && this->syncCheckpointEnabled_ == nullptr && this->updateTime_ == nullptr; };
+        && this->createTime_ == nullptr && this->createTimestamp_ == nullptr && this->extInfo_ == nullptr && this->instances_ == nullptr && this->planDesc_ == nullptr
+        && this->planId_ == nullptr && this->planName_ == nullptr && this->planStatus_ == nullptr && this->planType_ == nullptr && this->syncCheckpointEnabled_ == nullptr
+        && this->updateTime_ == nullptr && this->updateTimestamp_ == nullptr; };
       // autoSyncCheckpoint Field Functions 
       bool hasAutoSyncCheckpoint() const { return this->autoSyncCheckpoint_ != nullptr;};
       void deleteAutoSyncCheckpoint() { this->autoSyncCheckpoint_ = nullptr;};
@@ -325,6 +330,13 @@ namespace Models
       void deleteCreateTime() { this->createTime_ = nullptr;};
       inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
       inline Data& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+      // createTimestamp Field Functions 
+      bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+      void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+      inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+      inline Data& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
       // extInfo Field Functions 
@@ -394,13 +406,22 @@ namespace Models
       inline Data& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+      // updateTimestamp Field Functions 
+      bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+      void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+      inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+      inline Data& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
     protected:
       // Specifies whether automatic synchronization of consumer offsets is enabled.
       // 
-      // > This parameter takes effect only when consumer offset synchronization is enabled. That is, the `syncCheckpointEnabled` field is set to true.
+      // > This parameter takes effect only when consumer offset synchronization is enabled, which means the `syncCheckpointEnabled` field is set to true.
       shared_ptr<bool> autoSyncCheckpoint_ {};
-      // The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The creation time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
+      // The creation timestamp.
+      shared_ptr<int64_t> createTimestamp_ {};
       // The extended information.
       shared_ptr<map<string, string>> extInfo_ {};
       // The instances that participate in the backup plan.
@@ -412,18 +433,20 @@ namespace Models
       // The name of the plan.
       shared_ptr<string> planName_ {};
       // The status of the plan. Valid values:
-      // - CREATED: Created.
-      // - RUNNING: Running.
-      // - DELETED: Deleted.
+      // - CREATED: created.
+      // - RUNNING: running.
+      // - DELETED: deleted.
       shared_ptr<string> planStatus_ {};
       // The type of the plan. Valid values:
-      // - ACTIVE_PASSIVE: One-way backup.
-      // - ACTIVE_ACTIVE: Two-way backup.
+      // - ACTIVE_PASSIVE: one-way backup.
+      // - ACTIVE_ACTIVE: two-way backup.
       shared_ptr<string> planType_ {};
       // Specifies whether consumer offset synchronization is enabled.
       shared_ptr<bool> syncCheckpointEnabled_ {};
-      // The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The update time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> updateTime_ {};
+      // The update timestamp.
+      shared_ptr<int64_t> updateTimestamp_ {};
     };
 
     virtual bool empty() const override { return this->accessDeniedDetail_ == nullptr

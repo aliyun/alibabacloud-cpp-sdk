@@ -73,6 +73,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const List& obj) { 
           DARABONBA_PTR_TO_JSON(createTime, createTime_);
+          DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
           DARABONBA_PTR_TO_JSON(liteTopicExpiration, liteTopicExpiration_);
           DARABONBA_PTR_TO_JSON(maxSendTps, maxSendTps_);
@@ -82,9 +83,11 @@ namespace Models
           DARABONBA_PTR_TO_JSON(status, status_);
           DARABONBA_PTR_TO_JSON(topicName, topicName_);
           DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
         };
         friend void from_json(const Darabonba::Json& j, List& obj) { 
           DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+          DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
           DARABONBA_PTR_FROM_JSON(liteTopicExpiration, liteTopicExpiration_);
           DARABONBA_PTR_FROM_JSON(maxSendTps, maxSendTps_);
@@ -94,6 +97,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(status, status_);
           DARABONBA_PTR_FROM_JSON(topicName, topicName_);
           DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
         };
         List() = default ;
         List(const List &) = default ;
@@ -107,13 +111,21 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->instanceId_ == nullptr && this->liteTopicExpiration_ == nullptr && this->maxSendTps_ == nullptr && this->messageType_ == nullptr && this->regionId_ == nullptr
-        && this->remark_ == nullptr && this->status_ == nullptr && this->topicName_ == nullptr && this->updateTime_ == nullptr; };
+        && this->createTimestamp_ == nullptr && this->instanceId_ == nullptr && this->liteTopicExpiration_ == nullptr && this->maxSendTps_ == nullptr && this->messageType_ == nullptr
+        && this->regionId_ == nullptr && this->remark_ == nullptr && this->status_ == nullptr && this->topicName_ == nullptr && this->updateTime_ == nullptr
+        && this->updateTimestamp_ == nullptr; };
         // createTime Field Functions 
         bool hasCreateTime() const { return this->createTime_ != nullptr;};
         void deleteCreateTime() { this->createTime_ = nullptr;};
         inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
         inline List& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+        // createTimestamp Field Functions 
+        bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+        void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+        inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+        inline List& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
         // instanceId Field Functions 
@@ -179,27 +191,38 @@ namespace Models
         inline List& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+        // updateTimestamp Field Functions 
+        bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+        void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+        inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+        inline List& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
       protected:
-        // The creation time in YYYY-MM-DD HH:mm:ss format.
+        // The creation time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> createTime_ {};
+        // The creation timestamp.
+        shared_ptr<int64_t> createTimestamp_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The expiration time of a lite topic, in minutes.
+        // The expiration time of the lite topic. Unit: minutes.
         shared_ptr<int64_t> liteTopicExpiration_ {};
-        // The maximum TPS for sending messages.
+        // The maximum transactions per second (TPS) for sending messages.
         shared_ptr<int64_t> maxSendTps_ {};
-        // The message type of the topic.
+        // The message types of the topics.
         shared_ptr<string> messageType_ {};
-        // The ID of the region to which the instance belongs.
+        // The region ID of the instance.
         shared_ptr<string> regionId_ {};
-        // The remarks for the topic.
+        // The remark of the topic.
         shared_ptr<string> remark_ {};
         // The status of the topic.
         shared_ptr<string> status_ {};
-        // The topic name.
+        // The name of the topic.
         shared_ptr<string> topicName_ {};
-        // The last modification time of the topic in YYYY-MM-DD HH:mm:ss format.
+        // The last update time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> updateTime_ {};
+        // The update timestamp.
+        shared_ptr<int64_t> updateTimestamp_ {};
       };
 
       virtual bool empty() const override { return this->list_ == nullptr
@@ -309,7 +332,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The return result.
+    // The returned results.
     shared_ptr<ListTopicsResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -319,9 +342,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID. Each request has a unique ID that can be used to troubleshoot and locate issues.
+    // The request ID. Each request has a unique ID, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

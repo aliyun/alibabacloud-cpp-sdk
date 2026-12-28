@@ -49,6 +49,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(consumeRetryPolicy, consumeRetryPolicy_);
         DARABONBA_PTR_TO_JSON(consumerGroupId, consumerGroupId_);
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
+        DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_TO_JSON(deliveryOrderType, deliveryOrderType_);
         DARABONBA_PTR_TO_JSON(exclusive, exclusive_);
         DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
@@ -59,11 +60,13 @@ namespace Models
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(topicName, topicName_);
         DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(consumeRetryPolicy, consumeRetryPolicy_);
         DARABONBA_PTR_FROM_JSON(consumerGroupId, consumerGroupId_);
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+        DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_FROM_JSON(deliveryOrderType, deliveryOrderType_);
         DARABONBA_PTR_FROM_JSON(exclusive, exclusive_);
         DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
@@ -74,6 +77,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(topicName, topicName_);
         DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -144,22 +148,22 @@ namespace Models
       protected:
         // The dead-letter topic.
         // 
-        // If a consumer fails to consume a message due to an exception and the message still cannot be consumed after retries, the message is delivered to the dead-letter topic for subsequent business recovery or review. For more information, see [Consumption retry and dead-letter messages](https://help.aliyun.com/document_detail/440356.html).
+        // If a consumer fails to consume a message due to an exception and the message still fails after retries, the message is delivered to the dead-letter topic for subsequent business recovery or tracing. For more information, see [Consumption retries and dead-letter messages](https://help.aliyun.com/document_detail/440356.html).
         shared_ptr<string> deadLetterTargetTopic_ {};
-        // The fixed retry interval. Unit: seconds.
-        //  - Concurrently (concurrent delivery): 10-1800
-        //  - Orderly (ordered delivery): 1-600
+        // The fixed retry interval. Unit: seconds. Valid values:
+        //  - Concurrently (concurrent delivery): 10 to 1800.
+        //  - Orderly (ordered delivery): 1 to 600.
         shared_ptr<int32_t> fixedIntervalRetryTime_ {};
-        // The maximum number of retry attempts.
+        // The maximum number of retries.
         shared_ptr<int32_t> maxRetryTimes_ {};
-        // The retry policy type.
+        // The type of the retry policy.
         shared_ptr<string> retryPolicy_ {};
       };
 
       virtual bool empty() const override { return this->consumeRetryPolicy_ == nullptr
-        && this->consumerGroupId_ == nullptr && this->createTime_ == nullptr && this->deliveryOrderType_ == nullptr && this->exclusive_ == nullptr && this->instanceId_ == nullptr
-        && this->maxReceiveTps_ == nullptr && this->messageModel_ == nullptr && this->regionId_ == nullptr && this->remark_ == nullptr && this->status_ == nullptr
-        && this->topicName_ == nullptr && this->updateTime_ == nullptr; };
+        && this->consumerGroupId_ == nullptr && this->createTime_ == nullptr && this->createTimestamp_ == nullptr && this->deliveryOrderType_ == nullptr && this->exclusive_ == nullptr
+        && this->instanceId_ == nullptr && this->maxReceiveTps_ == nullptr && this->messageModel_ == nullptr && this->regionId_ == nullptr && this->remark_ == nullptr
+        && this->status_ == nullptr && this->topicName_ == nullptr && this->updateTime_ == nullptr && this->updateTimestamp_ == nullptr; };
       // consumeRetryPolicy Field Functions 
       bool hasConsumeRetryPolicy() const { return this->consumeRetryPolicy_ != nullptr;};
       void deleteConsumeRetryPolicy() { this->consumeRetryPolicy_ = nullptr;};
@@ -181,6 +185,13 @@ namespace Models
       void deleteCreateTime() { this->createTime_ = nullptr;};
       inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
       inline Data& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+      // createTimestamp Field Functions 
+      bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+      void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+      inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+      inline Data& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
       // deliveryOrderType Field Functions 
@@ -253,35 +264,47 @@ namespace Models
       inline Data& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+      // updateTimestamp Field Functions 
+      bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+      void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+      inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+      inline Data& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
     protected:
-      // The consumption retry policy of the consumer group. For more information, see [Consumption retry](https://help.aliyun.com/document_detail/440356.html).
+      // The consumption retry policy of the consumer group. For more information, see
+      // [Consumption retries](https://help.aliyun.com/document_detail/440356.html).
       shared_ptr<Data::ConsumeRetryPolicy> consumeRetryPolicy_ {};
       // The ID of the consumer group.
       shared_ptr<string> consumerGroupId_ {};
-      // The time when the consumer group was created, in the format of YYYY-MM-DD HH:mm:ss.
+      // The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> createTime_ {};
-      // The delivery order of the consumer group.
+      // The creation time.
+      shared_ptr<int64_t> createTimestamp_ {};
+      // The message delivery order of the consumer group.
       shared_ptr<string> deliveryOrderType_ {};
-      // Indicates whether exclusive consumption is enabled.
+      // Specifies whether exclusive consumption is enabled.
       shared_ptr<bool> exclusive_ {};
       // The ID of the instance to which the consumer group belongs.
       shared_ptr<string> instanceId_ {};
-      // The maximum TPS for consuming messages.
+      // The maximum transactions per second (TPS) for message consumption.
       shared_ptr<int64_t> maxReceiveTps_ {};
-      // The consumption pattern. Valid values:
-      //  - CLUSTERING: clustering consumption.
+      // The consumption mode. Valid values:
+      //  - CLUSTERING: Clustering consumption. 
       //  - LITE_SELECTIVE: LITE_SELECTIVE.
       shared_ptr<string> messageModel_ {};
-      // The region ID of the instance.
+      // The ID of the region to which the instance belongs.
       shared_ptr<string> regionId_ {};
-      // The remarks of the consumer group.
+      // The remark of the consumer group.
       shared_ptr<string> remark_ {};
       // The status of the consumer group.
       shared_ptr<string> status_ {};
-      // The topic name for the lite type.
+      // The topic name of the LITE type.
       shared_ptr<string> topicName_ {};
-      // The time when the consumer group was last updated, in the format of YYYY-MM-DD HH:mm:ss.
+      // The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> updateTime_ {};
+      // The update time.
+      shared_ptr<int64_t> updateTimestamp_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr
@@ -346,21 +369,21 @@ namespace Models
 
 
   protected:
-    // The fault code.
+    // The error code.
     shared_ptr<string> code_ {};
-    // The returned result.
+    // The response data.
     shared_ptr<GetConsumerGroupResponseBody::Data> data_ {};
-    // The dynamic fault code.
+    // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic fault message.
+    // The dynamic error message.
     shared_ptr<string> dynamicMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The fault message.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The request ID. Each request has a unique ID, which can be used to troubleshoot and locate faults.
+    // The ID of the request. Each request ID is unique and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the execute operation was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

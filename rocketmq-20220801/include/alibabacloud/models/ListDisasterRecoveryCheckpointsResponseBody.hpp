@@ -73,19 +73,23 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const List& obj) { 
           DARABONBA_PTR_TO_JSON(checkpointId, checkpointId_);
+          DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_TO_JSON(itemId, itemId_);
           DARABONBA_PTR_TO_JSON(lastSyncTime, lastSyncTime_);
           DARABONBA_PTR_TO_JSON(planId, planId_);
           DARABONBA_PTR_TO_JSON(sourceProgress, sourceProgress_);
           DARABONBA_PTR_TO_JSON(targetProgress, targetProgress_);
+          DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
         };
         friend void from_json(const Darabonba::Json& j, List& obj) { 
           DARABONBA_PTR_FROM_JSON(checkpointId, checkpointId_);
+          DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_FROM_JSON(itemId, itemId_);
           DARABONBA_PTR_FROM_JSON(lastSyncTime, lastSyncTime_);
           DARABONBA_PTR_FROM_JSON(planId, planId_);
           DARABONBA_PTR_FROM_JSON(sourceProgress, sourceProgress_);
           DARABONBA_PTR_FROM_JSON(targetProgress, targetProgress_);
+          DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
         };
         List() = default ;
         List(const List &) = default ;
@@ -220,9 +224,9 @@ namespace Models
           shared_ptr<string> consumerGroupId_ {};
           // The instance ID.
           shared_ptr<string> instanceId_ {};
-          // The instance type.
-          //   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-          //   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
+          // The instance type. Valid values:
+          // - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+          // - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
           shared_ptr<string> instanceType_ {};
           // The latest fetch time. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> lastFetchTime_ {};
@@ -356,9 +360,9 @@ namespace Models
           shared_ptr<string> consumerGroupId_ {};
           // The instance ID.
           shared_ptr<string> instanceId_ {};
-          // The instance type.
-          //   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-          //   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
+          // The instance type. Valid values:
+          // - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+          // - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
           shared_ptr<string> instanceType_ {};
           // The last fetch time. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> lastFetchTime_ {};
@@ -371,12 +375,20 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->checkpointId_ == nullptr
-        && this->itemId_ == nullptr && this->lastSyncTime_ == nullptr && this->planId_ == nullptr && this->sourceProgress_ == nullptr && this->targetProgress_ == nullptr; };
+        && this->createTimestamp_ == nullptr && this->itemId_ == nullptr && this->lastSyncTime_ == nullptr && this->planId_ == nullptr && this->sourceProgress_ == nullptr
+        && this->targetProgress_ == nullptr && this->updateTimestamp_ == nullptr; };
         // checkpointId Field Functions 
         bool hasCheckpointId() const { return this->checkpointId_ != nullptr;};
         void deleteCheckpointId() { this->checkpointId_ = nullptr;};
         inline int64_t getCheckpointId() const { DARABONBA_PTR_GET_DEFAULT(checkpointId_, 0L) };
         inline List& setCheckpointId(int64_t checkpointId) { DARABONBA_PTR_SET_VALUE(checkpointId_, checkpointId) };
+
+
+        // createTimestamp Field Functions 
+        bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+        void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+        inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+        inline List& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
         // itemId Field Functions 
@@ -418,9 +430,18 @@ namespace Models
         inline List& setTargetProgress(List::TargetProgress && targetProgress) { DARABONBA_PTR_SET_RVALUE(targetProgress_, targetProgress) };
 
 
+        // updateTimestamp Field Functions 
+        bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+        void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+        inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+        inline List& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
       protected:
         // The ID of the consumer offset.
         shared_ptr<int64_t> checkpointId_ {};
+        // The creation timestamp.
+        shared_ptr<int64_t> createTimestamp_ {};
         // The ID of the backup mapping.
         shared_ptr<int64_t> itemId_ {};
         // The last synchronization time. The value is a UNIX timestamp in milliseconds.
@@ -431,6 +452,8 @@ namespace Models
         shared_ptr<List::SourceProgress> sourceProgress_ {};
         // The target consumer offset.
         shared_ptr<List::TargetProgress> targetProgress_ {};
+        // The update timestamp.
+        shared_ptr<int64_t> updateTimestamp_ {};
       };
 
       virtual bool empty() const override { return this->list_ == nullptr
@@ -552,7 +575,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

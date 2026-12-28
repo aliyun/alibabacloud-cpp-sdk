@@ -79,6 +79,7 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const List& obj) { 
           DARABONBA_PTR_TO_JSON(autoSyncCheckpoint, autoSyncCheckpoint_);
           DARABONBA_PTR_TO_JSON(createTime, createTime_);
+          DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_TO_JSON(extInfo, extInfo_);
           DARABONBA_PTR_TO_JSON(instances, instances_);
           DARABONBA_PTR_TO_JSON(planDesc, planDesc_);
@@ -88,10 +89,12 @@ namespace Models
           DARABONBA_PTR_TO_JSON(planType, planType_);
           DARABONBA_PTR_TO_JSON(syncCheckpointEnabled, syncCheckpointEnabled_);
           DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
         };
         friend void from_json(const Darabonba::Json& j, List& obj) { 
           DARABONBA_PTR_FROM_JSON(autoSyncCheckpoint, autoSyncCheckpoint_);
           DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+          DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_FROM_JSON(extInfo, extInfo_);
           DARABONBA_PTR_FROM_JSON(instances, instances_);
           DARABONBA_PTR_FROM_JSON(planDesc, planDesc_);
@@ -101,6 +104,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(planType, planType_);
           DARABONBA_PTR_FROM_JSON(syncCheckpointEnabled, syncCheckpointEnabled_);
           DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
         };
         List() = default ;
         List(const List &) = default ;
@@ -309,9 +313,9 @@ namespace Models
         protected:
           // The authentication method.
           shared_ptr<string> authType_ {};
-          // The consumer group ID, used to pull messages from the source instance.
+          // The consumer group ID, which is used to pull messages from the source instance.
           shared_ptr<string> consumerGroupId_ {};
-          // The endpoint address.
+          // The endpoint URL.
           shared_ptr<string> endpointUrl_ {};
           // The instance ID.
           shared_ptr<string> instanceId_ {};
@@ -319,17 +323,17 @@ namespace Models
           shared_ptr<string> instanceRole_ {};
           // The instance type.
           shared_ptr<string> instanceType_ {};
-          // The message properties.
+          // The message property.
           shared_ptr<Instances::MessageProperty> messageProperty_ {};
           // The network type.
           shared_ptr<string> networkType_ {};
-          // The authentication password.
+          // The password for authentication.
           shared_ptr<string> password_ {};
-          // The region where the instance resides.
+          // The region ID of the instance.
           shared_ptr<string> regionId_ {};
           // The security group ID.
           shared_ptr<string> securityGroupId_ {};
-          // The authentication username.
+          // The username for authentication.
           shared_ptr<string> username_ {};
           // The vSwitch ID.
           shared_ptr<string> vSwitchId_ {};
@@ -338,8 +342,9 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->autoSyncCheckpoint_ == nullptr
-        && this->createTime_ == nullptr && this->extInfo_ == nullptr && this->instances_ == nullptr && this->planDesc_ == nullptr && this->planId_ == nullptr
-        && this->planName_ == nullptr && this->planStatus_ == nullptr && this->planType_ == nullptr && this->syncCheckpointEnabled_ == nullptr && this->updateTime_ == nullptr; };
+        && this->createTime_ == nullptr && this->createTimestamp_ == nullptr && this->extInfo_ == nullptr && this->instances_ == nullptr && this->planDesc_ == nullptr
+        && this->planId_ == nullptr && this->planName_ == nullptr && this->planStatus_ == nullptr && this->planType_ == nullptr && this->syncCheckpointEnabled_ == nullptr
+        && this->updateTime_ == nullptr && this->updateTimestamp_ == nullptr; };
         // autoSyncCheckpoint Field Functions 
         bool hasAutoSyncCheckpoint() const { return this->autoSyncCheckpoint_ != nullptr;};
         void deleteAutoSyncCheckpoint() { this->autoSyncCheckpoint_ = nullptr;};
@@ -352,6 +357,13 @@ namespace Models
         void deleteCreateTime() { this->createTime_ = nullptr;};
         inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
         inline List& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+        // createTimestamp Field Functions 
+        bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+        void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+        inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+        inline List& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
         // extInfo Field Functions 
@@ -421,14 +433,23 @@ namespace Models
         inline List& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+        // updateTimestamp Field Functions 
+        bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+        void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+        inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+        inline List& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
       protected:
-        // Specifies whether automatic synchronization of the consumer offset is enabled.
+        // Indicates whether automatic synchronization of consumer offsets is enabled.
         shared_ptr<bool> autoSyncCheckpoint_ {};
-        // The creation time, in YYYY-MM-DD HH:mm:ss format.
+        // The creation time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> createTime_ {};
+        // The creation timestamp.
+        shared_ptr<int64_t> createTimestamp_ {};
         // The extended information.
         shared_ptr<map<string, string>> extInfo_ {};
-        // The instances participating in the backup plan.
+        // The instances involved in the backup plan.
         shared_ptr<vector<List::Instances>> instances_ {};
         // The plan description.
         shared_ptr<string> planDesc_ {};
@@ -437,18 +458,20 @@ namespace Models
         // The plan name.
         shared_ptr<string> planName_ {};
         // The plan status. Valid values:
-        //   - CREATED: created.
-        //   - RUNNING: running.
-        //   - DELETED: deleted.
+        //   - CREATED: Created.
+        //   - RUNNING: Running.
+        //   - DELETED: Deleted.
         shared_ptr<string> planStatus_ {};
         // The plan type. Valid values:
-        //   - ACTIVE_PASSIVE: one-way backup.
-        //   - ACTIVE_ACTIVE: two-way backup.
+        //   - ACTIVE_PASSIVE: One-way backup.
+        //   - ACTIVE_ACTIVE: Two-way backup.
         shared_ptr<string> planType_ {};
         // Specifies whether consumer offset synchronization is enabled.
         shared_ptr<bool> syncCheckpointEnabled_ {};
-        // The modification time, in YYYY-MM-DD HH:mm:ss format.
+        // The update time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> updateTime_ {};
+        // The update timestamp.
+        shared_ptr<int64_t> updateTimestamp_ {};
       };
 
       virtual bool empty() const override { return this->list_ == nullptr
@@ -491,15 +514,15 @@ namespace Models
 
 
     protected:
-      // The paged data.
+      // The paginated data.
       shared_ptr<vector<Data::List>> list_ {};
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
       // The page size.
       shared_ptr<int64_t> pageSize_ {};
-      // The scroll ID for the request. The system generates this value automatically. You must include this value in subsequent paginated requests to continue pagination.
+      // The scroll ID for the request. This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.
       shared_ptr<string> scrollId_ {};
-      // The total number of records.
+      // The total number of entries.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -572,7 +595,7 @@ namespace Models
 
 
   protected:
-    // The access denied details. This field is returned only when access is denied due to insufficient RAM permissions.
+    // The access denial details, returned only when user access is denied due to insufficient RAM permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code.
     shared_ptr<string> code_ {};
@@ -588,7 +611,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

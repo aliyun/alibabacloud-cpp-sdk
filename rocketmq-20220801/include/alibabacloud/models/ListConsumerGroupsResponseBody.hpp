@@ -74,6 +74,7 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const List& obj) { 
           DARABONBA_PTR_TO_JSON(consumerGroupId, consumerGroupId_);
           DARABONBA_PTR_TO_JSON(createTime, createTime_);
+          DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
           DARABONBA_PTR_TO_JSON(maxReceiveTps, maxReceiveTps_);
           DARABONBA_PTR_TO_JSON(messageModel, messageModel_);
@@ -82,10 +83,12 @@ namespace Models
           DARABONBA_PTR_TO_JSON(status, status_);
           DARABONBA_PTR_TO_JSON(topicName, topicName_);
           DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
         };
         friend void from_json(const Darabonba::Json& j, List& obj) { 
           DARABONBA_PTR_FROM_JSON(consumerGroupId, consumerGroupId_);
           DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+          DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
           DARABONBA_PTR_FROM_JSON(maxReceiveTps, maxReceiveTps_);
           DARABONBA_PTR_FROM_JSON(messageModel, messageModel_);
@@ -94,6 +97,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(status, status_);
           DARABONBA_PTR_FROM_JSON(topicName, topicName_);
           DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
         };
         List() = default ;
         List(const List &) = default ;
@@ -107,8 +111,9 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->consumerGroupId_ == nullptr
-        && this->createTime_ == nullptr && this->instanceId_ == nullptr && this->maxReceiveTps_ == nullptr && this->messageModel_ == nullptr && this->regionId_ == nullptr
-        && this->remark_ == nullptr && this->status_ == nullptr && this->topicName_ == nullptr && this->updateTime_ == nullptr; };
+        && this->createTime_ == nullptr && this->createTimestamp_ == nullptr && this->instanceId_ == nullptr && this->maxReceiveTps_ == nullptr && this->messageModel_ == nullptr
+        && this->regionId_ == nullptr && this->remark_ == nullptr && this->status_ == nullptr && this->topicName_ == nullptr && this->updateTime_ == nullptr
+        && this->updateTimestamp_ == nullptr; };
         // consumerGroupId Field Functions 
         bool hasConsumerGroupId() const { return this->consumerGroupId_ != nullptr;};
         void deleteConsumerGroupId() { this->consumerGroupId_ = nullptr;};
@@ -121,6 +126,13 @@ namespace Models
         void deleteCreateTime() { this->createTime_ = nullptr;};
         inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
         inline List& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+        // createTimestamp Field Functions 
+        bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+        void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+        inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+        inline List& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
         // instanceId Field Functions 
@@ -179,27 +191,38 @@ namespace Models
         inline List& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+        // updateTimestamp Field Functions 
+        bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+        void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+        inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+        inline List& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
       protected:
-        // The consumer group ID.
+        // The ID of the consumer group.
         shared_ptr<string> consumerGroupId_ {};
-        // The creation time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.
+        // The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> createTime_ {};
+        // The creation timestamp.
+        shared_ptr<int64_t> createTimestamp_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The maximum TPS for consuming messages.
+        // The maximum transactions per second (TPS) for message consumption.
         shared_ptr<int64_t> maxReceiveTps_ {};
-        // The consumption pattern.
+        // The consumption mode.
         shared_ptr<string> messageModel_ {};
         // The region ID of the instance.
         shared_ptr<string> regionId_ {};
-        // The remarks of the consumer group.
+        // The remarks for the consumer group.
         shared_ptr<string> remark_ {};
         // The status of the consumer group.
         shared_ptr<string> status_ {};
-        // The topic name for the lite type.
+        // The topic name of the lite type.
         shared_ptr<string> topicName_ {};
-        // The last update time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.
+        // The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> updateTime_ {};
+        // The update timestamp.
+        shared_ptr<int64_t> updateTimestamp_ {};
       };
 
       virtual bool empty() const override { return this->list_ == nullptr
@@ -235,13 +258,13 @@ namespace Models
 
 
     protected:
-      // The paging data.
+      // The paginated data.
       shared_ptr<vector<Data::List>> list_ {};
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
-      // The paging size.
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of returned results.
+      // The total number of returned entries.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -307,21 +330,21 @@ namespace Models
 
 
   protected:
-    // The fault code.
+    // The error code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<ListConsumerGroupsResponseBody::Data> data_ {};
-    // The dynamic fault code.
+    // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic fault message.
+    // The dynamic error message.
     shared_ptr<string> dynamicMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The fault message.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The request ID. Each request has a unique ID, which is active for troubleshooting and locating issues.
+    // The ID of the request. Each request ID is unique and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is execute successfully.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

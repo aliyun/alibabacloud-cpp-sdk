@@ -79,6 +79,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(bodySize, bodySize_);
           DARABONBA_PTR_TO_JSON(bornHost, bornHost_);
           DARABONBA_PTR_TO_JSON(bornTime, bornTime_);
+          DARABONBA_PTR_TO_JSON(bornTimestamp, bornTimestamp_);
           DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
           DARABONBA_PTR_TO_JSON(liteTopicName, liteTopicName_);
           DARABONBA_PTR_TO_JSON(messageGroup, messageGroup_);
@@ -89,6 +90,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(regionId, regionId_);
           DARABONBA_PTR_TO_JSON(storeHost, storeHost_);
           DARABONBA_PTR_TO_JSON(storeTime, storeTime_);
+          DARABONBA_PTR_TO_JSON(storeTimestamp, storeTimestamp_);
           DARABONBA_PTR_TO_JSON(topicName, topicName_);
           DARABONBA_PTR_TO_JSON(userProperties, userProperties_);
         };
@@ -97,6 +99,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(bodySize, bodySize_);
           DARABONBA_PTR_FROM_JSON(bornHost, bornHost_);
           DARABONBA_PTR_FROM_JSON(bornTime, bornTime_);
+          DARABONBA_PTR_FROM_JSON(bornTimestamp, bornTimestamp_);
           DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
           DARABONBA_PTR_FROM_JSON(liteTopicName, liteTopicName_);
           DARABONBA_PTR_FROM_JSON(messageGroup, messageGroup_);
@@ -107,6 +110,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(regionId, regionId_);
           DARABONBA_PTR_FROM_JSON(storeHost, storeHost_);
           DARABONBA_PTR_FROM_JSON(storeTime, storeTime_);
+          DARABONBA_PTR_FROM_JSON(storeTimestamp, storeTimestamp_);
           DARABONBA_PTR_FROM_JSON(topicName, topicName_);
           DARABONBA_PTR_FROM_JSON(userProperties, userProperties_);
         };
@@ -122,9 +126,10 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->body_ == nullptr
-        && this->bodySize_ == nullptr && this->bornHost_ == nullptr && this->bornTime_ == nullptr && this->instanceId_ == nullptr && this->liteTopicName_ == nullptr
-        && this->messageGroup_ == nullptr && this->messageId_ == nullptr && this->messageKeys_ == nullptr && this->messageTag_ == nullptr && this->messageType_ == nullptr
-        && this->regionId_ == nullptr && this->storeHost_ == nullptr && this->storeTime_ == nullptr && this->topicName_ == nullptr && this->userProperties_ == nullptr; };
+        && this->bodySize_ == nullptr && this->bornHost_ == nullptr && this->bornTime_ == nullptr && this->bornTimestamp_ == nullptr && this->instanceId_ == nullptr
+        && this->liteTopicName_ == nullptr && this->messageGroup_ == nullptr && this->messageId_ == nullptr && this->messageKeys_ == nullptr && this->messageTag_ == nullptr
+        && this->messageType_ == nullptr && this->regionId_ == nullptr && this->storeHost_ == nullptr && this->storeTime_ == nullptr && this->storeTimestamp_ == nullptr
+        && this->topicName_ == nullptr && this->userProperties_ == nullptr; };
         // body Field Functions 
         bool hasBody() const { return this->body_ != nullptr;};
         void deleteBody() { this->body_ = nullptr;};
@@ -151,6 +156,13 @@ namespace Models
         void deleteBornTime() { this->bornTime_ = nullptr;};
         inline string getBornTime() const { DARABONBA_PTR_GET_DEFAULT(bornTime_, "") };
         inline List& setBornTime(string bornTime) { DARABONBA_PTR_SET_VALUE(bornTime_, bornTime) };
+
+
+        // bornTimestamp Field Functions 
+        bool hasBornTimestamp() const { return this->bornTimestamp_ != nullptr;};
+        void deleteBornTimestamp() { this->bornTimestamp_ = nullptr;};
+        inline int64_t getBornTimestamp() const { DARABONBA_PTR_GET_DEFAULT(bornTimestamp_, 0L) };
+        inline List& setBornTimestamp(int64_t bornTimestamp) { DARABONBA_PTR_SET_VALUE(bornTimestamp_, bornTimestamp) };
 
 
         // instanceId Field Functions 
@@ -225,6 +237,13 @@ namespace Models
         inline List& setStoreTime(string storeTime) { DARABONBA_PTR_SET_VALUE(storeTime_, storeTime) };
 
 
+        // storeTimestamp Field Functions 
+        bool hasStoreTimestamp() const { return this->storeTimestamp_ != nullptr;};
+        void deleteStoreTimestamp() { this->storeTimestamp_ = nullptr;};
+        inline int64_t getStoreTimestamp() const { DARABONBA_PTR_GET_DEFAULT(storeTimestamp_, 0L) };
+        inline List& setStoreTimestamp(int64_t storeTimestamp) { DARABONBA_PTR_SET_VALUE(storeTimestamp_, storeTimestamp) };
+
+
         // topicName Field Functions 
         bool hasTopicName() const { return this->topicName_ != nullptr;};
         void deleteTopicName() { this->topicName_ = nullptr;};
@@ -248,13 +267,15 @@ namespace Models
         shared_ptr<int32_t> bodySize_ {};
         // The client that produced the message.
         shared_ptr<string> bornHost_ {};
-        // The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
+        // The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> bornTime_ {};
+        // The time when the message was generated.
+        shared_ptr<int64_t> bornTimestamp_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
         // The lite topic name.
         shared_ptr<string> liteTopicName_ {};
-        // The message group. This parameter is exclusive to ordered messages.
+        // The message group. This parameter is unique to ordered messages.
         shared_ptr<string> messageGroup_ {};
         // The message ID.
         shared_ptr<string> messageId_ {};
@@ -266,10 +287,12 @@ namespace Models
         shared_ptr<string> messageType_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
-        // The log broker server that stored the message.
+        // The log broker server.
         shared_ptr<string> storeHost_ {};
-        // The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.
+        // The time when the message was stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> storeTime_ {};
+        // The time when the message was stored in the log broker.
+        shared_ptr<int64_t> storeTimestamp_ {};
         // The topic name.
         shared_ptr<string> topicName_ {};
         // The user properties.
@@ -316,15 +339,15 @@ namespace Models
 
 
     protected:
-      // The paged data.
+      // The paginated data.
       shared_ptr<vector<Data::List>> list_ {};
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
       // The page size.
       shared_ptr<int64_t> pageSize_ {};
-      // The scroll ID for the request.
+      // The scroll ID of the request.
       // 
-      // This value is automatically generated by the system. You must include this value in subsequent page requests to continue pagination.
+      // This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.
       shared_ptr<string> scrollId_ {};
       // The total number of records.
       shared_ptr<int64_t> totalCount_ {};
@@ -394,7 +417,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The returned result.
+    // The returned data.
     shared_ptr<ListMessagesResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -406,7 +429,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

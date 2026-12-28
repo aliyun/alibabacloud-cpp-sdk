@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The filter condition for the query. If not specified, all topics in the instance are returned.
+    // The filter condition for the query. If this parameter is not specified, all topics of the instance are queried.
     shared_ptr<string> filter_ {};
-    // The message type of the topic.
+    // The message types of the topics.
     shared_ptr<string> messageTypesShrink_ {};
-    // The page number of the results to return.
+    // The page number of the returned results.
     shared_ptr<int32_t> pageNumber_ {};
-    // The maximum number of results to display per page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

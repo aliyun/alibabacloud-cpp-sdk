@@ -376,7 +376,7 @@ namespace RocketMQ20220801
        * @summary Executes a specified operation on a specified migration task.
        *
        * @description Executes a specified migration operation on a specified migration task.
-       * ## Preparations
+       * ## Before you begin
        * - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
        * - The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.
        * - stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.
@@ -395,7 +395,7 @@ namespace RocketMQ20220801
        * @summary Executes a specified operation on a specified migration task.
        *
        * @description Executes a specified migration operation on a specified migration task.
-       * ## Preparations
+       * ## Before you begin
        * - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
        * - The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.
        * - stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.
@@ -445,7 +445,7 @@ namespace RocketMQ20220801
       /**
        * @summary Retrieves the details of a specified consumer group.
        *
-       * @description >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query related resources of Alibaba Cloud services. It is recommended only for integration in management and control data links. Using OpenAPI in the core data link for message sending and receiving is strictly prohibited. Otherwise, risks may occur in the data link.
+       * @description >Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control links. Do not use OpenAPI operations in the core data link for message sending and receiving, because this may introduce risks to the link.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -456,7 +456,7 @@ namespace RocketMQ20220801
       /**
        * @summary Retrieves the details of a specified consumer group.
        *
-       * @description >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query related resources of Alibaba Cloud services. It is recommended only for integration in management and control data links. Using OpenAPI in the core data link for message sending and receiving is strictly prohibited. Otherwise, risks may occur in the data link.
+       * @description >Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control links. Do not use OpenAPI operations in the core data link for message sending and receiving, because this may introduce risks to the link.
        *
        * @return GetConsumerGroupResponse
        */
@@ -533,7 +533,7 @@ namespace RocketMQ20220801
       /**
        * @summary Queries the details of a backup plan.
        *
-       * @description Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
+       * @description Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must be associated with the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used for the authorization of the ApsaraMQ for RocketMQ message queue (MSMQ) to access the EventBridge event bus. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation has failed, create the role manually.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -544,16 +544,16 @@ namespace RocketMQ20220801
       /**
        * @summary Queries the details of a backup plan.
        *
-       * @description Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
+       * @description Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must be associated with the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used for the authorization of the ApsaraMQ for RocketMQ message queue (MSMQ) to access the EventBridge event bus. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation has failed, create the role manually.
        *
        * @return GetDisasterRecoveryPlanResponse
        */
       Models::GetDisasterRecoveryPlanResponse getDisasterRecoveryPlan(const string &planId);
 
       /**
-       * @summary Retrieves the details of a specified instance.
+       * @summary Queries the details of a specified instance.
        *
-       * @description >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
+       * @description >Notice: OpenAPIs provided by Alibaba Cloud are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -562,9 +562,9 @@ namespace RocketMQ20220801
       Models::GetInstanceResponse getInstanceWithOptions(const string &instanceId, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a specified instance.
+       * @summary Queries the details of a specified instance.
        *
-       * @description >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
+       * @description >Notice: OpenAPIs provided by Alibaba Cloud are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
        *
        * @return GetInstanceResponse
        */
@@ -657,7 +657,7 @@ namespace RocketMQ20220801
       Models::GetTopicResponse getTopic(const string &instanceId, const string &topicName);
 
       /**
-       * @summary Retrieves the message trace of a specified message in a specified topic.
+       * @summary Retrieves a specified message trace in a specified topic.
        *
        * @param request GetTraceRequest
        * @param headers map
@@ -667,7 +667,7 @@ namespace RocketMQ20220801
       Models::GetTraceResponse getTraceWithOptions(const string &instanceId, const string &topicName, const string &messageId, const Models::GetTraceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the message trace of a specified message in a specified topic.
+       * @summary Retrieves a specified message trace in a specified topic.
        *
        * @param request GetTraceRequest
        * @return GetTraceResponse
@@ -675,7 +675,7 @@ namespace RocketMQ20220801
       Models::GetTraceResponse getTrace(const string &instanceId, const string &topicName, const string &messageId, const Models::GetTraceRequest &request);
 
       /**
-       * @summary Queries supported zones.
+       * @summary Queries the supported zones.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -684,7 +684,7 @@ namespace RocketMQ20220801
       Models::ListAvailableZonesResponse listAvailableZonesWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries supported zones.
+       * @summary Queries the supported zones.
        *
        * @return ListAvailableZonesResponse
        */
@@ -727,9 +727,9 @@ namespace RocketMQ20220801
       Models::ListConsumerGroupSubscriptionsResponse listConsumerGroupSubscriptions(const string &instanceId, const string &consumerGroupId, const Models::ListConsumerGroupSubscriptionsRequest &request);
 
       /**
-       * @summary Queries the list of consumer groups under a specified instance.
+       * @summary Queries a list of consumer groups for a specified instance.
        *
-       * @description >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query related resources of Alibaba Cloud services. It is recommended only for integration in management and control links. Using OpenAPI in the core data link for message sending and receiving is strictly prohibited. Otherwise, risks may occur in the link.
+       * @description >Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into the management link. Do not rely on OpenAPI operations in the core data link for message sending and receiving, because this may introduce risks to the link.</notice>
        *
        * @param request ListConsumerGroupsRequest
        * @param headers map
@@ -739,9 +739,9 @@ namespace RocketMQ20220801
       Models::ListConsumerGroupsResponse listConsumerGroupsWithOptions(const string &instanceId, const Models::ListConsumerGroupsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of consumer groups under a specified instance.
+       * @summary Queries a list of consumer groups for a specified instance.
        *
-       * @description >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query related resources of Alibaba Cloud services. It is recommended only for integration in management and control links. Using OpenAPI in the core data link for message sending and receiving is strictly prohibited. Otherwise, risks may occur in the link.
+       * @description >Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into the management link. Do not rely on OpenAPI operations in the core data link for message sending and receiving, because this may introduce risks to the link.</notice>
        *
        * @param request ListConsumerGroupsRequest
        * @return ListConsumerGroupsResponse
@@ -751,7 +751,7 @@ namespace RocketMQ20220801
       /**
        * @summary Queries the consumer offset synchronization list.
        *
-       * @description Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+       * @description Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that your account is associated with the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system usually performs automatic creation of this role when you use the related feature for the first time.
        * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
        *
        * @param request ListDisasterRecoveryCheckpointsRequest
@@ -764,7 +764,7 @@ namespace RocketMQ20220801
       /**
        * @summary Queries the consumer offset synchronization list.
        *
-       * @description Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+       * @description Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that your account is associated with the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system usually performs automatic creation of this role when you use the related feature for the first time.
        * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
        *
        * @param request ListDisasterRecoveryCheckpointsRequest
@@ -863,9 +863,9 @@ namespace RocketMQ20220801
       Models::ListInstanceIpWhitelistResponse listInstanceIpWhitelist(const string &instanceId, const Models::ListInstanceIpWhitelistRequest &request);
 
       /**
-       * @summary Queries the list of all ApsaraMQ for RocketMQ instances in a specified region.
+       * @summary Queries the list of all ApsaraMQ for RocketMQ message queue (MSMQ) instances in a specified region.
        *
-       * @description >Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations that are used to manage and query resources of Alibaba Cloud services. Integrate OpenAPI operations only into the management data link. Do not use OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur on the data link.
+       * @description >Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the data link.
        *
        * @param tmpReq ListInstancesRequest
        * @param headers map
@@ -875,9 +875,9 @@ namespace RocketMQ20220801
       Models::ListInstancesResponse listInstancesWithOptions(const Models::ListInstancesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of all ApsaraMQ for RocketMQ instances in a specified region.
+       * @summary Queries the list of all ApsaraMQ for RocketMQ message queue (MSMQ) instances in a specified region.
        *
-       * @description >Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations that are used to manage and query resources of Alibaba Cloud services. Integrate OpenAPI operations only into the management data link. Do not use OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur on the data link.
+       * @description >Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the data link.
        *
        * @param request ListInstancesRequest
        * @return ListInstancesResponse
@@ -1007,7 +1007,7 @@ namespace RocketMQ20220801
       Models::ListTopicSubscriptionsResponse listTopicSubscriptions(const string &instanceId, const string &topicName);
 
       /**
-       * @summary Queries the list of topics in a specified instance.
+       * @summary Queries the topics of a specified instance.
        *
        * @param tmpReq ListTopicsRequest
        * @param headers map
@@ -1017,7 +1017,7 @@ namespace RocketMQ20220801
       Models::ListTopicsResponse listTopicsWithOptions(const string &instanceId, const Models::ListTopicsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of topics in a specified instance.
+       * @summary Queries the topics of a specified instance.
        *
        * @param request ListTopicsRequest
        * @return ListTopicsResponse
@@ -1025,7 +1025,7 @@ namespace RocketMQ20220801
       Models::ListTopicsResponse listTopics(const string &instanceId, const Models::ListTopicsRequest &request);
 
       /**
-       * @summary Queries the list of message traces under a specified topic.
+       * @summary Queries a list of message traces for a specified topic.
        *
        * @param request ListTracesRequest
        * @param headers map
@@ -1035,7 +1035,7 @@ namespace RocketMQ20220801
       Models::ListTracesResponse listTracesWithOptions(const string &instanceId, const string &topicName, const Models::ListTracesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of message traces under a specified topic.
+       * @summary Queries a list of message traces for a specified topic.
        *
        * @param request ListTracesRequest
        * @return ListTracesResponse

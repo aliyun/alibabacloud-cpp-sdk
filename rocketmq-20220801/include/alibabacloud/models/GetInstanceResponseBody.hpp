@@ -54,8 +54,12 @@ namespace Models
         DARABONBA_PTR_TO_JSON(bid, bid_);
         DARABONBA_PTR_TO_JSON(commodityCode, commodityCode_);
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
+        DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_TO_JSON(expireTime, expireTime_);
+        DARABONBA_PTR_TO_JSON(expireTimestamp, expireTimestamp_);
         DARABONBA_PTR_TO_JSON(extConfig, extConfig_);
+        DARABONBA_PTR_TO_JSON(gmtEndTimestamp, gmtEndTimestamp_);
+        DARABONBA_PTR_TO_JSON(gmtStartTimestamp, gmtStartTimestamp_);
         DARABONBA_PTR_TO_JSON(groupCount, groupCount_);
         DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
         DARABONBA_PTR_TO_JSON(instanceName, instanceName_);
@@ -65,17 +69,20 @@ namespace Models
         DARABONBA_PTR_TO_JSON(productInfo, productInfo_);
         DARABONBA_PTR_TO_JSON(regionId, regionId_);
         DARABONBA_PTR_TO_JSON(releaseTime, releaseTime_);
+        DARABONBA_PTR_TO_JSON(releaseTimestamp, releaseTimestamp_);
         DARABONBA_PTR_TO_JSON(remark, remark_);
         DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
         DARABONBA_PTR_TO_JSON(seriesCode, seriesCode_);
         DARABONBA_PTR_TO_JSON(serviceCode, serviceCode_);
         DARABONBA_PTR_TO_JSON(software, software_);
         DARABONBA_PTR_TO_JSON(startTime, startTime_);
+        DARABONBA_PTR_TO_JSON(startTimestamp, startTimestamp_);
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(subSeriesCode, subSeriesCode_);
         DARABONBA_PTR_TO_JSON(tags, tags_);
         DARABONBA_PTR_TO_JSON(topicCount, topicCount_);
         DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
         DARABONBA_PTR_TO_JSON(userId, userId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
@@ -86,8 +93,12 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(bid, bid_);
         DARABONBA_PTR_FROM_JSON(commodityCode, commodityCode_);
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+        DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_FROM_JSON(expireTime, expireTime_);
+        DARABONBA_PTR_FROM_JSON(expireTimestamp, expireTimestamp_);
         DARABONBA_PTR_FROM_JSON(extConfig, extConfig_);
+        DARABONBA_PTR_FROM_JSON(gmtEndTimestamp, gmtEndTimestamp_);
+        DARABONBA_PTR_FROM_JSON(gmtStartTimestamp, gmtStartTimestamp_);
         DARABONBA_PTR_FROM_JSON(groupCount, groupCount_);
         DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
         DARABONBA_PTR_FROM_JSON(instanceName, instanceName_);
@@ -97,17 +108,20 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(productInfo, productInfo_);
         DARABONBA_PTR_FROM_JSON(regionId, regionId_);
         DARABONBA_PTR_FROM_JSON(releaseTime, releaseTime_);
+        DARABONBA_PTR_FROM_JSON(releaseTimestamp, releaseTimestamp_);
         DARABONBA_PTR_FROM_JSON(remark, remark_);
         DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
         DARABONBA_PTR_FROM_JSON(seriesCode, seriesCode_);
         DARABONBA_PTR_FROM_JSON(serviceCode, serviceCode_);
         DARABONBA_PTR_FROM_JSON(software, software_);
         DARABONBA_PTR_FROM_JSON(startTime, startTime_);
+        DARABONBA_PTR_FROM_JSON(startTimestamp, startTimestamp_);
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(subSeriesCode, subSeriesCode_);
         DARABONBA_PTR_FROM_JSON(tags, tags_);
         DARABONBA_PTR_FROM_JSON(topicCount, topicCount_);
         DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
         DARABONBA_PTR_FROM_JSON(userId, userId_);
       };
       Data() = default ;
@@ -212,7 +226,7 @@ namespace Models
 
 
       protected:
-        // The upgrade time window. Format: HH:mm-HH:mm.
+        // The upgrade time window, in the HH:mm-HH:mm format.
         shared_ptr<string> maintainTime_ {};
         // The software version.
         shared_ptr<string> softwareVersion_ {};
@@ -370,25 +384,25 @@ namespace Models
       protected:
         // The adaptive elasticity.
         shared_ptr<bool> adaptiveElasticity_ {};
-        // Specifies whether to enable the lossless burstable elastic capability beyond the instance specifications.
+        // Specifies whether to enable the lossless burstable elastic capability beyond the specifications.
         // 
         // This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
         shared_ptr<bool> autoScaling_ {};
         // The capacity mode.
         shared_ptr<string> capacityType_ {};
-        // The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among them, only Professional Edition and Platinum Edition instances support Hygon.
+        // The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among these instances, only Professional Edition and Platinum Edition instances support Hygon.
         shared_ptr<string> chipType_ {};
         // The cross-region replication mode.
         shared_ptr<string> drReplicationMode_ {};
-        // The maximum interval for scheduled messages. Unit: seconds.
+        // The maximum interval for scheduled messages, in seconds.
         shared_ptr<int32_t> maxDelayTime_ {};
         // The message retention period. Unit: hours.
         // 
         // For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
         // 
-        // The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+        // The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
         shared_ptr<int32_t> messageRetentionTime_ {};
-        // The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        // The message processing specification. For the upper limit of TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         shared_ptr<string> msgProcessSpec_ {};
         // The provisioned capacity.
         shared_ptr<int64_t> provisionedCapacity_ {};
@@ -398,20 +412,22 @@ namespace Models
         shared_ptr<bool> storageEncryption_ {};
         // The storage encryption key.
         shared_ptr<string> storageSecretKey_ {};
-        // Specifies whether burstable elasticity beyond the defined specifications is supported.
+        // Specifies whether burstable elastic scaling beyond the base specifications is supported.
         // 
-        // After you enable the burstable elasticity feature, Message Queue for Apache RocketMQ allows the instance to exceed the TPS limit of the basic specifications within a specific range. You are charged extra fees for the elastic specifications that exceed the basic specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
         // 
-        // > Only instances of specific specifications support the burstable elastic specification feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        // After you enable the burstable elastic scaling feature, the MSMQ for RocketMQ queue allows the instance to exceed the TPS limit of the base specifications within a specific range. You are charged additional fees for the burstable capacity that exceeds the base specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
+        // 
+        // 
+        // > Only instances of specific specifications support the burstable elastic scaling feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         shared_ptr<bool> supportAutoScaling_ {};
-        // Specifies whether the message trace feature is enabled. Valid values:
+        // Specifies whether the message trace feature is enabled.
         // - true: The message trace feature is enabled.
         // - false: The message trace feature is disabled.
         // 
         // <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of whether this parameter is enabled.
-        // <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged message trace fees. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
+        // <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged for message traces. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
         // 
-        // <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. The instances support the message trace feature by default regardless of whether this parameter is enabled.
+        // <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of whether this parameter is enabled.
         shared_ptr<bool> traceOn_ {};
       };
 
@@ -544,9 +560,9 @@ namespace Models
           shared_ptr<string> securityGroupIds_ {};
           // The ID of the vSwitch with which the instance is associated.
           // 
-          // <notice>This field is deprecated. Use the vSwitches field instead. For compatibility purposes, this field currently returns only one vSwitch.</notice>
+          // <notice>This field is deprecated. Use the vSwitches field instead. For compatibility, this field currently returns only one vSwitch.</notice>
           shared_ptr<string> vSwitchId_ {};
-          // The list of vSwitches.
+          // The vSwitch list.
           shared_ptr<vector<VpcInfo::VSwitches>> vSwitches_ {};
           // The ID of the VPC with which the instance is associated.
           shared_ptr<string> vpcId_ {};
@@ -616,12 +632,12 @@ namespace Models
           shared_ptr<string> flowOutType_ {};
           // Specifies whether public network access is enabled.
           // 
-          // By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+          // By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
           shared_ptr<string> internetSpec_ {};
           // The IP address whitelist for public network access.
           // 
-          // - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the message queue server over the public network by default.
-          // - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the message queue server over the public network.
+          // - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ queue RocketMQ Edition server over the public network by default.
+          // - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ queue RocketMQ Edition server over the public network.
           shared_ptr<vector<string>> ipWhitelist_ {};
         };
 
@@ -683,7 +699,7 @@ namespace Models
 
 
         protected:
-          // The associated PrivateLink endpoint instance.
+          // The associated PrivateLink endpoint.
           shared_ptr<string> endpointId_ {};
           // The endpoint type of the instance.
           shared_ptr<string> endpointType_ {};
@@ -691,8 +707,8 @@ namespace Models
           shared_ptr<string> endpointUrl_ {};
           // The IP address whitelist for public network access. Only Internet endpoints support IP address whitelists. VPC endpoints do not support this feature.
           // 
-          // - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ message queue for RocketMQ server over the Internet by default.
-          // - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ message queue for RocketMQ server over the Internet.
+          // - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ RocketMQ server over the Internet by default.
+          // - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ RocketMQ server over the Internet.
           // 
           // This field is deprecated. Use the internetInfo.ipWhitelist field instead.
           shared_ptr<vector<string>> ipWhitelist_ {};
@@ -794,7 +810,7 @@ namespace Models
       protected:
         // The free quota.
         shared_ptr<double> freeCount_ {};
-        // The name of the instance quota.
+        // The quota name of the instance.
         shared_ptr<string> quotaName_ {};
         // The total quota.
         shared_ptr<double> totalCount_ {};
@@ -906,7 +922,7 @@ namespace Models
       protected:
         // The authentication type of the instance.
         shared_ptr<string> aclType_ {};
-        // Specifies whether to enable the burstable elastic capability beyond the instance specifications.
+        // Specifies whether to enable the burstable elastic capability beyond the specifications.
         // 
         // This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
         shared_ptr<bool> autoScaling_ {};
@@ -916,21 +932,21 @@ namespace Models
         shared_ptr<string> flowOutType_ {};
         // Specifies whether public network access is enabled.
         // 
-        // By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+        // By default, the instance supports VPC access. If public network access is enabled, MSMQ queue RocketMQ Edition charges fees for public network downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
         shared_ptr<string> internetSpec_ {};
         // The message retention period. Unit: hours.
         // 
         // For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
         // 
-        // The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+        // The MSMQ queue RocketMQ Edition log broker is fully serverless and elastic, and charges fees based on the actual storage space used. You can adjust the message retention period to control the storage capacity. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
         shared_ptr<int32_t> messageRetentionTime_ {};
-        // The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        // The message processing specification. For the upper limit of TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         shared_ptr<string> msgProcessSpec_ {};
         // The ratio of sent messages to received messages.
         shared_ptr<float> sendReceiveRatio_ {};
-        // Indicates whether the instance is capable of enabling the burstable elastic capability beyond the base specifications.
+        // Specifies whether the instance supports the burstable elastic capability beyond the specifications.
         // 
-        // After you enable the burstable elastic capability, the message queue allows the instance to exceed the base TPS limit within a certain range. You are charged additional fees for the TPS that exceeds the base specifications. For billing information, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
+        // After the burstable elastic capability is enabled, MSMQ queue RocketMQ allows the instance to exceed the baseline TPS limit within a certain range. Additional fees are charged for the TPS that exceeds the baseline limit. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
         // 
         // > Only instances of specific specifications support the burstable elastic capability. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         shared_ptr<bool> supportAutoScaling_ {};
@@ -985,11 +1001,11 @@ namespace Models
 
 
       protected:
-        // The authentication type of the instance. **[Deprecated]** We recommend that you use the aclTypes field.
+        // The authentication type of the instance. **[Deprecated]** Use the aclTypes field instead.
         shared_ptr<string> aclType_ {};
         // The list of authentication types for the instance.
         shared_ptr<vector<string>> aclTypes_ {};
-        // Specifies whether authentication-free access over the internal network is enabled.
+        // Specifies whether authentication is exempted for access over the internal network.
         shared_ptr<bool> defaultVpcAuthFree_ {};
       };
 
@@ -1021,17 +1037,19 @@ namespace Models
 
 
       protected:
-        // The username of the instance. When using public network access, you must configure the username and password of the instance in the SDK code to authenticate.
+        // The username of the instance. When you use public network access, you must configure the username and password of the instance in the SDK code to authenticate and perform identity verification.
         shared_ptr<string> username_ {};
       };
 
       virtual bool empty() const override { return this->accountInfo_ == nullptr
         && this->aclInfo_ == nullptr && this->autoRenew_ == nullptr && this->autoRenewPeriod_ == nullptr && this->bid_ == nullptr && this->commodityCode_ == nullptr
-        && this->createTime_ == nullptr && this->expireTime_ == nullptr && this->extConfig_ == nullptr && this->groupCount_ == nullptr && this->instanceId_ == nullptr
-        && this->instanceName_ == nullptr && this->instanceQuotas_ == nullptr && this->networkInfo_ == nullptr && this->paymentType_ == nullptr && this->productInfo_ == nullptr
-        && this->regionId_ == nullptr && this->releaseTime_ == nullptr && this->remark_ == nullptr && this->resourceGroupId_ == nullptr && this->seriesCode_ == nullptr
-        && this->serviceCode_ == nullptr && this->software_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr && this->subSeriesCode_ == nullptr
-        && this->tags_ == nullptr && this->topicCount_ == nullptr && this->updateTime_ == nullptr && this->userId_ == nullptr; };
+        && this->createTime_ == nullptr && this->createTimestamp_ == nullptr && this->expireTime_ == nullptr && this->expireTimestamp_ == nullptr && this->extConfig_ == nullptr
+        && this->gmtEndTimestamp_ == nullptr && this->gmtStartTimestamp_ == nullptr && this->groupCount_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr
+        && this->instanceQuotas_ == nullptr && this->networkInfo_ == nullptr && this->paymentType_ == nullptr && this->productInfo_ == nullptr && this->regionId_ == nullptr
+        && this->releaseTime_ == nullptr && this->releaseTimestamp_ == nullptr && this->remark_ == nullptr && this->resourceGroupId_ == nullptr && this->seriesCode_ == nullptr
+        && this->serviceCode_ == nullptr && this->software_ == nullptr && this->startTime_ == nullptr && this->startTimestamp_ == nullptr && this->status_ == nullptr
+        && this->subSeriesCode_ == nullptr && this->tags_ == nullptr && this->topicCount_ == nullptr && this->updateTime_ == nullptr && this->updateTimestamp_ == nullptr
+        && this->userId_ == nullptr; };
       // accountInfo Field Functions 
       bool hasAccountInfo() const { return this->accountInfo_ != nullptr;};
       void deleteAccountInfo() { this->accountInfo_ = nullptr;};
@@ -1085,11 +1103,25 @@ namespace Models
       inline Data& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
 
 
+      // createTimestamp Field Functions 
+      bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+      void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+      inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+      inline Data& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
+
+
       // expireTime Field Functions 
       bool hasExpireTime() const { return this->expireTime_ != nullptr;};
       void deleteExpireTime() { this->expireTime_ = nullptr;};
       inline string getExpireTime() const { DARABONBA_PTR_GET_DEFAULT(expireTime_, "") };
       inline Data& setExpireTime(string expireTime) { DARABONBA_PTR_SET_VALUE(expireTime_, expireTime) };
+
+
+      // expireTimestamp Field Functions 
+      bool hasExpireTimestamp() const { return this->expireTimestamp_ != nullptr;};
+      void deleteExpireTimestamp() { this->expireTimestamp_ = nullptr;};
+      inline int64_t getExpireTimestamp() const { DARABONBA_PTR_GET_DEFAULT(expireTimestamp_, 0L) };
+      inline Data& setExpireTimestamp(int64_t expireTimestamp) { DARABONBA_PTR_SET_VALUE(expireTimestamp_, expireTimestamp) };
 
 
       // extConfig Field Functions 
@@ -1099,6 +1131,20 @@ namespace Models
       inline Data::ExtConfig getExtConfig() { DARABONBA_PTR_GET(extConfig_, Data::ExtConfig) };
       inline Data& setExtConfig(const Data::ExtConfig & extConfig) { DARABONBA_PTR_SET_VALUE(extConfig_, extConfig) };
       inline Data& setExtConfig(Data::ExtConfig && extConfig) { DARABONBA_PTR_SET_RVALUE(extConfig_, extConfig) };
+
+
+      // gmtEndTimestamp Field Functions 
+      bool hasGmtEndTimestamp() const { return this->gmtEndTimestamp_ != nullptr;};
+      void deleteGmtEndTimestamp() { this->gmtEndTimestamp_ = nullptr;};
+      inline int64_t getGmtEndTimestamp() const { DARABONBA_PTR_GET_DEFAULT(gmtEndTimestamp_, 0L) };
+      inline Data& setGmtEndTimestamp(int64_t gmtEndTimestamp) { DARABONBA_PTR_SET_VALUE(gmtEndTimestamp_, gmtEndTimestamp) };
+
+
+      // gmtStartTimestamp Field Functions 
+      bool hasGmtStartTimestamp() const { return this->gmtStartTimestamp_ != nullptr;};
+      void deleteGmtStartTimestamp() { this->gmtStartTimestamp_ = nullptr;};
+      inline int64_t getGmtStartTimestamp() const { DARABONBA_PTR_GET_DEFAULT(gmtStartTimestamp_, 0L) };
+      inline Data& setGmtStartTimestamp(int64_t gmtStartTimestamp) { DARABONBA_PTR_SET_VALUE(gmtStartTimestamp_, gmtStartTimestamp) };
 
 
       // groupCount Field Functions 
@@ -1170,6 +1216,13 @@ namespace Models
       inline Data& setReleaseTime(string releaseTime) { DARABONBA_PTR_SET_VALUE(releaseTime_, releaseTime) };
 
 
+      // releaseTimestamp Field Functions 
+      bool hasReleaseTimestamp() const { return this->releaseTimestamp_ != nullptr;};
+      void deleteReleaseTimestamp() { this->releaseTimestamp_ = nullptr;};
+      inline int64_t getReleaseTimestamp() const { DARABONBA_PTR_GET_DEFAULT(releaseTimestamp_, 0L) };
+      inline Data& setReleaseTimestamp(int64_t releaseTimestamp) { DARABONBA_PTR_SET_VALUE(releaseTimestamp_, releaseTimestamp) };
+
+
       // remark Field Functions 
       bool hasRemark() const { return this->remark_ != nullptr;};
       void deleteRemark() { this->remark_ = nullptr;};
@@ -1214,6 +1267,13 @@ namespace Models
       inline Data& setStartTime(string startTime) { DARABONBA_PTR_SET_VALUE(startTime_, startTime) };
 
 
+      // startTimestamp Field Functions 
+      bool hasStartTimestamp() const { return this->startTimestamp_ != nullptr;};
+      void deleteStartTimestamp() { this->startTimestamp_ = nullptr;};
+      inline int64_t getStartTimestamp() const { DARABONBA_PTR_GET_DEFAULT(startTimestamp_, 0L) };
+      inline Data& setStartTimestamp(int64_t startTimestamp) { DARABONBA_PTR_SET_VALUE(startTimestamp_, startTimestamp) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -1251,6 +1311,13 @@ namespace Models
       inline Data& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+      // updateTimestamp Field Functions 
+      bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+      void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+      inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+      inline Data& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
       // userId Field Functions 
       bool hasUserId() const { return this->userId_ != nullptr;};
       void deleteUserId() { this->userId_ = nullptr;};
@@ -1267,16 +1334,24 @@ namespace Models
       shared_ptr<bool> autoRenew_ {};
       // Specifies whether auto-renewal is enabled.
       shared_ptr<int32_t> autoRenewPeriod_ {};
-      // The business ID (BID) of the sales channel for the commodity.
+      // The BID of the sales channel.
       shared_ptr<string> bid_ {};
-      // The commodity code of the instance. For example, the commodity code of an MSMQ message queue for RocketMQ 5.x series instance is similar to ons_rmqsub_public_cn.
+      // The commodity code of the MSMQ RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
       shared_ptr<string> commodityCode_ {};
       // The time when the instance was created. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> createTime_ {};
+      // The creation time.
+      shared_ptr<int64_t> createTimestamp_ {};
       // The expiration time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> expireTime_ {};
+      // The time when the instance expires.
+      shared_ptr<int64_t> expireTimestamp_ {};
       // The extended configuration. This field is deprecated. Use fields such as productInfo, internetInfo, and aclInfo instead.
       shared_ptr<Data::ExtConfig> extConfig_ {};
+      // The timestamp when the version ends.
+      shared_ptr<int64_t> gmtEndTimestamp_ {};
+      // The timestamp when the version starts.
+      shared_ptr<int64_t> gmtStartTimestamp_ {};
       // The number of consumer groups.
       shared_ptr<int64_t> groupCount_ {};
       // The instance ID.
@@ -1295,18 +1370,22 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The release time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> releaseTime_ {};
-      // The remarks of the instance.
+      // The time when the instance was released.
+      shared_ptr<int64_t> releaseTimestamp_ {};
+      // The remark of the instance.
       shared_ptr<string> remark_ {};
-      // The ID of the resource group.
+      // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
       // The primary series code of the instance. For more information about the differences between primary series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
       shared_ptr<string> seriesCode_ {};
-      // The service encoding of the instance. The service encoding of MSMQ message queue for RocketMQ is rmq.
+      // The service code of the instance. The service code for MSMQ RocketMQ is rmq.
       shared_ptr<string> serviceCode_ {};
       // The instance software information.
       shared_ptr<Data::Software> software_ {};
       // The start time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> startTime_ {};
+      // The time when the instance was started.
+      shared_ptr<int64_t> startTimestamp_ {};
       // The instance status.
       shared_ptr<string> status_ {};
       // The sub-series code of the instance. For more information about the differences between sub-series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
@@ -1317,7 +1396,9 @@ namespace Models
       shared_ptr<int64_t> topicCount_ {};
       // The time when the instance was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> updateTime_ {};
-      // The ID of the user to whom the instance belongs.
+      // The time when the instance was updated.
+      shared_ptr<int64_t> updateTimestamp_ {};
+      // The ID of the user to which the instance belongs.
       shared_ptr<string> userId_ {};
     };
 
@@ -1385,7 +1466,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The result.
     shared_ptr<GetInstanceResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -1397,7 +1478,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID. Each request has a unique ID that can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the execution is successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

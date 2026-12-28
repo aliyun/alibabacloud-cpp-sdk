@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The filter condition. Filters backup plans by backup name or backup description.
+    // The filter conditions used to filter backup plans by backup name or backup description.
     shared_ptr<string> filter_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The page number of the page to return.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The maximum number of entries to return on each page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

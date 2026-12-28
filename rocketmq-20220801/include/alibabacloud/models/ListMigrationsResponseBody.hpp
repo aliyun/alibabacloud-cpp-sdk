@@ -73,6 +73,7 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const List& obj) { 
           DARABONBA_PTR_TO_JSON(createTime, createTime_);
+          DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_TO_JSON(currentStage, currentStage_);
           DARABONBA_PTR_TO_JSON(migrationId, migrationId_);
           DARABONBA_PTR_TO_JSON(migrationName, migrationName_);
@@ -81,10 +82,12 @@ namespace Models
           DARABONBA_PTR_TO_JSON(migrationTarget, migrationTarget_);
           DARABONBA_PTR_TO_JSON(migrationType, migrationType_);
           DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
           DARABONBA_PTR_TO_JSON(userId, userId_);
         };
         friend void from_json(const Darabonba::Json& j, List& obj) { 
           DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+          DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_FROM_JSON(currentStage, currentStage_);
           DARABONBA_PTR_FROM_JSON(migrationId, migrationId_);
           DARABONBA_PTR_FROM_JSON(migrationName, migrationName_);
@@ -93,6 +96,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(migrationTarget, migrationTarget_);
           DARABONBA_PTR_FROM_JSON(migrationType, migrationType_);
           DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
           DARABONBA_PTR_FROM_JSON(userId, userId_);
         };
         List() = default ;
@@ -146,10 +150,10 @@ namespace Models
 
 
         protected:
-          // The target data.
+          // The migration target data.
           Darabonba::Json targetData_ {};
-          // The target type. Valid values:
-          //  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
+          // The migration target type. Valid values:
+          // - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
           shared_ptr<string> targetType_ {};
         };
 
@@ -193,11 +197,11 @@ namespace Models
 
 
         protected:
-          // The source data.
+          // The migration source data.
           Darabonba::Json sourceData_ {};
-          // The source type. Valid values:
-          //  - EXTERNAL_INSTANCE: external instance
-          //  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
+          // The migration source type. Valid values:
+          // - EXTERNAL_INSTANCE: External instance.
+          // - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
           shared_ptr<string> sourceType_ {};
         };
 
@@ -253,26 +257,34 @@ namespace Models
           // The stage data.
           Darabonba::Json stageData_ {};
           // The stage status. Valid values:
-          //  - INIT: not started
-          //  - DOING: in progress
-          //  - DONE: completed
+          // - INIT: Not started.
+          // - DOING: In progress.
+          // - DONE: Completed.
           shared_ptr<string> stageStatus_ {};
           // The stage type. Valid values:
-          //  - CONNECT_NETWORK: network connection
-          //  - MIGRATE_METADATA: metadata migration
-          //  - REPLACE_ENDPOINT: endpoint replacement
-          //  - MIGRATE_MESSAGE: message migration
+          // - CONNECT_NETWORK: Network connectivity is established.
+          // - MIGRATE_METADATA: Metadata is migrated.
+          // - REPLACE_ENDPOINT: The endpoint is replaced.
+          // - MIGRATE_MESSAGE: Messages are migrated.
           shared_ptr<string> stageType_ {};
         };
 
         virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->currentStage_ == nullptr && this->migrationId_ == nullptr && this->migrationName_ == nullptr && this->migrationSource_ == nullptr && this->migrationStatus_ == nullptr
-        && this->migrationTarget_ == nullptr && this->migrationType_ == nullptr && this->updateTime_ == nullptr && this->userId_ == nullptr; };
+        && this->createTimestamp_ == nullptr && this->currentStage_ == nullptr && this->migrationId_ == nullptr && this->migrationName_ == nullptr && this->migrationSource_ == nullptr
+        && this->migrationStatus_ == nullptr && this->migrationTarget_ == nullptr && this->migrationType_ == nullptr && this->updateTime_ == nullptr && this->updateTimestamp_ == nullptr
+        && this->userId_ == nullptr; };
         // createTime Field Functions 
         bool hasCreateTime() const { return this->createTime_ != nullptr;};
         void deleteCreateTime() { this->createTime_ = nullptr;};
         inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
         inline List& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+        // createTimestamp Field Functions 
+        bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+        void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+        inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+        inline List& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
         // currentStage Field Functions 
@@ -337,6 +349,13 @@ namespace Models
         inline List& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+        // updateTimestamp Field Functions 
+        bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+        void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+        inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+        inline List& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
         // userId Field Functions 
         bool hasUserId() const { return this->userId_ != nullptr;};
         void deleteUserId() { this->userId_ = nullptr;};
@@ -347,6 +366,8 @@ namespace Models
       protected:
         // The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> createTime_ {};
+        // The start time.
+        shared_ptr<int64_t> createTimestamp_ {};
         // The current migration stage.
         shared_ptr<List::CurrentStage> currentStage_ {};
         // The migration ID.
@@ -356,10 +377,10 @@ namespace Models
         // The migration source.
         shared_ptr<List::MigrationSource> migrationSource_ {};
         // The migration status. Valid values:
-        //  - CREATED: created
-        //  - MIGRATING: migrating
-        //  - COMPLETED: completed
-        //  - CANCELLED: canceled
+        // - CREATED: The migration task is created.
+        // - MIGRATING: The migration task is in progress.
+        // - COMPLETED: The migration task is completed.
+        // - CANCELLED: The migration task is canceled.
         shared_ptr<string> migrationStatus_ {};
         // The migration target.
         shared_ptr<List::MigrationTarget> migrationTarget_ {};
@@ -368,6 +389,8 @@ namespace Models
         shared_ptr<string> migrationType_ {};
         // The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> updateTime_ {};
+        // The update time.
+        shared_ptr<int64_t> updateTimestamp_ {};
         // The user ID.
         shared_ptr<string> userId_ {};
       };
@@ -411,7 +434,7 @@ namespace Models
       shared_ptr<int64_t> pageNumber_ {};
       // The page size.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of records.
+      // The total number of entries.
       shared_ptr<int64_t> totalCount_ {};
     };
 

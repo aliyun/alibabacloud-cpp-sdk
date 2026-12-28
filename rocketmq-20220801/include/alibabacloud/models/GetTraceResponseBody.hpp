@@ -99,6 +99,7 @@ namespace Models
         public:
           friend void to_json(Darabonba::Json& j, const Records& obj) { 
             DARABONBA_PTR_TO_JSON(arriveTime, arriveTime_);
+            DARABONBA_PTR_TO_JSON(arriveTimestamp, arriveTimestamp_);
             DARABONBA_PTR_TO_JSON(clientHost, clientHost_);
             DARABONBA_PTR_TO_JSON(dlqOriginMessageId, dlqOriginMessageId_);
             DARABONBA_PTR_TO_JSON(dlqOriginTopic, dlqOriginTopic_);
@@ -106,11 +107,14 @@ namespace Models
             DARABONBA_PTR_TO_JSON(produceDuration, produceDuration_);
             DARABONBA_PTR_TO_JSON(produceStatus, produceStatus_);
             DARABONBA_PTR_TO_JSON(produceTime, produceTime_);
+            DARABONBA_PTR_TO_JSON(produceTimestamp, produceTimestamp_);
             DARABONBA_PTR_TO_JSON(recallTime, recallTime_);
+            DARABONBA_PTR_TO_JSON(recallTimestamp, recallTimestamp_);
             DARABONBA_PTR_TO_JSON(userName, userName_);
           };
           friend void from_json(const Darabonba::Json& j, Records& obj) { 
             DARABONBA_PTR_FROM_JSON(arriveTime, arriveTime_);
+            DARABONBA_PTR_FROM_JSON(arriveTimestamp, arriveTimestamp_);
             DARABONBA_PTR_FROM_JSON(clientHost, clientHost_);
             DARABONBA_PTR_FROM_JSON(dlqOriginMessageId, dlqOriginMessageId_);
             DARABONBA_PTR_FROM_JSON(dlqOriginTopic, dlqOriginTopic_);
@@ -118,7 +122,9 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(produceDuration, produceDuration_);
             DARABONBA_PTR_FROM_JSON(produceStatus, produceStatus_);
             DARABONBA_PTR_FROM_JSON(produceTime, produceTime_);
+            DARABONBA_PTR_FROM_JSON(produceTimestamp, produceTimestamp_);
             DARABONBA_PTR_FROM_JSON(recallTime, recallTime_);
+            DARABONBA_PTR_FROM_JSON(recallTimestamp, recallTimestamp_);
             DARABONBA_PTR_FROM_JSON(userName, userName_);
           };
           Records() = default ;
@@ -133,13 +139,21 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->arriveTime_ == nullptr
-        && this->clientHost_ == nullptr && this->dlqOriginMessageId_ == nullptr && this->dlqOriginTopic_ == nullptr && this->messageSource_ == nullptr && this->produceDuration_ == nullptr
-        && this->produceStatus_ == nullptr && this->produceTime_ == nullptr && this->recallTime_ == nullptr && this->userName_ == nullptr; };
+        && this->arriveTimestamp_ == nullptr && this->clientHost_ == nullptr && this->dlqOriginMessageId_ == nullptr && this->dlqOriginTopic_ == nullptr && this->messageSource_ == nullptr
+        && this->produceDuration_ == nullptr && this->produceStatus_ == nullptr && this->produceTime_ == nullptr && this->produceTimestamp_ == nullptr && this->recallTime_ == nullptr
+        && this->recallTimestamp_ == nullptr && this->userName_ == nullptr; };
           // arriveTime Field Functions 
           bool hasArriveTime() const { return this->arriveTime_ != nullptr;};
           void deleteArriveTime() { this->arriveTime_ = nullptr;};
           inline string getArriveTime() const { DARABONBA_PTR_GET_DEFAULT(arriveTime_, "") };
           inline Records& setArriveTime(string arriveTime) { DARABONBA_PTR_SET_VALUE(arriveTime_, arriveTime) };
+
+
+          // arriveTimestamp Field Functions 
+          bool hasArriveTimestamp() const { return this->arriveTimestamp_ != nullptr;};
+          void deleteArriveTimestamp() { this->arriveTimestamp_ = nullptr;};
+          inline int64_t getArriveTimestamp() const { DARABONBA_PTR_GET_DEFAULT(arriveTimestamp_, 0L) };
+          inline Records& setArriveTimestamp(int64_t arriveTimestamp) { DARABONBA_PTR_SET_VALUE(arriveTimestamp_, arriveTimestamp) };
 
 
           // clientHost Field Functions 
@@ -191,11 +205,25 @@ namespace Models
           inline Records& setProduceTime(string produceTime) { DARABONBA_PTR_SET_VALUE(produceTime_, produceTime) };
 
 
+          // produceTimestamp Field Functions 
+          bool hasProduceTimestamp() const { return this->produceTimestamp_ != nullptr;};
+          void deleteProduceTimestamp() { this->produceTimestamp_ = nullptr;};
+          inline int64_t getProduceTimestamp() const { DARABONBA_PTR_GET_DEFAULT(produceTimestamp_, 0L) };
+          inline Records& setProduceTimestamp(int64_t produceTimestamp) { DARABONBA_PTR_SET_VALUE(produceTimestamp_, produceTimestamp) };
+
+
           // recallTime Field Functions 
           bool hasRecallTime() const { return this->recallTime_ != nullptr;};
           void deleteRecallTime() { this->recallTime_ = nullptr;};
           inline string getRecallTime() const { DARABONBA_PTR_GET_DEFAULT(recallTime_, "") };
           inline Records& setRecallTime(string recallTime) { DARABONBA_PTR_SET_VALUE(recallTime_, recallTime) };
+
+
+          // recallTimestamp Field Functions 
+          bool hasRecallTimestamp() const { return this->recallTimestamp_ != nullptr;};
+          void deleteRecallTimestamp() { this->recallTimestamp_ = nullptr;};
+          inline int64_t getRecallTimestamp() const { DARABONBA_PTR_GET_DEFAULT(recallTimestamp_, 0L) };
+          inline Records& setRecallTimestamp(int64_t recallTimestamp) { DARABONBA_PTR_SET_VALUE(recallTimestamp_, recallTimestamp) };
 
 
           // userName Field Functions 
@@ -206,24 +234,30 @@ namespace Models
 
 
         protected:
-          // The arrival time. Format: YYYY-MM-DD HH:mm:ss.
+          // The arrival time, in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> arriveTime_ {};
+          // The timestamp when the message arrived.
+          shared_ptr<int64_t> arriveTimestamp_ {};
           // The hostname.
           shared_ptr<string> clientHost_ {};
-          // The message ID in the dead-letter queue.
+          // The dead-letter queue message ID.
           shared_ptr<string> dlqOriginMessageId_ {};
           // The dead-letter queue topic.
           shared_ptr<string> dlqOriginTopic_ {};
           // The message source.
           shared_ptr<string> messageSource_ {};
-          // The send duration.
+          // The duration taken to send the message.
           shared_ptr<int64_t> produceDuration_ {};
-          // The send status.
+          // The sending status.
           shared_ptr<string> produceStatus_ {};
-          // The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.
+          // The time when the message was sent, in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> produceTime_ {};
-          // The time when the recall request was initiated. This field is not empty when the messageSource is recall.
+          // The timestamp when the message was sent.
+          shared_ptr<int64_t> produceTimestamp_ {};
+          // The time when the recall request was initiated. This field is not empty when messageSource is set to recall.
           shared_ptr<string> recallTime_ {};
+          // The recall timestamp.
+          shared_ptr<int64_t> recallTimestamp_ {};
           // The producer name.
           shared_ptr<string> userName_ {};
         };
@@ -249,6 +283,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(body, body_);
           DARABONBA_PTR_TO_JSON(bornHost, bornHost_);
           DARABONBA_PTR_TO_JSON(bornTime, bornTime_);
+          DARABONBA_PTR_TO_JSON(bornTimestamp, bornTimestamp_);
           DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
           DARABONBA_PTR_TO_JSON(liteTopicName, liteTopicName_);
           DARABONBA_PTR_TO_JSON(messageGroup, messageGroup_);
@@ -259,6 +294,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(regionId, regionId_);
           DARABONBA_PTR_TO_JSON(storeHost, storeHost_);
           DARABONBA_PTR_TO_JSON(storeTime, storeTime_);
+          DARABONBA_PTR_TO_JSON(storeTimestamp, storeTimestamp_);
           DARABONBA_PTR_TO_JSON(topicName, topicName_);
           DARABONBA_PTR_TO_JSON(transactionId, transactionId_);
           DARABONBA_PTR_TO_JSON(userProperties, userProperties_);
@@ -267,6 +303,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(body, body_);
           DARABONBA_PTR_FROM_JSON(bornHost, bornHost_);
           DARABONBA_PTR_FROM_JSON(bornTime, bornTime_);
+          DARABONBA_PTR_FROM_JSON(bornTimestamp, bornTimestamp_);
           DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
           DARABONBA_PTR_FROM_JSON(liteTopicName, liteTopicName_);
           DARABONBA_PTR_FROM_JSON(messageGroup, messageGroup_);
@@ -277,6 +314,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(regionId, regionId_);
           DARABONBA_PTR_FROM_JSON(storeHost, storeHost_);
           DARABONBA_PTR_FROM_JSON(storeTime, storeTime_);
+          DARABONBA_PTR_FROM_JSON(storeTimestamp, storeTimestamp_);
           DARABONBA_PTR_FROM_JSON(topicName, topicName_);
           DARABONBA_PTR_FROM_JSON(transactionId, transactionId_);
           DARABONBA_PTR_FROM_JSON(userProperties, userProperties_);
@@ -293,9 +331,10 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->body_ == nullptr
-        && this->bornHost_ == nullptr && this->bornTime_ == nullptr && this->instanceId_ == nullptr && this->liteTopicName_ == nullptr && this->messageGroup_ == nullptr
-        && this->messageId_ == nullptr && this->messageKeys_ == nullptr && this->messageTag_ == nullptr && this->messageType_ == nullptr && this->regionId_ == nullptr
-        && this->storeHost_ == nullptr && this->storeTime_ == nullptr && this->topicName_ == nullptr && this->transactionId_ == nullptr && this->userProperties_ == nullptr; };
+        && this->bornHost_ == nullptr && this->bornTime_ == nullptr && this->bornTimestamp_ == nullptr && this->instanceId_ == nullptr && this->liteTopicName_ == nullptr
+        && this->messageGroup_ == nullptr && this->messageId_ == nullptr && this->messageKeys_ == nullptr && this->messageTag_ == nullptr && this->messageType_ == nullptr
+        && this->regionId_ == nullptr && this->storeHost_ == nullptr && this->storeTime_ == nullptr && this->storeTimestamp_ == nullptr && this->topicName_ == nullptr
+        && this->transactionId_ == nullptr && this->userProperties_ == nullptr; };
         // body Field Functions 
         bool hasBody() const { return this->body_ != nullptr;};
         void deleteBody() { this->body_ = nullptr;};
@@ -315,6 +354,13 @@ namespace Models
         void deleteBornTime() { this->bornTime_ = nullptr;};
         inline string getBornTime() const { DARABONBA_PTR_GET_DEFAULT(bornTime_, "") };
         inline MessageInfo& setBornTime(string bornTime) { DARABONBA_PTR_SET_VALUE(bornTime_, bornTime) };
+
+
+        // bornTimestamp Field Functions 
+        bool hasBornTimestamp() const { return this->bornTimestamp_ != nullptr;};
+        void deleteBornTimestamp() { this->bornTimestamp_ = nullptr;};
+        inline int64_t getBornTimestamp() const { DARABONBA_PTR_GET_DEFAULT(bornTimestamp_, 0L) };
+        inline MessageInfo& setBornTimestamp(int64_t bornTimestamp) { DARABONBA_PTR_SET_VALUE(bornTimestamp_, bornTimestamp) };
 
 
         // instanceId Field Functions 
@@ -389,6 +435,13 @@ namespace Models
         inline MessageInfo& setStoreTime(string storeTime) { DARABONBA_PTR_SET_VALUE(storeTime_, storeTime) };
 
 
+        // storeTimestamp Field Functions 
+        bool hasStoreTimestamp() const { return this->storeTimestamp_ != nullptr;};
+        void deleteStoreTimestamp() { this->storeTimestamp_ = nullptr;};
+        inline int64_t getStoreTimestamp() const { DARABONBA_PTR_GET_DEFAULT(storeTimestamp_, 0L) };
+        inline MessageInfo& setStoreTimestamp(int64_t storeTimestamp) { DARABONBA_PTR_SET_VALUE(storeTimestamp_, storeTimestamp) };
+
+
         // topicName Field Functions 
         bool hasTopicName() const { return this->topicName_ != nullptr;};
         void deleteTopicName() { this->topicName_ = nullptr;};
@@ -415,17 +468,19 @@ namespace Models
       protected:
         // The message body.
         shared_ptr<string> body_ {};
-        // The host that generated the message.
+        // The source host of the message.
         shared_ptr<string> bornHost_ {};
-        // The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
+        // The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> bornTime_ {};
+        // The time when the message was generated.
+        shared_ptr<int64_t> bornTimestamp_ {};
         // The instance ID.
         shared_ptr<string> instanceId_ {};
         // The lite topic name.
         shared_ptr<string> liteTopicName_ {};
-        // The message group. This field was previously known as the sharding key and is specific to ordered messages.
+        // The previous sharding key, which is exclusive to ordered messages.
         shared_ptr<string> messageGroup_ {};
-        // The message ID.
+        // The ID of the message.
         shared_ptr<string> messageId_ {};
         // The message key.
         shared_ptr<vector<string>> messageKeys_ {};
@@ -435,10 +490,12 @@ namespace Models
         shared_ptr<string> messageType_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
-        // The log broker where the message is stored.
+        // The log broker host.
         shared_ptr<string> storeHost_ {};
-        // The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.
+        // The log broker storage time, in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> storeTime_ {};
+        // The log broker storage time.
+        shared_ptr<int64_t> storeTimestamp_ {};
         // The topic name.
         shared_ptr<string> topicName_ {};
         // The transaction ID.
@@ -509,12 +566,14 @@ namespace Models
               DARABONBA_PTR_TO_JSON(deadMessage, deadMessage_);
               DARABONBA_PTR_TO_JSON(invisibleTime, invisibleTime_);
               DARABONBA_PTR_TO_JSON(operateTime, operateTime_);
+              DARABONBA_PTR_TO_JSON(operateTimestamp, operateTimestamp_);
               DARABONBA_PTR_TO_JSON(operateType, operateType_);
             };
             friend void from_json(const Darabonba::Json& j, Operations& obj) { 
               DARABONBA_PTR_FROM_JSON(deadMessage, deadMessage_);
               DARABONBA_PTR_FROM_JSON(invisibleTime, invisibleTime_);
               DARABONBA_PTR_FROM_JSON(operateTime, operateTime_);
+              DARABONBA_PTR_FROM_JSON(operateTimestamp, operateTimestamp_);
               DARABONBA_PTR_FROM_JSON(operateType, operateType_);
             };
             Operations() = default ;
@@ -529,7 +588,7 @@ namespace Models
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
             virtual bool empty() const override { return this->deadMessage_ == nullptr
-        && this->invisibleTime_ == nullptr && this->operateTime_ == nullptr && this->operateType_ == nullptr; };
+        && this->invisibleTime_ == nullptr && this->operateTime_ == nullptr && this->operateTimestamp_ == nullptr && this->operateType_ == nullptr; };
             // deadMessage Field Functions 
             bool hasDeadMessage() const { return this->deadMessage_ != nullptr;};
             void deleteDeadMessage() { this->deadMessage_ = nullptr;};
@@ -551,6 +610,13 @@ namespace Models
             inline Operations& setOperateTime(string operateTime) { DARABONBA_PTR_SET_VALUE(operateTime_, operateTime) };
 
 
+            // operateTimestamp Field Functions 
+            bool hasOperateTimestamp() const { return this->operateTimestamp_ != nullptr;};
+            void deleteOperateTimestamp() { this->operateTimestamp_ = nullptr;};
+            inline int64_t getOperateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(operateTimestamp_, 0L) };
+            inline Operations& setOperateTimestamp(int64_t operateTimestamp) { DARABONBA_PTR_SET_VALUE(operateTimestamp_, operateTimestamp) };
+
+
             // operateType Field Functions 
             bool hasOperateType() const { return this->operateType_ != nullptr;};
             void deleteOperateType() { this->operateType_ = nullptr;};
@@ -559,12 +625,14 @@ namespace Models
 
 
           protected:
-            // Indicates whether the message is a dead-letter message.
+            // Specifies whether the message is a dead-letter message.
             shared_ptr<bool> deadMessage_ {};
-            // The invisibility duration in milliseconds.
+            // The invisibility duration, in milliseconds.
             shared_ptr<int64_t> invisibleTime_ {};
-            // The operation time. Format: YYYY-MM-DD HH:mm:ss.
+            // The operation time, in the YYYY-MM-DD HH:mm:ss format.
             shared_ptr<string> operateTime_ {};
+            // The operation timestamp.
+            shared_ptr<int64_t> operateTimestamp_ {};
             // The operation type.
             shared_ptr<string> operateType_ {};
           };
@@ -620,7 +688,7 @@ namespace Models
           shared_ptr<string> clientHost_ {};
           // The consumption status.
           shared_ptr<string> consumeStatus_ {};
-          // Indicates whether ordered consumption is enabled.
+          // Specifies whether ordered consumption is enabled.
           shared_ptr<bool> fifoEnable_ {};
           // The list of operations.
           shared_ptr<vector<Records::Operations>> operations_ {};
@@ -635,11 +703,13 @@ namespace Models
           friend void to_json(Darabonba::Json& j, const DeadLetterInfo& obj) { 
             DARABONBA_PTR_TO_JSON(messageId, messageId_);
             DARABONBA_PTR_TO_JSON(toDlqTime, toDlqTime_);
+            DARABONBA_PTR_TO_JSON(toDlqTimestamp, toDlqTimestamp_);
             DARABONBA_PTR_TO_JSON(topicName, topicName_);
           };
           friend void from_json(const Darabonba::Json& j, DeadLetterInfo& obj) { 
             DARABONBA_PTR_FROM_JSON(messageId, messageId_);
             DARABONBA_PTR_FROM_JSON(toDlqTime, toDlqTime_);
+            DARABONBA_PTR_FROM_JSON(toDlqTimestamp, toDlqTimestamp_);
             DARABONBA_PTR_FROM_JSON(topicName, topicName_);
           };
           DeadLetterInfo() = default ;
@@ -654,7 +724,7 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->messageId_ == nullptr
-        && this->toDlqTime_ == nullptr && this->topicName_ == nullptr; };
+        && this->toDlqTime_ == nullptr && this->toDlqTimestamp_ == nullptr && this->topicName_ == nullptr; };
           // messageId Field Functions 
           bool hasMessageId() const { return this->messageId_ != nullptr;};
           void deleteMessageId() { this->messageId_ = nullptr;};
@@ -669,6 +739,13 @@ namespace Models
           inline DeadLetterInfo& setToDlqTime(string toDlqTime) { DARABONBA_PTR_SET_VALUE(toDlqTime_, toDlqTime) };
 
 
+          // toDlqTimestamp Field Functions 
+          bool hasToDlqTimestamp() const { return this->toDlqTimestamp_ != nullptr;};
+          void deleteToDlqTimestamp() { this->toDlqTimestamp_ = nullptr;};
+          inline int64_t getToDlqTimestamp() const { DARABONBA_PTR_GET_DEFAULT(toDlqTimestamp_, 0L) };
+          inline DeadLetterInfo& setToDlqTimestamp(int64_t toDlqTimestamp) { DARABONBA_PTR_SET_VALUE(toDlqTimestamp_, toDlqTimestamp) };
+
+
           // topicName Field Functions 
           bool hasTopicName() const { return this->topicName_ != nullptr;};
           void deleteTopicName() { this->topicName_ = nullptr;};
@@ -679,8 +756,10 @@ namespace Models
         protected:
           // The message ID.
           shared_ptr<string> messageId_ {};
-          // The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.
+          // The time when the message was sent to the dead-letter queue, in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> toDlqTime_ {};
+          // The timestamp when the message arrived at the dead-letter queue.
+          shared_ptr<int64_t> toDlqTimestamp_ {};
           // The topic name.
           shared_ptr<string> topicName_ {};
         };
@@ -733,7 +812,7 @@ namespace Models
         shared_ptr<string> consumerGroupId_ {};
         // The dead-letter information.
         shared_ptr<ConsumerInfos::DeadLetterInfo> deadLetterInfo_ {};
-        // Indicates whether the message is a dead-letter message.
+        // Specifies whether the message is a dead-letter message.
         shared_ptr<bool> deadMessage_ {};
         // The list of consumption records.
         shared_ptr<vector<ConsumerInfos::Records>> records_ {};
@@ -745,12 +824,14 @@ namespace Models
           DARABONBA_PTR_TO_JSON(delayStatus, delayStatus_);
           DARABONBA_PTR_TO_JSON(operations, operations_);
           DARABONBA_PTR_TO_JSON(presetDelayTime, presetDelayTime_);
+          DARABONBA_PTR_TO_JSON(presetDelayTimestamp, presetDelayTimestamp_);
           DARABONBA_PTR_TO_JSON(recallResult, recallResult_);
         };
         friend void from_json(const Darabonba::Json& j, BrokerInfo& obj) { 
           DARABONBA_PTR_FROM_JSON(delayStatus, delayStatus_);
           DARABONBA_PTR_FROM_JSON(operations, operations_);
           DARABONBA_PTR_FROM_JSON(presetDelayTime, presetDelayTime_);
+          DARABONBA_PTR_FROM_JSON(presetDelayTimestamp, presetDelayTimestamp_);
           DARABONBA_PTR_FROM_JSON(recallResult, recallResult_);
         };
         BrokerInfo() = default ;
@@ -768,10 +849,12 @@ namespace Models
         public:
           friend void to_json(Darabonba::Json& j, const Operations& obj) { 
             DARABONBA_PTR_TO_JSON(operateTime, operateTime_);
+            DARABONBA_PTR_TO_JSON(operateTimestamp, operateTimestamp_);
             DARABONBA_PTR_TO_JSON(operateType, operateType_);
           };
           friend void from_json(const Darabonba::Json& j, Operations& obj) { 
             DARABONBA_PTR_FROM_JSON(operateTime, operateTime_);
+            DARABONBA_PTR_FROM_JSON(operateTimestamp, operateTimestamp_);
             DARABONBA_PTR_FROM_JSON(operateType, operateType_);
           };
           Operations() = default ;
@@ -786,12 +869,19 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->operateTime_ == nullptr
-        && this->operateType_ == nullptr; };
+        && this->operateTimestamp_ == nullptr && this->operateType_ == nullptr; };
           // operateTime Field Functions 
           bool hasOperateTime() const { return this->operateTime_ != nullptr;};
           void deleteOperateTime() { this->operateTime_ = nullptr;};
           inline string getOperateTime() const { DARABONBA_PTR_GET_DEFAULT(operateTime_, "") };
           inline Operations& setOperateTime(string operateTime) { DARABONBA_PTR_SET_VALUE(operateTime_, operateTime) };
+
+
+          // operateTimestamp Field Functions 
+          bool hasOperateTimestamp() const { return this->operateTimestamp_ != nullptr;};
+          void deleteOperateTimestamp() { this->operateTimestamp_ = nullptr;};
+          inline int64_t getOperateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(operateTimestamp_, 0L) };
+          inline Operations& setOperateTimestamp(int64_t operateTimestamp) { DARABONBA_PTR_SET_VALUE(operateTimestamp_, operateTimestamp) };
 
 
           // operateType Field Functions 
@@ -802,14 +892,16 @@ namespace Models
 
 
         protected:
-          // The operation time. Format: YYYY-MM-DD HH:mm:ss.
+          // The operation time, in the YYYY-MM-DD HH:mm:ss format.
           shared_ptr<string> operateTime_ {};
+          // The operation timestamp.
+          shared_ptr<int64_t> operateTimestamp_ {};
           // The operation type.
           shared_ptr<string> operateType_ {};
         };
 
         virtual bool empty() const override { return this->delayStatus_ == nullptr
-        && this->operations_ == nullptr && this->presetDelayTime_ == nullptr && this->recallResult_ == nullptr; };
+        && this->operations_ == nullptr && this->presetDelayTime_ == nullptr && this->presetDelayTimestamp_ == nullptr && this->recallResult_ == nullptr; };
         // delayStatus Field Functions 
         bool hasDelayStatus() const { return this->delayStatus_ != nullptr;};
         void deleteDelayStatus() { this->delayStatus_ = nullptr;};
@@ -833,6 +925,13 @@ namespace Models
         inline BrokerInfo& setPresetDelayTime(string presetDelayTime) { DARABONBA_PTR_SET_VALUE(presetDelayTime_, presetDelayTime) };
 
 
+        // presetDelayTimestamp Field Functions 
+        bool hasPresetDelayTimestamp() const { return this->presetDelayTimestamp_ != nullptr;};
+        void deletePresetDelayTimestamp() { this->presetDelayTimestamp_ = nullptr;};
+        inline int64_t getPresetDelayTimestamp() const { DARABONBA_PTR_GET_DEFAULT(presetDelayTimestamp_, 0L) };
+        inline BrokerInfo& setPresetDelayTimestamp(int64_t presetDelayTimestamp) { DARABONBA_PTR_SET_VALUE(presetDelayTimestamp_, presetDelayTimestamp) };
+
+
         // recallResult Field Functions 
         bool hasRecallResult() const { return this->recallResult_ != nullptr;};
         void deleteRecallResult() { this->recallResult_ = nullptr;};
@@ -841,12 +940,14 @@ namespace Models
 
 
       protected:
-        // The scheduled status.
+        // The scheduling status.
         shared_ptr<string> delayStatus_ {};
         // The list of operations.
         shared_ptr<vector<BrokerInfo::Operations>> operations_ {};
-        // The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.
+        // The preset delivery time, in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> presetDelayTime_ {};
+        // The preset delivery timestamp.
+        shared_ptr<int64_t> presetDelayTimestamp_ {};
         // The recall result. This field is not empty when a recall record exists.
         shared_ptr<string> recallResult_ {};
       };
@@ -992,7 +1093,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The returned result.
     shared_ptr<GetTraceResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -1002,9 +1103,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID. Each request ID is unique and can be used for troubleshooting.
+    // The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the execution was successful.
     shared_ptr<bool> success_ {};
   };
 

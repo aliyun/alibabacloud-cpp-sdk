@@ -103,25 +103,25 @@ namespace Models
 
 
   protected:
-    // The end time in YYYY-MM-DD HH:mm:ss format.
+    // The end time. Format: YYYY-MM-DD HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The lightweight topic name.
+    // The lite topic name.
     shared_ptr<string> liteTopicName_ {};
     // The message ID.
     // 
-    // Required if queryType is set to MESSAGE_ID.
+    // This parameter is required when queryType is set to MESSAGE_ID.
     shared_ptr<string> messageId_ {};
     // The message key.
     // 
-    // Required if queryType is set to MESSAGE_KEY.
+    // This parameter is required when queryType is set to MESSAGE_KEY.
     shared_ptr<string> messageKey_ {};
     // The page number of the returned results.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of results to display per page.
+    // The number of entries to return on each page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
@@ -129,7 +129,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> queryType_ {};
-    // The start time in YYYY-MM-DD HH:mm:ss format.
+    // The start time. Format: YYYY-MM-DD HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

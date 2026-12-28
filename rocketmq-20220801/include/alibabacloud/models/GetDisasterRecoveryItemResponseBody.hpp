@@ -51,21 +51,25 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
+        DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_TO_JSON(extInfo, extInfo_);
         DARABONBA_PTR_TO_JSON(itemId, itemId_);
         DARABONBA_PTR_TO_JSON(itemStatus, itemStatus_);
         DARABONBA_PTR_TO_JSON(planId, planId_);
         DARABONBA_PTR_TO_JSON(topics, topics_);
         DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+        DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_FROM_JSON(extInfo, extInfo_);
         DARABONBA_PTR_FROM_JSON(itemId, itemId_);
         DARABONBA_PTR_FROM_JSON(itemStatus, itemStatus_);
         DARABONBA_PTR_FROM_JSON(planId, planId_);
         DARABONBA_PTR_FROM_JSON(topics, topics_);
         DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -154,7 +158,7 @@ namespace Models
       protected:
         // The consumer group ID.
         shared_ptr<string> consumerGroupId_ {};
-        // The order in which messages are delivered to the target instance. Valid values for this parameter:
+        // The order in which messages are delivered to the target instance. Valid values of the parameter:
         // - Concurrently: Concurrent delivery.
         // - Orderly: Ordered delivery.
         shared_ptr<string> deliveryOrderType_ {};
@@ -169,13 +173,20 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->extInfo_ == nullptr && this->itemId_ == nullptr && this->itemStatus_ == nullptr && this->planId_ == nullptr && this->topics_ == nullptr
-        && this->updateTime_ == nullptr; };
+        && this->createTimestamp_ == nullptr && this->extInfo_ == nullptr && this->itemId_ == nullptr && this->itemStatus_ == nullptr && this->planId_ == nullptr
+        && this->topics_ == nullptr && this->updateTime_ == nullptr && this->updateTimestamp_ == nullptr; };
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
       inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
       inline Data& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+      // createTimestamp Field Functions 
+      bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+      void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+      inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+      inline Data& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
       // extInfo Field Functions 
@@ -224,19 +235,28 @@ namespace Models
       inline Data& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+      // updateTimestamp Field Functions 
+      bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+      void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+      inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+      inline Data& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
     protected:
       // The creation time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
+      // The creation time.
+      shared_ptr<int64_t> createTimestamp_ {};
       // The extended information.
       shared_ptr<map<string, string>> extInfo_ {};
-      // The ID of the backup plan.
+      // The backup plan ID.
       shared_ptr<int64_t> itemId_ {};
       // The backup mapping status. Valid values:
-      // - CREATING: The mapping is being created.
-      // - CHANGING: The mapping is being changed.
-      // - RUNNING: The mapping is running.
-      // - MANUAL_STOPPED: The mapping is manually stopped.
-      // - OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.
+      // - CREATING: Creating.
+      // - CHANGING: Changing.
+      // - RUNNING: Running.
+      // - MANUAL_STOPPED: Manually stopped.
+      // - OVERDUE_STOPPED: Stopped due to overdue payment.
       shared_ptr<string> itemStatus_ {};
       // The mapping ID.
       shared_ptr<int64_t> planId_ {};
@@ -244,6 +264,8 @@ namespace Models
       shared_ptr<vector<Data::Topics>> topics_ {};
       // The update time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> updateTime_ {};
+      // The creation time.
+      shared_ptr<int64_t> updateTimestamp_ {};
     };
 
     virtual bool empty() const override { return this->accessDeniedDetail_ == nullptr
@@ -315,7 +337,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
+    // The details of the access denial. This parameter is returned only when user access is denied because the RAM user does not have the required permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The error code.
     shared_ptr<string> code_ {};

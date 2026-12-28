@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The filter condition. Filters by topicName.
+    // The filter condition used to filter results by topic name.
     shared_ptr<string> filter_ {};
-    // The page number of the results to return.
+    // The page number of the returned results.
     shared_ptr<int32_t> pageNumber_ {};
-    // The maximum number of results to return per page.
+    // The number of entries to return per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The topic name.
+    // The name of the topic.
     shared_ptr<string> topicName_ {};
   };
 

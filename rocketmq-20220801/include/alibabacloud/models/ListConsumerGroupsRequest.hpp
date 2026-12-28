@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The filter condition for the query. If you do not specify this parameter, all consumer groups under the specified instance are queried.
+    // The filter condition for the query. If this parameter is not specified, all consumer groups of the specified instance are queried.
     shared_ptr<string> filter_ {};
-    // The paging page number. Specifies which page of results to return.
+    // The page number of the returned results.
     shared_ptr<int32_t> pageNumber_ {};
-    // The paging size. The maximum number of results to return per page.
+    // The number of entries per page.
     // 
-    // Valid values: [10,100].
+    // Valid values: 10 to 100.
     shared_ptr<int32_t> pageSize_ {};
   };
 

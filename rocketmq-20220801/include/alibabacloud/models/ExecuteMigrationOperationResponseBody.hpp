@@ -48,6 +48,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(businessStatus, businessStatus_);
         DARABONBA_PTR_TO_JSON(createTime, createTime_);
+        DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_TO_JSON(migrationId, migrationId_);
         DARABONBA_PTR_TO_JSON(operationId, operationId_);
         DARABONBA_PTR_TO_JSON(operationKey, operationKey_);
@@ -57,10 +58,12 @@ namespace Models
         DARABONBA_PTR_TO_JSON(operationType, operationType_);
         DARABONBA_PTR_TO_JSON(stageType, stageType_);
         DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(businessStatus, businessStatus_);
         DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+        DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
         DARABONBA_PTR_FROM_JSON(migrationId, migrationId_);
         DARABONBA_PTR_FROM_JSON(operationId, operationId_);
         DARABONBA_PTR_FROM_JSON(operationKey, operationKey_);
@@ -70,6 +73,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(operationType, operationType_);
         DARABONBA_PTR_FROM_JSON(stageType, stageType_);
         DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -151,8 +155,9 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->businessStatus_ == nullptr
-        && this->createTime_ == nullptr && this->migrationId_ == nullptr && this->operationId_ == nullptr && this->operationKey_ == nullptr && this->operationParam_ == nullptr
-        && this->operationResult_ == nullptr && this->operationStatus_ == nullptr && this->operationType_ == nullptr && this->stageType_ == nullptr && this->updateTime_ == nullptr; };
+        && this->createTime_ == nullptr && this->createTimestamp_ == nullptr && this->migrationId_ == nullptr && this->operationId_ == nullptr && this->operationKey_ == nullptr
+        && this->operationParam_ == nullptr && this->operationResult_ == nullptr && this->operationStatus_ == nullptr && this->operationType_ == nullptr && this->stageType_ == nullptr
+        && this->updateTime_ == nullptr && this->updateTimestamp_ == nullptr; };
       // businessStatus Field Functions 
       bool hasBusinessStatus() const { return this->businessStatus_ != nullptr;};
       void deleteBusinessStatus() { this->businessStatus_ = nullptr;};
@@ -165,6 +170,13 @@ namespace Models
       void deleteCreateTime() { this->createTime_ = nullptr;};
       inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
       inline Data& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+      // createTimestamp Field Functions 
+      bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+      void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+      inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+      inline Data& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
 
 
       // migrationId Field Functions 
@@ -234,11 +246,20 @@ namespace Models
       inline Data& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+      // updateTimestamp Field Functions 
+      bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+      void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+      inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+      inline Data& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
     protected:
       // The business status of the operation.
       shared_ptr<string> businessStatus_ {};
       // The creation time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
+      // The creation time.
+      shared_ptr<int64_t> createTimestamp_ {};
       // The migration ID.
       shared_ptr<int64_t> migrationId_ {};
       // The migration operation ID.
@@ -257,6 +278,8 @@ namespace Models
       shared_ptr<string> stageType_ {};
       // The update time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> updateTime_ {};
+      // The creation time.
+      shared_ptr<int64_t> updateTimestamp_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr

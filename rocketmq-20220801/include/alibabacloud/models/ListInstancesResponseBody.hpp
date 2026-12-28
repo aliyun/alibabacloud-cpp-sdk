@@ -74,7 +74,11 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const List& obj) { 
           DARABONBA_PTR_TO_JSON(commodityCode, commodityCode_);
           DARABONBA_PTR_TO_JSON(createTime, createTime_);
+          DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_TO_JSON(expireTime, expireTime_);
+          DARABONBA_PTR_TO_JSON(expireTimestamp, expireTimestamp_);
+          DARABONBA_PTR_TO_JSON(gmtEndTimestamp, gmtEndTimestamp_);
+          DARABONBA_PTR_TO_JSON(gmtStartTimestamp, gmtStartTimestamp_);
           DARABONBA_PTR_TO_JSON(groupCount, groupCount_);
           DARABONBA_PTR_TO_JSON(instanceId, instanceId_);
           DARABONBA_PTR_TO_JSON(instanceName, instanceName_);
@@ -82,22 +86,29 @@ namespace Models
           DARABONBA_PTR_TO_JSON(productInfo, productInfo_);
           DARABONBA_PTR_TO_JSON(regionId, regionId_);
           DARABONBA_PTR_TO_JSON(releaseTime, releaseTime_);
+          DARABONBA_PTR_TO_JSON(releaseTimestamp, releaseTimestamp_);
           DARABONBA_PTR_TO_JSON(remark, remark_);
           DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
           DARABONBA_PTR_TO_JSON(seriesCode, seriesCode_);
           DARABONBA_PTR_TO_JSON(serviceCode, serviceCode_);
           DARABONBA_PTR_TO_JSON(startTime, startTime_);
+          DARABONBA_PTR_TO_JSON(startTimestamp, startTimestamp_);
           DARABONBA_PTR_TO_JSON(status, status_);
           DARABONBA_PTR_TO_JSON(subSeriesCode, subSeriesCode_);
           DARABONBA_PTR_TO_JSON(tags, tags_);
           DARABONBA_PTR_TO_JSON(topicCount, topicCount_);
           DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
           DARABONBA_PTR_TO_JSON(userId, userId_);
         };
         friend void from_json(const Darabonba::Json& j, List& obj) { 
           DARABONBA_PTR_FROM_JSON(commodityCode, commodityCode_);
           DARABONBA_PTR_FROM_JSON(createTime, createTime_);
+          DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
           DARABONBA_PTR_FROM_JSON(expireTime, expireTime_);
+          DARABONBA_PTR_FROM_JSON(expireTimestamp, expireTimestamp_);
+          DARABONBA_PTR_FROM_JSON(gmtEndTimestamp, gmtEndTimestamp_);
+          DARABONBA_PTR_FROM_JSON(gmtStartTimestamp, gmtStartTimestamp_);
           DARABONBA_PTR_FROM_JSON(groupCount, groupCount_);
           DARABONBA_PTR_FROM_JSON(instanceId, instanceId_);
           DARABONBA_PTR_FROM_JSON(instanceName, instanceName_);
@@ -105,16 +116,19 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(productInfo, productInfo_);
           DARABONBA_PTR_FROM_JSON(regionId, regionId_);
           DARABONBA_PTR_FROM_JSON(releaseTime, releaseTime_);
+          DARABONBA_PTR_FROM_JSON(releaseTimestamp, releaseTimestamp_);
           DARABONBA_PTR_FROM_JSON(remark, remark_);
           DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
           DARABONBA_PTR_FROM_JSON(seriesCode, seriesCode_);
           DARABONBA_PTR_FROM_JSON(serviceCode, serviceCode_);
           DARABONBA_PTR_FROM_JSON(startTime, startTime_);
+          DARABONBA_PTR_FROM_JSON(startTimestamp, startTimestamp_);
           DARABONBA_PTR_FROM_JSON(status, status_);
           DARABONBA_PTR_FROM_JSON(subSeriesCode, subSeriesCode_);
           DARABONBA_PTR_FROM_JSON(tags, tags_);
           DARABONBA_PTR_FROM_JSON(topicCount, topicCount_);
           DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+          DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
           DARABONBA_PTR_FROM_JSON(userId, userId_);
         };
         List() = default ;
@@ -210,26 +224,28 @@ namespace Models
 
 
         protected:
-          // The capacity mode. Valid values:
-          // - provisioned: reserved capacity with elastic scaling.
-          // - ondemand: pay-as-you-go.
+          // The capacity pattern. Valid values:
+          // - provisioned: Provisioned and elastic.
+          // - ondemand: Pay-as-you-go.
           shared_ptr<string> capacityType_ {};
-          // Specifies whether the message trace feature is enabled.
+          // Specifies whether the message trace feature is enabled. Valid values:
           // - true: The message trace feature is enabled.
           // - false: The message trace feature is disabled.
           // 
-          // <props="intl">This parameter does not take effect. Regardless of whether this parameter is enabled, the instance supports the message trace feature by default.
-          // <props="china">This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing description](https://help.aliyun.com/document_detail/2586280.html).
+          // <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of the parameter value.
+          // <props="china">This parameter takes effect only for serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing](https://help.aliyun.com/document_detail/2586280.html).
           // 
-          // <props="china">For pay-as-you-go and subscription instances, this parameter does not take effect. Regardless of whether this parameter is enabled, the message trace feature is supported by default.
+          // <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of the parameter value.
           shared_ptr<bool> traceOn_ {};
         };
 
         virtual bool empty() const override { return this->commodityCode_ == nullptr
-        && this->createTime_ == nullptr && this->expireTime_ == nullptr && this->groupCount_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr
-        && this->paymentType_ == nullptr && this->productInfo_ == nullptr && this->regionId_ == nullptr && this->releaseTime_ == nullptr && this->remark_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->seriesCode_ == nullptr && this->serviceCode_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr
-        && this->subSeriesCode_ == nullptr && this->tags_ == nullptr && this->topicCount_ == nullptr && this->updateTime_ == nullptr && this->userId_ == nullptr; };
+        && this->createTime_ == nullptr && this->createTimestamp_ == nullptr && this->expireTime_ == nullptr && this->expireTimestamp_ == nullptr && this->gmtEndTimestamp_ == nullptr
+        && this->gmtStartTimestamp_ == nullptr && this->groupCount_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->paymentType_ == nullptr
+        && this->productInfo_ == nullptr && this->regionId_ == nullptr && this->releaseTime_ == nullptr && this->releaseTimestamp_ == nullptr && this->remark_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->seriesCode_ == nullptr && this->serviceCode_ == nullptr && this->startTime_ == nullptr && this->startTimestamp_ == nullptr
+        && this->status_ == nullptr && this->subSeriesCode_ == nullptr && this->tags_ == nullptr && this->topicCount_ == nullptr && this->updateTime_ == nullptr
+        && this->updateTimestamp_ == nullptr && this->userId_ == nullptr; };
         // commodityCode Field Functions 
         bool hasCommodityCode() const { return this->commodityCode_ != nullptr;};
         void deleteCommodityCode() { this->commodityCode_ = nullptr;};
@@ -244,11 +260,39 @@ namespace Models
         inline List& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
 
 
+        // createTimestamp Field Functions 
+        bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
+        void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
+        inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
+        inline List& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
+
+
         // expireTime Field Functions 
         bool hasExpireTime() const { return this->expireTime_ != nullptr;};
         void deleteExpireTime() { this->expireTime_ = nullptr;};
         inline string getExpireTime() const { DARABONBA_PTR_GET_DEFAULT(expireTime_, "") };
         inline List& setExpireTime(string expireTime) { DARABONBA_PTR_SET_VALUE(expireTime_, expireTime) };
+
+
+        // expireTimestamp Field Functions 
+        bool hasExpireTimestamp() const { return this->expireTimestamp_ != nullptr;};
+        void deleteExpireTimestamp() { this->expireTimestamp_ = nullptr;};
+        inline int64_t getExpireTimestamp() const { DARABONBA_PTR_GET_DEFAULT(expireTimestamp_, 0L) };
+        inline List& setExpireTimestamp(int64_t expireTimestamp) { DARABONBA_PTR_SET_VALUE(expireTimestamp_, expireTimestamp) };
+
+
+        // gmtEndTimestamp Field Functions 
+        bool hasGmtEndTimestamp() const { return this->gmtEndTimestamp_ != nullptr;};
+        void deleteGmtEndTimestamp() { this->gmtEndTimestamp_ = nullptr;};
+        inline int64_t getGmtEndTimestamp() const { DARABONBA_PTR_GET_DEFAULT(gmtEndTimestamp_, 0L) };
+        inline List& setGmtEndTimestamp(int64_t gmtEndTimestamp) { DARABONBA_PTR_SET_VALUE(gmtEndTimestamp_, gmtEndTimestamp) };
+
+
+        // gmtStartTimestamp Field Functions 
+        bool hasGmtStartTimestamp() const { return this->gmtStartTimestamp_ != nullptr;};
+        void deleteGmtStartTimestamp() { this->gmtStartTimestamp_ = nullptr;};
+        inline int64_t getGmtStartTimestamp() const { DARABONBA_PTR_GET_DEFAULT(gmtStartTimestamp_, 0L) };
+        inline List& setGmtStartTimestamp(int64_t gmtStartTimestamp) { DARABONBA_PTR_SET_VALUE(gmtStartTimestamp_, gmtStartTimestamp) };
 
 
         // groupCount Field Functions 
@@ -302,6 +346,13 @@ namespace Models
         inline List& setReleaseTime(string releaseTime) { DARABONBA_PTR_SET_VALUE(releaseTime_, releaseTime) };
 
 
+        // releaseTimestamp Field Functions 
+        bool hasReleaseTimestamp() const { return this->releaseTimestamp_ != nullptr;};
+        void deleteReleaseTimestamp() { this->releaseTimestamp_ = nullptr;};
+        inline int64_t getReleaseTimestamp() const { DARABONBA_PTR_GET_DEFAULT(releaseTimestamp_, 0L) };
+        inline List& setReleaseTimestamp(int64_t releaseTimestamp) { DARABONBA_PTR_SET_VALUE(releaseTimestamp_, releaseTimestamp) };
+
+
         // remark Field Functions 
         bool hasRemark() const { return this->remark_ != nullptr;};
         void deleteRemark() { this->remark_ = nullptr;};
@@ -335,6 +386,13 @@ namespace Models
         void deleteStartTime() { this->startTime_ = nullptr;};
         inline string getStartTime() const { DARABONBA_PTR_GET_DEFAULT(startTime_, "") };
         inline List& setStartTime(string startTime) { DARABONBA_PTR_SET_VALUE(startTime_, startTime) };
+
+
+        // startTimestamp Field Functions 
+        bool hasStartTimestamp() const { return this->startTimestamp_ != nullptr;};
+        void deleteStartTimestamp() { this->startTimestamp_ = nullptr;};
+        inline int64_t getStartTimestamp() const { DARABONBA_PTR_GET_DEFAULT(startTimestamp_, 0L) };
+        inline List& setStartTimestamp(int64_t startTimestamp) { DARABONBA_PTR_SET_VALUE(startTimestamp_, startTimestamp) };
 
 
         // status Field Functions 
@@ -374,6 +432,13 @@ namespace Models
         inline List& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+        // updateTimestamp Field Functions 
+        bool hasUpdateTimestamp() const { return this->updateTimestamp_ != nullptr;};
+        void deleteUpdateTimestamp() { this->updateTimestamp_ = nullptr;};
+        inline int64_t getUpdateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(updateTimestamp_, 0L) };
+        inline List& setUpdateTimestamp(int64_t updateTimestamp) { DARABONBA_PTR_SET_VALUE(updateTimestamp_, updateTimestamp) };
+
+
         // userId Field Functions 
         bool hasUserId() const { return this->userId_ != nullptr;};
         void deleteUserId() { this->userId_ = nullptr;};
@@ -382,12 +447,20 @@ namespace Models
 
 
       protected:
-        // The commodity code of the ApsaraMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
+        // The commodity code of the MSMQ queue RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
         shared_ptr<string> commodityCode_ {};
-        // The time when the instance version was last updated, in YYYY-MM-DD HH:mm:ss format.
+        // The time when the instance version was updated. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> createTime_ {};
-        // The time when the instance expires, in YYYY-MM-DD HH:mm:ss format.
+        // The creation timestamp.
+        shared_ptr<int64_t> createTimestamp_ {};
+        // The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> expireTime_ {};
+        // The time when the instance expires.
+        shared_ptr<int64_t> expireTimestamp_ {};
+        // The version end timestamp.
+        shared_ptr<int64_t> gmtEndTimestamp_ {};
+        // The version start timestamp.
+        shared_ptr<int64_t> gmtStartTimestamp_ {};
         // The number of consumer groups created in the instance.
         shared_ptr<int64_t> groupCount_ {};
         // The instance ID.
@@ -395,16 +468,18 @@ namespace Models
         // The instance name.
         shared_ptr<string> instanceName_ {};
         // The billing method of the instance. Valid values:
-        // - PayAsYouGo: pay-as-you-go (postpaid).
-        // - Subscription: subscription (prepaid).
+        // - PayAsYouGo: Pay-as-you-go.
+        // - Subscription: Subscription.
         shared_ptr<string> paymentType_ {};
         // The product information.
         shared_ptr<List::ProductInfo> productInfo_ {};
         // The ID of the region to which the instance belongs.
         shared_ptr<string> regionId_ {};
-        // The time when the instance was released, in YYYY-MM-DD HH:mm:ss format.
+        // The time when the instance is released. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> releaseTime_ {};
-        // The remarks for the instance.
+        // The instance release time.
+        shared_ptr<int64_t> releaseTimestamp_ {};
+        // The remarks of the instance.
         shared_ptr<string> remark_ {};
         // The ID of the resource group to which the instance belongs.
         shared_ptr<string> resourceGroupId_ {};
@@ -413,12 +488,14 @@ namespace Models
         // - ultimate: Platinum Edition.
         // - professional: Professional Edition.
         // - shared: Shared Edition.
-        // - dedicated: Dedicated Edition.
+        // - dedicated: Exclusive Edition.
         shared_ptr<string> seriesCode_ {};
-        // The service code of the instance. The service code for ApsaraMQ for RocketMQ is rmq.
+        // The service encoding of the instance. The service encoding for MSMQ queue RocketMQ is rmq.
         shared_ptr<string> serviceCode_ {};
-        // The time when the instance was created, in YYYY-MM-DD HH:mm:ss format.
+        // The time when the instance was created. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> startTime_ {};
+        // The instance start time.
+        shared_ptr<int64_t> startTimestamp_ {};
         // The instance status. Valid values:
         // - RELEASED: Released.
         // - RUNNING: Running.
@@ -427,17 +504,19 @@ namespace Models
         // - CREATING: Creating.
         shared_ptr<string> status_ {};
         // The sub-series code of the instance. Valid values:
-        // - cluster_ha: cluster high-availability edition.
-        // - single_node: single-node edition.
-        // - serverless: serverless edition.
+        // - cluster_ha: Cluster High-availability Edition.
+        // - single_node: Single-node Edition.
+        // - serverless: Serverless Edition.
         shared_ptr<string> subSeriesCode_ {};
-        // The resource tag list.
+        // The list of resource tags.
         shared_ptr<vector<List::Tags>> tags_ {};
         // The number of topics created in the instance.
         shared_ptr<int64_t> topicCount_ {};
-        // The time when the instance was last modified, in YYYY-MM-DD HH:mm:ss format.
+        // The time when the instance was last modified. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> updateTime_ {};
-        // The ID of the user to whom the instance belongs.
+        // The modification timestamp.
+        shared_ptr<int64_t> updateTimestamp_ {};
+        // The ID of the user who owns the instance.
         shared_ptr<string> userId_ {};
       };
 
@@ -474,7 +553,7 @@ namespace Models
 
 
     protected:
-      // The paged data.
+      // The paginated data.
       shared_ptr<vector<Data::List>> list_ {};
       // The current page number.
       shared_ptr<int64_t> pageNumber_ {};
@@ -548,7 +627,7 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The response result.
+    // The response data.
     shared_ptr<ListInstancesResponseBody::Data> data_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
@@ -558,9 +637,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.
+    // The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 
