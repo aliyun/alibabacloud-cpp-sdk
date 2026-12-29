@@ -48,10 +48,12 @@ namespace Models
 
 
   protected:
-    // The language of the request and response. Valid values:
+    // The language of the request and response messages. Valid values:
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

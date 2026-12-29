@@ -110,9 +110,11 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.
+    // The maximum number of entries to return on each page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default during paging.
     // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The ID of the baseline.
     // 
@@ -124,7 +126,7 @@ namespace Models
     // - **true**: yes
     shared_ptr<bool> showChecks_ {};
     // The source of the data. Valid values:
-    // - **default**: host baseline
+    // - **default**: server baseline
     // - **agentless**: agentless baseline
     shared_ptr<string> source_ {};
     // The UUID of the server.

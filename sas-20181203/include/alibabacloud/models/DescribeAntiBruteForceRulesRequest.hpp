@@ -94,18 +94,20 @@ namespace Models
 
 
   protected:
-    // Specifies the number of the page to return. Default value: **1**.
+    // Specifies the page number from which to display the query results. Default value: **1**, which indicates that the first page is displayed.
     shared_ptr<int32_t> currentPage_ {};
     // The ID of the rule against brute-force attacks.
-    // >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to obtain this parameter.
+    // >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to retrieve this parameter.
     shared_ptr<int64_t> id_ {};
     // The name of the rule against brute-force attacks.
     shared_ptr<string> name_ {};
-    // The maximum number of entries to display per page during paging in a paged query.
+    // The maximum number of entries to return on each page in a paging query.
     shared_ptr<string> pageSize_ {};
+    // The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

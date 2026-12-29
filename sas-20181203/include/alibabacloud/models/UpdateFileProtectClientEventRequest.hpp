@@ -27,6 +27,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Operation, operation_);
       DARABONBA_PTR_TO_JSON(ProcPath, procPath_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(SelectAll, selectAll_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
@@ -47,6 +48,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Operation, operation_);
       DARABONBA_PTR_FROM_JSON(ProcPath, procPath_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(SelectAll, selectAll_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
@@ -67,8 +69,8 @@ namespace Models
     virtual bool empty() const override { return this->alertLevels_ == nullptr
         && this->endTime_ == nullptr && this->excludeIdList_ == nullptr && this->filePath_ == nullptr && this->idList_ == nullptr && this->instanceId_ == nullptr
         && this->instanceName_ == nullptr && this->internetIp_ == nullptr && this->intranetIp_ == nullptr && this->newStatus_ == nullptr && this->operation_ == nullptr
-        && this->procPath_ == nullptr && this->remark_ == nullptr && this->ruleName_ == nullptr && this->selectAll_ == nullptr && this->startTime_ == nullptr
-        && this->status_ == nullptr && this->uuid_ == nullptr; };
+        && this->procPath_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleName_ == nullptr && this->selectAll_ == nullptr
+        && this->startTime_ == nullptr && this->status_ == nullptr && this->uuid_ == nullptr; };
     // alertLevels Field Functions 
     bool hasAlertLevels() const { return this->alertLevels_ != nullptr;};
     void deleteAlertLevels() { this->alertLevels_ = nullptr;};
@@ -168,6 +170,13 @@ namespace Models
     inline UpdateFileProtectClientEventRequest& setRemark(vector<string> && remark) { DARABONBA_PTR_SET_RVALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateFileProtectClientEventRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleName Field Functions 
     bool hasRuleName() const { return this->ruleName_ != nullptr;};
     void deleteRuleName() { this->ruleName_ = nullptr;};
@@ -206,7 +215,7 @@ namespace Models
   protected:
     // The list of alert notification levels.
     shared_ptr<vector<int32_t>> alertLevels_ {};
-    // The end time. The value is a UNIX timestamp.
+    // The end time.
     shared_ptr<int64_t> endTime_ {};
     // The list of excluded event IDs.
     shared_ptr<vector<int64_t>> excludeIdList_ {};
@@ -236,8 +245,11 @@ namespace Models
     shared_ptr<string> procPath_ {};
     // The remark.
     // 
-    // This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
+    // This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns an HTTP 500 error with the error code -100.
     shared_ptr<vector<string>> remark_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the rule.
     shared_ptr<string> ruleName_ {};
     // Specifies whether to select all events.
@@ -246,7 +258,7 @@ namespace Models
     shared_ptr<bool> selectAll_ {};
     // The start time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The event status. Valid values:
+    // The status of the event. Valid values:
     // - **0**: Unhandled.
     // - **1**: Handled.
     // - **2**: Whitelisted.

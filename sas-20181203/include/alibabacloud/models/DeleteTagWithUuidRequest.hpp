@@ -48,12 +48,12 @@ namespace Models
 
 
   protected:
-    // The label name.
+    // The tag name.
     // 
     // This parameter is required.
     shared_ptr<string> tagName_ {};
     // The list of server UUIDs.
-    // > If UuidList is specified, Security Center deletes the label only from the servers included in UuidList. If UuidList is empty, Security Center deletes the label from all servers.
+    // > If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is empty, Security Center deletes the tag from all servers.
     shared_ptr<string> uuidList_ {};
   };
 

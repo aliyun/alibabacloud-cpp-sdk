@@ -95,9 +95,9 @@ namespace Models
 
 
   protected:
-    // The information about the clusters.
+    // The cluster information.
     shared_ptr<vector<DescribeContainerServiceK8sClustersResponseBody::K8sClusters>> k8sClusters_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

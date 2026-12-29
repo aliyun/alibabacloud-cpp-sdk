@@ -57,10 +57,12 @@ namespace Models
 
 
   protected:
-    // The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.
+    // The number of entries per page for paging in a paged query. Maximum value: 100. Valid values: 10 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
+    // The paging token used for a paged query. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.
     shared_ptr<string> nextToken_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -167,59 +167,59 @@ namespace Models
 
 
   protected:
-    // The ID of the container cluster.
-    // 
-    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of container clusters.
+    // The ID of the container cluster to query.
+    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
     shared_ptr<string> clusterId_ {};
-    // The name of the field that is used to search for the container. Valid values:
+    // The container search field. Valid values:
     // 
-    // *   **CONTAINER_ID**: the ID of the container
-    // *   **IMAGE**: the name of the image
-    // *   **NAMESPACE**: the namespace
-    // *   **NODE_NAME**: the name of the node
-    // *   **POD_IP**: the IP address of the pod
-    // *   **HOST_IP**: the IP address of the host
-    // *   **INSTANCE_ID**: the ID of the instance
+    // - **CONTAINER_ID**: the container ID.
+    // - **IMAGE**: the image name.
+    // - **NAMESPACE**: the namespace.
+    // - **NODE_NAME**: the node name.
+    // - **POD_IP**: the pod IP address.
+    // - **HOST_IP**: the host IP address.
+    // - **INSTANCE_ID**: the instance ID.
     shared_ptr<string> containerFieldName_ {};
-    // The value of the field that is used to search for the container.
+    // The value of the container search field.
     shared_ptr<string> containerFieldValue_ {};
-    // The number of the page to return. Default value: **1**.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The ID of the asset group.
-    // 
-    // > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to query the IDs of asset groups.
+    // The ID of the asset group to query.
+    // > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
     shared_ptr<int64_t> groupId_ {};
-    // Specifies whether risks were detected. Valid values:
+    // Specifies whether risks exist. Valid values:
     // 
-    // *   **1**: yes
-    // *   **0**: no
+    // - **1**: Risks exist.
+    // - **0**: No risks exist.
     shared_ptr<int32_t> haveRisk_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The name of the server on which the baseline check is performed.
     shared_ptr<string> machineName_ {};
-    // The number of entries per page. Default value: **10**, which indicates that 10 entries of server information are displayed on each page. A maximum of 100 entries can be returned per page.
+    // The number of server entries to return per page in a paging query. Default value: **10**, which indicates that 10 server entries are returned per page. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The ID of the risk item.
     // 
-    // > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to query the IDs of risk items.
+    // > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to obtain the risk item ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> riskId_ {};
-    // The source IP address of the request.
+    // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
     // The ID of the baseline check policy.
     shared_ptr<int64_t> strategyId_ {};
-    // The type of the query condition. Valid values:
+    // The query type. Valid values:
     // 
-    // *   **containerId**: the ID of the container
-    // *   **uuid**: the UUID of the asset
+    // - **containerId**: the container ID
+    // - **uuid**: the asset ID
     shared_ptr<string> targetType_ {};
-    // The UUID of the server on which the baseline check is performed. Separate multiple UUIDs with commas (,).
+    // The IDs of the servers on which baseline checks are performed. Separate multiple IDs with commas (,).
     shared_ptr<string> uuids_ {};
   };
 

@@ -96,13 +96,13 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of whitelist rules on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the returned page.
+      // The page number of the current page during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries returned per page. Default value: **20**.
+      // The number of whitelist rules returned per page in a paged query. Default value: **20**, which indicates that 20 whitelist rules are displayed on each page during paging.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of whitelist rules returned.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -226,36 +226,36 @@ namespace Models
 
 
     protected:
-      // The ID of the user.
+      // The user ID.
       shared_ptr<int64_t> aliUid_ {};
       // The handling method. Valid values:
       // 
-      // *   **auto_add_white**: Automatically Added to Whitelist
-      // *   **defense_not_notification**: Defense Without Notification
+      // - **auto_add_white**: automatic whitelisting
+      // - **defense_not_notification**: defense only without notification
       shared_ptr<string> disposalWay_ {};
-      // The name of the alert event. The value indicates a subtype.
+      // The name of the alert event (subtype).
       shared_ptr<string> eventName_ {};
-      // The name of the alert event. The value indicates a type.
+      // The original name of the alert event (parent type).
       shared_ptr<string> eventNameOriginal_ {};
-      // The subtype of the alert event.
+      // The alerting event type (child class).
       shared_ptr<string> eventType_ {};
-      // The type of the alert event.
+      // The original alerting event type (parent type).
       shared_ptr<string> eventTypeOriginal_ {};
-      // The field that is used in the whitelist rule.
+      // The whitelisted field.
       shared_ptr<string> field_ {};
-      // The value of the field.
+      // The whitelisted value.
       shared_ptr<string> fieldValue_ {};
-      // The alias of the field.
+      // The alias of the whitelisted field.
       shared_ptr<string> filedAliasName_ {};
       // The operator. Valid values:
       // 
-      // *   **contains**: contains
-      // *   **notContains**: does not contain
-      // *   **strEqual**: equals
-      // *   **strNotEqual**: does not equal
-      // *   **regex**: regular expression
+      // - **contains**: contains
+      // - **notContains**: does not contain
+      // - **strEqual**: equal to
+      // - **strNotEqual**: not equal to
+      // - **regex**: regular expression
       shared_ptr<string> operate_ {};
-      // The UUIDs of assets. Multiple UUIDs are separated by commas (,).
+      // The asset IDs. Separate multiple asset IDs with commas (,).
       shared_ptr<string> uuids_ {};
     };
 
@@ -308,20 +308,19 @@ namespace Models
 
 
   protected:
-    // The status code returned. The status code **200** indicates that the request is successful. Other status codes indicate that the request fails. You can identify the cause of the failure based on the status code.
+    // The status code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
     shared_ptr<string> code_ {};
-    // An array that consists of the whitelist rules.
+    // The collection of whitelist rules.
     shared_ptr<vector<QueryGroupedSecurityEventMarkMissListResponseBody::List>> list_ {};
-    // The error message returned.
+    // The detailed information about the error code.
     shared_ptr<string> message_ {};
     // The pagination information.
     shared_ptr<QueryGroupedSecurityEventMarkMissListResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // 
-    // *   **true**: yes
-    // *   **false**: no
+    // Indicates whether the request was successful. Valid values:
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

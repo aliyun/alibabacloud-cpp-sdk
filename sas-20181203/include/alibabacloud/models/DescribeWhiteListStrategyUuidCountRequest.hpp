@@ -79,15 +79,17 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.
     shared_ptr<string> sourceIp_ {};
-    // The ID of the policy.
-    // > You can call the [DescribeWhiteListStrategyStatistics](~~DescribeWhiteListStrategyStatistics~~) operation to query the value of this parameter.
+    // The policy ID.
+    // > You can call the [DescribeWhiteListStrategyStatistics](~~DescribeWhiteListStrategyStatistics~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> strategyId_ {};
-    // The type of the policy. Valid values:
+    // The policy type. Valid values:
     // - **1**: learning policy
     // - **2**: application policy
     // 

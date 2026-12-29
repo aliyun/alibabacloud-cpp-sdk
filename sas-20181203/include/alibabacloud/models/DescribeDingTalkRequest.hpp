@@ -66,10 +66,11 @@ namespace Models
 
 
   protected:
-    // The page number of the current page to display in a paged query.
+    // The page number of the current page during paging.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of notifications to display per page in a paged query. Default value: **20**, which indicates that up to 20 entries are displayed per page.
+    // The maximum number of notifications displayed per page during paging. Default value: **20**, which indicates that 20 entries are displayed per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory. This is an Alibaba Cloud account ID. You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The notification name.
     shared_ptr<string> ruleActionName_ {};

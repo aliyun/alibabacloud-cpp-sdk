@@ -48,10 +48,12 @@ namespace Models
 
 
   protected:
-    // The region.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> k8sRegionId_ {};
+    // The ID of the member accounts in the resource directory folder. The member accounts are Alibaba Cloud accounts.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

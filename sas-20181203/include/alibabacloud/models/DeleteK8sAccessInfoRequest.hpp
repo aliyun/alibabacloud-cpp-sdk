@@ -84,18 +84,20 @@ namespace Models
 
 
   protected:
-    // **[Deprecated]** This parameter is deprecated and can be ignored.
+    // **[Deprecated]** This parameter is deprecated. You can ignore it.
     shared_ptr<string> aliyunYundunGatewayApiName_ {};
-    // **[Deprecated]** This parameter is deprecated and can be ignored.
+    // **[Deprecated]** This parameter is deprecated. You can ignore it.
     shared_ptr<string> aliyunYundunGatewayPopName_ {};
-    // **[Deprecated]** This parameter is deprecated and can be ignored.
+    // **[Deprecated]** This parameter is deprecated. You can ignore it.
     shared_ptr<string> aliyunYundunGatewayProjectName_ {};
-    // The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.
+    // Both the directory cluster ID and the record ID are required to delete a multi-cloud installation. If omitted, the legacy self-managed path is retained.
     shared_ptr<string> clusterId_ {};
-    // The default value generated when connecting to Kubernetes. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
+    // The default value generated for Kubernetes access. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

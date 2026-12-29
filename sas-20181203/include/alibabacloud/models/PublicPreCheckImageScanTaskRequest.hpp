@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RepoIds, repoIds_);
       DARABONBA_PTR_TO_JSON(RepoNames, repoNames_);
       DARABONBA_PTR_TO_JSON(RepoNamespaces, repoNamespaces_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Tags, tags_);
     };
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RepoIds, repoIds_);
       DARABONBA_PTR_FROM_JSON(RepoNames, repoNames_);
       DARABONBA_PTR_FROM_JSON(RepoNamespaces, repoNamespaces_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Tags, tags_);
     };
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->digests_ == nullptr
         && this->instanceIds_ == nullptr && this->regionIds_ == nullptr && this->registryTypes_ == nullptr && this->repoIds_ == nullptr && this->repoNames_ == nullptr
-        && this->repoNamespaces_ == nullptr && this->sourceIp_ == nullptr && this->tags_ == nullptr; };
+        && this->repoNamespaces_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->tags_ == nullptr; };
     // digests Field Functions 
     bool hasDigests() const { return this->digests_ != nullptr;};
     void deleteDigests() { this->digests_ = nullptr;};
@@ -97,6 +99,13 @@ namespace Models
     inline PublicPreCheckImageScanTaskRequest& setRepoNamespaces(string repoNamespaces) { DARABONBA_PTR_SET_VALUE(repoNamespaces_, repoNamespaces) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline PublicPreCheckImageScanTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -112,27 +121,30 @@ namespace Models
 
 
   protected:
-    // The SHA-256 value of the image digest. Separate multiple SHA-256 values with commas (,).
+    // The SHA-256 values of the image digests. Separate multiple SHA-256 values with commas (,).
     shared_ptr<string> digests_ {};
-    // The ID of the Container Registry instance in which the image repository is created. Separate multiple IDs with commas (,).
+    // The IDs of the ACR image repository instances. Separate multiple instance IDs with commas (,).
     shared_ptr<string> instanceIds_ {};
-    // The region ID of the image. Separate multiple IDs with commas (,).
+    // The region IDs of the images. Separate multiple region IDs with commas (,).
     shared_ptr<string> regionIds_ {};
-    // The type of the image repository. Separate multiple types with commas (,). Valid values:
+    // The types of image repositories. Separate multiple types with commas (,). Valid values:
     // 
-    // *   **acr**
-    // *   **harbor**
-    // *   **quay**
+    // - **acr**
+    // - **harbor**
+    // - **quay**
     shared_ptr<string> registryTypes_ {};
-    // The ID of the image repository. Separate multiple IDs with commas (,).
+    // The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
     shared_ptr<string> repoIds_ {};
-    // The name of the image repository. Separate multiple names with commas (,).
+    // The names of the image repositories. Separate multiple image repository names with commas (,).
     shared_ptr<string> repoNames_ {};
-    // The namespace to which the image repository belongs. Separate multiple namespaces with commas (,).
+    // The namespaces of the image repositories. Separate multiple namespaces with commas (,).
     shared_ptr<string> repoNamespaces_ {};
-    // The source IP address of the request.
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The tag that is added to the image. Separate multiple tags with commas (,).
+    // The tags of the images. Separate multiple tags with commas (,).
     shared_ptr<string> tags_ {};
   };
 

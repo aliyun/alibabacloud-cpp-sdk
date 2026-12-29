@@ -176,46 +176,48 @@ namespace Models
     // 
     // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
     shared_ptr<int64_t> checkId_ {};
-    // The page number of the current page in a paging query.
+    // The page number of the current page returned in a paging query.
     shared_ptr<int32_t> currentPage_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The instance information of the operation tasks to query.
+    // The instance information of the operation task to query.
     shared_ptr<vector<ListOperationTaskRequest::OperationTaskInstances>> operationTaskInstances_ {};
     // The maximum number of entries to return on each page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of task statuses. Separate multiple statuses with commas (,). Valid values:
     // 
-    // - **INIT**: Initialized.
-    // - **FAIL**: Processing failed.
-    // - **THROTTLING**: Repairing concurrently.
-    // - **IN_BACKUP**: Backing up.
-    // - **BACKED_UP**: Backed up.
-    // - **BACKUP_FAIL**: Backup failed.
-    // - **REPAIRING**: Repairing.
-    // - **REPAIR_SUCCESS**: Repair succeeded.
-    // - **REPAIR_FAIL**: Repair failed.
-    // - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success.
-    // - **REPAIR_SUCCESS_UNVERIFIED**: Verification of repair success failed.
-    // - **REPAIR_SUCCESS_VERIFIED**: Verification of repair success succeeded.
-    // - **REPAIR_RE_EXECUTE**: Re-executing repair.
-    // - **ROLL_BACKING**: Rolling back.
-    // - **ROLL_BACKED**: Rolled back.
-    // - **ROLL_BACK_FAIL**: Rollback failed.
-    // - **ROLL_BACK_INIT**: Rollback initiated.
-    // - **ROLL_BACK_VERIFYING**: Verifying rollback success.
-    // - **ROLL_BACK_UNVERIFIED**: Verification of rollback success failed.
-    // - **ROLL_BACK_VERIFIED**: Rollback success verified.
+    // - **INIT**: initialized
+    // - **FAIL**: failed
+    // - **THROTTLING**: throttled
+    // - **IN_BACKUP**: backing up
+    // - **BACKED_UP**: backed up
+    // - **BACKUP_FAIL**: backup failed
+    // - **REPAIRING**: repairing
+    // - **REPAIR_SUCCESS**: repair succeeded
+    // - **REPAIR_FAIL**: repair failed
+    // - **REPAIR_SUCCESS_VERIFYING**: verifying repair success
+    // - **REPAIR_SUCCESS_UNVERIFIED**: repair success verification failed
+    // - **REPAIR_SUCCESS_VERIFIED**: repair success verified
+    // - **REPAIR_RE_EXECUTE**: re-executing repair
+    // - **ROLL_BACKING**: rolling back
+    // - **ROLL_BACKED**: rolled back
+    // - **ROLL_BACK_FAIL**: rollback failed
+    // - **ROLL_BACK_INIT**: rollback initiated
+    // - **ROLL_BACK_VERIFYING**: verifying rollback success
+    // - **ROLL_BACK_UNVERIFIED**: rollback success verification failed
+    // - **ROLL_BACK_VERIFIED**: rollback success verified
     shared_ptr<vector<string>> statuses_ {};
     // The ID of the task to query.
     shared_ptr<string> taskId_ {};
     // The type of the operation task to query. Valid values:
-    // - REPAIR: Repair.
-    // - ROLLBACK: Rollback.
+    // - REPAIR: repair
+    // - ROLLBACK: rollback
     shared_ptr<string> type_ {};
   };
 

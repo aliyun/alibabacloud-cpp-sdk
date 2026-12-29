@@ -48,10 +48,12 @@ namespace Models
 
 
   protected:
-    // The number of days.
+    // The number of days to query.
     // 
     // This parameter is required.
     shared_ptr<string> pastDay_ {};
+    // The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

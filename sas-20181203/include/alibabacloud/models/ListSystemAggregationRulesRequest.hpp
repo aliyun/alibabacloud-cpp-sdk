@@ -108,20 +108,22 @@ namespace Models
 
 
   protected:
-    // The ID of the rule aggregation.
+    // The IDs of the rule clusters.
     shared_ptr<vector<int32_t>> aggregationIds_ {};
-    // The page number of the current page for a paging query.
+    // The page number of the current page returned during paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries returned per page for a paging query.
+    // The maximum number of entries returned per page during paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule name.
     shared_ptr<string> ruleName_ {};

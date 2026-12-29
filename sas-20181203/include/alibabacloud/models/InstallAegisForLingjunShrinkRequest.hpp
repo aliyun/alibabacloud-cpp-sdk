@@ -48,8 +48,10 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The list of UUIDs that uniquely identify the Lingjun bare metal instances.
+    // The list of UUIDs that uniquely identify Lingjun bare metal instances.
     shared_ptr<string> uuidsShrink_ {};
   };
 

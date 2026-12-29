@@ -235,58 +235,58 @@ namespace Models
 
 
   protected:
-    // The ID of the container cluster to query.
-    // > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+    // Specifies the ID of the container cluster to query.
+    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
     shared_ptr<string> clusterId_ {};
-    // The name of the cluster.
+    // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // The ID of the container.
+    // The container ID.
     shared_ptr<string> containerId_ {};
-    // The page number of the current page when using paging. Minimum value: **1**. Default value: **1**.
+    // Specifies the page number of the current page returned for a paging query. Pages start from **1**. Default value: **1**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The name of the container image.
+    // The container image name.
     shared_ptr<string> image_ {};
-    // The digest of the image.
+    // Specifies the image digest.
     shared_ptr<string> imageDigest_ {};
-    // The layer of the image.
+    // Specifies the image layer.
     shared_ptr<string> imageLayer_ {};
-    // The tag of the image.
+    // Specifies the image tag.
     shared_ptr<string> imageTag_ {};
-    // The language type of the request and response. Valid values:
+    // Specifies the language of the request and response. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The severity levels. Separate multiple values with commas (,). Valid values:
-    // * **serious**: urgent
-    // * **suspicious**: suspicious
-    // * **remind**: reminder.
+    // The priority levels. Separate multiple values with commas (,). Valid values:
+    // * **serious**: Urgent
+    // * **suspicious**: Suspicious
+    // * **remind**: Reminder
     shared_ptr<string> levels_ {};
-    // The MD5 hash of the malicious file.
-    // > Call the [DescribeGroupedMaliciousFiles](~~DescribeGroupedMaliciousFiles~~) operation to obtain the MD5 hash of the malicious file.
+    // Specifies the MD5 hash of the malicious file.
+    // > You can call the [DescribeGroupedMaliciousFiles](~~DescribeGroupedMaliciousFiles~~) operation to obtain the MD5 hash of the malicious file.
     shared_ptr<string> maliciousMd5_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The maximum number of entries per page when using paging. Default value: **20**.
+    // Specifies the maximum number of entries to return on each page in a paging query. Default value: **20**.
     // 
     // This parameter is required.
     shared_ptr<string> pageSize_ {};
     // The pod.
     shared_ptr<string> pod_ {};
-    // The ID of the image repository.
-    // > Call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry. You can obtain the image repository ID from the **RepoId** response parameter.
+    // Specifies the ID of the image repository.
+    // > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the repository ID from the **RepoId** response parameter.
     shared_ptr<string> repoId_ {};
-    // The ID of the container image instance.
-    // > Call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry. You can obtain the container image instance ID from the **InstanceId** response parameter.
+    // Specifies the ID of the Container Registry instance.
+    // > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the instance ID from the **InstanceId** response parameter.
     shared_ptr<string> repoInstanceId_ {};
-    // The name of the image repository.
+    // Specifies the name of the image repository.
     // > Fuzzy match is supported.
     shared_ptr<string> repoName_ {};
-    // The namespace of the image repository.
+    // Specifies the name of the namespace to which the image repository belongs.
     // > Fuzzy match is supported.
     shared_ptr<string> repoNamespace_ {};
-    // The region ID of the image repository. Valid values:
+    // Specifies the region ID of the image repository. Valid values:
     // - **cn-beijing**: China (Beijing)
     // - **cn-zhangjiakou**: China (Zhangjiakou)
     // - **cn-hangzhou**: China (Hangzhou)
@@ -298,16 +298,18 @@ namespace Models
     // - **us-east-1**: US (Virginia)
     // - **us-west-1**: US (Silicon Valley)
     // - **eu-central-1**: Germany (Frankfurt)
-    // - **eu-west-1**: UK (London).
+    // - **eu-west-1**: UK (London)
     shared_ptr<string> repoRegionId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The collection of scan ranges.
+    // The collection of scan scopes.
     shared_ptr<vector<string>> scanRange_ {};
     // The processing status of the malicious image sample. Valid values:
-    // - **0**: unhandled
-    // - **1**: handled
-    // - **2**: verifying
-    // - **3**: added to whitelist.
+    // - **0**: Unhandled
+    // - **1**: Handled
+    // - **2**: Verifying
+    // - **3**: Whitelisted
     shared_ptr<string> status_ {};
   };
 

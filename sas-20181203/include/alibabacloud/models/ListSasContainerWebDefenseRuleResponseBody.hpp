@@ -334,7 +334,7 @@ namespace Models
 
 
     protected:
-      // The user ID.
+      // The ID of the user.
       shared_ptr<int64_t> aliUid_ {};
       // The number of configured applications.
       shared_ptr<int32_t> apptotalCount_ {};
@@ -349,7 +349,6 @@ namespace Models
       // The name of the rule.
       shared_ptr<string> ruleName_ {};
       // The status of the rule. Valid values:
-      // 
       // - **1**: Enabled.
       // - **0**: Disabled.
       shared_ptr<int32_t> ruleStatus_ {};

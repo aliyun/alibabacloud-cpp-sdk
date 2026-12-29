@@ -48,12 +48,13 @@ namespace Models
 
 
   protected:
-    // The severities of the alert events handled by the virus detection task. Separate multiple severities with commas (,). The severities decrease in descending order. Valid values:
-    // 
-    // *   **serious**
-    // *   **suspicious**
-    // *   **remind**
+    // The urgency levels of the virus detection alert events to query. Separate multiple urgency levels with commas (,). The urgency levels are listed in descending order. Valid values:
+    // - **serious**: urgent
+    // - **suspicious**: suspicious
+    // - **remind**: reminder
     shared_ptr<string> levels_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

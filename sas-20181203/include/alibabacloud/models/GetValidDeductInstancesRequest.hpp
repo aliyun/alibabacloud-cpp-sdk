@@ -74,6 +74,8 @@ namespace Models
     // - **sas_cspm_dp_cn**: CSPM resource plan
     // - **sas_viruspackage_dp_cn**: Anti-virus Edition resource plan
     shared_ptr<string> modules_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The status of the resource plan. Default value: valid. This parameter cannot be modified.
     shared_ptr<int32_t> status_ {};

@@ -14,11 +14,13 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const SetClusterInterceptionConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClusterIds, clusterIds_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SwitchOn, switchOn_);
       DARABONBA_PTR_TO_JSON(SwitchType, switchType_);
     };
     friend void from_json(const Darabonba::Json& j, SetClusterInterceptionConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClusterIds, clusterIds_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SwitchOn, switchOn_);
       DARABONBA_PTR_FROM_JSON(SwitchType, switchType_);
     };
@@ -34,12 +36,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterIds_ == nullptr
-        && this->switchOn_ == nullptr && this->switchType_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->switchOn_ == nullptr && this->switchType_ == nullptr; };
     // clusterIds Field Functions 
     bool hasClusterIds() const { return this->clusterIds_ != nullptr;};
     void deleteClusterIds() { this->clusterIds_ = nullptr;};
     inline string getClusterIds() const { DARABONBA_PTR_GET_DEFAULT(clusterIds_, "") };
     inline SetClusterInterceptionConfigRequest& setClusterIds(string clusterIds) { DARABONBA_PTR_SET_VALUE(clusterIds_, clusterIds) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline SetClusterInterceptionConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // switchOn Field Functions 
@@ -57,24 +66,24 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster. Separate multiple cluster IDs with commas (,).
-    // 
-    // > You can call the [ListClusterInterceptionConfig](~~ListClusterInterceptionConfig~~) operation to query the IDs of clusters.
+    // The cluster IDs. Separate multiple cluster IDs with commas (,).
+    // >You can call the [ListClusterInterceptionConfig](~~ListClusterInterceptionConfig~~) operation to retrieve this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> clusterIds_ {};
-    // Specifies whether to turn on the switch. Valid values:
-    // 
-    // *   **1**: yes
-    // *   **0**: no
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The operation to perform on the switch. Valid values:
+    // - **1**: Enable.
+    // - **0**: Disable.
     // 
     // This parameter is required.
     shared_ptr<int32_t> switchOn_ {};
-    // The type of the switch that you want to configure. Valid values:
-    // 
-    // *   **0**: the interception switch
-    // *   **1**: the interception type switch
-    // *   **2**: the interception history switch
+    // The type of the switch to configure. Valid values:
+    // - **0**: Interception feature switch.
+    // - **1**: Interception type switch.
+    // - **2**: Interception history switch.
     // 
     // This parameter is required.
     shared_ptr<int32_t> switchType_ {};

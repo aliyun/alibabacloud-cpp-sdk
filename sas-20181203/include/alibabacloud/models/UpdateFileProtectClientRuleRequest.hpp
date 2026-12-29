@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(FileTypes, fileTypes_);
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(ProcPaths, procPaths_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(FileTypes, fileTypes_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(ProcPaths, procPaths_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -50,7 +52,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertLevel_ == nullptr
         && this->excludeUsers_ == nullptr && this->fileOps_ == nullptr && this->filePaths_ == nullptr && this->fileTypes_ == nullptr && this->id_ == nullptr
-        && this->procPaths_ == nullptr && this->ruleAction_ == nullptr && this->ruleName_ == nullptr && this->status_ == nullptr; };
+        && this->procPaths_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleAction_ == nullptr && this->ruleName_ == nullptr && this->status_ == nullptr; };
     // alertLevel Field Functions 
     bool hasAlertLevel() const { return this->alertLevel_ != nullptr;};
     void deleteAlertLevel() { this->alertLevel_ = nullptr;};
@@ -110,6 +112,13 @@ namespace Models
     inline UpdateFileProtectClientRuleRequest& setProcPaths(vector<string> && procPaths) { DARABONBA_PTR_SET_RVALUE(procPaths_, procPaths) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateFileProtectClientRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleAction Field Functions 
     bool hasRuleAction() const { return this->ruleAction_ != nullptr;};
     void deleteRuleAction() { this->ruleAction_ = nullptr;};
@@ -140,11 +149,11 @@ namespace Models
     // 
     // - 2: suspicious
     // 
-    // - 3: high-risk.
+    // - 3: high-risk
     shared_ptr<int32_t> alertLevel_ {};
     // The list of users excluded from file protection.
     shared_ptr<vector<string>> excludeUsers_ {};
-    // The list of operations performed on the file.
+    // The list of operations performed on files.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> fileOps_ {};
@@ -154,21 +163,24 @@ namespace Models
     shared_ptr<vector<string>> filePaths_ {};
     // The list of protected file types.
     shared_ptr<vector<string>> fileTypes_ {};
-    // The unique ID.
+    // The unique identifier.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The list of process listening paths. Wildcards are supported.
+    // The list of paths monitored by the process. Wildcards are supported.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> procPaths_ {};
-    // The action of the rule. Valid values:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The rule action. Valid values:
     // 
-    // - **block**: Block.
+    // - **block**: Blocks the request.
     // 
-    // - **monitor**: Monitor.
+    // - **monitor**: Monitors the request.
     // 
-    // - **pass**: Allow.
+    // - **pass**: Allows the request.
     // 
     // This parameter is required.
     shared_ptr<string> ruleAction_ {};
@@ -179,7 +191,7 @@ namespace Models
     // The status of the rule. Valid values:
     // 
     // - **0**: disabled
-    // - **1**: enabled.
+    // - **1**: enabled
     // 
     // This parameter is required.
     shared_ptr<int32_t> status_ {};

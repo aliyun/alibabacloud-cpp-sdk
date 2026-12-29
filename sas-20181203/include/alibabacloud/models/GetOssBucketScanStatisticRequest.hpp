@@ -62,10 +62,12 @@ namespace Models
   protected:
     // The list of bucket names.
     shared_ptr<vector<string>> bucketNameList_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The data source. Valid values:
-    // - **API**: API detection.
-    // - **OSS**: OSS detection.
+    // - **API**: API detection
+    // - **OSS**: OSS detection
     shared_ptr<string> source_ {};
   };
 

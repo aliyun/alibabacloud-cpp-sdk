@@ -75,16 +75,18 @@ namespace Models
 
 
   protected:
-    // The current page number for a paging query.
+    // The page number of the current page for paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The number of entries per page for a paging query.
+    // The number of entries to display on the current page for paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
     // The asset information to query, such as the asset name or IP address.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The UUID of the asset instance.
     shared_ptr<string> uuid_ {};

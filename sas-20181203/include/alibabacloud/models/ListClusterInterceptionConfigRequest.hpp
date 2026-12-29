@@ -98,22 +98,22 @@ namespace Models
 
   protected:
     // The status of the container firewall for the cluster. Valid values:
-    // - **-1**: unknown
-    // - **0**: abnormal
-    // - **1**: normal
-    // - **2**: normal and pending confirmation
+    // - **-1**: Unknown.
+    // - **0**: Abnormal.
+    // - **1**: Normal.
+    // - **2**: Normal and pending confirmation.
     shared_ptr<int32_t> clusterCNNFStatus_ {};
-    // The ID of the container cluster.
-    // > You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to query the value of this parameter.
+    // The ID of the container cluster. You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to obtain the value of this parameter.
     shared_ptr<string> clusterId_ {};
     // The name of the cluster.
     shared_ptr<string> clusterName_ {};
-    // The number of the page to return. Default value: 1.
+    // The page number of the page to return. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The cluster types to exclude.
+    // The list of excluded cluster types.
     shared_ptr<vector<string>> excludeClusterTypes_ {};
-    // The maximum number of entries to return per page during paging in a paged query. Default value: 20.
+    // The maximum number of entries to return on each page during paging for a paged query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

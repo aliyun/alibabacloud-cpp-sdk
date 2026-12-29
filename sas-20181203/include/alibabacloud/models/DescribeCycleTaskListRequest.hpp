@@ -76,19 +76,19 @@ namespace Models
 
   protected:
     // The ID of the configuration.
-    // >Call the [CreateCycleTask](~~CreateCycleTask~~) operation to obtain this parameter.
+    // > You can obtain this parameter by calling the [CreateCycleTask](~~CreateCycleTask~~) operation.
     shared_ptr<string> configId_ {};
-    // The page number of the current page when using paging.
+    // The page number of the current page for a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries per page when using paging. Default value: 20.
+    // The maximum number of entries to return on each page for a paging query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The node name. Valid values:
-    // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
+    // The task name. Valid values:
+    // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
     // - **IMAGE_SCAN**: image scan.
     // - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
     shared_ptr<string> taskName_ {};
-    // The node type. Valid values:
-    // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
+    // The task type. Valid values:
+    // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
     // - **IMAGE_SCAN**: image scan.
     // - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
     shared_ptr<string> taskType_ {};

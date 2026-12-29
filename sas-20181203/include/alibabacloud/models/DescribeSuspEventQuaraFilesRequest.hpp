@@ -120,10 +120,12 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The ID of the server group to which the quarantined file belongs.
     shared_ptr<int64_t> groupingId_ {};
-    // The maximum number of entries to return on each page during paging.
+    // The maximum number of entries to return on each page during paging for a paged query.
     shared_ptr<string> pageSize_ {};
     // The unique identifier of the quarantined file.
     shared_ptr<string> quaraTag_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
@@ -131,8 +133,8 @@ namespace Models
     // - **quaraFailed**: Quarantine failed.
     // - **quaraDone**: Quarantine succeeded.
     // - **quaraing**: Quarantining.
-    // - **rollbackFailed**: Restore failed.
-    // - **rollbackDone**: Restore succeeded.
+    // - **rollbackFailed**: Restoration failed.
+    // - **rollbackDone**: Restoration succeeded.
     // - **rollbacking**: Restoring.
     shared_ptr<string> status_ {};
   };

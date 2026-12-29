@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BaselineItemList, baselineItemList_);
       DARABONBA_PTR_TO_JSON(ImageVulClean, imageVulClean_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
       DARABONBA_PTR_TO_JSON(StrategyName, strategyName_);
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BaselineItemList, baselineItemList_);
       DARABONBA_PTR_FROM_JSON(ImageVulClean, imageVulClean_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
       DARABONBA_PTR_FROM_JSON(StrategyName, strategyName_);
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->baselineItemList_ == nullptr
-        && this->imageVulClean_ == nullptr && this->lang_ == nullptr && this->source_ == nullptr && this->strategyId_ == nullptr && this->strategyName_ == nullptr; };
+        && this->imageVulClean_ == nullptr && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->source_ == nullptr && this->strategyId_ == nullptr
+        && this->strategyName_ == nullptr; };
     // baselineItemList Field Functions 
     bool hasBaselineItemList() const { return this->baselineItemList_ != nullptr;};
     void deleteBaselineItemList() { this->baselineItemList_ = nullptr;};
@@ -60,6 +63,13 @@ namespace Models
     void deleteLang() { this->lang_ = nullptr;};
     inline string getLang() const { DARABONBA_PTR_GET_DEFAULT(lang_, "") };
     inline SaveImageBaselineStrategyRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline SaveImageBaselineStrategyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // source Field Functions 
@@ -84,31 +94,29 @@ namespace Models
 
 
   protected:
-    // The baseline items.
-    // 
-    // > You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) API to obtain the value of this parameter.
+    // The list of baseline sub-items.
+    // >You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> baselineItemList_ {};
-    // The baseline risk retention period, in days.
+    // The retention period of baseline risks. Unit: days.
     shared_ptr<int32_t> imageVulClean_ {};
-    // The language of the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese.
-    // 
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The data source. If you do not specify this parameter, the operation queries image baseline strategies by default. Valid values:
-    // 
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The data source. If this parameter is left empty, image baseline policies are queried by default. Valid values:
     // - **default**: image
-    // 
     // - **agentless**: agentless
     shared_ptr<string> source_ {};
-    // The ID of the baseline check strategy.
-    // 
-    // > You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) API to obtain the value of this parameter.
+    // The ID of the baseline check policy.
+    // >You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) operation to obtain this parameter.
     shared_ptr<int64_t> strategyId_ {};
-    // The name of the baseline check strategy.
+    // The name of the baseline check policy.
     shared_ptr<string> strategyName_ {};
   };
 

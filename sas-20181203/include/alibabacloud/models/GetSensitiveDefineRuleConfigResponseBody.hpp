@@ -139,7 +139,7 @@ namespace Models
           shared_ptr<string> ruleKey_ {};
           // The name of the rule.
           shared_ptr<string> ruleName_ {};
-          // Specifies whether the rule is selected. Valid values:
+          // Specifies whether the item is selected. Valid values:
           // - **true**: Selected.
           // - **false**: Not selected.
           shared_ptr<bool> selected_ {};
@@ -219,7 +219,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:
+      // Specifies whether automatic checks are enabled for new rules. This takes effect only for agentless checks. Valid values:
       // 
       // - **0**: Disabled.
       // 
@@ -275,7 +275,7 @@ namespace Models
 
 
   protected:
-    // The status code returned for the request.
+    // The status code returned by the request.
     shared_ptr<string> code_ {};
     // The details of the returned data.
     shared_ptr<GetSensitiveDefineRuleConfigResponseBody::Data> data_ {};

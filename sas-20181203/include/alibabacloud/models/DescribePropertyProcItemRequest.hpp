@@ -75,14 +75,16 @@ namespace Models
 
 
   protected:
-    // The current page number for a paging query.
+    // The page number of the current page returned during paging for a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // Specifies whether to forcibly refresh the data to be queried.
     shared_ptr<bool> forceFlush_ {};
     // The process name.
     shared_ptr<string> name_ {};
-    // The maximum number of entries to return per page for a paging query.
+    // The maximum number of entries to return per page during paging for a paged query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

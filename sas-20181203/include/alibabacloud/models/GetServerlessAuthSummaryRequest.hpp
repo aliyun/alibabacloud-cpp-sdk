@@ -70,13 +70,15 @@ namespace Models
     shared_ptr<string> appRegionId_ {};
     // The server type. Valid values:
     // - **RunD**
-    // - **ECI**.
+    // - **ECI**
     shared_ptr<string> machineType_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The cloud service to which the resource belongs. Valid values:
     // - **ASK**
     // - **SAE**
-    // - **ACS**.
+    // - **ACS**
     shared_ptr<string> vendorType_ {};
   };
 

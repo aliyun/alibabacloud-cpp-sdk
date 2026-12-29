@@ -61,8 +61,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterName_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The UUID of the proxy server to delete. The UUID starts with inet-proxy-.
+    // The UUID of the proxy server to delete, which starts with inet-proxy-.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

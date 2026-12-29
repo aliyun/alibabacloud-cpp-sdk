@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paged query. Default value: 1.
+    // The page number of the current page for paging queries. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The type of archive data to export. Valid values:
-    // 
-    // - **suspiciousExport**: security alerts.
+    // The type of archived data to export. Valid values:
+    // - **suspiciousExport**: Security alerts.
     // 
     // This parameter is required.
     shared_ptr<string> exportType_ {};
-    // The language type for requests and responses. Valid values:
-    // 
+    // The language of the request and response. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paged query. Default value: 1.
+    // The maximum number of entries to return on each page for paging queries. Default value: 1.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account (Alibaba Cloud account) in the resource directory.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

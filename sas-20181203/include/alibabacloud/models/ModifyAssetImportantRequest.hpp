@@ -50,11 +50,11 @@ namespace Models
   protected:
     // The importance level. Valid values:
     // 
-    // - **0**: test
-    // - **1**: normal
-    // - **2**: important.
+    // - **0**: Test.
+    // - **1**: Normal.
+    // - **2**: Important.
     shared_ptr<int32_t> importantCode_ {};
-    // The UUIDs of the servers. Separate multiple UUIDs with commas (,).
+    // The list of server UUIDs. Separate multiple UUIDs with commas (,).
     // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
     shared_ptr<string> uuidList_ {};
   };

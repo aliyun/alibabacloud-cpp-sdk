@@ -76,21 +76,22 @@ namespace Models
 
   protected:
     // Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
-    // - **name**: The search field.
-    // - **value**: The value of the search field.
-    // - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
-    //     - **OR**: The values have an **OR** relationship.
-    //     - **AND**: The values have an **AND** relationship.
+    // - **name**: The search item.
+    // - **value**: The value of the search item.
+    // - **logicalExp**: The logical relationship that applies to multiple search item values. Valid values:
+    //     - **OR**: The logical relationship between multiple search item values is OR.
+    //     - **AND**: The logical relationship between multiple search item values is AND.
     shared_ptr<string> criteria_ {};
-    // The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.
+    // Sets the page number of the current page to display during a paged query. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // Sets the logical relationship between multiple search conditions. Valid values:
-    // 
-    // - **OR**: The search conditions have an **OR** relationship.
-    // - **AND**: The search conditions have an **AND** relationship.
+    // Sets the logical relationship that applies to multiple search conditions. Valid values:
+    // - **OR**: The logical relationship between multiple search conditions is OR.
+    // - **AND**: The logical relationship between multiple search conditions is AND.
     shared_ptr<string> logicalExp_ {};
-    // Settings for paging in a paged query. The number of assets displayed on each page. Default value: **20**, which indicates that 20 assets are displayed on each page.
+    // Sets the number of assets to display on each page during a paged query. Default value: **20**, which indicates that 20 assets are displayed on each page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

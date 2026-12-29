@@ -103,25 +103,25 @@ namespace Models
 
 
   protected:
-    // The number of the page to return. Default value: **1**.
+    // The page number of the returned results. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether the event on web tamper proofing is handled. Valid values:
-    // 
-    // *   **n**: The event on web tamper proofing is handled.
-    // *   **y**: The event on web tamper proofing is not handled.
+    // Specifies whether the web tamper-proofing events to query are handled. Valid values:
+    // - **n**: unhandled
+    // - **y**: handled
     shared_ptr<string> dealed_ {};
-    // The number of entries to return on each page. Default value: **10**.
+    // The number of tamper-proofing events to return per page in a paged query. Default value: **10**, which indicates that 10 check results are displayed per page during paging.
     shared_ptr<int32_t> pageSize_ {};
-    // The name of the process.
+    // The process name.
     shared_ptr<string> processName_ {};
-    // The name of the asset.
-    // 
-    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the names of assets.
+    // The asset name.
+    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the asset name.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource directory folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The beginning of the time range to query. The value is a UNIX timestamp.
+    // The start timestamp of the query.
     shared_ptr<int64_t> tsBegin_ {};
-    // The end of the time range to query. The value is a UNIX timestamp.
+    // The end timestamp of the query.
     shared_ptr<int64_t> tsEnd_ {};
   };
 

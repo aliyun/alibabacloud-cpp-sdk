@@ -163,9 +163,9 @@ namespace Models
   protected:
     // The list of alert notification levels.
     shared_ptr<vector<int32_t>> alertLevels_ {};
-    // The page number of the current page in a paged query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The end timestamp.
+    // The timestamp of the end time.
     shared_ptr<int64_t> endTime_ {};
     // The ID of the asset instance.
     shared_ptr<string> instanceId_ {};
@@ -177,18 +177,20 @@ namespace Models
     shared_ptr<string> intranetIp_ {};
     // The type of operation performed on the file. Valid values:
     // 
-    // - **DELETE**: Deletes a file.
-    // - **WRITE**: Writes to a file.
-    // - **READ**: Reads a file.
-    // - **RENAME**: Renames a file.
-    // - **CHOWN**: Changes the owner and group of a file.
+    // - **DELETE**: File deletion.
+    // - **WRITE**: File writing.
+    // - **READ**: File reading.
+    // - **RENAME**: File renaming.
+    // - **CHOWN**: Changing the file owner and associated group.
     shared_ptr<string> operation_ {};
-    // The maximum number of entries to return on each page in a paged query.
+    // The maximum number of entries per page in a paging query.
     shared_ptr<string> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule name.
     shared_ptr<string> ruleName_ {};
-    // The start timestamp.
+    // The timestamp of the start time.
     shared_ptr<int64_t> startTime_ {};
     // The event status. Valid values:
     // 
@@ -198,7 +200,7 @@ namespace Models
     // - 3: Ignored.
     shared_ptr<string> status_ {};
     // The UUID of the server to query.
-    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+    // >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
     shared_ptr<string> uuid_ {};
   };
 

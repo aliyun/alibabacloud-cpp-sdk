@@ -14,12 +14,14 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyInstanceAntiBruteForceRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(NewRuleId, newRuleId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyInstanceAntiBruteForceRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(NewRuleId, newRuleId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
@@ -36,12 +38,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->newRuleId_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->sourceIp_ == nullptr && this->uuid_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->resourceOwnerId_ == nullptr && this->sourceIp_ == nullptr && this->uuid_ == nullptr; };
     // newRuleId Field Functions 
     bool hasNewRuleId() const { return this->newRuleId_ != nullptr;};
     void deleteNewRuleId() { this->newRuleId_ = nullptr;};
     inline int64_t getNewRuleId() const { DARABONBA_PTR_GET_DEFAULT(newRuleId_, 0L) };
     inline ModifyInstanceAntiBruteForceRuleRequest& setNewRuleId(int64_t newRuleId) { DARABONBA_PTR_SET_VALUE(newRuleId_, newRuleId) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyInstanceAntiBruteForceRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // resourceOwnerId Field Functions 
@@ -66,15 +75,16 @@ namespace Models
 
 
   protected:
-    // The ID of the anti-brute-force attacks rule.
+    // The ID of the rule against brute-force attacks.
     // 
     // This parameter is required.
     shared_ptr<int64_t> newRuleId_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The UUID of the server for which you want to modify the anti-brute-force attacks rule.
-    // You can invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
+    // The UUID of the server for which you want to modify the rule against brute-force attacks. You can invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

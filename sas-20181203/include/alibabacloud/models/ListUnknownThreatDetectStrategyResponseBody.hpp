@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries on the current page.
+      // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paged query. This is used for paging.
+      // The page number of the current page when paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries per page in a paged query. This is used for paging.
+      // The maximum number of entries returned per page when paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -186,9 +186,9 @@ namespace Models
     protected:
       // The asset selection identifier.
       shared_ptr<string> assetSelectionType_ {};
-      // The number of days after the model is initially created before learning ends.
+      // The number of days the model continues to learn after it is initially created.
       shared_ptr<int32_t> durationDaysAfterInit_ {};
-      // The number of days after which the model ends when no new processes are added.
+      // The number of days after which the model stops if no new processes are added.
       shared_ptr<int32_t> durationDaysAfterStop_ {};
       // The policy ID.
       shared_ptr<int64_t> id_ {};

@@ -73,8 +73,10 @@ namespace Models
     // 
     // - yundunmonitor: YundunMonitor.
     // 
-    // > This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
+    // > This parameter is required. If it is not provided, the API returns HTTP 400 and the error code -101.
     shared_ptr<string> pluginName_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

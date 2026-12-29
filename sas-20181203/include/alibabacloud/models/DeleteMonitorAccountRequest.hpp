@@ -48,12 +48,14 @@ namespace Models
 
 
   protected:
-    // The ID of the member account that you want to delete from the Security Center monitoring account list.
+    // The ID of the member account to be deleted from the Security Center monitoring account list.
     // 
-    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the list of member accounts IDs that are managed by Security Center.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve the list of member account IDs managed by Security Center.
     // 
     // This parameter is required.
     shared_ptr<string> accountId_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

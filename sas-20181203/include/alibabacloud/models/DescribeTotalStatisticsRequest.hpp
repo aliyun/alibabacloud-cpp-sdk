@@ -66,15 +66,17 @@ namespace Models
 
 
   protected:
-    // The source of the data request. Default value: **aqs**. Valid values:
+    // The request source of the data. Default value: **aqs**. Valid values:
     // - **sas**: The data request source is Security Center.
     // - **aqs**: The data request source is Server Guard.
     shared_ptr<string> from_ {};
     // The ID of the asset group to query.
-    // > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain the value of this parameter.
+    // > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
     shared_ptr<int64_t> groupId_ {};
-    // The name or public IP address of the asset.
+    // The asset name or public IP address.
     shared_ptr<string> remark_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

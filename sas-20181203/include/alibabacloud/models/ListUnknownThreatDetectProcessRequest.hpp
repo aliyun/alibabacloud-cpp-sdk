@@ -156,13 +156,13 @@ namespace Models
     shared_ptr<string> analyzeResult_ {};
     // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The end time of the time range when the process was first detected. The value is a timestamp in milliseconds.
+    // The end time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> firstTimeEnd_ {};
-    // The start time of the time range when the process was first detected. The value is a timestamp in milliseconds.
+    // The start time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> firstTimeStart_ {};
     // The MD5 hash of the file.
     shared_ptr<string> md5_ {};
-    // The maximum number of entries per page in a paging query.
+    // The maximum number of entries to return on each page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The file path.
     shared_ptr<string> path_ {};
@@ -170,12 +170,16 @@ namespace Models
     shared_ptr<string> processPath_ {};
     // The server name or IP address.
     shared_ptr<string> remark_ {};
+    // The ID of the member account (Alibaba Cloud account) in the resource directory.
+    // >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The SHA-256 hash of the file.
     shared_ptr<string> sha256_ {};
     // The tag.
     shared_ptr<string> tag_ {};
-    // The UUID of the server to query.
+    // The UUID of the server to be queried.
+    // 
+    // This parameter is required. If you do not specify this parameter, the service returns an InvalidUuid error (HTTP 400) with the error message "Invalid Uuid! uuid must not be null!".
     shared_ptr<string> uuid_ {};
   };
 

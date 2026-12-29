@@ -38,13 +38,10 @@ namespace Models
 
 
   protected:
-    // The list of vulnerability fix necessity levels.
-    // 
-    // - asap: High
-    // 
-    // - later: Medium
-    // 
-    // - nntf: Low
+    // The list of vulnerability priorities. Valid values:
+    // - asap: High.
+    // - later: Medium.
+    // - nntf: Low.
     shared_ptr<string> concernNecessity_ {};
   };
 

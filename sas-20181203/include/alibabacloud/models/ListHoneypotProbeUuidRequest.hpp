@@ -66,22 +66,22 @@ namespace Models
 
 
   protected:
-    // The ID of the management node.
-    // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+    // The ID of the control node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
     shared_ptr<string> controlNodeId_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The probe type. Valid values:
+    // The type of the probe. Valid values:
     // 
     // - **host_probe**: host probe
     // 
     // - **vpc_black_hole_probe**: VPC blackhole probe
     // 
-    // This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).
+    // This parameter is required. If it is not specified, the service returns InvalidParam (HTTP 400).
     shared_ptr<string> probeType_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

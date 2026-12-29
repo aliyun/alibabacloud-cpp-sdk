@@ -75,14 +75,15 @@ namespace Models
 
 
   protected:
-    // The keyword of the dictionary.
+    // The custom keywords for weak passwords.
     shared_ptr<string> argKeywords_ {};
-    // The domain name for custom weak passwords.
+    // The custom domain names for weak passwords.
     shared_ptr<string> domains_ {};
-    // The company name for custom weak passwords.
+    // The custom company names for weak passwords.
     shared_ptr<string> names_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The source IP address of the request.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

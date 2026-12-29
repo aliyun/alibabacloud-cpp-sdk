@@ -174,40 +174,45 @@ namespace Models
     protected:
       // The alert notification level. Valid values:
       // 
-      // - 0: no alert
-      // - 1: reminder
-      // - 2: suspicious
-      // - 3: high-risk
+      // - 0: No alert.
+      // 
+      // - 1: Notice.
+      // 
+      // - 2: Suspicious.
+      // 
+      // - 3: High risk.
       shared_ptr<int32_t> alertLevel_ {};
       // The list of excluded users.
       shared_ptr<vector<string>> excludeUsers_ {};
-      // The operations performed on files.
+      // The operations performed on the file.
       shared_ptr<vector<string>> fileOps_ {};
       // The monitored file paths. Wildcards are supported.
       shared_ptr<vector<string>> filePaths_ {};
-      // The protected file types.
+      // The types of protected files.
       shared_ptr<vector<string>> fileTypes_ {};
       // The rule ID.
       shared_ptr<int64_t> id_ {};
       // The operating system type. Valid values:
       // 
-      // - **windows**: Windows
-      // - **linux**: Linux
+      // - **windows**: Windows.
+      // - **linux**: Linux.
       shared_ptr<string> platform_ {};
       // The process paths. Wildcards are supported.
       shared_ptr<vector<string>> procPaths_ {};
-      // The behavior of the rule on the client. Valid values:
+      // The action of the rule on the client. Valid values:
       // 
-      // - monitor: alert
-      // - block: block
-      // - pass: allow
+      // - monitor: Alert.
+      // 
+      // - block: Block.
+      // 
+      // - pass: Allow.
       shared_ptr<string> ruleAction_ {};
       // The rule name.
       shared_ptr<string> ruleName_ {};
       // The rule status. Valid values:
       // 
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> status_ {};
       // The ID of the switch associated with the rule.
       shared_ptr<string> switchId_ {};

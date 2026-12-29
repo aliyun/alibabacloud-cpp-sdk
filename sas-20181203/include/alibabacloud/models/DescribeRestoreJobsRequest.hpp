@@ -79,12 +79,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The identifier of the server on which the anti-ransomware restoration task is executed, such as the IP address or name of the server.
+    // The identifier of the server on which the anti-ransomware restoration task is executed, such as the server IP address or server name.
     shared_ptr<string> machineRemark_ {};
-    // The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
+    // The number of restoration tasks to return per page in a paging query. Default value: **10**, which indicates that 10 restoration tasks are displayed on each page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The restoration status. Valid values:
     // 
@@ -94,9 +96,9 @@ namespace Models
     // - **CANCELING**: The restoration task is being canceled.
     // - **CANCELED**: The restoration task is canceled.
     // - **PARTIAL_COMPLETE**: The restoration task is partially completed.
-    // - **CREATED**: The restoration task is created but has not started.
+    // - **CREATED**: The restoration task is created but not started.
     // - **EXPIRED**: The restoration task is not updated.
-    // - **QUEUED**: The restoration task is queued.
+    // - **QUEUED**: The restoration task is queued for startup.
     // - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
     shared_ptr<string> status_ {};
   };

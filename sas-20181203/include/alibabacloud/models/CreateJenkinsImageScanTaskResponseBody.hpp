@@ -107,13 +107,13 @@ namespace Models
     protected:
       // The number of scan authorizations.
       shared_ptr<int64_t> imageScanCapacity_ {};
-      // The repository ID.
+      // The ID of the repository.
       shared_ptr<string> repoId_ {};
       // The repository instance ID.
       shared_ptr<string> repoInstanceId_ {};
       // The region ID.
       shared_ptr<string> repoRegionId_ {};
-      // The scan node ID.
+      // The ID of the scan task.
       shared_ptr<string> taskId_ {};
       // The UUID of the image asset.
       shared_ptr<string> uuid_ {};
@@ -138,9 +138,9 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<CreateJenkinsImageScanTaskResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

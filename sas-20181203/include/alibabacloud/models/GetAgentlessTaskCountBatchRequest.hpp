@@ -60,8 +60,10 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The object type for detection. Valid values:
+    // The detection object type. Valid values:
     // 
     // - **1**: host snapshot
     // - **2**: host image

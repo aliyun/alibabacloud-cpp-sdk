@@ -105,25 +105,25 @@ namespace Models
   protected:
     // The unique ID of the AK.
     shared_ptr<string> authIds_ {};
-    // The page number of the current page during paging. Default value: 1.
+    // The page number of the current page in a paging query. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page during paging. Default value: 20.
+    // The maximum number of entries to return on each page in a paging query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
     // The status of the AK. Valid values:
     // 
     // - **0**: Enabled.
     // - **1**: Disabled.
     shared_ptr<int32_t> status_ {};
-    // The username of the sub-account of the cloud service provider to which the AK belongs.
+    // The username of the sub-account of the cloud provider to which the AK belongs.
     shared_ptr<string> subAccountName_ {};
-    // The cloud service provider. Valid values:
+    // The cloud asset provider. Valid values:
     // - **Tencent**: Tencent Cloud.
-    // - **HUAWEICLOUD**: Huawei Cloud.
+    // - **HUAWEICLOUD**: HUAWEI CLOUD.
     // - **Azure**: Azure.
     // - **AWS**: AWS.
     // - **VOLCENGINE**: Volcengine.

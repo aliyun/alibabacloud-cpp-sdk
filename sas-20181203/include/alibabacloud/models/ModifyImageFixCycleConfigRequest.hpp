@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageFixSwitch, imageFixSwitch_);
       DARABONBA_PTR_TO_JSON(ImageFixTarget, imageFixTarget_);
       DARABONBA_PTR_TO_JSON(ImageTimeRange, imageTimeRange_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyImageFixCycleConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ImageFixCycle, imageFixCycle_);
       DARABONBA_PTR_FROM_JSON(ImageFixSwitch, imageFixSwitch_);
       DARABONBA_PTR_FROM_JSON(ImageFixTarget, imageFixTarget_);
       DARABONBA_PTR_FROM_JSON(ImageTimeRange, imageTimeRange_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ModifyImageFixCycleConfigRequest() = default ;
     ModifyImageFixCycleConfigRequest(const ModifyImageFixCycleConfigRequest &) = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->imageFixCycle_ == nullptr
-        && this->imageFixSwitch_ == nullptr && this->imageFixTarget_ == nullptr && this->imageTimeRange_ == nullptr; };
+        && this->imageFixSwitch_ == nullptr && this->imageFixTarget_ == nullptr && this->imageTimeRange_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // imageFixCycle Field Functions 
     bool hasImageFixCycle() const { return this->imageFixCycle_ != nullptr;};
     void deleteImageFixCycle() { this->imageFixCycle_ = nullptr;};
@@ -65,23 +67,33 @@ namespace Models
     inline ModifyImageFixCycleConfigRequest& setImageTimeRange(int32_t imageTimeRange) { DARABONBA_PTR_SET_VALUE(imageTimeRange_, imageTimeRange) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyImageFixCycleConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The cycle of the scheduled fix. Unit: day.
+    // The scheduled fix cycle. Unit: days.
     shared_ptr<int32_t> imageFixCycle_ {};
-    // Specifies whether to enable the schedule image fix.
+    // The scheduled image fix switch.
     // 
-    // - **on**: enable
-    // 
-    // - **off**: disable
+    // - **on**: Enabled.
+    // - **off**: Disabled.
     shared_ptr<string> imageFixSwitch_ {};
-    // The range of the scheduled fix. The value of this parameter is in the JSON format and contains the following fields:
+    // The scope of scheduled image fixes. This parameter is in JSON format and includes the following fields:
     // 
-    // - **type**: The type of the image. The value is fixed to repo.
+    // - **type**: The target type. Fixed value: repo.
+    // - **target**: The target content. Format: namespace/image repository.
     // 
-    // - **target**: The content of the image. The value is in the format of Namespace/Image repository.
+    // This parameter is required when ImageFixSwitch is set to on. If this parameter is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is fixTarget".
     shared_ptr<string> imageFixTarget_ {};
-    // The time range during which the image was modified. Unit: day.
+    // The time range during which the image was modified. Unit: days.
     shared_ptr<int32_t> imageTimeRange_ {};
+    // The ID of the resource folder member account (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

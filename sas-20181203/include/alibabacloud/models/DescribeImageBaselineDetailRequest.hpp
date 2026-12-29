@@ -67,16 +67,18 @@ namespace Models
 
   protected:
     // The key of the baseline sub-item.
-    // > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
-    // This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
+    // > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey parameter in the response.
+    // This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
     shared_ptr<string> baselineItemKey_ {};
-    // The image UUID.
+    // The UUID of the image.
     shared_ptr<string> imageUuid_ {};
     // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

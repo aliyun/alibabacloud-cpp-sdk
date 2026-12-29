@@ -223,7 +223,7 @@ namespace Models
     protected:
       // The CIDR block of the VPC.
       shared_ptr<string> cidrBlock_ {};
-      // The time to create a VPC-connected instance. Unit: milliseconds.
+      // The time when the system starts to create a VPC-connected instance. Unit: milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The status of the server corresponding to the cloud honeypot instance. Valid values:
       // - **Pending**: Creating.
@@ -238,11 +238,11 @@ namespace Models
       // - **true**: Enabled.
       // - **false**: Disabled.
       shared_ptr<bool> honeyPotExistence_ {};
-      // The cloud honeypot instance status. Valid values:
+      // The instance status of the cloud honeypot. Valid values:
       // - **pending**: Creating.
-      // - **deleting**: In delete state.
-      // - **off**: Shutdown.
-      // - **suspending**: In pause state.
+      // - **deleting**: delete
+      // - **off**: shutdown
+      // - **suspending**: pause
       // - **on**: Enabled.
       shared_ptr<string> honeyPotInstanceStatus_ {};
       // The ID of the vSwitch to which the ENI used by the cloud honeypot belongs.
@@ -252,10 +252,10 @@ namespace Models
       // The name of the VPC where the cloud honeypot instance resides.
       shared_ptr<string> vpcName_ {};
       // The region ID of the VPC where the cloud honeypot instance resides.
-      // > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
+      // > For the mappings between region IDs and region names, refer to [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
       shared_ptr<string> vpcRegionId_ {};
       // The status of the VPC-connected instance. Valid values:
-      // - **Available**: Active (running normally).
+      // - **Available**: active (Normal operating status).
       // - **Pending**: Configuring.
       shared_ptr<string> vpcStatus_ {};
       // The list of vSwitches in the VPC.
@@ -318,11 +318,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page during paging for a paged query.
+      // The paging information indicating the number of entries returned on the current page in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page during paging for a paged query.
+      // The paging information indicating the page number of the current page in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page during paging for a paged query.
+      // The paging information indicating the maximum number of entries returned on each page in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};

@@ -94,19 +94,21 @@ namespace Models
 
 
   protected:
-    // The IP address blocked against brute-force attacks.
+    // The IP address blocked for brute-force attacks.
     // 
     // This parameter is required.
     shared_ptr<string> blockIp_ {};
-    // The direction of the IP address blocked by the brute-force attacks blocking policy of the server. Valid values:
+    // The direction of the IP address blocked by the blocking policy against brute-force attacks for the server. Valid values:
     // - **in**: inbound
     // - **out**: outbound
     shared_ptr<string> bound_ {};
-    // The ID of the IP blocking record against brute-force attacks.
-    // > You can invoke the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to obtain this parameter.
+    // The ID of the IP blocking record for brute-force attacks.
+    // > Call the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to obtain this parameter.
     shared_ptr<int64_t> id_ {};
     // The port number.
     shared_ptr<string> port_ {};
+    // The ID of the member account in the Resource Directory (Alibaba Cloud account).
+    // > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The UUID of the server.

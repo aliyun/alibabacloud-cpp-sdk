@@ -83,7 +83,7 @@ namespace Models
     protected:
       // The type of the server group. Valid values:
       // - **0**: default group
-      // - **1**: other group.
+      // - **1**: other group
       shared_ptr<int32_t> groupFlag_ {};
       // The ID of the server group.
       shared_ptr<int32_t> groupId_ {};
@@ -119,9 +119,9 @@ namespace Models
   protected:
     // The total number of server groups.
     shared_ptr<int32_t> count_ {};
-    // The server group information.
+    // The information about the server groups.
     shared_ptr<vector<DescribeAllGroupsResponseBody::Groups>> groups_ {};
-    // The unique identifier that Alibaba Cloud generated for the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

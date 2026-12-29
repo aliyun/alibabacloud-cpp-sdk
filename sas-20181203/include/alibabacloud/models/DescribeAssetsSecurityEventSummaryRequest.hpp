@@ -85,32 +85,34 @@ namespace Models
 
   protected:
     // The ID of the container cluster to query.
-    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve this parameter.
+    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
     shared_ptr<string> clusterId_ {};
     // The container search field. Valid values:
     // 
-    // - **instanceId**: instance ID of the container instance
-    // - **clusterId**: instance ID of the cluster
-    // - **regionId**: the region of the container
-    // - **clusterName**: the name of the cluster
-    // - **image**: the name of the image
-    // - **imageRepoName**: the name of the image repository
-    // - **imageRepoNamespace**: the namespace of the image repository
-    // - **imageRepoTag**: the tag of the image repository
-    // - **imageDigest**: the digest of the image
-    // - **clusterType**: the type of the cluster
+    // - **instanceId**: the container instance ID
+    // - **clusterId**: the cluster ID
+    // - **regionId**: the container region
+    // - **clusterName**: the cluster name
+    // - **image**: the image name
+    // - **imageRepoName**: the image repository name
+    // - **imageRepoNamespace**: the image repository namespace
+    // - **imageRepoTag**: the image repository tag
+    // - **imageDigest**: the image digest
+    // - **clusterType**: the cluster type
     // - **hostIp**: the public IP address
     // - **pod**: the pod
-    // - **podIp**: the IP address of the pod
-    // - **containerId**: instance ID of the container
+    // - **podIp**: the pod IP address
+    // - **containerId**: the container ID
     // - **vulStatus**: whether the container has vulnerabilities
     // - **alarmStatus**: whether the container has security alerts
     // - **riskStatus**: whether the container has risks
     // - **riskLevel**: the risk level of the container
-    // - **containerScope**: the type of the container
+    // - **containerScope**: the container type
     shared_ptr<string> containerFieldName_ {};
     // The value of the container search field.
     shared_ptr<string> containerFieldValue_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.

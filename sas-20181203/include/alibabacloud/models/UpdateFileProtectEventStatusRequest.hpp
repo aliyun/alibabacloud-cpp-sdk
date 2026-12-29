@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InternetIp, internetIp_);
       DARABONBA_PTR_TO_JSON(IntranetIp, intranetIp_);
       DARABONBA_PTR_TO_JSON(Operation, operation_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(SelectAllAcrossPages, selectAllAcrossPages_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InternetIp, internetIp_);
       DARABONBA_PTR_FROM_JSON(IntranetIp, intranetIp_);
       DARABONBA_PTR_FROM_JSON(Operation, operation_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(SelectAllAcrossPages, selectAllAcrossPages_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
@@ -56,8 +58,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertLevels_ == nullptr
         && this->endTime_ == nullptr && this->id_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->internetIp_ == nullptr
-        && this->intranetIp_ == nullptr && this->operation_ == nullptr && this->ruleName_ == nullptr && this->selectAllAcrossPages_ == nullptr && this->startTime_ == nullptr
-        && this->status_ == nullptr && this->uuid_ == nullptr; };
+        && this->intranetIp_ == nullptr && this->operation_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleName_ == nullptr && this->selectAllAcrossPages_ == nullptr
+        && this->startTime_ == nullptr && this->status_ == nullptr && this->uuid_ == nullptr; };
     // alertLevels Field Functions 
     bool hasAlertLevels() const { return this->alertLevels_ != nullptr;};
     void deleteAlertLevels() { this->alertLevels_ = nullptr;};
@@ -118,6 +120,13 @@ namespace Models
     inline UpdateFileProtectEventStatusRequest& setOperation(string operation) { DARABONBA_PTR_SET_VALUE(operation_, operation) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateFileProtectEventStatusRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleName Field Functions 
     bool hasRuleName() const { return this->ruleName_ != nullptr;};
     void deleteRuleName() { this->ruleName_ = nullptr;};
@@ -170,24 +179,27 @@ namespace Models
     shared_ptr<string> intranetIp_ {};
     // The type of operation performed on the file. Valid values:
     // 
-    // - **DELETE**: Deletes a file.
-    // - **WRITE**: Writes to a file.
-    // - **READ**: Reads a file.
-    // - **RENAME**: Renames a file.
-    // - **CHOWN**: Changes the file owner and associated file group.
+    // - **DELETE**: Deletes the file.
+    // - **WRITE**: Writes to the file.
+    // - **READ**: Reads the file.
+    // - **RENAME**: Renames the file.
+    // - **CHOWN**: Changes the owner and associated group of the file.
     shared_ptr<string> operation_ {};
-    // The rule name.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The name of the rule.
     shared_ptr<string> ruleName_ {};
     // Specifies whether to select all items across pages. Valid values:
-    // - **true**: Selected.
-    // - **false**: Not selected.
+    // - **true**: Yes.
+    // - **false**: No.
     shared_ptr<bool> selectAllAcrossPages_ {};
     // The start timestamp of the query.
     shared_ptr<int64_t> startTime_ {};
-    // The event handling status.
+    // The processing status of the event. Valid values:
     // - **0**: Unhandled
     // - **1**: Manually handled
-    // - **2**: Added to whitelist
+    // - **2**: Whitelisted
     // - **3**: Ignored
     shared_ptr<int32_t> status_ {};
     // The UUID of the server.

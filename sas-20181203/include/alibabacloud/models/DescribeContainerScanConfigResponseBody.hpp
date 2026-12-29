@@ -100,7 +100,7 @@ namespace Models
     protected:
       // The total number of applications in the cluster.
       shared_ptr<int32_t> allCount_ {};
-      // The container application name.
+      // The names of the container applications.
       shared_ptr<string> appNames_ {};
       // The number of selected applications.
       shared_ptr<int32_t> chooseCount_ {};

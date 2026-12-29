@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Ports, ports_);
       DARABONBA_PTR_TO_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ServiceIpList, serviceIpList_);
       DARABONBA_PTR_TO_JSON(SetStatus, setStatus_);
     };
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Ports, ports_);
       DARABONBA_PTR_FROM_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ServiceIpList, serviceIpList_);
       DARABONBA_PTR_FROM_JSON(SetStatus, setStatus_);
     };
@@ -141,7 +143,7 @@ namespace Models
       // - **true**: Yes.
       // - **false**: No.
       shared_ptr<bool> bindPort_ {};
-      // The ending listening port of the probe.
+      // The end listening port of the probe.
       shared_ptr<int32_t> endPort_ {};
       // Specifies whether the port is fixed. Valid values:
       // 
@@ -155,7 +157,7 @@ namespace Models
       // - **tcp**
       // - **udp**
       shared_ptr<string> proto_ {};
-      // The starting listening port of the probe.
+      // The start listening port of the probe.
       shared_ptr<int32_t> startPort_ {};
       // The destination port.
       shared_ptr<int32_t> targetPort_ {};
@@ -163,8 +165,8 @@ namespace Models
 
     virtual bool empty() const override { return this->bindId_ == nullptr
         && this->bindPortList_ == nullptr && this->bindType_ == nullptr && this->currentPage_ == nullptr && this->honeypotId_ == nullptr && this->id_ == nullptr
-        && this->lang_ == nullptr && this->pageSize_ == nullptr && this->ports_ == nullptr && this->probeId_ == nullptr && this->serviceIpList_ == nullptr
-        && this->setStatus_ == nullptr; };
+        && this->lang_ == nullptr && this->pageSize_ == nullptr && this->ports_ == nullptr && this->probeId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->serviceIpList_ == nullptr && this->setStatus_ == nullptr; };
     // bindId Field Functions 
     bool hasBindId() const { return this->bindId_ != nullptr;};
     void deleteBindId() { this->bindId_ = nullptr;};
@@ -237,6 +239,13 @@ namespace Models
     inline UpdateHoneypotProbeBindRequest& setProbeId(string probeId) { DARABONBA_PTR_SET_VALUE(probeId_, probeId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateHoneypotProbeBindRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // serviceIpList Field Functions 
     bool hasServiceIpList() const { return this->serviceIpList_ != nullptr;};
     void deleteServiceIpList() { this->serviceIpList_ = nullptr;};
@@ -254,19 +263,19 @@ namespace Models
 
 
   protected:
-    // The unique ID of the service binding.
+    // The unique ID of the bound service.
     shared_ptr<string> bindId_ {};
     // The list of bound ports.
     shared_ptr<vector<UpdateHoneypotProbeBindRequest::BindPortList>> bindPortList_ {};
     // The service binding type. Valid values:
     // 
-    // - **forward_honey**: Forwards traffic to a honeypot.
-    // - **scan_port**: Listens for scans.
+    // - **forward_honey**: Forward to a honeypot.
+    // - **scan_port**: Listen for scans.
     shared_ptr<string> bindType_ {};
-    // The page number of the page to return. Pages start from page **1**. Default value: **1**.
+    // The page number of the returned page. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The ID of the honeypot.
-    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve the value.
+    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
     shared_ptr<string> honeypotId_ {};
     // The ID of the probe service port.
     shared_ptr<int64_t> id_ {};
@@ -274,15 +283,18 @@ namespace Models
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paged query. Default value: **20**. If you leave this paging parameter empty, 20 entries are returned by default.
-    // > Do not leave this parameter empty.
+    // The maximum number of entries to return on each page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned during paging.
+    // > Specify a value for PageSize.
     shared_ptr<int32_t> pageSize_ {};
     // The listening port range.
     shared_ptr<string> ports_ {};
     // The ID of the probe.
-    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to retrieve the value of this parameter.
+    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     shared_ptr<string> probeId_ {};
-    // The list of listener IP addresses.
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The list of listening IP addresses.
     shared_ptr<vector<string>> serviceIpList_ {};
     // The status setting of the listening port.
     shared_ptr<int32_t> setStatus_ {};

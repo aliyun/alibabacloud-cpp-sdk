@@ -15,11 +15,13 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifySasContainerWebDefenseRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(PathConfDTOList, pathConfDTOList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
     };
     friend void from_json(const Darabonba::Json& j, ModifySasContainerWebDefenseRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(PathConfDTOList, pathConfDTOList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
     };
@@ -174,8 +176,8 @@ namespace Models
       shared_ptr<string> excludeFilePath_ {};
       // The excluded file type.
       shared_ptr<string> excludeFileType_ {};
-      // The Defense mode. Valid values:
-      // - **0**: Basic pattern (whitelist). 
+      // The defense mode. Valid values:
+      // - **0**: Basic pattern (whitelist).
       // - **1**: Complex pattern (blacklist).
       // 
       // This parameter is required.
@@ -186,12 +188,12 @@ namespace Models
       shared_ptr<string> includeFileType_ {};
       // The path ID.
       shared_ptr<int64_t> pathConfId_ {};
-      // The list of whitelisted processes.
+      // The process whitelist.
       shared_ptr<vector<string>> processPathList_ {};
     };
 
     virtual bool empty() const override { return this->pathConfDTOList_ == nullptr
-        && this->ruleId_ == nullptr && this->ruleName_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->ruleId_ == nullptr && this->ruleName_ == nullptr; };
     // pathConfDTOList Field Functions 
     bool hasPathConfDTOList() const { return this->pathConfDTOList_ != nullptr;};
     void deletePathConfDTOList() { this->pathConfDTOList_ = nullptr;};
@@ -199,6 +201,13 @@ namespace Models
     inline vector<ModifySasContainerWebDefenseRuleRequest::PathConfDTOList> getPathConfDTOList() { DARABONBA_PTR_GET(pathConfDTOList_, vector<ModifySasContainerWebDefenseRuleRequest::PathConfDTOList>) };
     inline ModifySasContainerWebDefenseRuleRequest& setPathConfDTOList(const vector<ModifySasContainerWebDefenseRuleRequest::PathConfDTOList> & pathConfDTOList) { DARABONBA_PTR_SET_VALUE(pathConfDTOList_, pathConfDTOList) };
     inline ModifySasContainerWebDefenseRuleRequest& setPathConfDTOList(vector<ModifySasContainerWebDefenseRuleRequest::PathConfDTOList> && pathConfDTOList) { DARABONBA_PTR_SET_RVALUE(pathConfDTOList_, pathConfDTOList) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifySasContainerWebDefenseRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleId Field Functions 
@@ -216,8 +225,11 @@ namespace Models
 
 
   protected:
-    // The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.
+    // The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns HTTP 400 with error code -101.
     shared_ptr<vector<ModifySasContainerWebDefenseRuleRequest::PathConfDTOList>> pathConfDTOList_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule ID.
     // 
     // This parameter is required.

@@ -16,11 +16,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ResetLogShipperRequest& obj) { 
       DARABONBA_PTR_TO_JSON(HotTtl, hotTtl_);
       DARABONBA_PTR_TO_JSON(LogMetaList, logMetaList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Ttl, ttl_);
     };
     friend void from_json(const Darabonba::Json& j, ResetLogShipperRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(HotTtl, hotTtl_);
       DARABONBA_PTR_FROM_JSON(LogMetaList, logMetaList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Ttl, ttl_);
     };
     ResetLogShipperRequest() = default ;
@@ -93,13 +95,13 @@ namespace Models
       // The Logstore to be configured.
       // > You can call the [DescribeLogMeta](~~DescribeLogMeta~~) operation to obtain the value of this parameter.
       shared_ptr<string> configLogStore_ {};
-      // The data retention period in the hot storage tier of the Logstore.
+      // The retention period of data in the hot storage tier of the Logstore.
       // 
-      // > Valid values: greater than or equal to 7 days and less than the log retention period. Specifying the data retention period in the hot storage tier for a single Logstore overrides the global settings.
+      // > The value must be greater than or equal to 7 days and less than the log retention period. Specifying the retention period of data in the hot storage tier for a single Logstore overrides the global settings.
       shared_ptr<int32_t> hotTtl_ {};
       // The current enabling status. Valid values:
-      // - **disabled**: The feature is disabled.
-      // - **enabled**: The feature is enabled.
+      // - **disabled**: Disabled.
+      // - **enabled**: Enabled.
       shared_ptr<string> status_ {};
       // The log retention period of the Logstore in days.
       // 
@@ -108,7 +110,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->hotTtl_ == nullptr
-        && this->logMetaList_ == nullptr && this->ttl_ == nullptr; };
+        && this->logMetaList_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ttl_ == nullptr; };
     // hotTtl Field Functions 
     bool hasHotTtl() const { return this->hotTtl_ != nullptr;};
     void deleteHotTtl() { this->hotTtl_ = nullptr;};
@@ -125,6 +127,13 @@ namespace Models
     inline ResetLogShipperRequest& setLogMetaList(vector<ResetLogShipperRequest::LogMetaList> && logMetaList) { DARABONBA_PTR_SET_RVALUE(logMetaList_, logMetaList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ResetLogShipperRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ttl Field Functions 
     bool hasTtl() const { return this->ttl_ != nullptr;};
     void deleteTtl() { this->ttl_ = nullptr;};
@@ -133,12 +142,15 @@ namespace Models
 
 
   protected:
-    // The global data retention period in the hot storage tier.
+    // The global retention period of data in the hot storage tier.
     // 
-    // > Valid values: greater than or equal to 7 days and less than the log retention period.
+    // > The value must be greater than or equal to 7 days and less than the log retention period.
     shared_ptr<int32_t> hotTtl_ {};
-    // The configuration information for log analysis in Security Center.
+    // The configuration information of the log analysis feature in Security Center.
     shared_ptr<vector<ResetLogShipperRequest::LogMetaList>> logMetaList_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The global log retention period in days.
     // 
     // > This parameter is supported only in the pay-as-you-go billing mode for logs.

@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const SetSensitiveDefineRuleConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Config, config_);
       DARABONBA_PTR_TO_JSON(EnableNewRule, enableNewRule_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
     };
     friend void from_json(const Darabonba::Json& j, SetSensitiveDefineRuleConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Config, config_);
       DARABONBA_PTR_FROM_JSON(EnableNewRule, enableNewRule_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
     };
     SetSensitiveDefineRuleConfigRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->config_ == nullptr
-        && this->enableNewRule_ == nullptr && this->source_ == nullptr; };
+        && this->enableNewRule_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->source_ == nullptr; };
     // config Field Functions 
     bool hasConfig() const { return this->config_ != nullptr;};
     void deleteConfig() { this->config_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     inline SetSensitiveDefineRuleConfigRequest& setEnableNewRule(int32_t enableNewRule) { DARABONBA_PTR_SET_VALUE(enableNewRule_, enableNewRule) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline SetSensitiveDefineRuleConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // source Field Functions 
     bool hasSource() const { return this->source_ != nullptr;};
     void deleteSource() { this->source_ = nullptr;};
@@ -57,20 +66,22 @@ namespace Models
 
 
   protected:
-    // The configurations of the custom check rule. The value is in the JSON format. Valid values of keys:
-    // 
-    // *   **classKey**: the category keyword of the check rule.
-    // *   **ruleList**: the keyword of the check rule.
+    // The custom rule configuration. The key can be set to the following values:
+    // - **classKey**: the keyword of the check item category.
+    // - **ruleList**: the keyword of the rule.
     shared_ptr<string> config_ {};
-    // Specifies whether to enable the new ruled for automatic check only on agentless detection. Valid values:
+    // Specifies whether to enable automatic checks for new rules. This parameter takes effect only for agentless checks. Valid values:
     // 
-    // *   **0**: no.
-    // *   **1**: yes.
+    // - **0**: disabled.
+    // 
+    // - **1**: enabled.
     shared_ptr<int32_t> enableNewRule_ {};
-    // The source of the check rules. Valid values:
-    // 
-    // *   **image**: image.
-    // *   **agentless**: agentless detection.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The source of the sensitive file check item. Valid values:
+    // - **image**: image.
+    // - **agentless**: agentless.
     shared_ptr<string> source_ {};
   };
 

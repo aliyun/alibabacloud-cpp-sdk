@@ -57,14 +57,14 @@ namespace Models
 
 
   protected:
-    // The language type for the request and response messages. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The source IP address of the request. You do not need to specify this parameter. The system automatically obtains this value.
+    // The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
     shared_ptr<string> sourceIp_ {};
-    // The UUID of the asset that you want to query.
-    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+    // The UUID of the asset to query.
+    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

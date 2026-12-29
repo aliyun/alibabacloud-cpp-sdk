@@ -120,26 +120,26 @@ namespace Models
       shared_ptr<string> aliyunAssistId_ {};
       // The globally unique ID of CloudMonitor.
       shared_ptr<string> aliyunMonitorId_ {};
-      // The installation execution result of Cloud Assistant. Valid values:
+      // The execution result of the Cloud Assistant installation. Valid values:
       // - **0**: SUCCESS
       // - **1**: MISSING_PARAM
       // - **2**: UNKNOWN_SYSTEM
       // - **3**: DOWNLOAD_FAILED
-      // - **4**: INSTALL_FAILED.
+      // - **4**: INSTALL_FAILED
       shared_ptr<int32_t> assistInstallResult_ {};
       // The installation status of Cloud Assistant. Valid values:
-      // - **0**: Installing.
-      // - **1**: Installed.
-      // - **2**: Installation failed.
-      // - **3**: Installation timed out.
+      // - **0**: Installing
+      // - **1**: Installed
+      // - **2**: Installation failed
+      // - **3**: Installation timed out
       shared_ptr<int32_t> assistInstallStatus_ {};
-      // The installation execution result of CloudMonitor. Valid values:
-      // - **0**: Failed.
-      // - **1**: Succeeded.
+      // The execution result of the CloudMonitor installation. Valid values:
+      // - **0**: Failed
+      // - **1**: Succeeded
       shared_ptr<int32_t> monitorInstallResult_ {};
       // The installation status of CloudMonitor. Valid values:
-      // - **0**: Failed.
-      // - **1**: Succeeded.
+      // - **0**: Failed
+      // - **1**: Succeeded
       shared_ptr<int32_t> monitorInstallStatus_ {};
       // The UUID of the server.
       shared_ptr<string> uuid_ {};
@@ -164,9 +164,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The query result list.
+    // The list of query results.
     shared_ptr<vector<DescribeSasPmAgentListResponseBody::SasPmAgentList>> sasPmAgentList_ {};
   };
 

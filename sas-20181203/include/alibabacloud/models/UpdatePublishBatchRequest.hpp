@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BatchName, batchName_);
       DARABONBA_PTR_TO_JSON(Interval, interval_);
       DARABONBA_PTR_TO_JSON(OperationBase, operationBase_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, UpdatePublishBatchRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BatchId, batchId_);
       DARABONBA_PTR_FROM_JSON(BatchName, batchName_);
       DARABONBA_PTR_FROM_JSON(Interval, interval_);
       DARABONBA_PTR_FROM_JSON(OperationBase, operationBase_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     UpdatePublishBatchRequest() = default ;
     UpdatePublishBatchRequest(const UpdatePublishBatchRequest &) = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->batchId_ == nullptr
-        && this->batchName_ == nullptr && this->interval_ == nullptr && this->operationBase_ == nullptr; };
+        && this->batchName_ == nullptr && this->interval_ == nullptr && this->operationBase_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // batchId Field Functions 
     bool hasBatchId() const { return this->batchId_ != nullptr;};
     void deleteBatchId() { this->batchId_ = nullptr;};
@@ -65,12 +67,19 @@ namespace Models
     inline UpdatePublishBatchRequest& setOperationBase(int32_t operationBase) { DARABONBA_PTR_SET_VALUE(operationBase_, operationBase) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdatePublishBatchRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The ID of the release batch.
+    // The release batch ID.
     shared_ptr<int64_t> batchId_ {};
-    // The name of the release batch.
+    // The release batch name.
     shared_ptr<string> batchName_ {};
-    // The interval between release batches.
+    // The release batch interval.
     shared_ptr<int32_t> interval_ {};
     // The asset selection dimension. Valid values:
     // 
@@ -78,6 +87,9 @@ namespace Models
     // - **1**: machine group
     // - **2**: VPC-connected instance ID
     shared_ptr<int32_t> operationBase_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

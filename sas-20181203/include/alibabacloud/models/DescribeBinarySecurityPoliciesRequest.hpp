@@ -94,20 +94,21 @@ namespace Models
 
 
   protected:
-    // The page number.
+    // The page number of the current page returned in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The name of the policy.
+    // The policy name.
     shared_ptr<string> name_ {};
-    // The number of entries per page.
+    // The maximum number of entries per page returned in a paging query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource folder, which is an Alibaba Cloud account.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The status of the policy. Valid values:
-    // 
-    // *   **enabled**
-    // *   **disabled**
+    // The policy status. Valid values:
+    // - **enabled**: Enabled.
+    // - **disabled**: Disabled.
     shared_ptr<string> status_ {};
   };
 

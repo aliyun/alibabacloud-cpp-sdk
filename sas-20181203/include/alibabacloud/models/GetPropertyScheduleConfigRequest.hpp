@@ -57,8 +57,10 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:
+    // The type of the Asset Fingerprints for which the automatic collection frequency is configured. Valid values:
     // 
     // - **scheduler_port_period**: listening ports
     // - **scheduler_process_period**: running processes

@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(HoneypotName, honeypotName_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Meta, meta_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateHoneypotRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(HoneypotId, honeypotId_);
       DARABONBA_PTR_FROM_JSON(HoneypotName, honeypotName_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Meta, meta_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     UpdateHoneypotRequest() = default ;
     UpdateHoneypotRequest(const UpdateHoneypotRequest &) = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->honeypotId_ == nullptr
-        && this->honeypotName_ == nullptr && this->lang_ == nullptr && this->meta_ == nullptr; };
+        && this->honeypotName_ == nullptr && this->lang_ == nullptr && this->meta_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // honeypotId Field Functions 
     bool hasHoneypotId() const { return this->honeypotId_ != nullptr;};
     void deleteHoneypotId() { this->honeypotId_ = nullptr;};
@@ -65,9 +67,16 @@ namespace Models
     inline UpdateHoneypotRequest& setMeta(string meta) { DARABONBA_PTR_SET_VALUE(meta_, meta) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateHoneypotRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The ID of the honeypot.
-    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
+    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
     // 
     // This parameter is required.
     shared_ptr<string> honeypotId_ {};
@@ -78,8 +87,11 @@ namespace Models
     // - **en**: English
     shared_ptr<string> lang_ {};
     // The custom configuration of the honeypot.
-    // > The value of this parameter is derived from the **Template** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
+    // > This field is derived from the **Template** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
     shared_ptr<string> meta_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

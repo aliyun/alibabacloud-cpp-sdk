@@ -113,9 +113,11 @@ namespace Models
     // - **en**: English
     shared_ptr<string> lang_ {};
     // The action mode of the rule. Valid values:
-    // - **1**: alert
-    // - **2**: block
+    // - **1**: Alert
+    // - **2**: Block
     shared_ptr<int32_t> mode_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule ID.
     // > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to query the value of this parameter.
@@ -125,8 +127,8 @@ namespace Models
     // The rule name.
     shared_ptr<string> ruleName_ {};
     // The rule type. Valid values:
-    // - **0**: custom
-    // - **1**: built-in
+    // - **0**: Custom
+    // - **1**: Built-in
     shared_ptr<int32_t> ruleType_ {};
     // The list of rule items.
     shared_ptr<vector<string>> selectedPolicy_ {};

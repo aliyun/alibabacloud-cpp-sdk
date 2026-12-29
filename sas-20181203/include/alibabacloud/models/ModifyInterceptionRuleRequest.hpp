@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_ANY_TO_JSON(DstTarget, dstTarget_);
       DARABONBA_PTR_TO_JSON(InterceptType, interceptType_);
       DARABONBA_PTR_TO_JSON(OrderIndex, orderIndex_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(RuleSwitch, ruleSwitch_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_ANY_FROM_JSON(DstTarget, dstTarget_);
       DARABONBA_PTR_FROM_JSON(InterceptType, interceptType_);
       DARABONBA_PTR_FROM_JSON(OrderIndex, orderIndex_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(RuleSwitch, ruleSwitch_);
@@ -44,8 +46,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterId_ == nullptr
-        && this->dstTarget_ == nullptr && this->interceptType_ == nullptr && this->orderIndex_ == nullptr && this->ruleId_ == nullptr && this->ruleName_ == nullptr
-        && this->ruleSwitch_ == nullptr && this->srcTarget_ == nullptr; };
+        && this->dstTarget_ == nullptr && this->interceptType_ == nullptr && this->orderIndex_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleId_ == nullptr
+        && this->ruleName_ == nullptr && this->ruleSwitch_ == nullptr && this->srcTarget_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -74,6 +76,13 @@ namespace Models
     void deleteOrderIndex() { this->orderIndex_ = nullptr;};
     inline int64_t getOrderIndex() const { DARABONBA_PTR_GET_DEFAULT(orderIndex_, 0L) };
     inline ModifyInterceptionRuleRequest& setOrderIndex(int64_t orderIndex) { DARABONBA_PTR_SET_VALUE(orderIndex_, orderIndex) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyInterceptionRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleId Field Functions 
@@ -108,20 +117,23 @@ namespace Models
 
   protected:
     // The ID of the container cluster.
-    // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
+    // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to retrieve this parameter.
     shared_ptr<string> clusterId_ {};
     // The destination object. The metric description is as follows:
     // 
-    // - targetId: the ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+    // - targetId: the ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to retrieve this parameter.
     // - ports: the list of destination port ranges.
     Darabonba::Json dstTarget_ {};
-    // The interception mode. Valid values:
+    // The Block Mode. Valid values:
     // - **1**: Block Mode
-    // - **2**: Alert mode
-    // - **3**: Allow mode.
+    // - **2**: alert mode
+    // - **3**: allow mode
     shared_ptr<int32_t> interceptType_ {};
-    // The priority of the rule. The priority ranges from 1 to 1000. A smaller number indicates a higher priority.
+    // The priority of the rule. Valid values: 1 to 1000. A smaller value indicates a higher priority.
     shared_ptr<int64_t> orderIndex_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule ID.
     // 
     // This parameter is required.
@@ -131,11 +143,11 @@ namespace Models
     // The switch status of the rule. Valid values:
     // 
     // - **1**: enabled
-    // - **0**: disabled.
+    // - **0**: disabled
     shared_ptr<int32_t> ruleSwitch_ {};
     // The source rule object. The metric description is as follows:
     // 
-    // - targetId: the ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+    // - targetId: the ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to retrieve this parameter.
     Darabonba::Json srcTarget_ {};
   };
 

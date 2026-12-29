@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const RefreshContainerAssetsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AssetType, assetType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, RefreshContainerAssetsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AssetType, assetType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     RefreshContainerAssetsRequest() = default ;
     RefreshContainerAssetsRequest(const RefreshContainerAssetsRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->assetType_ == nullptr; };
+    virtual bool empty() const override { return this->assetType_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // assetType Field Functions 
     bool hasAssetType() const { return this->assetType_ != nullptr;};
     void deleteAssetType() { this->assetType_ = nullptr;};
@@ -37,13 +40,23 @@ namespace Models
     inline RefreshContainerAssetsRequest& setAssetType(string assetType) { DARABONBA_PTR_SET_VALUE(assetType_, assetType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline RefreshContainerAssetsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // Specifies the Asset Type of the container assets to refresh. Valid values:
-    // - **IMAGE**: Container images.
-    // - **CONTAINER**: Containers.
+    // Specifies the Asset Type of the container to refresh. Valid values:
+    // - **IMAGE**: container image.
+    // - **CONTAINER**: container.
     // 
     // This parameter is required.
     shared_ptr<string> assetType_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource directory folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

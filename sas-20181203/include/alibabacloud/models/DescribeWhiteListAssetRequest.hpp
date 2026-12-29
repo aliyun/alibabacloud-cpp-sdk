@@ -94,28 +94,28 @@ namespace Models
 
 
   protected:
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum asset ID of the most recent query.
+    // The maximum asset ID returned in the last query.
     shared_ptr<int64_t> lastMaxId_ {};
-    // The number of entries per page. Maximum value: **500**. Default value: **500**. This value indicates that 500 entries are displayed on each page.
+    // The number of Asset entries to return on each page during a paged query. Maximum value: **500**. Default value: **500**, which indicates that 500 logon configuration entries are displayed on each page during paging.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+    // The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
     shared_ptr<string> sourceIp_ {};
     // The ID of the policy.
-    // 
-    // >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+    // > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain this parameter.
     shared_ptr<int64_t> strategyId_ {};
-    // The policy type of the asset that you want to query. Valid values:
-    // 
-    // *   **1**: learning policy
-    // *   **2**: application policy
+    // The type of the policy to which the queried assets belong. Valid values:
+    // - **1**: learning policy
+    // - **2**: application policy
     // 
     // This parameter is required.
     shared_ptr<int32_t> type_ {};

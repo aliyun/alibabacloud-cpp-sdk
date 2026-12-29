@@ -90,9 +90,11 @@ namespace Models
     // The end time in timestamp format.
     shared_ptr<int64_t> endTimeStamp_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of risk levels.
     shared_ptr<vector<string>> riskLevelList_ {};

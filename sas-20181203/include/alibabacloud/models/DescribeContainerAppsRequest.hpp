@@ -75,19 +75,19 @@ namespace Models
 
 
   protected:
-    // The ID of the container cluster. Note: This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 error with the error code -101. Automated tools must treat this parameter as required and specify it before making the call.
+    // The ID of the container cluster. Note: This parameter is required. If it is not provided, the service returns an HTTP 400 error with error code -101. Automated tools must treat this parameter as required and provide it before the call.
     shared_ptr<string> clusterId_ {};
-    // The page number for a paging query.
+    // The page number for paging during a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
     // The application value to query. Fuzzy match is supported.
     shared_ptr<string> fieldValue_ {};
-    // Specifies the maximum number of entries to return on each page for a paging query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-    // > Specify a value for PageSize.
+    // The maximum number of entries to return on each page for paging in a paged query. The default value is 20. If this parameter is left empty, 20 entries are returned by default. > Specify a value for PageSize.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account). > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -38,11 +38,10 @@ namespace Models
 
 
   protected:
-    // The scan cycle for application vulnerabilities.
-    // 
-    // *   1week
-    // *   2weeks
-    // *   3days
+    // The application vulnerability scanning epoch. Valid values:
+    // - 1week
+    // - 2weeks
+    // - 3days
     shared_ptr<string> cycle_ {};
   };
 

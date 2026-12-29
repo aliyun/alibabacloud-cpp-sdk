@@ -48,9 +48,11 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The rule IDs. Separate multiple IDs with commas (,).
-    // > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value of this parameter.
+    // The IDs of the rules. Separate multiple IDs with commas.
+    // > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to query the IDs.
     // 
     // This parameter is required.
     shared_ptr<string> ruleIdList_ {};

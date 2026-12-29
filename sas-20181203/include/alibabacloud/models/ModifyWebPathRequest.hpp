@@ -14,11 +14,13 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyWebPathRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Config, config_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Target, target_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyWebPathRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Config, config_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Target, target_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
@@ -34,12 +36,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->config_ == nullptr
-        && this->target_ == nullptr && this->type_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->target_ == nullptr && this->type_ == nullptr; };
     // config Field Functions 
     bool hasConfig() const { return this->config_ != nullptr;};
     void deleteConfig() { this->config_ = nullptr;};
     inline string getConfig() const { DARABONBA_PTR_GET_DEFAULT(config_, "") };
     inline ModifyWebPathRequest& setConfig(string config) { DARABONBA_PTR_SET_VALUE(config_, config) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyWebPathRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // target Field Functions 
@@ -57,18 +66,21 @@ namespace Models
 
 
   protected:
-    // The configuration of the web directory. The value of this parameter is in the JSON format and contains the following fields:
+    // The web path configuration information in JSON format. The JSON string contains the following fields:
     // 
-    // *   **webPathType**: the type of the web directory
-    // *   **webPath**: the web directory
+    // - **webPathType**: the web path type.
+    // - **webPath**: the web path.
     shared_ptr<string> config_ {};
-    // The protected asset to which the web directory belongs. The value of this parameter is in the JSON format and contains the following fields:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The asset protected by web directory protection in JSON format. The JSON string contains the following fields:
     // 
-    // *   **target**: the protected asset.
-    // *   **targetType**: the type of the asset. Set the value to uuid.
-    // *   **flag**: the type of the operation.
+    // - **target**: the protected asset.
+    // - **targetType**: the asset type. Set the value to uuid.
+    // - **flag**: the operation type.
     shared_ptr<string> target_ {};
-    // The type of the configuration item. Set the value to **web_path**.
+    // The configuration type. Set the value to **web_path**.
     shared_ptr<string> type_ {};
   };
 

@@ -94,23 +94,25 @@ namespace Models
 
 
   protected:
-    // Specifies the page number of the current page during paging for a paged query.
+    // The paging parameter that specifies the page number of the current page in a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // Specifies whether the cloud honeypot feature is enabled for the VPCs to be queried. Valid values:
     // - **true**: Enabled.
     // - **false**: Disabled.
     shared_ptr<bool> honeyPotExistence_ {};
-    // Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-    // > Specify a value for PageSize.
+    // The paging parameter that specifies the maximum number of entries to return on each page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
+    // > Do not leave the PageSize parameter empty.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The ID of the VPC where the honeypot instance resides.
+    // The ID of the VPC where the honeypot instance to be queried resides.
     // > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID.
     shared_ptr<string> vpcId_ {};
-    // The name of the VPC where the honeypot instance resides.
+    // The name of the VPC where the honeypot instance to be queried resides.
     // > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC name.
     shared_ptr<string> vpcName_ {};
-    // The region ID of the VPC where the honeypot instance resides.
+    // The region ID of the VPC where the honeypot instance to be queried resides.
     // > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the region ID of the VPC.
     shared_ptr<string> vpcRegionId_ {};
   };

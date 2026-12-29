@@ -110,17 +110,17 @@ namespace Models
 
 
       protected:
-        // The type of configuration effect. Valid values:
+        // The configuration application type. Valid values:
         // 
-        // - **add**: The configuration takes effect on the server.
-        // - **del**: The configuration does not take effect on the server.
+        // - **add**: Applies to the server.
+        // - **del**: Does not apply to the server.
         shared_ptr<string> flag_ {};
-        // The group ID or UUID of the asset on which the configuration takes effect.
+        // The group ID or UUID of the asset to which the configuration applies.
         shared_ptr<string> target_ {};
         // The target type. Valid values:
         // 
-        // - **uuid**: asset.
-        // - **groupId**: server group.
+        // - **uuid**: asset
+        // - **groupId**: server group
         shared_ptr<string> targetType_ {};
       };
 
@@ -159,16 +159,16 @@ namespace Models
     protected:
       // The list of target servers for the assets.
       shared_ptr<vector<TargetStats::Targets>> targets_ {};
-      // The total number of assets returned.
+      // The total number of queried assets.
       shared_ptr<int32_t> totalCount_ {};
-      // The number of servers on which the configuration takes effect.
+      // The number of servers to which the configuration applies.
       shared_ptr<int32_t> uuidCount_ {};
-      // The type of vulnerability to query. Valid values:
+      // The type of the vulnerability to query. Valid values:
       // 
-      // - cve: Linux software vulnerability
-      // - sys: Windows system vulnerability
+      // - cve: Linux vulnerability
+      // - sys: Windows vulnerability
       // - cms: Web-CMS vulnerability
-      // - emg: emergency vulnerability.
+      // - emg: Emergency vulnerability
       shared_ptr<string> vulType_ {};
     };
 
@@ -212,13 +212,13 @@ namespace Models
 
 
   protected:
-    // The page number of the current page when paging is used in a paged query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries per page when paging is used in a paged query.
+    // The maximum number of entries returned per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The statistics of vulnerability configurations.
+    // The statistical results of the vulnerability configurations.
     shared_ptr<vector<DescribeVulTargetStatisticsResponseBody::TargetStats>> targetStats_ {};
     // The total number of entries returned.
     shared_ptr<int32_t> totalCount_ {};

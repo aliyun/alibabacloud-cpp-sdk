@@ -75,16 +75,16 @@ namespace Models
 
 
   protected:
-    // The SAE application ID. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the ID. This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
+    // The ID of the Serverless App Engine (SAE) application. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the application ID. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
     shared_ptr<string> appId_ {};
-    // The region ID of the application.
-    // 
-    // This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
+    // The region ID of the application. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
     shared_ptr<string> appRegionId_ {};
     // The server type. Valid values:
     // - **RunD**
     // - **ECI**
     shared_ptr<string> machineType_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The cloud service to which the application belongs. Valid values:
     // - **ASK**

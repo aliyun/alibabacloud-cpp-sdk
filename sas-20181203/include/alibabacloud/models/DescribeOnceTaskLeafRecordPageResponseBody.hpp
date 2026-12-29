@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of records returned on the current page when paging in a paged query.
+      // The number of records returned on the current page in a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page when paging in a paged query.
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page when paging in a paged query.
+      // The maximum number of entries returned per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -331,23 +331,23 @@ namespace Models
         shared_ptr<string> clusterId_ {};
         // The name of the cluster.
         shared_ptr<string> clusterName_ {};
-        // The time consumption statistics in JSON format, which displays the end time of each item. The keys are:
-        // - **vul**: System vulnerability.
-        // - **scaVul**: Application vulnerability.
-        // - **baseline**: Baseline.
-        // - **binary**: Binary.
-        // - **forbiddenPackageInfo**: Forbidden installation.
-        // - **identificationInfo**: Identity authentication.
-        // - **script**: Malicious script.
-        // - **sensitiveFile**: Sensitive file.
+        // The time consumption statistics in JSON format, which displays the end time of each item. Valid values:
+        // - **vul**: system vulnerability.
+        // - **scaVul**: application vulnerability.
+        // - **baseline**: baseline.
+        // - **binary**: binary.
+        // - **forbiddenPackageInfo**: forbidden package.
+        // - **identificationInfo**: identity authentication.
+        // - **script**: malicious script.
+        // - **sensitiveFile**: sensitive file.
         // - **sensitiveInfo**: AccessKey detection.
-        // - **webshell**: Web shell.
+        // - **webshell**: web shell.
         shared_ptr<string> costTimeInfo_ {};
         // The digest of the image.
         shared_ptr<string> digest_ {};
         // The container image.
         shared_ptr<string> image_ {};
-        // The instance ID of the node.
+        // The node instance ID.
         shared_ptr<string> nodeInstanceId_ {};
         // The IP address of the node.
         shared_ptr<string> nodeIp_ {};
@@ -358,9 +358,9 @@ namespace Models
         // The region where the server image resides.
         shared_ptr<string> regionId_ {};
         // The type of the image repository. Valid values:
-        // - **acr**: ACR.
-        // - **harbor**: Harbor.
-        // - **quay**: Quay.
+        // - **acr**: acr.
+        // - **harbor**: harbor.
+        // - **quay**: quay.
         // - **CI/CD**: CI/CD repository.
         shared_ptr<string> registryType_ {};
         // The ID of the image repository.
@@ -497,12 +497,12 @@ namespace Models
       // The end time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
       // Indicates whether the task is completed. Valid values:
-      // - **0**: Not completed.
-      // - **1**: Completed.
+      // - **0**: not completed.
+      // - **1**: completed.
       shared_ptr<int32_t> finish_ {};
-      // The number of completed records.
+      // The number of completed entries.
       shared_ptr<string> finishCount_ {};
-      // The export progress in percentage.
+      // The export progress percentage (%).
       shared_ptr<int64_t> progress_ {};
       // The execution time of the task. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> realRunTime_ {};
@@ -513,26 +513,26 @@ namespace Models
       // The status.
       shared_ptr<string> status_ {};
       // The running status of the task. Valid values:
-      // - **INIT**: Pending.
-      // - **START**: Started.
-      // - **SUCCESS**: Completed.
-      // - **TIMEOUT**: Timed out.
+      // - **INIT**: pending.
+      // - **START**: started.
+      // - **SUCCESS**: completed.
+      // - **TIMEOUT**: timed out.
       shared_ptr<string> statusText_ {};
-      // The target of the task.
+      // The task target.
       shared_ptr<string> target_ {};
-      // The scanned object type. Valid values:
-      // - **IMAGE_REPO**: Image repository.
-      // - **IMAGE**: Image.
+      // The object type of the scanned target. Valid values:
+      // - **IMAGE_REPO**: image repository.
+      // - **IMAGE**: image.
       shared_ptr<string> targetType_ {};
-      // The ID of the task.
+      // The task ID.
       shared_ptr<string> taskId_ {};
       // The information related to image scanning.
       shared_ptr<OnceTasks::TaskImageInfo> taskImageInfo_ {};
       // The name of the task.
       shared_ptr<string> taskName_ {};
-      // The type of the task.
+      // The task type.
       shared_ptr<string> taskType_ {};
-      // The total number of entries. This parameter takes effect when paging in a paged query.
+      // The total number of entries. This parameter takes effect only in a paging query.
       shared_ptr<string> totalCount_ {};
     };
 
@@ -568,7 +568,7 @@ namespace Models
     shared_ptr<vector<DescribeOnceTaskLeafRecordPageResponseBody::OnceTasks>> onceTasks_ {};
     // The pagination information.
     shared_ptr<DescribeOnceTaskLeafRecordPageResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

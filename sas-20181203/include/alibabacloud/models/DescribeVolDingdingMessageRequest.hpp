@@ -57,11 +57,13 @@ namespace Models
 
 
   protected:
-    // Specifies the language type for requests and message reception. Default value: **zh**. Valid values:
+    // Specifies the language type for requests and received messages. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};

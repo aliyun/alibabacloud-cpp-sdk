@@ -16,10 +16,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const UpdateAttackPathSensitiveAssetConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AttackPathAssetList, attackPathAssetList_);
       DARABONBA_PTR_TO_JSON(AttackPathSensitiveAssetConfigId, attackPathSensitiveAssetConfigId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateAttackPathSensitiveAssetConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AttackPathAssetList, attackPathAssetList_);
       DARABONBA_PTR_FROM_JSON(AttackPathSensitiveAssetConfigId, attackPathSensitiveAssetConfigId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     UpdateAttackPathSensitiveAssetConfigRequest() = default ;
     UpdateAttackPathSensitiveAssetConfigRequest(const UpdateAttackPathSensitiveAssetConfigRequest &) = default ;
@@ -99,38 +101,38 @@ namespace Models
     protected:
       // The subtype of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
       // 
       // This parameter is required.
       shared_ptr<int32_t> assetSubType_ {};
       // The type of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
       // 
       // This parameter is required.
       shared_ptr<int32_t> assetType_ {};
       // Instance ID of the cloud service asset instance.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud service asset instance.
       // 
       // This parameter is required.
       shared_ptr<string> instanceId_ {};
       // The region ID of the cloud service asset instance.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
       // 
       // This parameter is required.
       shared_ptr<string> regionId_ {};
       // The vendor of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
       // 
       // This parameter is required.
       shared_ptr<int32_t> vendor_ {};
     };
 
     virtual bool empty() const override { return this->attackPathAssetList_ == nullptr
-        && this->attackPathSensitiveAssetConfigId_ == nullptr; };
+        && this->attackPathSensitiveAssetConfigId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // attackPathAssetList Field Functions 
     bool hasAttackPathAssetList() const { return this->attackPathAssetList_ != nullptr;};
     void deleteAttackPathAssetList() { this->attackPathAssetList_ = nullptr;};
@@ -147,6 +149,13 @@ namespace Models
     inline UpdateAttackPathSensitiveAssetConfigRequest& setAttackPathSensitiveAssetConfigId(string attackPathSensitiveAssetConfigId) { DARABONBA_PTR_SET_VALUE(attackPathSensitiveAssetConfigId_, attackPathSensitiveAssetConfigId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateAttackPathSensitiveAssetConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The list of cloud service assets in the attack path.
     // 
@@ -156,6 +165,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> attackPathSensitiveAssetConfigId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

@@ -75,12 +75,25 @@ namespace Models
 
 
   protected:
+    // Specifies the source of the request. Set the value to **honeypot**.
+    // 
     // This parameter is required.
     shared_ptr<string> from_ {};
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // Specifies the time range of the data to query. Unit: days.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> statisticsDays_ {};
+    // Specifies the asset type to query. Valid values:
+    // - **vpcInstanceId**: VPC-connected instance
+    // - **uuid**: server
+    // 
     // This parameter is required.
     shared_ptr<string> statisticsKeyType_ {};
   };

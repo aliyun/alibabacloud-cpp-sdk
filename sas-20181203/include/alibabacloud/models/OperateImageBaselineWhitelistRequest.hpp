@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageUuid, imageUuid_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Operation, operation_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRange_);
     };
     friend void from_json(const Darabonba::Json& j, OperateImageBaselineWhitelistRequest& obj) { 
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageUuid, imageUuid_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Operation, operation_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRange_);
     };
     OperateImageBaselineWhitelistRequest() = default ;
@@ -39,7 +41,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->baselineItemKeyList_ == nullptr
-        && this->imageUuid_ == nullptr && this->lang_ == nullptr && this->operation_ == nullptr && this->scanRange_ == nullptr; };
+        && this->imageUuid_ == nullptr && this->lang_ == nullptr && this->operation_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanRange_ == nullptr; };
     // baselineItemKeyList Field Functions 
     bool hasBaselineItemKeyList() const { return this->baselineItemKeyList_ != nullptr;};
     void deleteBaselineItemKeyList() { this->baselineItemKeyList_ = nullptr;};
@@ -68,6 +70,13 @@ namespace Models
     inline OperateImageBaselineWhitelistRequest& setOperation(string operation) { DARABONBA_PTR_SET_VALUE(operation_, operation) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline OperateImageBaselineWhitelistRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanRange Field Functions 
     bool hasScanRange() const { return this->scanRange_ != nullptr;};
     void deleteScanRange() { this->scanRange_ = nullptr;};
@@ -78,23 +87,26 @@ namespace Models
 
 
   protected:
-    // The list of baseline sub-item keys.
+    // The list of keys for baseline sub-items.
     // 
     // This parameter is required.
     shared_ptr<string> baselineItemKeyList_ {};
-    // The image UUID.
+    // The UUID of the image.
     shared_ptr<string> imageUuid_ {};
-    // The language type for the request and response. Default value: **zh**. Valid values:
+    // Specifies the language type for requests and responses. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The operation type. Valid values:
+    // The type of operation. Valid values:
     // 
-    // - **add**: increase.
-    // - **del**: delete.
+    // - **add**: Add.
+    // - **del**: Delete.
     // 
     // This parameter is required.
     shared_ptr<string> operation_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The collection of scan ranges.
     shared_ptr<vector<string>> scanRange_ {};
   };

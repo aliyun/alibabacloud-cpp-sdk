@@ -184,15 +184,15 @@ namespace Models
 
 
       protected:
-        // The name of the disk.
+        // The disk name.
         shared_ptr<string> diskName_ {};
-        // The total disk capacity, in GB.
+        // The total capacity of the disk. Unit: GB.
         shared_ptr<int64_t> totalSize_ {};
-        // The total disk capacity, in bytes.
+        // The total capacity of the disk. Unit: bytes.
         shared_ptr<int64_t> totalSizeByte_ {};
-        // The used disk capacity, in GB.
+        // The used capacity of the disk. Unit: GB.
         shared_ptr<int64_t> useSize_ {};
-        // The used disk capacity, in bytes.
+        // The used capacity of the disk. Unit: bytes.
         shared_ptr<int64_t> useSizeByte_ {};
       };
 
@@ -457,24 +457,24 @@ namespace Models
 
     protected:
       // The asset type. Valid values:  
-      // - **0**: Elastic Compute Service (ECS) server.
-      // - **1**: Server Load Balancer (SLB).
-      // - **2**: NAT gateway.
-      // - **3**: ApsaraDB RDS database.
-      // - **4**: ApsaraDB for MongoDB database.
-      // - **5**: ApsaraDB for Redis database.
-      // - **6**: container image.
-      // - **7**: container.
+      // - **0**: Elastic Compute Service (ECS) server
+      // - **1**: Server Load Balancer (SLB)
+      // - **2**: NAT gateway
+      // - **3**: RDS database
+      // - **4**: MongoDB database
+      // - **5**: Redis database
+      // - **6**: Container image
+      // - **7**: Container
       shared_ptr<string> assetType_ {};
-      // The timestamp when the asset authorization was bound, in milliseconds.
+      // The timestamp when the asset authorization was bound. Unit: milliseconds.
       shared_ptr<int64_t> authModifyTime_ {};
       // The authorization version of the asset. Valid values:
       // 
-      // - **1**: Free Edition (unauthorized).
-      // - **6**: Anti-virus Edition.
-      // - **5**: Advanced Edition.
-      // - **3**: Enterprise Edition.
-      // - **7**: Ultimate Edition.
+      // - **1**: Free Edition (unauthorized)
+      // - **6**: Anti-virus Edition
+      // - **5**: Advanced Edition
+      // - **3**: Enterprise Edition
+      // - **7**: Ultimate Edition
       shared_ptr<int32_t> authVersion_ {};
       // Indicates whether the asset is bound to an authorization. Valid values:
       // 
@@ -484,15 +484,15 @@ namespace Models
       // The status of the Security Center agent. Valid values:  
       // - **pause**: Protection paused.
       // - **online**: Protected.
-      // - **offline**: Not protected.
+      // - **offline**: Unprotected.
       shared_ptr<string> clientStatus_ {};
-      // The sub-status of the client on the instance. Valid values:
+      // The sub-status of the agent on the instance. Valid values:
       // 
-      // - **online**: Online. The Security Center agent is **enabled**.
-      // - **offline**: Offline. The Security Center agent is **disabled**.
-      // - **pause**: Paused. The Security Center agent is in **protection paused** state.
-      // - **uninstalled**: Not installed. The Security Center agent is **not installed**.
-      // - **stopped**: Server shut down. The Security Center agent is in **server shut down** state.
+      // - **online**: Online. This indicates that the Security Center agent on the asset is **enabled**.
+      // - **offline**: Offline. This indicates that the Security Center agent on the asset is **disabled**.
+      // - **pause**: Paused. This indicates that the Security Center agent on the asset is **paused for protection**.
+      // - **uninstalled**: Uninstalled. This indicates that the Security Center agent is **not installed** on the asset.
+      // - **stopped**: Stopped. This indicates that the server where the asset resides is **shut down**.
       shared_ptr<string> clientSubStatus_ {};
       // The version of the Security Center agent.
       shared_ptr<string> clientVersion_ {};
@@ -500,14 +500,14 @@ namespace Models
       shared_ptr<int32_t> cpu_ {};
       // The CPU details.
       shared_ptr<string> cpuInfo_ {};
-      // The timestamp when Security Center recorded the asset information, in milliseconds.
+      // The timestamp when Security Center recorded the current asset information. Unit: milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The list of disk information.
+      // The disk information list.
       shared_ptr<vector<AssetDetail::DiskInfoList>> diskInfoList_ {};
       // Indicates whether the asset is an Alibaba Cloud asset. Valid values:
       // 
-      // - **0**: Alibaba Cloud asset.
-      // - **1**: Non-Alibaba Cloud asset.
+      // - **0**: Alibaba Cloud asset
+      // - **1**: Non-Alibaba Cloud asset
       shared_ptr<int32_t> flag_ {};
       // The group to which the server belongs. Servers that are not assigned to a group belong to the **Ungrouped** group by default.
       shared_ptr<string> groupTrace_ {};
@@ -521,23 +521,23 @@ namespace Models
       shared_ptr<string> internetIp_ {};
       // The private IP address of the server.
       shared_ptr<string> intranetIp_ {};
-      // The IP address assigned by ECS.
+      // The IP address assigned to the ECS instance.
       shared_ptr<string> ip_ {};
-      // The list of IP addresses of the server.
+      // The IP addresses of the server.
       shared_ptr<vector<string>> ipList_ {};
       // The kernel version of the operating system.
       shared_ptr<string> kernel_ {};
       // The MAC address.
       shared_ptr<vector<string>> macList_ {};
-      // The memory size, in GB.
+      // The memory size. Unit: GB.
       shared_ptr<int32_t> mem_ {};
-      // The memory size, in MB.
+      // The memory size. Unit: MB.
       shared_ptr<int64_t> memory_ {};
       // The operating system type of the server.
       shared_ptr<string> os_ {};
-      // The operating system version and architecture of the server.
+      // The bit version of the operating system on the server.
       shared_ptr<string> osDetail_ {};
-      // The operating system name of the server.
+      // The name of the server operating system.
       shared_ptr<string> osName_ {};
       // The region where the server resides.
       shared_ptr<string> region_ {};
@@ -547,12 +547,12 @@ namespace Models
       shared_ptr<string> regionName_ {};
       // The operating system information of the server.
       shared_ptr<string> sysInfo_ {};
-      // The tag of the server.
+      // The tags of the server.
       shared_ptr<string> tag_ {};
       // The UUID of the server.
       shared_ptr<string> uuid_ {};
       // The name of the account to which the AccessKey pair belongs.
-      // > This parameter is returned only for third-party host assets. If the value is empty, this parameter is not returned.
+      // > This parameter is returned only for third-party host assets. If the value of this parameter is empty, it is not returned.
       shared_ptr<string> vendorAuthAlias_ {};
       // The instance ID of the VPC-connected instance where the server resides.
       shared_ptr<string> vpcInstanceId_ {};
@@ -579,7 +579,7 @@ namespace Models
   protected:
     // The asset details.
     shared_ptr<GetAssetDetailByUuidResponseBody::AssetDetail> assetDetail_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

@@ -75,19 +75,21 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paging query.
+    // The page number of the current page for paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries to return on each page in a paging query.
+    // The maximum number of entries per page for paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource directory folder, which is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The type of the web path. Valid values:
+    // The web path type. Valid values:
     // 
-    // - **def**: Automatically identified by the system.
-    // - **customize**: Manually added.
+    // - **def**: automatically identified by the system
+    // - **customize**: manually added
     shared_ptr<string> type_ {};
     // The web path.
     shared_ptr<string> webPath_ {};

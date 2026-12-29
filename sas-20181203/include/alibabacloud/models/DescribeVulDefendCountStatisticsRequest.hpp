@@ -48,11 +48,13 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The type of vulnerability to query. Valid values:
+    // The type of the vulnerability to query. Valid values:
     // 
     // - app: application vulnerability
-    // - emg: emergency vulnerability.
+    // - emg: emergency vulnerability
     shared_ptr<string> vulType_ {};
   };
 

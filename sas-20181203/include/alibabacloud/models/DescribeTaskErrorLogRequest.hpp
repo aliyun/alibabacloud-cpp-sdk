@@ -50,10 +50,12 @@ namespace Models
   protected:
     // The ID of the image fix task.
     // 
-    // > Call the [DescribeImageFixTask](~~DescribeImageFixTask~~) operation to query image vulnerability fix tasks and obtain the BuildTaskId.
+    // > You can obtain the BuildTaskId by calling the [DescribeImageFixTask](~~DescribeImageFixTask~~) operation to query image vulnerability fix tasks.
     // 
     // This parameter is required.
     shared_ptr<string> buildTaskId_ {};
+    // The ID of the member account of the resource directory (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

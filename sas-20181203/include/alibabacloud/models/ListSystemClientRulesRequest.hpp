@@ -119,23 +119,25 @@ namespace Models
   protected:
     // The rule aggregation ID.
     shared_ptr<vector<int32_t>> aggregationIds_ {};
-    // The page number of the current page in a paging query.
+    // The page number of the current page for paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
     // Specifies whether to query only container images. Valid values:
-    // - **0**: No.
-    // - **1**: Yes.
+    // - **0**: No
+    // - **1**: Yes
     shared_ptr<int32_t> isContainer_ {};
-    // Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page in a paging query.
+    // The maximum number of entries to return on each page for paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the system rule.
     shared_ptr<string> ruleName_ {};
@@ -143,9 +145,9 @@ namespace Models
     shared_ptr<vector<int32_t>> ruleTypes_ {};
     // The type of the operating system. Valid values:
     // 
-    // - **2**: Windows.
-    // - **1**: Linux.
-    // - **0**: All.
+    // - **2**: Windows
+    // - **1**: Linux
+    // - **0**: All
     shared_ptr<int32_t> systemType_ {};
   };
 

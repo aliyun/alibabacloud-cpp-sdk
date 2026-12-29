@@ -66,12 +66,14 @@ namespace Models
 
 
   protected:
-    // The identifier of the request source. Set this parameter to sas.
+    // The identifier of the request source. Set the value to sas.
     shared_ptr<string> from_ {};
-    // The language type of the request and response messages. Valid values:
+    // The language of the request and response.
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};

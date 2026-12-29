@@ -48,11 +48,10 @@ namespace Models
 
 
   protected:
-    // Indicates whether the configurations of the scheduled image fix are modified.
+    // The processing result.
     // 
-    // - **true**
-    // 
-    // - **false**
+    // - **true**: The processing succeeded.
+    // - **false**: The processing failed.
     shared_ptr<bool> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

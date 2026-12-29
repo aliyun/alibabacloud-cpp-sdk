@@ -124,13 +124,13 @@ namespace Models
 
 
   protected:
-    // The number of the current page when paging in a paged query.
+    // The number of the current page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
     // The timestamp of the end time.
     shared_ptr<int64_t> endTime_ {};
-    // Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.
+    // The maximum number of entries to return per page in a paging query. Default value: 20.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
@@ -138,6 +138,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<bool> relateInfo_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source of the request.
     shared_ptr<string> source_ {};
@@ -145,11 +147,11 @@ namespace Models
     shared_ptr<int64_t> startTime_ {};
     // The list of statuses.
     shared_ptr<vector<string>> statusList_ {};
-    // The ID of the task to query.
+    // The ID of the task to retrieve.
     shared_ptr<string> taskId_ {};
     // The task type. Valid values:
-    // - **IMAGE_SCAN**: Image scanning.
-    // - **IMAGE_REGISTRY_PULL**: Image asset synchronization.
+    // - **IMAGE_SCAN**: image scanning.
+    // - **IMAGE_REGISTRY_PULL**: image asset synchronization.
     // 
     // This parameter is required.
     shared_ptr<string> taskType_ {};

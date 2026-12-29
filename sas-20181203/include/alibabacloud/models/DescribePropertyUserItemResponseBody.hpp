@@ -72,7 +72,9 @@ namespace Models
 
 
     protected:
+      // The number of servers associated with the account.
       shared_ptr<int32_t> count_ {};
+      // The name of the account.
       shared_ptr<string> user_ {};
     };
 
@@ -132,9 +134,13 @@ namespace Models
 
 
     protected:
+      // The number of entries on the current page for paging in a paged query.
       shared_ptr<int32_t> count_ {};
+      // The page number of the current page for paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
+      // The maximum number of entries per page for paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -166,8 +172,11 @@ namespace Models
 
 
   protected:
+    // The pagination information.
     shared_ptr<DescribePropertyUserItemResponseBody::PageInfo> pageInfo_ {};
+    // The account information.
     shared_ptr<vector<DescribePropertyUserItemResponseBody::PropertyItems>> propertyItems_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

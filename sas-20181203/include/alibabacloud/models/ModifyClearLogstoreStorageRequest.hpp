@@ -77,13 +77,15 @@ namespace Models
   protected:
     // The request source identifier. Set the value to **sas**.
     shared_ptr<string> from_ {};
-    // Specifies the language for the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The name of the Logstore for user log storage.
+    // The name of the Logstore for user logs.
     shared_ptr<string> userLogStore_ {};
     // The user project.
     shared_ptr<string> userProject_ {};

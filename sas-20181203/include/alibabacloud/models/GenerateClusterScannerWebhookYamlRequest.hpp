@@ -59,12 +59,14 @@ namespace Models
   protected:
     // The ID of the container cluster.
     // > You can invoke the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter from the ClusterId field.
-    // > Note: This parameter only supports the ClusterId of container service ACK clusters. Self-managed Kubernetes clusters or clusters registered by using GenerateK8sAccessInfo are not supported by this operation. You can invoke the DescribeContainerServiceK8sClusters operation to query active ACK clusters.
+    // > Note: This parameter only supports the ClusterId of container service ACK clusters. Self-managed Kubernetes clusters or clusters registered by using the GenerateK8sAccessInfo operation are not supported by this operation. You can invoke the DescribeContainerServiceK8sClusters operation to query active ACK clusters.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // Specifies whether incremental scanning is enabled. Valid values:
+    // Specifies whether the incremental scan switch is enabled. Valid values:
     // - **0**: Disabled.
     // - **1**: Enabled.
     shared_ptr<int32_t> webhookOpen_ {};

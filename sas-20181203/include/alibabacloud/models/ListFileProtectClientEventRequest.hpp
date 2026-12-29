@@ -183,7 +183,7 @@ namespace Models
     shared_ptr<vector<int32_t>> alertLevels_ {};
     // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The end timestamp.
+    // The end time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // The path of the file.
     shared_ptr<string> filePath_ {};
@@ -193,7 +193,7 @@ namespace Models
     shared_ptr<string> instanceName_ {};
     // The public IP address.
     shared_ptr<string> internetIp_ {};
-    // The internal IP address.
+    // The private IP address.
     shared_ptr<string> intranetIp_ {};
     // The type of operation performed on the file. Valid values:
     // 
@@ -201,18 +201,20 @@ namespace Models
     // - **WRITE**: File write.
     // - **READ**: File read.
     // - **RENAME**: File rename.
-    // - **CHOWN**: Change of file owner and group.
+    // - **CHOWN**: File owner and group change.
     shared_ptr<string> operation_ {};
     // The maximum number of entries to return per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
     // The path of the process.
     shared_ptr<string> procPath_ {};
+    // The ID of the member account in the resource folder (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The name of the configured rule.
+    // The name of the rule.
     shared_ptr<string> ruleName_ {};
     // The start time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The status of the event. Valid values:
+    // The event status. Valid values:
     // - **0**: Unhandled.
     // - **1**: Handled.
     // - **2**: Whitelisted.

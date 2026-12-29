@@ -66,12 +66,14 @@ namespace Models
 
 
   protected:
-    // The ID of the request source. Set the value to **sas**.
+    // The request source identifier. Set the value to **sas**.
     shared_ptr<string> from_ {};
-    // The ID. You do not need to specify this parameter.
+    // The ID. You do not need to specify this parameter when you initiate a request.
     shared_ptr<int32_t> id_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The IP address of the request. You do not need to specify this parameter.
+    // The source IP address. You do not need to specify this parameter when you initiate a request.
     shared_ptr<string> sourceIp_ {};
   };
 

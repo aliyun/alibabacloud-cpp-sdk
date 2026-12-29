@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AppName, appName_);
       DARABONBA_PTR_TO_JSON(ImageList, imageList_);
       DARABONBA_PTR_TO_JSON(Namespace, namespace_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TagList, tagList_);
       DARABONBA_PTR_TO_JSON(TargetId, targetId_);
       DARABONBA_PTR_TO_JSON(TargetName, targetName_);
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AppName, appName_);
       DARABONBA_PTR_FROM_JSON(ImageList, imageList_);
       DARABONBA_PTR_FROM_JSON(Namespace, namespace_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TagList, tagList_);
       DARABONBA_PTR_FROM_JSON(TargetId, targetId_);
       DARABONBA_PTR_FROM_JSON(TargetName, targetName_);
@@ -43,8 +45,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->appName_ == nullptr
-        && this->imageList_ == nullptr && this->namespace_ == nullptr && this->tagList_ == nullptr && this->targetId_ == nullptr && this->targetName_ == nullptr
-        && this->targetType_ == nullptr; };
+        && this->imageList_ == nullptr && this->namespace_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->tagList_ == nullptr && this->targetId_ == nullptr
+        && this->targetName_ == nullptr && this->targetType_ == nullptr; };
     // appName Field Functions 
     bool hasAppName() const { return this->appName_ != nullptr;};
     void deleteAppName() { this->appName_ = nullptr;};
@@ -66,6 +68,13 @@ namespace Models
     void deleteNamespace() { this->namespace_ = nullptr;};
     inline string getNamespace() const { DARABONBA_PTR_GET_DEFAULT(namespace_, "") };
     inline ModifyInterceptionTargetRequest& setNamespace(string _namespace) { DARABONBA_PTR_SET_VALUE(namespace_, _namespace) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyInterceptionTargetRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // tagList Field Functions 
@@ -110,7 +119,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> namespace_ {};
-    // The list of labels.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The list of tags.
     // >You can call the [DescribeContainerTags](~~DescribeContainerTags~~) operation to obtain this parameter.
     shared_ptr<vector<string>> tagList_ {};
     // The ID of the network object.
@@ -123,7 +135,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> targetName_ {};
     // The target type. Valid values:
-    // - **IMAGE**: image.
+    // - **IMAGE**: image
     // 
     // This parameter is required.
     shared_ptr<string> targetType_ {};

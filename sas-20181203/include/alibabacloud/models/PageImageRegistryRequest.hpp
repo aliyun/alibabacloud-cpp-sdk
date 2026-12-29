@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegistryNameLike, registryNameLike_);
       DARABONBA_PTR_TO_JSON(RegistryTypeInList, registryTypeInList_);
       DARABONBA_PTR_TO_JSON(RegistryTypeNotInList, registryTypeNotInList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
     };
     friend void from_json(const Darabonba::Json& j, PageImageRegistryRequest& obj) { 
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegistryNameLike, registryNameLike_);
       DARABONBA_PTR_FROM_JSON(RegistryTypeInList, registryTypeInList_);
       DARABONBA_PTR_FROM_JSON(RegistryTypeNotInList, registryTypeNotInList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
     };
     PageImageRegistryRequest() = default ;
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->pageSize_ == nullptr && this->registryNameLike_ == nullptr && this->registryTypeInList_ == nullptr && this->registryTypeNotInList_ == nullptr && this->sourceIp_ == nullptr; };
+        && this->pageSize_ == nullptr && this->registryNameLike_ == nullptr && this->registryTypeInList_ == nullptr && this->registryTypeNotInList_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->sourceIp_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -81,6 +84,13 @@ namespace Models
     inline PageImageRegistryRequest& setRegistryTypeNotInList(vector<string> && registryTypeNotInList) { DARABONBA_PTR_SET_RVALUE(registryTypeNotInList_, registryTypeNotInList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline PageImageRegistryRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -89,16 +99,19 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paged query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries per page in a paged query. Default value: 20.
+    // The maximum number of entries to return on each page in a paging query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The image repository name. Fuzzy match is supported.
+    // The name of the image repository. Fuzzy match is supported.
     shared_ptr<string> registryNameLike_ {};
-    // The list of image repository types to include.
+    // The list of image repository types.
     shared_ptr<vector<string>> registryTypeInList_ {};
     // The list of image repository types to exclude.
     shared_ptr<vector<string>> registryTypeNotInList_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address of the request.
     shared_ptr<string> sourceIp_ {};
   };

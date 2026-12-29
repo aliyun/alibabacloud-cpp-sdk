@@ -120,7 +120,7 @@ namespace Models
   protected:
     // The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
     shared_ptr<string> code_ {};
-    // The information about the created honeypot management node.
+    // The honeypot management node information.
     shared_ptr<CreateHoneypotNodeResponseBody::HoneypotNode> honeypotNode_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

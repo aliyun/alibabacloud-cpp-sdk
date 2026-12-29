@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const StartPreCheckDatabaseRequest& obj) { 
       DARABONBA_PTR_TO_JSON(DatabaseType, databaseType_);
       DARABONBA_PTR_TO_JSON(InstanceUuid, instanceUuid_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(UniRegionId, uniRegionId_);
     };
     friend void from_json(const Darabonba::Json& j, StartPreCheckDatabaseRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(DatabaseType, databaseType_);
       DARABONBA_PTR_FROM_JSON(InstanceUuid, instanceUuid_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(UniRegionId, uniRegionId_);
     };
     StartPreCheckDatabaseRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->databaseType_ == nullptr
-        && this->instanceUuid_ == nullptr && this->uniRegionId_ == nullptr; };
+        && this->instanceUuid_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->uniRegionId_ == nullptr; };
     // databaseType Field Functions 
     bool hasDatabaseType() const { return this->databaseType_ != nullptr;};
     void deleteDatabaseType() { this->databaseType_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     inline StartPreCheckDatabaseRequest& setInstanceUuid(string instanceUuid) { DARABONBA_PTR_SET_VALUE(instanceUuid_, instanceUuid) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline StartPreCheckDatabaseRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // uniRegionId Field Functions 
     bool hasUniRegionId() const { return this->uniRegionId_ != nullptr;};
     void deleteUniRegionId() { this->uniRegionId_ = nullptr;};
@@ -57,21 +66,23 @@ namespace Models
 
 
   protected:
-    // The type of the database. Valid values:
+    // The database type. Valid values:
     // 
-    // *   **MYSQL**
-    // *   **MSSQL**
-    // *   **Oracle**
+    // - **MYSQL**
+    // - **MSSQL**
+    // - **Oracle**
     // 
     // This parameter is required.
     shared_ptr<string> databaseType_ {};
-    // The UUID of the agent that is used to back up the data of the database.
-    // 
-    // > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to query the UUID.
+    // The unique identifier of the database backup client on the server.
+    // >You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to retrieve this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> instanceUuid_ {};
-    // The region ID of the server that hosts the database.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The region ID of the database server.
     // 
     // This parameter is required.
     shared_ptr<string> uniRegionId_ {};

@@ -16,10 +16,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const UpdateTargetListByBatchRequest& obj) { 
       DARABONBA_PTR_TO_JSON(BatchId, batchId_);
       DARABONBA_PTR_TO_JSON(OperationList, operationList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateTargetListByBatchRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BatchId, batchId_);
       DARABONBA_PTR_FROM_JSON(OperationList, operationList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     UpdateTargetListByBatchRequest() = default ;
     UpdateTargetListByBatchRequest(const UpdateTargetListByBatchRequest &) = default ;
@@ -99,12 +101,12 @@ namespace Models
       // The UUID of the server.
       // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
       shared_ptr<string> uuid_ {};
-      // The VPC-connected instance ID.
+      // The ID of the VPC-connected instance.
       shared_ptr<string> vpcInstanceId_ {};
     };
 
     virtual bool empty() const override { return this->batchId_ == nullptr
-        && this->operationList_ == nullptr; };
+        && this->operationList_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // batchId Field Functions 
     bool hasBatchId() const { return this->batchId_ != nullptr;};
     void deleteBatchId() { this->batchId_ = nullptr;};
@@ -121,8 +123,16 @@ namespace Models
     inline UpdateTargetListByBatchRequest& setOperationList(vector<UpdateTargetListByBatchRequest::OperationList> && operationList) { DARABONBA_PTR_SET_RVALUE(operationList_, operationList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateTargetListByBatchRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The ID of the release batch.
+    // The ID of the publish batch.
+    // > You must first call [AddPublishBatch](~~AddPublishBatch~~) to create a publish batch and obtain the returned BatchId. The account must also have the BigCustomer qualification, which can be verified by checking the Data.BigCustomer field returned by [GetCurrentVersionPublish](~~GetCurrentVersionPublish~~).
     // 
     // This parameter is required.
     shared_ptr<int64_t> batchId_ {};
@@ -130,6 +140,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<UpdateTargetListByBatchRequest::OperationList>> operationList_ {};
+    // The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

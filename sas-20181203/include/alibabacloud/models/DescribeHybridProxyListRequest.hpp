@@ -68,10 +68,12 @@ namespace Models
   protected:
     // The name of the proxy cluster.
     shared_ptr<string> clusterName_ {};
-    // The number of the page to return in a paged query.
+    // The page number of the current page during paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries to return on each page in a paged query. Default value: 20.
+    // The maximum number of entries to return on each page during paging in a paged query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

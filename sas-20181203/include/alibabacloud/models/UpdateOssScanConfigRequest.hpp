@@ -28,6 +28,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(LastModifiedStartTime, lastModifiedStartTime_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(RealTimeIncr, realTimeIncr_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanDayList, scanDayList_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
@@ -47,6 +48,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(LastModifiedStartTime, lastModifiedStartTime_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(RealTimeIncr, realTimeIncr_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanDayList, scanDayList_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
@@ -65,8 +67,8 @@ namespace Models
     virtual bool empty() const override { return this->allKeyPrefix_ == nullptr
         && this->autoAdd_ == nullptr && this->bucketNameList_ == nullptr && this->decompressMaxFileCount_ == nullptr && this->decompressMaxLayer_ == nullptr && this->decryptionList_ == nullptr
         && this->enable_ == nullptr && this->endTime_ == nullptr && this->id_ == nullptr && this->keyPrefixList_ == nullptr && this->keySuffixList_ == nullptr
-        && this->lastModifiedStartTime_ == nullptr && this->name_ == nullptr && this->realTimeIncr_ == nullptr && this->scanDayList_ == nullptr && this->source_ == nullptr
-        && this->startTime_ == nullptr; };
+        && this->lastModifiedStartTime_ == nullptr && this->name_ == nullptr && this->realTimeIncr_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanDayList_ == nullptr
+        && this->source_ == nullptr && this->startTime_ == nullptr; };
     // allKeyPrefix Field Functions 
     bool hasAllKeyPrefix() const { return this->allKeyPrefix_ != nullptr;};
     void deleteAllKeyPrefix() { this->allKeyPrefix_ = nullptr;};
@@ -173,6 +175,13 @@ namespace Models
     inline UpdateOssScanConfigRequest& setRealTimeIncr(bool realTimeIncr) { DARABONBA_PTR_SET_VALUE(realTimeIncr_, realTimeIncr) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateOssScanConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanDayList Field Functions 
     bool hasScanDayList() const { return this->scanDayList_ != nullptr;};
     void deleteScanDayList() { this->scanDayList_ = nullptr;};
@@ -205,9 +214,9 @@ namespace Models
     shared_ptr<int32_t> autoAdd_ {};
     // The list of bucket names.
     shared_ptr<vector<string>> bucketNameList_ {};
-    // The maximum number of files to decompress. Valid values: 1 to 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
+    // The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
     shared_ptr<int32_t> decompressMaxFileCount_ {};
-    // The maximum number of decompression layers for nested compressed files. Valid values: 1 to 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
+    // The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
     shared_ptr<int32_t> decompressMaxLayer_ {};
     // The list of decryption types.
     shared_ptr<vector<string>> decryptionList_ {};
@@ -221,17 +230,20 @@ namespace Models
     shared_ptr<string> id_ {};
     // The file prefix list.
     shared_ptr<vector<string>> keyPrefixList_ {};
-    // The list of file name extensions.
+    // The list of file suffixes.
     shared_ptr<vector<string>> keySuffixList_ {};
-    // The start timestamp for the last modification time of the files to be scanned. Unit: milliseconds.
+    // Scans files that were last modified after the specified timestamp. Unit: milliseconds.
     shared_ptr<int64_t> lastModifiedStartTime_ {};
-    // The configuration policy name.
+    // The policy name.
     shared_ptr<string> name_ {};
     // Specifies whether to enable real-time incremental scanning. If this parameter is set to true, the ScanDayList, StartTime, and EndTime parameters do not take effect.
     shared_ptr<bool> realTimeIncr_ {};
-    // The days of the week when scans are performed. A number represents a day of the week.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The days of the week to perform scans. A number represents a day of the week.
     shared_ptr<vector<int32_t>> scanDayList_ {};
-    // The service source. Valid values:
+    // The business source. Valid values:
     // - **OSS**: OSS.
     // - **NAS**: NAS.
     shared_ptr<string> source_ {};

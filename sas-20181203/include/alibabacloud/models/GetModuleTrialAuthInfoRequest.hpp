@@ -58,13 +58,15 @@ namespace Models
 
   protected:
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The module code. Valid values:
-    // - **vulFix**: Vulnerability fixing.
-    // - **cloudSiem**: Threat detection and response.
+    // - **vulFix**: vulnerability fixing
+    // - **cloudSiem**: threat analysis and response
     shared_ptr<string> moduleCode_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

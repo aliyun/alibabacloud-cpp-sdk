@@ -61,10 +61,13 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The ID of the management node. > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to query this parameter.
+    // The ID of the management node.
+    // >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

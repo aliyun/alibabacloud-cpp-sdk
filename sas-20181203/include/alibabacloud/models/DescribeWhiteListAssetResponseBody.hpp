@@ -116,12 +116,11 @@ namespace Models
 
 
     protected:
-      // Indicates whether the server can be selected. Valid values:
-      // 
-      // *   **0**: no
-      // *   **1**: yes
+      // Specifies whether the server can be selected. Valid values:
+      // - **0**: no
+      // - **1**: yes
       shared_ptr<int32_t> allowSelected_ {};
-      // The group ID of the server.
+      // The ID of the server group to which the server belongs.
       shared_ptr<int64_t> groupId_ {};
       // The ID of the server.
       shared_ptr<int64_t> id_ {};
@@ -129,10 +128,9 @@ namespace Models
       shared_ptr<string> machineIp_ {};
       // The name of the server.
       shared_ptr<string> machineName_ {};
-      // Indicates whether the server is selected. Valid values:
-      // 
-      // *   **0**: no
-      // *   **1**: yes
+      // Specifies whether the server is selected by the policy. Valid values:
+      // - **0**: no
+      // - **1**: yes
       shared_ptr<int32_t> selected_ {};
       // The UUID of the server.
       shared_ptr<string> uuid_ {};
@@ -157,9 +155,9 @@ namespace Models
 
 
   protected:
-    // The information about the servers.
+    // The list of server information.
     shared_ptr<vector<DescribeWhiteListAssetResponseBody::Assets>> assets_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

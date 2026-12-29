@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The **rule name** or **category name** of the build risk. You can obtain the value by calling the [DescribeImageBuildRiskList](~~~~) operation. This parameter is optional.
+    // The **rule name** or **category name** of the build risk. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the value. This parameter is optional.
     // - If **CriteriaType** is set to **RiskKeyName**, the value is the **rule name** of the build risk.
     // - If **CriteriaType** is set to **RiskClassName**, the value is the **category name** of the build risk.
     shared_ptr<string> criteria_ {};
@@ -102,20 +102,25 @@ namespace Models
     // - **RiskKeyName**: the rule name of the build risk.
     // - **RiskClassName**: the category name of the build risk.
     shared_ptr<string> criteriaType_ {};
-    // The page number of the current page in paging. Default value: **1**.
+    // The page number of the current page for paging in a paged query. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-    // > Specify a value for PageSize.
+    // The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level. Valid values:
-    // - **high**: High risk.
-    // - **medium**: Medium risk.
-    // - **low**: Low risk.
+    // 
+    // - **high**: high risk
+    // 
+    // - **medium**: medium risk
+    // 
+    // - **low**: low risk
     shared_ptr<string> riskLevel_ {};
   };
 

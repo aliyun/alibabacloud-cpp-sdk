@@ -134,11 +134,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page for a paging query.
+      // The number of entries returned on the current page during paging for a paged query.
       shared_ptr<int32_t> count_ {};
-      // The current page number for a paging query.
+      // The page number of the current page returned during paging for a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries to return per page for a paging query.
+      // The maximum number of entries to return per page during paging for a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -176,7 +176,7 @@ namespace Models
     shared_ptr<DescribePropertyProcItemResponseBody::PageInfo> pageInfo_ {};
     // The process information.
     shared_ptr<vector<DescribePropertyProcItemResponseBody::PropertyItems>> propertyItems_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

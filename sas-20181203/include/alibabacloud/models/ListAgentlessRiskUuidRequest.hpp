@@ -140,7 +140,7 @@ namespace Models
 
 
   protected:
-    // The page number of the current page for paging.
+    // The page number of the current page for the paging query.
     shared_ptr<int32_t> currentPage_ {};
     // The ID of the asset instance.
     shared_ptr<string> instanceId_ {};
@@ -152,20 +152,22 @@ namespace Models
     shared_ptr<string> intranetIp_ {};
     // The language of the report. Valid values:
     // 
-    // - `zh`: Chinese
-    // - `en`: English
+    // - `zh`: Chinese.
+    // - `en`: English.
     // 
-    // If this parameter is not specified or is left empty, a Chinese report is returned by default.
+    // If this parameter is not specified or is left empty, the report is returned in Chinese by default.
     shared_ptr<string> lang_ {};
     // The instance name.
     shared_ptr<string> machineName_ {};
-    // The maximum number of entries to return on each page for paging.
+    // The maximum number of entries to return on each page for the paging query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the Resource Directory (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // Specifies whether a risk exists. Valid values:
+    // Specifies whether risks exist. Valid values:
     // 
-    // - **true**: A risk exists.
-    // - **false**: No risk exists.
+    // - **true**: Risks exist.
+    // - **false**: No risks exist.
     shared_ptr<bool> risk_ {};
     // The name of the scan target.
     shared_ptr<string> targetName_ {};

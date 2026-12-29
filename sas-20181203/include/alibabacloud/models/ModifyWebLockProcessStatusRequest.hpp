@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DealAll, dealAll_);
       DARABONBA_PTR_TO_JSON(OperateInfo, operateInfo_);
       DARABONBA_PTR_TO_JSON(ProcessPath, processPath_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DealAll, dealAll_);
       DARABONBA_PTR_FROM_JSON(OperateInfo, operateInfo_);
       DARABONBA_PTR_FROM_JSON(ProcessPath, processPath_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -39,7 +41,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->dealAll_ == nullptr
-        && this->operateInfo_ == nullptr && this->processPath_ == nullptr && this->status_ == nullptr && this->uuid_ == nullptr; };
+        && this->operateInfo_ == nullptr && this->processPath_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->status_ == nullptr && this->uuid_ == nullptr; };
     // dealAll Field Functions 
     bool hasDealAll() const { return this->dealAll_ != nullptr;};
     void deleteDealAll() { this->dealAll_ = nullptr;};
@@ -63,6 +65,13 @@ namespace Models
     inline ModifyWebLockProcessStatusRequest& setProcessPath(vector<string> && processPath) { DARABONBA_PTR_SET_RVALUE(processPath_, processPath) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyWebLockProcessStatusRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // status Field Functions 
     bool hasStatus() const { return this->status_ != nullptr;};
     void deleteStatus() { this->status_ = nullptr;};
@@ -78,19 +87,22 @@ namespace Models
 
 
   protected:
-    // The identity is simultaneous processing of servers that have the same process. Valid values:
-    // - **0**: Do not use simultaneous processing.
-    // - **1**: Use simultaneous processing.
+    // Specifies whether to simultaneously process servers that run the same process. Valid values:
+    // - **0**: No.
+    // - **1**: Yes.
     shared_ptr<int32_t> dealAll_ {};
-    // The operation parameters for batch setting the tamper-proofing process status. The value is in JSON format.
+    // The operation parameters passed when you set the status of tamper-proofing processes in batches. The parameters are passed in JSON format.
     shared_ptr<string> operateInfo_ {};
     // The list of process paths.
     shared_ptr<vector<string>> processPath_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The status of the tamper-proofing process. Valid values:
     // - **0**: Remove from the whitelist.
     // - **1**: Add to the whitelist.
     shared_ptr<int32_t> status_ {};
-    // The UUID of the server for which you want to set the tamper-proofing process status.
+    // The UUID of the server for which you want to set the tamper-proofing process status. This parameter is required. If this parameter is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is uuid".
     shared_ptr<string> uuid_ {};
   };
 

@@ -106,9 +106,9 @@ namespace Models
 
 
       protected:
-        // The number of the page to return in a paged query.
+        // The page number of the current page in a paged query with paging.
         shared_ptr<int32_t> currentPage_ {};
-        // The maximum number of entries to return on each page in a paged query.
+        // The maximum number of entries to return on each page in a paged query with paging.
         shared_ptr<int32_t> pageSize_ {};
         // The total number of entries returned.
         shared_ptr<int32_t> totalCount_ {};
@@ -216,32 +216,32 @@ namespace Models
 
 
       protected:
-        // The rule conditions in JSON format. Valid keys:
-        // - **condition**: the matching condition.
-        // - **type**: the matching type.
-        // - **value**: the matching value.
+        // The rule conditions. The value is in JSON format. Valid keys:
+        // - **condition**: The matching condition.
+        // - **type**: The matching type.
+        // - **value**: The matching value.
         shared_ptr<string> conditions_ {};
-        // The keyword of the alert metric.
+        // The keyword of the alert item.
         shared_ptr<string> eventKey_ {};
-        // The name of the alert metric.
+        // The name of the alert item.
         shared_ptr<string> eventName_ {};
-        // The alerting type. Valid values:
-        // - **sensitiveFile**: sensitive file tampering.
+        // The alerting Alarm Metric. Valid values:
+        // - **sensitiveFile**: Sensitive files.
         shared_ptr<string> eventType_ {};
         // The primary key of the alert handling rule.
         shared_ptr<int64_t> id_ {};
         // The remarks.
         shared_ptr<string> note_ {};
         // The operation code. Valid values:
-        // - **whitelist**: whitelist.
+        // - **whitelist**: Whitelist.
         shared_ptr<string> operationCode_ {};
-        // The rule scope in JSON format. Valid keys:
-        // - **type**: the scope type.
-        // - **value**: the scope value.
+        // The rule scope. The value is in JSON format. Valid keys:
+        // - **type**: The scope type.
+        // - **value**: The scope value.
         shared_ptr<string> scenarios_ {};
         // The source of the alert handling rule. Valid values:
-        // - **default**: image
-        // - **agentless**: agentless.
+        // - **default**: Image.
+        // - **agentless**: Agentless.
         shared_ptr<string> source_ {};
       };
 
@@ -268,7 +268,7 @@ namespace Models
     protected:
       // The list of alert handling rules.
       shared_ptr<vector<Data::List>> list_ {};
-      // The paged query parameters.
+      // The query parameter for paging in a paged query.
       shared_ptr<Data::PageInfo> pageInfo_ {};
     };
 
@@ -318,12 +318,12 @@ namespace Models
     shared_ptr<DescribeImageEventOperationPageResponseBody::Data> data_ {};
     // The message returned.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - **true**: The API call was successful.
-    // - **false**: The API call failed.
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

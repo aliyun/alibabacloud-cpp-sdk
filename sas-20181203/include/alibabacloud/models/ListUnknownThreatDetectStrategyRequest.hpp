@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The page number of the current page when using paged query. This is used for paging.
+    // The page number of the current page when paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<string> currentPage_ {};
@@ -92,10 +92,12 @@ namespace Models
     shared_ptr<string> id_ {};
     // The policy name.
     shared_ptr<string> name_ {};
-    // The number of entries to display on each page when using paged query. This is used for paging.
+    // The number of entries to return on the current page when paging in a paged query.
     // 
     // This parameter is required.
     shared_ptr<string> pageSize_ {};
+    // The ID of the member accounts (Alibaba Cloud accounts) in the resource directory folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The whitelist mode. Valid values:
     // 

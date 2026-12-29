@@ -15,9 +15,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpdateMultiUserInstancesRequest& obj) { 
       DARABONBA_PTR_TO_JSON(MemberInstances, memberInstances_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateMultiUserInstancesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(MemberInstances, memberInstances_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     UpdateMultiUserInstancesRequest() = default ;
     UpdateMultiUserInstancesRequest(const UpdateMultiUserInstancesRequest &) = default ;
@@ -130,18 +132,18 @@ namespace Models
 
 
       protected:
-        // The number of authorized cores allocated to the member.
+        // The number of core authorizations allocated to the member.
         shared_ptr<int64_t> coreCount_ {};
-        // The number of authorized instances allocated to the member.
+        // The number of ECS instance authorizations allocated to the member.
         shared_ptr<int64_t> ecsCount_ {};
         // The Security Center edition of the member accounts. Valid values:  
-        // - **1**: Free Edition. 
-        // - **3**: Enterprise Edition.
-        // - **5**: Premium Edition.
-        // - **6**: Anti-virus Edition.    
-        // - **7**: Ultimate Edition.   
-        // - **8**: Multiple editions.   
-        // - **10**: Value-added services only.
+        // - **1**: Free Edition 
+        // - **3**: Enterprise Edition
+        // - **5**: Premium Edition
+        // - **6**: Anti-virus Edition    
+        // - **7**: Ultimate Edition   
+        // - **8**: Multi-edition   
+        // - **10**: Value-added services only
         shared_ptr<int32_t> version_ {};
       };
 
@@ -284,44 +286,45 @@ namespace Models
       // The anti-ransomware capacity allocated to the member. Unit: GB.
       shared_ptr<int64_t> antiRansomwareCapacity_ {};
       // The billing method. Valid values:
-      // - **PREPAID**: subscription
-      // - **POSTPAID** (default): pay-as-you-go
+      // - **PREPAID**: subscription.
+      // - **POSTPAID**: pay-as-you-go.
+      // Default value: POSTPAID.
       shared_ptr<string> chargeType_ {};
-      // The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.
+      // The number of cloud platform configuration check scans allocated to the member. Unit: scans per month.
       shared_ptr<int64_t> cspmCapacity_ {};
       // The number of cloud platform configuration check instance authorizations allocated to the member accounts.
       shared_ptr<int64_t> cspmInstanceCapacity_ {};
-      // The number of cloud honeypot authorizations allocated to the member.
+      // The number of honeypot authorizations allocated to the member.
       shared_ptr<int64_t> honeypotCapacity_ {};
       // The number of image scan authorizations allocated to the member.
       shared_ptr<int64_t> imageScanCapacity_ {};
-      // The instance ID of the Security Center instance purchased by the member accounts.
+      // The Security Center instance ID purchased by the member accounts.
       shared_ptr<string> instanceId_ {};
       // The operation type. Valid values:  
       // - **ADD**: add 
       // - **CHANGE**: change
       // - **DEL**: delete
       shared_ptr<string> optType_ {};
-      // The number of application protection quotas allocated to the member. Unit: quotas/month.
+      // The number of application protection authorizations allocated to the member. Unit: authorizations per month.
       shared_ptr<int64_t> raspCapacity_ {};
       // The number of malicious file detection SDK authorizations allocated to the member.
       shared_ptr<int64_t> sdkCapacity_ {};
       // The log storage capacity allocated to the member. Unit: GB.
       shared_ptr<int64_t> slsCapacity_ {};
       // The instance status of the member accounts. Valid values:
-      // - **1**: valid.
-      // - **2**: invalid.
+      // - **1**: valid
+      // - **2**: invalid
       shared_ptr<int32_t> status_ {};
       // The threat analysis capacity allocated to the member. Unit: GB.
       shared_ptr<int64_t> threatAnalysisCapacity_ {};
-      // The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.
+      // The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.
       shared_ptr<int64_t> threatAnalysisFlow_ {};
       // The Security Center edition to be bound. Valid values:  
-      // - **1**: Free Edition. 
-      // - **3**: Enterprise Edition.
-      // - **5**: Premium Edition.
-      // - **6**: Anti-virus Edition.    
-      // - **7**: Ultimate Edition.
+      // - **1**: Free Edition 
+      // - **3**: Enterprise Edition
+      // - **5**: Premium Edition
+      // - **6**: Anti-virus Edition    
+      // - **7**: Ultimate Edition
       shared_ptr<string> version_ {};
       // The authorization usage information of the member accounts.
       shared_ptr<vector<MemberInstances::VersionSummary>> versionSummary_ {};
@@ -329,7 +332,8 @@ namespace Models
       shared_ptr<int64_t> webLockCapacity_ {};
     };
 
-    virtual bool empty() const override { return this->memberInstances_ == nullptr; };
+    virtual bool empty() const override { return this->memberInstances_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // memberInstances Field Functions 
     bool hasMemberInstances() const { return this->memberInstances_ != nullptr;};
     void deleteMemberInstances() { this->memberInstances_ = nullptr;};
@@ -339,9 +343,19 @@ namespace Models
     inline UpdateMultiUserInstancesRequest& setMemberInstances(vector<UpdateMultiUserInstancesRequest::MemberInstances> && memberInstances) { DARABONBA_PTR_SET_RVALUE(memberInstances_, memberInstances) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateMultiUserInstancesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The member instances.
     shared_ptr<vector<UpdateMultiUserInstancesRequest::MemberInstances>> memberInstances_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

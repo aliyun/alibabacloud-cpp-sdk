@@ -71,8 +71,10 @@ namespace Models
   protected:
     // The list of event IDs.
     shared_ptr<vector<string>> eventIdList_ {};
-    // The handling remarks.
+    // The handling remark.
     shared_ptr<string> handleRemark_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The event handling status. Valid values:
     // 

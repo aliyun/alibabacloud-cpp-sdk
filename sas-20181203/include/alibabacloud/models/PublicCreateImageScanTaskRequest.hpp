@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RepoIds, repoIds_);
       DARABONBA_PTR_TO_JSON(RepoNames, repoNames_);
       DARABONBA_PTR_TO_JSON(RepoNamespaces, repoNamespaces_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Tags, tags_);
     };
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RepoIds, repoIds_);
       DARABONBA_PTR_FROM_JSON(RepoNames, repoNames_);
       DARABONBA_PTR_FROM_JSON(RepoNamespaces, repoNamespaces_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Tags, tags_);
     };
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->digests_ == nullptr
         && this->instanceIds_ == nullptr && this->regionIds_ == nullptr && this->registryTypes_ == nullptr && this->repoIds_ == nullptr && this->repoNames_ == nullptr
-        && this->repoNamespaces_ == nullptr && this->sourceIp_ == nullptr && this->tags_ == nullptr; };
+        && this->repoNamespaces_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->tags_ == nullptr; };
     // digests Field Functions 
     bool hasDigests() const { return this->digests_ != nullptr;};
     void deleteDigests() { this->digests_ = nullptr;};
@@ -97,6 +99,13 @@ namespace Models
     inline PublicCreateImageScanTaskRequest& setRepoNamespaces(string repoNamespaces) { DARABONBA_PTR_SET_VALUE(repoNamespaces_, repoNamespaces) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline PublicCreateImageScanTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -124,12 +133,15 @@ namespace Models
     // - **harbor**
     // - **quay**
     shared_ptr<string> registryTypes_ {};
-    // The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
+    // The IDs of the image repositories. Separate multiple repository IDs with commas (,).
     shared_ptr<string> repoIds_ {};
-    // The names of the image repositories. Separate multiple image repository names with commas (,).
+    // The names of the image repositories. Separate multiple repository names with commas (,).
     shared_ptr<string> repoNames_ {};
     // The namespaces of the image repositories. Separate multiple namespaces with commas (,).
     shared_ptr<string> repoNamespaces_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
     // The tags of the images. Separate multiple tags with commas (,).

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The number of the page to return.
+    // The page number of the current page in a paging query.
     shared_ptr<string> currentPage_ {};
-    // The number of entries to return on each page. Default value: **10**.
+    // The number of asset fingerprint entries for account assets to return on each page in a paging query. Default value: **10**, which indicates that 10 entries are returned on each page.
     shared_ptr<string> pageSize_ {};
   };
 

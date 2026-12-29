@@ -218,22 +218,22 @@ namespace Models
 
 
             protected:
-              // If the value of paramType is 1, this parameter is empty. If the value of paramType is 2, this parameter provides the options that can be selected for paramType.
+              // This value is empty when ParamType is set to 1. When ParamType is set to 2, this value indicates the available options.
               shared_ptr<string> enumValue_ {};
-              // The maximum value of the parameter.
+              // The maximum value of the rule parameter for the check item of the baseline subtype.
               shared_ptr<int32_t> maxValue_ {};
-              // The minimum value of the parameter.
+              // The minimum value of the rule parameter for the check item of the baseline subtype.
               shared_ptr<int32_t> minValue_ {};
-              // The default value of the parameter.
+              // The default value of the configurable parameter for the custom check item.
               shared_ptr<string> paramDefaultValue_ {};
-              // The description of the parameter.
+              // The description of the rule parameter for the check item of the baseline subtype.
               shared_ptr<string> paramDesc_ {};
-              // The name of the parameter.
+              // The name of the rule parameter for the check item of the baseline subtype.
               shared_ptr<string> paramName_ {};
-              // The configuration type of the parameter. Valid values:
+              // The configuration type of the rule parameter for the check item of the baseline subtype. Valid values:
               // 
-              // *   **1**: input
-              // *   **2**: selection
+              // - **1**: input
+              // - **2**: selection
               shared_ptr<int32_t> paramType_ {};
             };
 
@@ -270,16 +270,15 @@ namespace Models
 
 
           protected:
-            // Indicates whether the baseline can be edited. Valid values:
-            // 
-            // *   **0**: no
-            // *   **1**: yes
+            // Specifies whether the check item of the baseline subtype can be edited. Valid values:
+            // - **0**: No.
+            // - **1**: Yes.
             shared_ptr<int32_t> optional_ {};
-            // An array that consists of the parameters in the rule for the baseline.
+            // The rule parameters of the check item for the baseline subtype.
             shared_ptr<vector<Rules::ParamList>> paramList_ {};
-            // The description of the rule for the baseline.
+            // The description of the check item rule for the baseline subtype.
             shared_ptr<string> ruleDesc_ {};
-            // The ID of the rule for the baseline.
+            // The ID of the check item rule for the baseline subtype.
             shared_ptr<string> ruleId_ {};
           };
 
@@ -316,13 +315,13 @@ namespace Models
 
 
         protected:
-          // The description of the baseline.
+          // The description of the check item for the baseline subtype.
           shared_ptr<string> checkDesc_ {};
-          // The ID of the baseline.
+          // The unique ID of the check item for the baseline subtype.
           shared_ptr<int64_t> checkId_ {};
-          // The baseline.
+          // The check item of the baseline subtype.
           shared_ptr<string> checkItem_ {};
-          // An array that consists of the rule details about the baseline.
+          // The rule details of the check item for the baseline subtype.
           shared_ptr<vector<CheckDetails::Rules>> rules_ {};
         };
 
@@ -368,14 +367,14 @@ namespace Models
       protected:
         // The alias of the baseline subtype.
         shared_ptr<string> alias_ {};
-        // The baseline subtype permission flag of the current user version. Valid values:
+        // Indicates whether the current user edition has permissions on the baseline. Valid values:
         // 
-        // - **true**: Have access
-        // - **false**: No permissions
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> authFlag_ {};
-        // An array that consists of the check details about the baseline subtype.
+        // The check details of the baseline subtype.
         shared_ptr<vector<SubTypes::CheckDetails>> checkDetails_ {};
-        // The operating system type of the server. Valid values:
+        // The supported operating systems. Valid values:
         // 
         // - **windows**
         // - **linux**
@@ -419,12 +418,12 @@ namespace Models
     protected:
       // The alias of the baseline type.
       shared_ptr<string> alias_ {};
-      // The baseline type flag of the current user version. Valid values:
+      // Indicates whether the current user edition has permissions on the category. Valid values:
       // 
-      // - **true**: Have access
-      // - **false**: No permissions
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> authFlag_ {};
-      // An array that consists of the information about baseline subtypes.
+      // The baseline subtypes.
       shared_ptr<vector<RiskTypes::SubTypes>> subTypes_ {};
       // The name of the baseline type.
       shared_ptr<string> typeName_ {};
@@ -449,9 +448,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // An array that consists of the information about baseline types.
+    // The baseline types.
     shared_ptr<vector<DescribeRiskTypeResponseBody::RiskTypes>> riskTypes_ {};
   };
 

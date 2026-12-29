@@ -170,49 +170,45 @@ namespace Models
 
 
   protected:
-    // Specifies the number of the page to return. Default value: **1**.
+    // The number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The end time of the task to query. The value is a timestamp in milliseconds.
+    // The end time of the task to query. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // The public IP address.
     shared_ptr<string> internetIp_ {};
-    // The internal IP address.
+    // The private IP address.
     shared_ptr<string> intranetIp_ {};
-    // Specifies the language of the request and response. Default value: **zh**.
-    // Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
     // The name of the server.
     shared_ptr<string> machineName_ {};
-    // The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: **20**, which indicates that each page contains 20 nodes.
+    // The number of tasks to include on each page during paging. Default value: **20**, which indicates 20 tasks per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies whether the task to query is the main virus scan task.
     shared_ptr<bool> rootTask_ {};
-    // The ID of the root task.
-    // > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
+    // The ID of the root task. You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
     shared_ptr<string> rootTaskId_ {};
-    // Specifies the scan type of the virus scan task to query.
-    // Valid values:
+    // The scan type of the virus scan task to query. Valid values:
     // 
-    // - **system**: automatic system scan
-    // - **user**: custom scan
+    // - **system**: Automatic system scan.
+    // - **user**: User-defined scan.
     shared_ptr<string> scanType_ {};
-    // The start time of the task to query. The value is a timestamp in milliseconds.
+    // The start time of the task to query. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The execution status of the virus scan task.
-    // Valid values:
-    // - **1**: scanning
-    // - **2**: completed
-    // - **3**: failed
-    // - **4**: timed out
+    // The execution status of the virus scan task. Valid values:
+    // - **1**: Scanning.
+    // - **2**: Completed.
+    // - **3**: Failed.
+    // - **4**: Timed out.
     shared_ptr<int32_t> status_ {};
-    // The list of statuses used for filtering.
+    // The list of statuses for filtering.
     shared_ptr<vector<int32_t>> statusList_ {};
-    // Specifies the ID of the virus scan task to query.
-    // > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
+    // The ID of the virus scan task to query. You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
     shared_ptr<string> taskId_ {};
   };
 

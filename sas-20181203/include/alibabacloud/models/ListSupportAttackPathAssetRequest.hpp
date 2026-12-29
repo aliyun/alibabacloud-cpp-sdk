@@ -86,6 +86,8 @@ namespace Models
     // The path type.
     // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
     shared_ptr<string> pathType_ {};
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The support type. Valid values:
     // - **event**: attack path alert events

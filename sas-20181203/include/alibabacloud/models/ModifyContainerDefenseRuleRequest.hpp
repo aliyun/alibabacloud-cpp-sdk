@@ -99,13 +99,11 @@ namespace Models
 
 
     protected:
-      // The hash values of the files that need to be added to the whitelist.
-      // 
-      // > This parameter is not supported.
+      // The file hash.>Notice: This parameter is not supported.
       shared_ptr<vector<string>> hash_ {};
-      // The images that need to be added to the whitelist.
+      // The image to be added to the whitelist.
       shared_ptr<vector<string>> image_ {};
-      // The paths to the files that need to be added to the whitelist.
+      // The list of file paths added to the whitelist.
       shared_ptr<vector<string>> path_ {};
     };
 
@@ -160,15 +158,13 @@ namespace Models
     protected:
       // Specifies whether to include all namespaces. Valid values:
       // 
-      // - **0**: no
-      // 
-      // - **1**: yes
+      // - **0**: No.
+      // - **1**: Yes.
       shared_ptr<int32_t> allNamespace_ {};
-      // The ID of the cluster on which the rule takes effect.
-      // 
-      // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+      // The ID of the cluster where the rule takes effect.
+      // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
       shared_ptr<string> clusterId_ {};
-      // The namespaces.
+      // The list of namespaces.
       shared_ptr<vector<string>> namespaces_ {};
     };
 
@@ -245,32 +241,32 @@ namespace Models
   protected:
     // The description of the rule.
     shared_ptr<string> description_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The action specified in the rule. Valid values:
+    // The action of the rule. Valid values:
     // 
-    // - **1**: alert
+    // - **1**: Alert.
     // 
-    // - **2**: block
+    // - **2**: Block.
     shared_ptr<int32_t> ruleAction_ {};
     // The ID of the rule.
-    // 
-    // > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to query the IDs of rules.
+    // > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+    // > Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
     shared_ptr<int64_t> ruleId_ {};
     // The name of the rule.
     shared_ptr<string> ruleName_ {};
-    // The status of the rule. Valid values:
+    // The status of the rule switch. Valid values:
     // 
-    // - **1**: enabled
-    // 
-    // - **0**: disabled
+    // - **1**: Enabled.
+    // - **0**: Disabled.
     shared_ptr<int32_t> ruleSwitch_ {};
     // The type of the rule. Valid values:
-    // 
-    // - 1: system rule
-    // 
-    // - 2: custom rule
+    // - 1: System rule
+    // - 2: User rule
     shared_ptr<int32_t> ruleType_ {};
-    // The effective scope of the rule.
+    // The list of effective scopes for the rule.
+    // > Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
     shared_ptr<vector<ModifyContainerDefenseRuleRequest::Scope>> scope_ {};
     // The whitelist.
     shared_ptr<ModifyContainerDefenseRuleRequest::Whitelist> whitelist_ {};

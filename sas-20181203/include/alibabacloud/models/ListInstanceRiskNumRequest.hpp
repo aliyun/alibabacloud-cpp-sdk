@@ -97,6 +97,8 @@ namespace Models
   protected:
     // The instance list.
     shared_ptr<vector<ListInstanceRiskNumRequest::InstanceList>> instanceList_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

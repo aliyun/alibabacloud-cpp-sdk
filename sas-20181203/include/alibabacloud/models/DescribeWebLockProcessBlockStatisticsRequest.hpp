@@ -57,12 +57,11 @@ namespace Models
 
 
   protected:
-    // The number of the page to return. Default value: 1.
+    // Specifies the page number of the returned results. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page.
-    // 
-    // >  We recommend that you do not leave this parameter empty.
+    // Specifies the maximum number of entries to return on each page for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

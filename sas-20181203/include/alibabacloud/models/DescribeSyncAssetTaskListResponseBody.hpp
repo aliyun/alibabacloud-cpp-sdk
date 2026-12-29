@@ -136,19 +136,19 @@ namespace Models
 
 
     protected:
-      // The number of assets discovered by the task.
+      // The number of assets discovered by this task.
       shared_ptr<int32_t> assetCount_ {};
       // The scanned CIDR blocks. Multiple values are separated by commas (,).
       shared_ptr<string> ipSegments_ {};
       // The progress percentage.
       shared_ptr<int32_t> processRate_ {};
-      // The ID of the root task.
+      // The root task ID.
       shared_ptr<string> rootTaskId_ {};
       // The actual end timestamp of the task.
       shared_ptr<int64_t> taskEndTime_ {};
-      // The name of the task.
+      // The task name.
       shared_ptr<string> taskName_ {};
-      // The actual start timestamp of the task, in milliseconds.
+      // The actual start timestamp of the task. Unit: milliseconds.
       shared_ptr<int64_t> taskStartTime_ {};
       // The status of the IDC probe scan task. Valid values:
       // - **INIT**: pending
@@ -158,7 +158,7 @@ namespace Models
       // - **FAIL**: failed
       // - **TIMEOUT**: timed out
       shared_ptr<string> taskStatus_ {};
-      // The type of the task. The value is fixed as **IDC_PROBE_SCAN**, which indicates an IDC scan task.
+      // The task type. The value is fixed as **IDC_PROBE_SCAN**, which indicates an IDC scan task.
       shared_ptr<string> taskType_ {};
     };
 
@@ -218,11 +218,11 @@ namespace Models
 
 
     protected:
-      // The number of IDC scan tasks on the current page.
+      // The number of IDC scan tasks displayed on the current page.
       shared_ptr<int32_t> count_ {};
-      // The current page number during paging in a paged query.
+      // The current page number during paging for a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of IDC scan nodes returned per page in a paged query. Default value: 20, which indicates that 20 configurations for automatically fixable vulnerabilities are displayed on each page during paging.
+      // The number of IDC scan nodes returned per page during paging for a paged query. Default value: 20, which indicates that 20 auto-fixable vulnerability configurations are displayed on each page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of IDC scan tasks returned.
       shared_ptr<int32_t> totalCount_ {};

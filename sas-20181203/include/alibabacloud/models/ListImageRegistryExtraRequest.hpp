@@ -49,10 +49,12 @@ namespace Models
 
   protected:
     // The ID of the image registry.
-    // >You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
+    // > You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> registryId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -121,43 +121,43 @@ namespace Models
 
 
   protected:
-    // The version of the anti-ransomware policy. Valid values:
+    // The version of the protection policy. Valid values:
     // 
-    // *   **1.0.0**
-    // *   **2.0.0**
+    // - **1.0.0**: Version 1.0.0.
+    // - **2.0.0**: Version 2.0.0.
     // 
     // This parameter is required.
     shared_ptr<string> apiVersion_ {};
-    // The number of the page to return. Default value: **1**.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether the server is an Elastic Compute Service (ECS) instance. Valid values:
+    // Specifies whether the server is an Alibaba Cloud ECS instance. Valid values:
     // 
-    // *   **true**: yes
-    // *   **false**: no
+    // - **true**: Yes.
+    // - **false**: No.
     shared_ptr<string> isAliYunEcs_ {};
-    // The region in which the server resides.
+    // The region where the server resides.
     // 
-    // >  If the Uuid parameter is not specified, this parameter is required.
+    // > This parameter is required if the Uuid parameter is not specified.
     shared_ptr<string> machineRegion_ {};
-    // The name or IP address of the server.
+    // The name or IP address of the server to query.
     shared_ptr<string> machineRemark_ {};
-    // The starting position of the query. If this parameter is left empty, the query starts from the beginning.
+    // The token that specifies the starting position of the query. If this parameter is left empty, the query starts from the beginning.
     // 
-    // >  If you call the operation for the first time, you do not need to specify the parameter. The response to the first call contains the token that can be used for the second call. Each subsequent response contains the token that can be used for the next call.
+    // > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken for the second call. The response to each subsequent call contains the NextToken for the next call.
     shared_ptr<string> nextToken_ {};
-    // The number of entries to return on each page.
+    // The maximum number of entries to return on each page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The status of backup snapshots from which data can be restored. Valid values:
-    // 
-    // *   **COMPLETE**: complete
-    // *   **PARTIAL_COMPLETE**: partial complete
+    // The list of recoverable snapshot statuses. Valid values:
+    // - **COMPLETE**: Completed.
+    // - **PARTIAL_COMPLETE**: Partially successful.
     shared_ptr<string> statusList_ {};
-    // The UUID of the server.
-    // 
-    // >  You can call the [DescribeBackupPolicy](~~DescribeBackupPolicy~~) operation to query the UUIDs of servers.
+    // The UUID of the server to query.
+    // > You can call the [DescribeBackupPolicy](~~DescribeBackupPolicy~~) operation to obtain this parameter.
     shared_ptr<string> uuid_ {};
   };
 

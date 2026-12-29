@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PostPayInstanceId, postPayInstanceId_);
       DARABONBA_PTR_TO_JSON(PostPayModuleSwitch, postPayModuleSwitch_);
       DARABONBA_PTR_TO_JSON(PostPayModuleSwitchObj, postPayModuleSwitchObj_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyPostPayModuleSwitchRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PostPayInstanceId, postPayInstanceId_);
       DARABONBA_PTR_FROM_JSON(PostPayModuleSwitch, postPayModuleSwitch_);
       DARABONBA_PTR_FROM_JSON(PostPayModuleSwitchObj, postPayModuleSwitchObj_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ModifyPostPayModuleSwitchRequest() = default ;
     ModifyPostPayModuleSwitchRequest(const ModifyPostPayModuleSwitchRequest &) = default ;
@@ -203,64 +205,64 @@ namespace Models
 
     protected:
       // The agentless detection module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> agentless_ {};
       // The AI digital human module.
       shared_ptr<int32_t> aiDigital_ {};
       // The anti-ransomware module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> antiRansomware_ {};
       // The basic service module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       // 
-      // >Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are shutdown, this module is shutdown.</notice>
+      // >Notice: The switch for the basic service module cannot be manually modified. The module is enabled when other modules are enabled, and the module is disabled when all other modules are disabled.</notice>
       shared_ptr<int32_t> basicService_ {};
       // The cloud security configuration check module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> cspm_ {};
       // The Agentic cloud security configuration check module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> cspmInstance_ {};
-      // The threat analysis and response module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // The Cloud Threat Detection and Response (CTDR) module. Valid values:
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> ctdr_ {};
       // The log management module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> ctdrStorage_ {};
       // The image scan module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> imageScan_ {};
       // The host and container security module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> postHost_ {};
       // The application protection module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> rasp_ {};
       // The malicious file detection SDK module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> sdk_ {};
-      // The serverless security module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // The Serverless security module. Valid values:
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> serverless_ {};
       // The vulnerability fixing module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> vul_ {};
       // The file tamper-proofing module. Valid values:
-      // - **0**: disabled
-      // - **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> webLock_ {};
     };
 
@@ -302,7 +304,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0 (disabled) and 1 (enabled).
+      // Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0: Disabled. 1: Enabled.
       shared_ptr<int32_t> autoBind_ {};
       // The authorized quota for EDR hosts.
       shared_ptr<int64_t> EDR_HOST_USAGE_ {};
@@ -310,7 +312,7 @@ namespace Models
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
         && this->dryRun_ == nullptr && this->edrModuleSwitch_ == nullptr && this->freeTrial_ == nullptr && this->postPaidHostAutoBind_ == nullptr && this->postPaidHostAutoBindVersion_ == nullptr
-        && this->postPayInstanceId_ == nullptr && this->postPayModuleSwitch_ == nullptr && this->postPayModuleSwitchObj_ == nullptr; };
+        && this->postPayInstanceId_ == nullptr && this->postPayModuleSwitch_ == nullptr && this->postPayModuleSwitchObj_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -378,19 +380,26 @@ namespace Models
     inline ModifyPostPayModuleSwitchRequest& setPostPayModuleSwitchObj(ModifyPostPayModuleSwitchRequest::PostPayModuleSwitchObj && postPayModuleSwitchObj) { DARABONBA_PTR_SET_RVALUE(postPayModuleSwitchObj_, postPayModuleSwitchObj) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyPostPayModuleSwitchRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
+    // Specifies whether to only precheck the request. Valid values: true: Only prechecks the request without performing the actual operation. false: Performs the actual operation.
     shared_ptr<bool> dryRun_ {};
-    // The switch configurations for the EDR module.
+    // The switch configuration for the EDR module.
     shared_ptr<ModifyPostPayModuleSwitchRequest::EdrModuleSwitch> edrModuleSwitch_ {};
-    // Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
+    // Specifies whether to use the free trial. Default value: false. This parameter cannot be modified.
     shared_ptr<bool> freeTrial_ {};
     // Specifies whether to automatically bind new assets to host and container protection. Valid values:
     // 
-    // - **0**: disabled
-    // - **1**: enabled
+    // - **0**: Disabled.
+    // - **1**: Enabled.
     shared_ptr<int32_t> postPaidHostAutoBind_ {};
     // The edition to which new assets are automatically bound for host and container protection. Valid values:
     // - **1**: Free Edition 
@@ -401,29 +410,32 @@ namespace Models
     shared_ptr<int32_t> postPaidHostAutoBindVersion_ {};
     // The pay-as-you-go instance ID. This parameter is required.
     // 
-    // > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
+    // > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
     shared_ptr<string> postPayInstanceId_ {};
     // The switch status of pay-as-you-go modules. The value is a JSON string. Valid values:
     // - Key:
-    //   - **VUL**: vulnerability fixing module
-    //   - **CSPM**: cloud security posture management module
-    //   - **AGENTLESS**: agentless detection module
-    //   - **SERVERLESS**: serverless security module
-    //   - **CTDR**: threat analysis and response module
-    //   - **POST_HOST**: host and container security module
-    //   - **SDK**: malicious file detection SDK module
-    //   - **RASP**: application protection module
-    //   - **CTDR_STORAGE**: log management module
-    //   - **ANTI_RANSOMWARE**: anti-ransomware management
-    // - Value: 0 indicates disabled, and 1 indicates enabled.
+    //   - **VUL**: Vulnerability fixing module
+    //   - **CSPM**: Cloud Security Posture Management (CSPM) module
+    //   - **AGENTLESS**: Agentless detection module
+    //   - **SERVERLESS**: Serverless security module
+    //   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
+    //   - **POST_HOST**: Host and container security module
+    //   - **SDK**: Malicious file detection SDK module
+    //   - **RASP**: Application protection module
+    //   - **CTDR_STORAGE**: Log management module
+    //   - **ANTI_RANSOMWARE**: Anti-ransomware management
+    // - Value: 0: Disabled. 1: Enabled.
     // 
     // > The values of modules that are not specified remain unchanged.
     // 
-    // <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
+    // <notice>This parameter has the same meaning as PostPayModuleSwitchObj. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
     shared_ptr<string> postPayModuleSwitch_ {};
     // The switches of pay-as-you-go modules.
-    // >Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
+    // >Notice: This parameter has the same meaning as PostPayModuleSwitch. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
     shared_ptr<ModifyPostPayModuleSwitchRequest::PostPayModuleSwitchObj> postPayModuleSwitchObj_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

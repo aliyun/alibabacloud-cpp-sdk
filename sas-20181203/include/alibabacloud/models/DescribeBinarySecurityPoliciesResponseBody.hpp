@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on each page.
+      // The total number of entries returned in a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number.
+      // The page number of the current page returned in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries per page.
+      // The maximum number of entries per page returned in a paging query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of entries returned in a paging query.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -167,7 +167,7 @@ namespace Models
 
 
       protected:
-        // The ID of the cluster.
+        // The cluster ID.
         shared_ptr<string> clusterId_ {};
         // The namespaces.
         shared_ptr<vector<string>> namespaces_ {};
@@ -215,21 +215,19 @@ namespace Models
 
 
     protected:
-      // The information about clusters.
+      // The cluster information.
       shared_ptr<vector<BinarySecurityPolicies::Clusters>> clusters_ {};
-      // The name of the policy.
+      // The policy name.
       shared_ptr<string> name_ {};
-      // The content of the policy. The value is in the JSON format. A key supports the following values:
-      // 
-      // *   **policyMode**: the type of the policy. Default value: requireAttestor.
-      // *   **requiredAttestors**: the required witnesses.
+      // The policy content in JSON format. Valid keys:
+      // - **policyMode**: the policy type. Default value: requireAttestor.
+      // - **requiredAttestors**: the required attestors.
       Darabonba::Json policy_ {};
-      // The description.
+      // The remark.
       shared_ptr<string> remark_ {};
-      // The status of the policy. Valid values:
-      // 
-      // *   **enabled**
-      // *   **disabled**
+      // The policy status. Valid values:
+      // - **enabled**: Enabled.
+      // - **disabled**: Disabled.
       shared_ptr<string> status_ {};
     };
 
@@ -261,11 +259,11 @@ namespace Models
 
 
   protected:
-    // The information about security policies.
+    // The security policy information.
     shared_ptr<vector<DescribeBinarySecurityPoliciesResponseBody::BinarySecurityPolicies>> binarySecurityPolicies_ {};
     // The pagination information.
     shared_ptr<DescribeBinarySecurityPoliciesResponseBody::PageInfo> pageInfo_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
   };
 

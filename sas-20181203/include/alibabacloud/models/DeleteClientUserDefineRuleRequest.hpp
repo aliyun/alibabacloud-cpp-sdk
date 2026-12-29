@@ -51,10 +51,12 @@ namespace Models
 
 
   protected:
-    // The list of IDs of the user logon rules to delete.
+    // The IDs of the user-defined rules to delete.
     // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> idList_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

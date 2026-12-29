@@ -75,12 +75,14 @@ namespace Models
 
 
   protected:
-    // The current page number for the paging query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
     // The policy name.
     shared_ptr<string> name_ {};
-    // The number of entries per page for the paging query.
+    // The number of entries to return per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource folder (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The business source. Valid values:
     // - **OSS**: OSS.

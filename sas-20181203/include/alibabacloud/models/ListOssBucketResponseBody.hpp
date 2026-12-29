@@ -119,12 +119,12 @@ namespace Models
       // - Archive: Archive.
       // - ColdArchive: Cold Archive.
       shared_ptr<string> storageClass_ {};
-      // Specifies whether detection is supported. Valid values:
+      // Indicates whether detection is supported. Valid values:
       // 
       // - true: Supported.
       // - false: Not supported.
       shared_ptr<bool> support_ {};
-      // Specifies whether configuration is supported. Valid values:
+      // Indicates whether configuration is supported. Valid values:
       // 
       // * true: Supported.
       // * false: Not supported.

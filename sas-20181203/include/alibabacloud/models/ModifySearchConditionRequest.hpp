@@ -15,12 +15,14 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ModifySearchConditionRequest& obj) { 
       DARABONBA_PTR_TO_JSON(FilterConditions, filterConditions_);
       DARABONBA_PTR_TO_JSON(Name, name_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, ModifySearchConditionRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(FilterConditions, filterConditions_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->filterConditions_ == nullptr
-        && this->name_ == nullptr && this->sourceIp_ == nullptr && this->type_ == nullptr; };
+        && this->name_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->type_ == nullptr; };
     // filterConditions Field Functions 
     bool hasFilterConditions() const { return this->filterConditions_ != nullptr;};
     void deleteFilterConditions() { this->filterConditions_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     void deleteName() { this->name_ = nullptr;};
     inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
     inline ModifySearchConditionRequest& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifySearchConditionRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // sourceIp Field Functions 
@@ -66,31 +75,34 @@ namespace Models
 
 
   protected:
-    // The filter conditions. This parameter is in JSON format. Pay attention to the letter case when you specify this parameter. The following fields are included:
+    // The filter conditions. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter. This parameter contains the following fields:
     // 
-    // - **filterParams**: The filter parameters. This parameter is in JSON format. The following fields are included:
-    //   - **label**: The display name for the search in the console.
-    //   - **value**: The filter parameter condition. This parameter is in JSON format. The following fields are included:
+    // - **filterParams**: the filter parameters. This parameter is in JSON format and contains the following fields:
+    //   - **label**: the display name for search in the console.
+    //   - **value**: the filter parameter conditions. This parameter is in JSON format and contains the following fields:
     // 
-    //      - **name**: The filter condition field. For more information about the valid values of this field, see the description below.
-    //      - **value**: The value that corresponds to the filter condition field.
+    //      - **name**: the field of the filter condition. For more information about the valid values of this field, see the description.
+    //      - **value**: the value of the filter condition field.
     // 
-    // - **LogicalExp**: The logical relationship between multiple filter conditions. Valid values:
-    //   - **OR**: or
-    //   - **AND**: and
+    // - **LogicalExp**: the logical relationship between multiple filter conditions. Valid values:
+    //   - **OR**: OR
+    //   - **AND**: AND
     // > Valid values of **name**:
-    // > - If **Type** is set to **ecs**, call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
-    // > - If **Type** is set to **cloud_product**, call the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation to query the supported search conditions.
+    // > - If **Type** is set to **ecs**, you can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+    // > - If **Type** is set to **cloud_product**, you can call the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> filterConditions_ {};
     // The name of the common filter condition.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The source IP address of the request. You do not need to specify this parameter because the system automatically obtains it.
     shared_ptr<string> sourceIp_ {};
     // The asset type. Default value: **ecs**. Valid values:
-    // - **ecs**: host asset
-    // - **cloud_product**: cloud service.
+    // - **ecs**: server assets
+    // - **cloud_product**: cloud services
     shared_ptr<string> type_ {};
   };
 

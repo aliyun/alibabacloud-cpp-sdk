@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries on the current page.
+      // The number of entries returned on the current page.
       shared_ptr<string> count_ {};
       // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries per page in a paging query.
+      // The maximum number of entries returned per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};

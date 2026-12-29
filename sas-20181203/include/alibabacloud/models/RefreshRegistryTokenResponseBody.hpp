@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The returned token.
+    // The token result.
     shared_ptr<string> data_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

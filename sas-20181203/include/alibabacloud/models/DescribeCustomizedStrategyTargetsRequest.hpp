@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The language type for requests and responses. Valid values:
+    // The language of the request and response. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

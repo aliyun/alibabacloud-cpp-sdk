@@ -84,17 +84,19 @@ namespace Models
 
 
   protected:
-    // Specifies the page number of the page to return. Default value: **1**.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // Specifies the maximum number of entries to return on each page during paging. In a paged query, the maximum value is 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
+    // The maximum number of entries to return on each page during paging for a paged query. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
     // 
-    // > Specify a value for the PageSize parameter.
+    // > Do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
     shared_ptr<string> sourceIp_ {};

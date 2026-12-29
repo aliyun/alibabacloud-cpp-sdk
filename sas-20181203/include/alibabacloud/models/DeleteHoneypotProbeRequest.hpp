@@ -62,10 +62,13 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The probe ID. You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+    // The ID of the probe.
+    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> probeId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

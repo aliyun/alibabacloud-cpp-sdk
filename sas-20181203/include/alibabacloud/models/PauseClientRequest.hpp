@@ -13,10 +13,12 @@ namespace Models
   class PauseClientRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const PauseClientRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
       DARABONBA_PTR_TO_JSON(Value, value_);
     };
     friend void from_json(const Darabonba::Json& j, PauseClientRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
       DARABONBA_PTR_FROM_JSON(Value, value_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->uuids_ == nullptr
-        && this->value_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->uuids_ == nullptr && this->value_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline PauseClientRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // uuids Field Functions 
     bool hasUuids() const { return this->uuids_ != nullptr;};
     void deleteUuids() { this->uuids_ = nullptr;};
@@ -48,14 +57,17 @@ namespace Models
 
 
   protected:
-    // The UUIDs of servers for which you want to enable or disable the Security Center agent.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The list of servers for which you want to start or pause the agent.
+    // > The value of this parameter must be in the standard UUID format (8-4-4-4-12) and must reference an asset registered in the Security Center asset list. You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID from the Instances[].Uuid field in the response.
     // 
     // This parameter is required.
     shared_ptr<string> uuids_ {};
-    // The status of the Security Center agent. Valid values:
-    // 
-    // *   **0**: disabled
-    // *   **1**: enabled
+    // The enabling status of the agent. Valid values:
+    // - **0**: Shutdown.
+    // - **1**: Enabled.
     // 
     // This parameter is required.
     shared_ptr<string> value_ {};

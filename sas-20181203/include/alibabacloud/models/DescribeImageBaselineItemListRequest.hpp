@@ -130,26 +130,28 @@ namespace Models
     shared_ptr<string> baselineClassKey_ {};
     // The key of the baseline name.
     shared_ptr<string> baselineNameKey_ {};
-    // The page number of the current page in a paged query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
     // The UUID of the image.
     // 
     // This parameter is required.
     shared_ptr<string> imageUuid_ {};
-    // The language type for the request and response messages. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The number of entries per page in a paged query.
+    // The number of entries to return per page in a paging query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The scan scope collection.
+    // The scan ranges.
     shared_ptr<vector<string>> scanRange_ {};
     // The fix status of the baseline risk. Valid values:
     // - **0**: unfixed
     // - **1**: fixed
     // - **2**: pending verification
-    // - **3**: fix failed.
+    // - **3**: fix failed
     shared_ptr<string> status_ {};
     // The list of image UUIDs.
     shared_ptr<vector<string>> uuids_ {};

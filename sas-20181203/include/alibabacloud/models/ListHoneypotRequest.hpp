@@ -97,7 +97,7 @@ namespace Models
 
 
   protected:
-    // The page number of the current page when paging is used.
+    // The page number of the current page in paging queries.
     shared_ptr<int32_t> currentPage_ {};
     // The honeypot IDs.
     shared_ptr<vector<string>> honeypotIds_ {};
@@ -107,8 +107,10 @@ namespace Models
     shared_ptr<string> nodeId_ {};
     // The name of the honeypot management node.
     shared_ptr<string> nodeName_ {};
-    // The maximum number of entries to return on each page when paging is used.
+    // The maximum number of entries to return on each page in paging queries.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

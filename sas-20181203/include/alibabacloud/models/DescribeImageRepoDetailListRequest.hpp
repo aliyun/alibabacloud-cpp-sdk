@@ -94,27 +94,29 @@ namespace Models
 
 
   protected:
-    // Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:
-    // - **name**: The search field.
-    // - **value**: The value of the search field.
-    // - **logicalExp**: The logical relationship among multiple search field values. Valid values:
-    //     - **OR**: Indicates an OR relationship among multiple search field values.
-    //     - **AND**: Indicates an AND relationship among multiple search field values.
+    // Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
+    // - **name**: the search criterion.
+    // - **value**: the value of the search criterion.
+    // - **logicalExp**: the logical relationship among multiple search criterion values. Valid values:
+    //     - **OR**: The logical relationship among multiple search criterion values is **OR**.
+    //     - **AND**: The logical relationship among multiple search criterion values is **AND**.
     // > You can call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> criteria_ {};
-    // The page number of the page to return. Default value: **1**.
+    // The number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies the logical relationship among multiple search conditions. Valid values:
-    // - **OR**: Indicates an OR relationship among multiple search conditions.
-    // - **AND**: Indicates an AND relationship among multiple search conditions.
+    // Sets the logical relationship among multiple search conditions. Valid values:
+    // - **OR**: The logical relationship among multiple conditions is **OR**.
+    // - **AND**: The logical relationship among multiple conditions is **AND**.
     shared_ptr<string> logicalExp_ {};
-    // The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.
-    // > Specify a value for this parameter.
+    // The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Do not leave PageSize empty.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
     shared_ptr<string> sortField_ {};
-    // The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.
+    // The sort order. Valid values: ASC and DESC. If SortField is specified, the default value is DESC.
     shared_ptr<string> sortOrder_ {};
   };
 

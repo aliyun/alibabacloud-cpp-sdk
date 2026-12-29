@@ -119,10 +119,13 @@ namespace Models
   protected:
     // The alert notification level. Valid values:
     // 
-    // - 0: no alert
-    // - 1: reminder
-    // - 2: suspicious
-    // - 3: high-risk
+    // - 0: Does not generate an alert.
+    // 
+    // - 1: Reminder.
+    // 
+    // - 2: Suspicious.
+    // 
+    // - 3: High-risk.
     shared_ptr<int32_t> alertLevel_ {};
     // The list of excluded policy IDs.
     shared_ptr<vector<int64_t>> excludeIdList_ {};
@@ -132,19 +135,21 @@ namespace Models
     shared_ptr<vector<int64_t>> idList_ {};
     // The operating system type. Valid values:
     // 
-    // - **windows**: Windows
-    // - **linux**: Linux
+    // - **windows**: Windows.
+    // - **linux**: Linux.
     shared_ptr<string> platform_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The action to be performed by the policy. Valid values:
     // 
-    // - **monitor**: alert
-    // - **block**: block
-    // - **pass**: allow
+    // - **monitor**: Generates an alert.
+    // - **block**: Blocks the request.
+    // - **pass**: Allows the request.
     shared_ptr<string> ruleAction_ {};
-    // The name of the rule.
+    // The name of the configuration rule.
     shared_ptr<string> ruleName_ {};
-    // Specifies whether to select all items.
+    // Specifies whether to select all.
     // 
     // This parameter is required.
     shared_ptr<bool> selectAll_ {};

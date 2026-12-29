@@ -75,14 +75,16 @@ namespace Models
 
 
   protected:
-    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response messages. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the security alert event to be handled.
+    // The ID of the security alert event to handle.
     // 
     // This parameter is required.
     shared_ptr<int64_t> securityEventId_ {};

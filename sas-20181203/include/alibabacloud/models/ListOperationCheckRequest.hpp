@@ -156,9 +156,9 @@ namespace Models
   protected:
     // The ID of the check item.
     // > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
-    // This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.
+    // This parameter is required. If it is not provided, the operation returns a CspmParamIllegal (invalid parameter) error.
     shared_ptr<int64_t> checkId_ {};
-    // The timestamp of the end time of the queried task, in milliseconds.
+    // The end time of the queried tasks. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // The language of the request and response. Default value: zh. Valid values:
     // - **zh**: Chinese
@@ -166,16 +166,18 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The information about the instances to be operated.
     // 
-    // > Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.
+    // > Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns a CspmParamIllegal (invalid parameter) error.
     // 
     // This parameter is required.
     shared_ptr<vector<ListOperationCheckRequest::OperationTaskInstances>> operationTaskInstances_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The timestamp of the start time of the queried task, in milliseconds.
+    // The start time of the queried tasks. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
     // The type of the task. Valid values:
-    // - **REPAIR**: repair task
-    // - **ROLLBACK**: rollback task
+    // - **REPAIR**: Repair task
+    // - **ROLLBACK**: Rollback task
     // 
     // > If the value is invalid, the default value REPAIR is used.
     // 

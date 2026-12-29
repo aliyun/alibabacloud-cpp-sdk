@@ -454,7 +454,7 @@ namespace Models
       shared_ptr<string> errorType_ {};
       // The estimated completion timestamp of the ongoing restoration task. Unit: seconds.
       shared_ptr<int64_t> eta_ {};
-      // The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.
+      // The directories excluded from the restored files. These directories are specified when the anti-ransomware protection policy is created and represent the directories that do not need to be protected.
       shared_ptr<string> excludes_ {};
       // The exit code of the restoration task.
       shared_ptr<string> exitCode_ {};
@@ -462,7 +462,7 @@ namespace Models
       shared_ptr<string> gmtCreate_ {};
       // The time when the restoration task was updated.
       shared_ptr<string> gmtModified_ {};
-      // The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.
+      // The original directory of the restored files. This directory is specified when the anti-ransomware protection policy is created and represents the directory to be protected.
       shared_ptr<string> includes_ {};
       // The instance ID of the server whose data needs to be restored.
       shared_ptr<string> instanceId_ {};
@@ -486,21 +486,21 @@ namespace Models
       shared_ptr<string> restoreId_ {};
       // The name of the restoration task.
       shared_ptr<string> restoreName_ {};
-      // The type of the files to be restored. Valid values:
+      // The type of the restored file. Valid values:
       // 
-      // - **ECS_FILE**: files from Elastic Compute Service (ECS) servers.
+      // - **ECS_FILE**: Files from Elastic Compute Service (ECS) servers.
       // 
-      // - **FILE**: files from on-premises servers.
+      // - **FILE**: Files from local servers.
       shared_ptr<string> restoreType_ {};
       // The hash value of the snapshot that stores the backup data when the server data is backed up.
       shared_ptr<string> snapshotHash_ {};
-      // The ID of the snapshot hash value that stores the backup data when the server data is backed up.
+      // The ID of the snapshot that stores the backup data when the server data is backed up.
       shared_ptr<string> snapshotId_ {};
       // The restoration version of the server data, which is the backup version.
       shared_ptr<string> snapshotVersion_ {};
       // The restored content.
       shared_ptr<string> source_ {};
-      // The ID of the anti-ransomware client that generates the backup data.
+      // The ID of the anti-ransomware client that generated the backup data.
       shared_ptr<string> sourceClientId_ {};
       // The data restoration speed. Unit: bytes/s.
       shared_ptr<int64_t> speed_ {};
@@ -518,11 +518,11 @@ namespace Models
       // 
       // - **PARTIAL_COMPLETE**: The restoration task is partially completed.
       // 
-      // - **CREATED**: The restoration task is created but has not started.
+      // - **CREATED**: The restoration task is created but not started.
       // 
       // - **EXPIRED**: The restoration task is not updated.
       // 
-      // - **QUEUED**: The restoration task is queued.
+      // - **QUEUED**: The restoration task is queued for startup.
       // 
       // - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
       shared_ptr<string> status_ {};
@@ -596,9 +596,9 @@ namespace Models
     protected:
       // The number of restoration tasks returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The current page number.
+      // The current page number in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
+      // The number of restoration tasks to return per page in a paging query. Default value: **10**, which indicates that 10 restoration tasks are displayed on each page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of restoration tasks returned.
       shared_ptr<int32_t> totalCount_ {};

@@ -133,7 +133,7 @@ namespace Models
 
 
     protected:
-      // The hardening suggestions for the baseline check risk item.
+      // The hardening suggestions for the risk items of the baseline check.
       shared_ptr<string> advice_ {};
       // The alias of the baseline main item category.
       shared_ptr<string> baselineClassAlias_ {};
@@ -145,7 +145,7 @@ namespace Models
       shared_ptr<string> baselineNameAlias_ {};
       // The description of the baseline risk item.
       shared_ptr<string> description_ {};
-      // The risk level of the check item. Valid values:
+      // The risk level of the check item.
       // 
       // - **high**: High. Indicates a high risk level.
       // 

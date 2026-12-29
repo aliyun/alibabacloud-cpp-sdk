@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Conditions, conditions_);
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(Note, note_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Scenarios, scenarios_);
       DARABONBA_PTR_TO_JSON(Source, source_);
     };
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Conditions, conditions_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(Note, note_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Scenarios, scenarios_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
     };
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->conditions_ == nullptr
-        && this->id_ == nullptr && this->note_ == nullptr && this->scenarios_ == nullptr && this->source_ == nullptr; };
+        && this->id_ == nullptr && this->note_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scenarios_ == nullptr && this->source_ == nullptr; };
     // conditions Field Functions 
     bool hasConditions() const { return this->conditions_ != nullptr;};
     void deleteConditions() { this->conditions_ = nullptr;};
@@ -60,6 +62,13 @@ namespace Models
     inline UpdateImageEventOperationRequest& setNote(string note) { DARABONBA_PTR_SET_VALUE(note_, note) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateImageEventOperationRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scenarios Field Functions 
     bool hasScenarios() const { return this->scenarios_ != nullptr;};
     void deleteScenarios() { this->scenarios_ = nullptr;};
@@ -75,25 +84,28 @@ namespace Models
 
 
   protected:
-    // The rule conditions. The value is in JSON format. The following keys are supported:
-    // - **condition**: the matching condition.
-    // - **type**: the matching type.
-    // - **value**: the matching value.
+    // The conditions of the rule. The value is in JSON format. Valid keys:
+    // - **condition**: the match condition.
+    // - **type**: the match type.
+    // - **value**: the match value.
     shared_ptr<string> conditions_ {};
     // The ID of the alert handling rule.
-    // > You can call [DescribeImageEventOperationPage](~~DescribeImageEventOperationPage~~) to obtain this parameter.
+    // > You can call the [DescribeImageEventOperationPage](~~DescribeImageEventOperationPage~~) operation to query this parameter.
     shared_ptr<int64_t> id_ {};
-    // The remarks to add.
+    // The note to be added.
     shared_ptr<string> note_ {};
-    // The rule scope. The value is in JSON format. The following keys are supported:
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The scope of the rule. The value is in JSON format. Valid keys:
     // - **type**: the scope type.
     // - **value**: the scope value.
-    // > This parameter and Source cannot both be empty. If Source is set to agentless, this parameter does not take effect.
+    // > This parameter and the Source parameter cannot be left empty at the same time. If the Source parameter is set to agentless, this parameter does not take effect.
     shared_ptr<string> scenarios_ {};
-    // The whitelist source. Valid values:
+    // The source of the whitelist. Valid values:
     // - **image**: image.
     // - **agentless**: agentless detection.
-    // > This parameter and Scenarios cannot both be empty. If this parameter is set to agentless, the Scenarios parameter does not take effect.
+    // > This parameter and the Scenarios parameter cannot be left empty at the same time. If this parameter is set to agentless, the Scenarios parameter does not take effect.
     shared_ptr<string> source_ {};
   };
 

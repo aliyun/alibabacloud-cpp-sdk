@@ -84,25 +84,27 @@ namespace Models
 
 
   protected:
-    // The ID of the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the alert event ID. The value is in the data.SuspEvents[index].UniqueInfo path.
+    // The ID of the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the alert event ID. The value path is data.SuspEvents[index].UniqueInfo.
     // 
     // This parameter is required. If this parameter is not specified, the API returns error code -101.
     shared_ptr<string> anomalyId_ {};
-    // The UUID of the asset associated with the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the asset UUID. The value is in the data.SuspEvents[index].Uuid path.
+    // The UUID of the asset associated with the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the asset UUID. The value path is data.SuspEvents[index].Uuid.
     // 
     // This parameter is required. If this parameter is not specified, the API returns error code -101.
     shared_ptr<string> anomalyUuid_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The namespace of the graph. Set this parameter to hundun_dc_online.
+    // The namespace of the graph. Set the value to hundun_dc_online.
     // 
     // This parameter is required.
     shared_ptr<string> namespace_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The vertex ID. You do not need to specify this parameter.
+    // The ID of the vertex. You do not need to specify this parameter.
     shared_ptr<string> vertexId_ {};
   };
 

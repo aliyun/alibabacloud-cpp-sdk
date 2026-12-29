@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Ping, ping_);
       DARABONBA_PTR_TO_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ServiceIpList, serviceIpList_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateHoneypotProbeRequest& obj) { 
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Ping, ping_);
       DARABONBA_PTR_FROM_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ServiceIpList, serviceIpList_);
     };
     UpdateHoneypotProbeRequest() = default ;
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->arp_ == nullptr
-        && this->displayName_ == nullptr && this->lang_ == nullptr && this->ping_ == nullptr && this->probeId_ == nullptr && this->serviceIpList_ == nullptr; };
+        && this->displayName_ == nullptr && this->lang_ == nullptr && this->ping_ == nullptr && this->probeId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->serviceIpList_ == nullptr; };
     // arp Field Functions 
     bool hasArp() const { return this->arp_ != nullptr;};
     void deleteArp() { this->arp_ = nullptr;};
@@ -77,6 +80,13 @@ namespace Models
     inline UpdateHoneypotProbeRequest& setProbeId(string probeId) { DARABONBA_PTR_SET_VALUE(probeId_, probeId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateHoneypotProbeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // serviceIpList Field Functions 
     bool hasServiceIpList() const { return this->serviceIpList_ != nullptr;};
     void deleteServiceIpList() { this->serviceIpList_ = nullptr;};
@@ -89,7 +99,7 @@ namespace Models
   protected:
     // The ARP check type.
     shared_ptr<bool> arp_ {};
-    // The probe name.
+    // The name of the probe.
     shared_ptr<string> displayName_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
@@ -98,11 +108,14 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The ping detection type.
     shared_ptr<bool> ping_ {};
-    // The probe ID.
-    // >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+    // The ID of the probe.
+    // > Call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> probeId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of listening IP addresses.
     shared_ptr<vector<string>> serviceIpList_ {};
   };

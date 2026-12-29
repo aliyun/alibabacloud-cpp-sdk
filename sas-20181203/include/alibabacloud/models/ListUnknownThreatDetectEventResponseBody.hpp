@@ -94,7 +94,7 @@ namespace Models
       shared_ptr<int32_t> count_ {};
       // The page number of the current page for paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned on each page for paging in a paged query.
+      // The maximum number of entries returned per page for paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -334,9 +334,9 @@ namespace Models
       // The description of the analysis result.
       shared_ptr<string> analyzeDesc_ {};
       // The analysis result. Valid values:
-      // - **black**: Malicious process
-      // - **white**: Normal process
-      // - **abnormal**: Abnormal process
+      // - **black**: Malicious process.
+      // - **white**: Normal process.
+      // - **abnormal**: Abnormal process.
       shared_ptr<string> analyzeResult_ {};
       // The process chain.
       shared_ptr<string> cmdChain_ {};
@@ -346,7 +346,7 @@ namespace Models
       shared_ptr<int32_t> count_ {};
       // The timestamp when the event first occurred.
       shared_ptr<int64_t> firstTime_ {};
-      // The remarks on the handling.
+      // The remarks for the handling action.
       shared_ptr<string> handleRemark_ {};
       // The type of action taken to handle the alert event.
       shared_ptr<string> handleType_ {};
@@ -362,7 +362,7 @@ namespace Models
       shared_ptr<string> intranetIp_ {};
       // The timestamp when the event was last detected.
       shared_ptr<int64_t> lastTime_ {};
-      // The MD5 hash value of the file.
+      // The MD5 hash of the file.
       shared_ptr<string> md5_ {};
       // The command line of the parent process.
       shared_ptr<string> parentCmdline_ {};
@@ -374,7 +374,7 @@ namespace Models
       shared_ptr<string> pid_ {};
       // The path of the process.
       shared_ptr<string> processPath_ {};
-      // The SHA-256 hash value of the file.
+      // The SHA-256 hash of the file.
       shared_ptr<string> sha256_ {};
       // The status of the event. Valid values:
       // 
@@ -418,7 +418,7 @@ namespace Models
     shared_ptr<vector<ListUnknownThreatDetectEventResponseBody::Data>> data_ {};
     // The pagination information.
     shared_ptr<ListUnknownThreatDetectEventResponseBody::PageInfo> pageInfo_ {};
-    // Id of the request
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

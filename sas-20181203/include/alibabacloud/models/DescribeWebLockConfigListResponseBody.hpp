@@ -157,32 +157,32 @@ namespace Models
       // The protection pattern. Valid values:
       // 
       // - **block**: Block
-      // - **audit**: Alert
+      // - **audit**: Alerting
       shared_ptr<string> defenceMode_ {};
       // The web tamper-proofing protected directory.
       shared_ptr<string> dir_ {};
-      // The directories excluded from tamper-proofing protection.
-      // > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+      // The directories excluded from web tamper-proofing.
+      // > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
       shared_ptr<string> exclusiveDir_ {};
-      // The files excluded from tamper-proofing protection.
-      // > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+      // The files excluded from web tamper-proofing.
+      // > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
       shared_ptr<string> exclusiveFile_ {};
-      // The file types excluded from tamper-proofing protection.
-      // > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+      // The file types excluded from web tamper-proofing.
+      // > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
       shared_ptr<string> exclusiveFileType_ {};
       // The ID of the protected directory configuration.
       shared_ptr<string> id_ {};
-      // The files protected by tamper-proofing.
-      // > This parameter is returned when the protection pattern **Mode** is set to **whitelist**.
+      // The files protected by web tamper-proofing.
+      // > This parameter is returned only when the protection pattern **Mode** is set to **whitelist**.
       shared_ptr<string> inclusiveFile_ {};
-      // The file types protected by tamper-proofing.
-      // > This parameter is returned when the protection pattern **Mode** is set to **whitelist**.
+      // The file types protected by web tamper-proofing.
+      // > This parameter is returned only when the protection pattern **Mode** is set to **whitelist**.
       shared_ptr<string> inclusiveFileType_ {};
       // The local backup path used to securely back up the protected directory.
       shared_ptr<string> localBackupDir_ {};
       // The web tamper-proofing protection pattern. Valid values:
-      // - **whitelist**: Whitelist mode. Protects the added protected directories and file types.
-      // - **blacklist**: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
+      // - **whitelist**: whitelist mode. Protects the added protected directories and file types.
+      // - **blacklist**: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directories.
       shared_ptr<string> mode_ {};
       // The UUID of the server protected by web tamper-proofing.
       shared_ptr<string> uuid_ {};

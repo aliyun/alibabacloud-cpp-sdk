@@ -103,16 +103,18 @@ namespace Models
 
 
   protected:
-    // The IP address blocked in defense against brute-force attacks.
+    // The IP address blocked by the prevention policy for brute-force attacks.
     shared_ptr<string> blockIp_ {};
-    // The page number of the current page in a paging query.
+    // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // The instance ID of the server to query.
     shared_ptr<string> instanceId_ {};
-    // The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.
+    // The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify this parameter.
     shared_ptr<int32_t> pageSize_ {};
     // The name or IP address of the server to query.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The status of the defense rule against brute-force attacks. Valid values:

@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const RetryInstallProbeRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, RetryInstallProbeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     RetryInstallProbeRequest() = default ;
     RetryInstallProbeRequest(const RetryInstallProbeRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->probeId_ == nullptr; };
+    virtual bool empty() const override { return this->probeId_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // probeId Field Functions 
     bool hasProbeId() const { return this->probeId_ != nullptr;};
     void deleteProbeId() { this->probeId_ = nullptr;};
@@ -37,11 +40,20 @@ namespace Models
     inline RetryInstallProbeRequest& setProbeId(string probeId) { DARABONBA_PTR_SET_VALUE(probeId_, probeId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline RetryInstallProbeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The probe ID.
-    // 
-    // >  You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to query the IDs of probes.
+    // The ID of the probe.
+    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     shared_ptr<string> probeId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

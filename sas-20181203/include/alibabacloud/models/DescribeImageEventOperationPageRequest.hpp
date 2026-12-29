@@ -112,28 +112,30 @@ namespace Models
 
 
   protected:
-    // The number of the page to return in a paged query.
+    // The page number of the current page in a paged query with paging.
     shared_ptr<int32_t> currentPage_ {};
-    // The keyword of the alert metric.
+    // The keyword of the alert item.
     shared_ptr<string> eventKey_ {};
-    // The name of the alert metric.
+    // The name of the alert item.
     shared_ptr<string> eventName_ {};
-    // The alerting type. Valid values:
-    // - **sensitiveFile**: sensitive file tampering.
+    // The alerting Alarm Metric. Valid values:
+    // - **sensitiveFile**: Sensitive files.
     shared_ptr<string> eventType_ {};
     // The ID of the alert handling rule.
     shared_ptr<int64_t> id_ {};
-    // The language of the content in the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
+    // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paged query.
+    // The maximum number of entries to return on each page in a paged query with paging.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source of the alert handling rule. Valid values:
-    // - **default**: image
-    // - **agentless**: agentless detection.
+    // - **default**: Image.
+    // - **agentless**: Agentless detection.
     shared_ptr<string> source_ {};
   };
 

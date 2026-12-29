@@ -66,19 +66,21 @@ namespace Models
 
 
   protected:
-    // The ID of the protection policy to start or shutdown.
+    // The ID of the mitigation policy that you want to enable or disable.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The version of the policy to enable or disable. Set the value to **2.0.0**, which indicates that the version of the policy to enable or disable is 2.0.0.
+    // The version of the policy that you want to enable or disable. Set the value to **2.0.0**, which indicates version 2.0.0.
     shared_ptr<string> policyVersion_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // Specifies whether to enable or disable the protection policy. Valid values:
+    // Specifies whether to enable or disable the mitigation policy. Valid values:
     // 
-    // - **enabled**: enables the protection policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the protection policy.
-    // - **disabled**: disables the protection policy. After the policy is disabled, running backup nodes are stopped.
+    // - **enabled**: Enables the mitigation policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the policy.
+    // - **disabled**: Disables the mitigation policy. After the policy is disabled, running backup tasks are stopped.
     // 
-    // > Backup nodes consume network bandwidth when you execute them. We recommend that you enable the policy and execute data backup nodes during off-peak hours.
+    // > Executing backup tasks consumes network bandwidth. Enable the policy during off-peak hours to run data backup tasks.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};

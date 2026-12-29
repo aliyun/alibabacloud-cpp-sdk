@@ -15,12 +15,14 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ModifyVulWhitelistTargetRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(Reason, reason_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(TargetInfo, targetInfo_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyVulWhitelistTargetRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(Reason, reason_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(TargetInfo, targetInfo_);
     };
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->id_ == nullptr
-        && this->reason_ == nullptr && this->sourceIp_ == nullptr && this->targetInfo_ == nullptr; };
+        && this->reason_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->targetInfo_ == nullptr; };
     // id Field Functions 
     bool hasId() const { return this->id_ != nullptr;};
     void deleteId() { this->id_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     void deleteReason() { this->reason_ = nullptr;};
     inline string getReason() const { DARABONBA_PTR_GET_DEFAULT(reason_, "") };
     inline ModifyVulWhitelistTargetRequest& setReason(string reason) { DARABONBA_PTR_SET_VALUE(reason_, reason) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyVulWhitelistTargetRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // sourceIp Field Functions 
@@ -71,16 +80,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The reason for adding the whitelist.
+    // The reason for adding the servers to the whitelist.
     shared_ptr<string> reason_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
     // Specifies the scope where the whitelist takes effect. This field is in JSON format and contains the following fields:
-    // - **type**: the scope type. Valid values:
-    //     - **GroupId**: group
-    //     - **Uuid**: server asset
-    // - **uuids**: the collection of server asset UUIDs.
-    // - **groupIds**: the collection of group IDs.
+    // - **type**: the target type. Valid values:
+    //     - **GroupId**: server group
+    //     - **Uuid**: server
+    // - **uuids**: the UUIDs of the servers.
+    // - **groupIds**: the IDs of the server groups.
     // > If this value is empty, the whitelist applies to all servers. If **type** is set to **GroupId**, **groupIds** cannot be empty. If **type** is set to **Uuid**, **uuids** cannot be empty.
     shared_ptr<string> targetInfo_ {};
   };

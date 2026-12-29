@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether the request is initiated from the ECS console. Valid values:
+    // Specifies whether the request is initiated from the Elastic Compute Service (ECS) console. Valid values:
     // - **true**: Yes.
     // - **false**: No.
     shared_ptr<bool> fromEcs_ {};
@@ -67,6 +67,8 @@ namespace Models
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

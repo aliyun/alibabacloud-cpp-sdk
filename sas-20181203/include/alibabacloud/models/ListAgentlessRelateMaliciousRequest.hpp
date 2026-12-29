@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paging query.
+    // The page number of the current page for the paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
@@ -96,13 +96,15 @@ namespace Models
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return per page in a paging query.
+    // The maximum number of entries to return per page for the paging query.
     // 
     // This parameter is required.
     shared_ptr<string> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The scenario for batch processing. Valid values:
-    // - same_file_md5: Same file MD5.
+    // The batch processing scenario. Valid values:
+    // - same_file_md5: Same file MD5 hash.
     // - default: Same alerting type. This is the default value.
     shared_ptr<string> scenario_ {};
   };

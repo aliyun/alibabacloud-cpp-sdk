@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InclusiveFileType, inclusiveFileType_);
       DARABONBA_PTR_TO_JSON(LocalBackupDir, localBackupDir_);
       DARABONBA_PTR_TO_JSON(Mode, mode_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyWebLockStartRequest& obj) { 
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InclusiveFileType, inclusiveFileType_);
       DARABONBA_PTR_FROM_JSON(LocalBackupDir, localBackupDir_);
       DARABONBA_PTR_FROM_JSON(Mode, mode_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
     ModifyWebLockStartRequest() = default ;
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->defenceMode_ == nullptr
         && this->dir_ == nullptr && this->exclusiveDir_ == nullptr && this->exclusiveFile_ == nullptr && this->exclusiveFileType_ == nullptr && this->inclusiveFileType_ == nullptr
-        && this->localBackupDir_ == nullptr && this->mode_ == nullptr && this->uuid_ == nullptr; };
+        && this->localBackupDir_ == nullptr && this->mode_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->uuid_ == nullptr; };
     // defenceMode Field Functions 
     bool hasDefenceMode() const { return this->defenceMode_ != nullptr;};
     void deleteDefenceMode() { this->defenceMode_ = nullptr;};
@@ -104,6 +106,13 @@ namespace Models
     inline ModifyWebLockStartRequest& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyWebLockStartRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // uuid Field Functions 
     bool hasUuid() const { return this->uuid_ != nullptr;};
     void deleteUuid() { this->uuid_ = nullptr;};
@@ -112,26 +121,26 @@ namespace Models
 
 
   protected:
-    // The protection mode. Valid values:
+    // Specifies the Defense mode (pattern). Valid values:
     // 
     // - **block**: block
     // - **audit**: alerting
     // 
     // This parameter is required.
     shared_ptr<string> defenceMode_ {};
-    // Specifies the protected directory. Separate multiple directories with commas (,).
+    // Specifies the protected directories. Separate multiple directories with commas (,).
     // 
-    // When the server stores the directory, a slash (/) is automatically appended to the end of the directory path. Use a path format with a trailing slash to avoid matching inconsistencies.
+    // When stored on the server, a forward slash (/) is automatically appended to the end of the directory path. We recommend that you use a unified path format with a trailing slash to avoid matching inconsistencies.
     // 
     // This parameter is required.
     shared_ptr<string> dir_ {};
-    // Specifies the directory addresses for which web tamper-proofing protection is not required, which are excluded directories.
-    // > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
+    // Specifies the folder paths for which web tamper-proofing is not required (excluded folders).
+    // > You must configure this parameter when the Defense mode (pattern) **Mode** is set to **blacklist**.
     shared_ptr<string> exclusiveDir_ {};
-    // Specifies the files for which web tamper-proofing protection is not required, which are excluded files.
-    // > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
+    // Specifies the files for which web tamper-proofing is not enabled (excluded files).
+    // > You must configure this parameter when the Defense mode (pattern) **Mode** is set to **blacklist**.
     shared_ptr<string> exclusiveFile_ {};
-    // Specifies the file types for which web tamper-proofing protection is not required, which are excluded file types. Separate multiple file types with semicolons. Valid values:
+    // Specifies the file types for which web tamper-proofing is not required (excluded file types). Separate multiple file types with semicolons. Valid values:
     // - php
     // - jsp
     // - asp
@@ -147,9 +156,9 @@ namespace Models
     // - gif
     // - png
     // 
-    // > If the protection mode **Mode** is set to **blacklist**, you must configure this parameter.
+    // > You must configure this parameter when the Defense mode (pattern) **Mode** is set to **blacklist**.
     shared_ptr<string> exclusiveFileType_ {};
-    // Specifies the file types that require web tamper-proofing protection. Separate multiple file types with semicolons. Valid values:
+    // Specifies the file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
     // - php
     // - jsp
     // - asp
@@ -165,21 +174,24 @@ namespace Models
     // - gif
     // - png
     // 
-    // > If the protection mode **Mode** is set to **whitelist**, you must configure this parameter.
+    // > You must configure this parameter when the Defense mode (pattern) **Mode** is set to **whitelist**.
     shared_ptr<string> inclusiveFileType_ {};
-    // Configures the local backup path to securely back up the protected directory.  
-    // The format of the protected directory address may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
+    // Configures the local backup path to securely back up the protected directories.  
+    // The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
     //  - Linux server: /usr/local/aegis/bak
     //  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak
     // 
     // This parameter is required.
     shared_ptr<string> localBackupDir_ {};
-    // Specifies the protection type. Valid values:
-    // - **whitelist**: whitelist mode. Protects the added protected directories and file types.
-    // - **blacklist**: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
+    // Specifies the protection mode. Valid values:
+    // - **whitelist**: whitelist mode, which protects the added protected directories and file types
+    // - **blacklist**: blacklist mode, which protects all subdirectories, file types, and specified files that are not excluded under the added protected directories
     // 
     // This parameter is required.
     shared_ptr<string> mode_ {};
+    // The ID of the Resource Directory (folder) member accounts (Alibaba Cloud accounts).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies the UUID of the server to be protected.
     // 
     // This parameter is required.

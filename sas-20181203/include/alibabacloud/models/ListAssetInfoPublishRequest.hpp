@@ -62,6 +62,8 @@ namespace Models
   protected:
     // The extended field. This field is currently unused.
     shared_ptr<string> name_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The UUIDs of the servers to query.
     // 

@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PathName, pathName_);
       DARABONBA_PTR_TO_JSON(PathType, pathType_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(WhitelistName, whitelistName_);
       DARABONBA_PTR_TO_JSON(WhitelistType, whitelistType_);
     };
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PathName, pathName_);
       DARABONBA_PTR_FROM_JSON(PathType, pathType_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(WhitelistName, whitelistName_);
       DARABONBA_PTR_FROM_JSON(WhitelistType, whitelistType_);
     };
@@ -118,33 +120,33 @@ namespace Models
     protected:
       // The subtype of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
       shared_ptr<int32_t> assetSubType_ {};
       // The type of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
       shared_ptr<int32_t> assetType_ {};
       // Instance ID of the cloud service asset instance.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud service asset instance.
       shared_ptr<string> instanceId_ {};
       // The node type. Valid values:
-      // - **start**: The start node.
-      // - **end**: The end node.
+      // - **start**: start node
+      // - **end**: end node
       shared_ptr<string> nodeType_ {};
       // The region ID of the cloud service asset instance.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
       shared_ptr<string> regionId_ {};
       // The vendor of the cloud service asset.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
       shared_ptr<int32_t> vendor_ {};
     };
 
     virtual bool empty() const override { return this->attackPathAssetList_ == nullptr
-        && this->attackPathWhitelistId_ == nullptr && this->pathName_ == nullptr && this->pathType_ == nullptr && this->remark_ == nullptr && this->whitelistName_ == nullptr
-        && this->whitelistType_ == nullptr; };
+        && this->attackPathWhitelistId_ == nullptr && this->pathName_ == nullptr && this->pathType_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->whitelistName_ == nullptr && this->whitelistType_ == nullptr; };
     // attackPathAssetList Field Functions 
     bool hasAttackPathAssetList() const { return this->attackPathAssetList_ != nullptr;};
     void deleteAttackPathAssetList() { this->attackPathAssetList_ = nullptr;};
@@ -182,6 +184,13 @@ namespace Models
     inline UpdateAttackPathWhitelistRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateAttackPathWhitelistRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // whitelistName Field Functions 
     bool hasWhitelistName() const { return this->whitelistName_ != nullptr;};
     void deleteWhitelistName() { this->whitelistName_ = nullptr;};
@@ -200,25 +209,28 @@ namespace Models
     // The list of cloud service assets in the attack path.
     shared_ptr<vector<UpdateAttackPathWhitelistRequest::AttackPathAssetList>> attackPathAssetList_ {};
     // The ID of the attack path whitelist.
-    // > You can call [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) to query the ID of the attack path whitelist.
+    // > You can call the [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) operation to query the ID of the attack path whitelist.
     // 
     // This parameter is required.
     shared_ptr<string> attackPathWhitelistId_ {};
     // The path name.
     // 
-    // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
+    // > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the path name.
     shared_ptr<string> pathName_ {};
     // The path type.
-    // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
+    // > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the path type.
     shared_ptr<string> pathType_ {};
     // The remark.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the whitelist.
     shared_ptr<string> whitelistName_ {};
     // The whitelist type. Valid values:
     // 
-    // - **ALL_ASSET**: All assets.
-    // - **PART_ASSET**: Partial assets.
+    // - **ALL_ASSET**: all assets
+    // - **PART_ASSET**: partial assets
     shared_ptr<string> whitelistType_ {};
   };
 

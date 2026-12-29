@@ -211,26 +211,26 @@ namespace Models
       shared_ptr<int32_t> alarmCount_ {};
       // The application name.
       shared_ptr<string> appName_ {};
-      // The version of the current online server in the cluster.
+      // The current version of the online servers in the cluster.
       shared_ptr<string> clusterCurrentVersion_ {};
       // The cluster ID.
       shared_ptr<string> clusterId_ {};
       // The cluster name.
       shared_ptr<string> clusterName_ {};
-      // The cluster status. Valid values:
+      // The cluster state. Valid values:
       // - STARTING: Starting.
-      // - START_FAILED: Failed to start.
-      // - BOOTSTRAPPING: Initializing bootstrap actions.
+      // - START_FAILED: Start failed.
+      // - BOOTSTRAPPING: Bootstrapping.
       // - RUNNING: Running.
       // - TERMINATING: Terminating.
       // - TERMINATED: Terminated.
       // - TERMINATED_WITH_ERRORS: Terminated due to an exception.
-      // - TERMINATE_FAILED: Failed to terminate.
+      // - TERMINATE_FAILED: Termination failed.
       shared_ptr<string> clusterState_ {};
       // The cluster type. Valid values:
-      // - **Kubernetes**: dedicated Kubernetes cluster.
-      // - **ManagedKubernetes**: standard managed cluster (edge cluster).
-      // - **Ask**: standard serverless cluster.
+      // - **Kubernetes**: Dedicated Serverless cluster.
+      // - **ManagedKubernetes**: Managed Serverless cluster (edge cluster).
+      // - **Ask**: Serverless Serverless cluster.
       shared_ptr<string> clusterType_ {};
       // The number of containers.
       shared_ptr<int32_t> containerCount_ {};
@@ -242,11 +242,11 @@ namespace Models
       shared_ptr<string> namespace_ {};
       // The node name.
       shared_ptr<string> nodeName_ {};
-      // The POD name.
+      // The pod name.
       shared_ptr<string> pod_ {};
-      // The number of PODs.
+      // The number of pods.
       shared_ptr<int32_t> podCount_ {};
-      // The IP address of the POD.
+      // The pod IP address.
       shared_ptr<string> podIp_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
@@ -275,7 +275,7 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<DescribeContainerGroupedFieldDetailResponseBody::Data> data_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
   };
 

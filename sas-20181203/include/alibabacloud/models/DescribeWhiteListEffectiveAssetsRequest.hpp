@@ -103,30 +103,28 @@ namespace Models
 
 
   protected:
-    // The page number. Default value: **1**. Pages start from page 1.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
-    // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // Specifies whether to return the number of **untrusted programs**. Valid values:
-    // 
-    // *   **0**: no
-    // *   **1**: yes
+    // Specifies whether to return the number of unusual behaviors related to **abnormal startup of untrusted programs** on the assets. Valid values:
+    // - **0**: No
+    // - **1**: Yes
     shared_ptr<int32_t> needStatistics_ {};
-    // The number of entries per page. Maximum value: **1000**. Default value: 20. If you leave this parameter empty, 20 data entries are returned per page.
-    // 
-    // >  We recommend that you do not leave this parameter empty.
+    // The maximum number of entries to return on each page in a paging query. Maximum value: **1000**. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.
+    // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
-    // The condition that is used to query assets. You can enter an IP address, a public IP address, an private IP address, or an asset name for fuzzy match.
+    // The search condition for assets. You can enter an IP address, public IP address, private IP address, or asset name for fuzzy match.
     shared_ptr<string> remark_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+    // The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
     shared_ptr<string> sourceIp_ {};
     // The ID of the policy.
-    // 
-    // >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+    // > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> strategyId_ {};
   };
 

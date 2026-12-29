@@ -14,10 +14,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyLoginSwitchConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Item, item_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyLoginSwitchConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Item, item_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
     };
     ModifyLoginSwitchConfigRequest() = default ;
@@ -32,12 +34,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->item_ == nullptr
-        && this->status_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->status_ == nullptr; };
     // item Field Functions 
     bool hasItem() const { return this->item_ != nullptr;};
     void deleteItem() { this->item_ = nullptr;};
     inline string getItem() const { DARABONBA_PTR_GET_DEFAULT(item_, "") };
     inline ModifyLoginSwitchConfigRequest& setItem(string item) { DARABONBA_PTR_SET_VALUE(item_, item) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyLoginSwitchConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // status Field Functions 
@@ -48,18 +57,19 @@ namespace Models
 
 
   protected:
-    // The type of the logon security settings that you want to enable or disable. Valid values:
-    // 
-    // *   **login_common_ip**: unapproved logon IP addresses
-    // *   **login_common_time**: unapproved logon time ranges
-    // *   **login_common_account**: unapproved logon accounts
+    // Specifies the type of the switch to enable or disable. Valid values:
+    // - **login_common_ip**: Unusual logon IP address alerts.
+    // - **login_common_time**: Unusual logon time alerts.
+    // - **login_common_account**: Unusual logon account alerts.
     // 
     // This parameter is required.
     shared_ptr<string> item_ {};
-    // Specifies whether to enable the logon security settings. Valid values:
-    // 
-    // *   **0**: no
-    // *   **1**: yes
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // Specifies the status of the switch to configure. Valid values:
+    // - **0**: Disabled.
+    // - **1**: Enabled.
     // 
     // This parameter is required.
     shared_ptr<int32_t> status_ {};

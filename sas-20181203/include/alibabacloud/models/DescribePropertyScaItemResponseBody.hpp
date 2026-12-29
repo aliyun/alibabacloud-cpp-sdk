@@ -163,13 +163,13 @@ namespace Models
 
 
     protected:
-      // The number of middleware Asset Fingerprints entries returned on the current page.
+      // The number of Asset Fingerprints middleware entries returned on the current page for the asset.
       shared_ptr<int32_t> count_ {};
-      // The current page number during paging in a paged query.
+      // The page number of the current page returned in a paged query during paging.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.
+      // The number of Asset Fingerprints middleware entries returned on each page in a paged query during paging.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of middleware Asset Fingerprints entries returned.
+      // The total number of Asset Fingerprints middleware entries returned for the asset.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -203,7 +203,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<DescribePropertyScaItemResponseBody::PageInfo> pageInfo_ {};
-    // The middleware Asset Fingerprints entries.
+    // The middleware information in Asset Fingerprints.
     shared_ptr<vector<DescribePropertyScaItemResponseBody::PropertyItems>> propertyItems_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

@@ -60,7 +60,7 @@ namespace Models
 
 
   protected:
-    // The unique ID of the AccessKey (AK).
+    // The unique ID of the AK.
     // 
     // > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
     // > -
@@ -69,6 +69,7 @@ namespace Models
     shared_ptr<int64_t> authId_ {};
     // The list of modules associated with the AK.
     shared_ptr<vector<string>> authModules_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

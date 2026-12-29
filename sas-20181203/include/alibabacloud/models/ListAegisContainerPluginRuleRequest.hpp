@@ -93,27 +93,29 @@ namespace Models
     //   }
     // ]
     // ```
-    // **- name**: The condition name. Supported conditions:
-    // - **ruleName**: The rule name.
+    // **- name**: The name of the condition. Valid values:
+    // - **ruleName**: The name of the rule.
     // 
-    // **- value**: The condition value.
+    // **- value**: The value of the condition.
     shared_ptr<string> criteria_ {};
     // The page number of the current page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies the language type for requests and responses. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
     // The number of entries to return on each page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The rule type. Valid values:
-    // - **0**: custom
-    // - **1**: built-in
+    // The type of the rule. Valid values:
+    // - **0**: Custom.
+    // - **1**: Built-in.
     shared_ptr<int32_t> ruleType_ {};
   };
 

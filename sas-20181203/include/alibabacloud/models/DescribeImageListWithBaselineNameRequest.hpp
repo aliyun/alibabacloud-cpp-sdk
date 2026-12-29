@@ -205,9 +205,9 @@ namespace Models
     // The ID of the container cluster to query.
     // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
     shared_ptr<string> clusterId_ {};
-    // The name of the cluster.
+    // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // The ID of the container.
+    // The container ID.
     shared_ptr<string> containerId_ {};
     // The query condition for the baseline.
     shared_ptr<string> criteria_ {};
@@ -218,7 +218,7 @@ namespace Models
     shared_ptr<string> criteriaType_ {};
     // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The name of the container image.
+    // The container image name.
     shared_ptr<string> image_ {};
     // The SHA-256 value of the image digest.
     shared_ptr<string> imageDigest_ {};
@@ -229,7 +229,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page for paging.
+    // The number of details of image baseline check results to display on each page when you configure the Settings for paging in a paged query. Default value: **10**, which indicates that 10 details of image baseline check results are displayed on each page.
     shared_ptr<int32_t> pageSize_ {};
     // The pod.
     shared_ptr<string> pod_ {};
@@ -239,8 +239,10 @@ namespace Models
     shared_ptr<string> repoName_ {};
     // The namespace of the image repository.
     shared_ptr<string> repoNamespace_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The scan scopes.
+    // The scan ranges.
     shared_ptr<vector<string>> scanRange_ {};
   };
 

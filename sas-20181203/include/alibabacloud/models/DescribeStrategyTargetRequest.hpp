@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The ID of the baseline check policy.
+    // The ID of the baseline check policy to query.
     // 
     // This parameter is required.
     shared_ptr<string> config_ {};
-    // The source IP address of the request.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The type of the policy. Set the value to hc_strategy, which indicates baseline check policies.
+    // Specifies the query type. Set this parameter to the fixed value hc_strategy to query baseline policies.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

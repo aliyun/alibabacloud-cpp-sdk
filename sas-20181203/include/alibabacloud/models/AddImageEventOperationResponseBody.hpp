@@ -121,24 +121,24 @@ namespace Models
 
 
     protected:
-      // The rule conditions in JSON format. Valid keys:
+      // The rule conditions. The value is in JSON format. Valid keys:
       // - **condition**: The matching condition.
       // - **type**: The matching type.
       // - **value**: The matching value.
       shared_ptr<string> conditions_ {};
-      // The alert item keyword.
+      // The keyword of the alert item.
       shared_ptr<string> eventKey_ {};
-      // The alert item name.
+      // The name of the alert item.
       shared_ptr<string> eventName_ {};
-      // The alerting type. Valid values:
-      // - **sensitiveFile**: Sensitive files.
+      // The Alarm Metric for alerting. Valid values:
+      // - **sensitiveFile**: Sensitive file.
       shared_ptr<string> eventType_ {};
       // The primary key of the alert handling rule.
       shared_ptr<int64_t> id_ {};
       // The operation code. Valid values:
       // - **whitelist**: Whitelist.
       shared_ptr<string> operationCode_ {};
-      // The rule scope in JSON format. Valid keys:
+      // The rule scope. The value is in JSON format. Valid keys:
       // - **type**: The scope type.
       // - **value**: The scope value.
       shared_ptr<string> scenarios_ {};
@@ -192,7 +192,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
+    // Specifies whether the API call was successful. Valid values:
     // 
     // - **true**: The API call was successful.
     // - **false**: The API call failed.

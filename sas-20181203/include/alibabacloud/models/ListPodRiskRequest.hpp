@@ -107,6 +107,8 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The name of the pod.
     shared_ptr<string> podName_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

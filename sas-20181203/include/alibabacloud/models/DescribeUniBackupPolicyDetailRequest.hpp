@@ -49,12 +49,14 @@ namespace Models
 
   protected:
     // The ID of the database anti-ransomware backup policy.
-    // > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain the value of this parameter.
+    // > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
     // 
     // If DescribeUniBackupPolicies returns an empty list, activate the anti-ransomware feature of Security Center first. Make sure that the Security Center agent is installed on the ECS instance and the database is discovered. Then, call CreateUniBackupPolicy to create a backup policy.
     // 
     // This parameter is required.
     shared_ptr<string> policyId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

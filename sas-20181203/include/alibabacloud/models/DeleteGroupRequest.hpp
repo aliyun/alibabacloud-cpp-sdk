@@ -57,11 +57,13 @@ namespace Models
 
 
   protected:
-    // Specifies the ID of the server group to delete.
+    // The ID of the server group to delete.
     // > To delete a server group, you must provide the server group ID. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> groupId_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};

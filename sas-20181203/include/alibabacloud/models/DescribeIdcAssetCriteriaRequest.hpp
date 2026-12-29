@@ -57,13 +57,15 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Indicates whether the corresponding IP address is valid. Valid values:
-    // - **0**: valid
-    // - **1**: ignored
-    // - **2**: invalid
-    // - **3**: expired
-    // - **4**: probe does not exist.
+    // - **0**: Valid.
+    // - **1**: Ignored.
+    // - **2**: Invalid.
+    // - **3**: Expired.
+    // - **4**: The probe does not exist.
     shared_ptr<int32_t> status_ {};
     // The fuzzy match value entered when querying assets.
     shared_ptr<string> value_ {};

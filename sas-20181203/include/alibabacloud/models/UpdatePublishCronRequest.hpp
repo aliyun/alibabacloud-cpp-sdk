@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CronTime, cronTime_);
       DARABONBA_PTR_TO_JSON(CronType, cronType_);
       DARABONBA_PTR_TO_JSON(Duration, duration_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, UpdatePublishCronRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Cron, cron_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CronTime, cronTime_);
       DARABONBA_PTR_FROM_JSON(CronType, cronType_);
       DARABONBA_PTR_FROM_JSON(Duration, duration_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     UpdatePublishCronRequest() = default ;
     UpdatePublishCronRequest(const UpdatePublishCronRequest &) = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->cron_ == nullptr
-        && this->cronDay_ == nullptr && this->cronTime_ == nullptr && this->cronType_ == nullptr && this->duration_ == nullptr; };
+        && this->cronDay_ == nullptr && this->cronTime_ == nullptr && this->cronType_ == nullptr && this->duration_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // cron Field Functions 
     bool hasCron() const { return this->cron_ != nullptr;};
     void deleteCron() { this->cron_ = nullptr;};
@@ -74,6 +76,13 @@ namespace Models
     inline UpdatePublishCronRequest& setDuration(int32_t duration) { DARABONBA_PTR_SET_VALUE(duration_, duration) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdatePublishCronRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The cron expression for the upgrade start time.
     // 
@@ -98,6 +107,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> duration_ {};
+    // The ID of the member account in the resource folder. This is an Alibaba Cloud account.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

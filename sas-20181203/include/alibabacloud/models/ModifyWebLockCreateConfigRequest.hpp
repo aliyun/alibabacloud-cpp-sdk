@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(LocalBackupDir, localBackupDir_);
       DARABONBA_PTR_TO_JSON(Mode, mode_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(LocalBackupDir, localBackupDir_);
       DARABONBA_PTR_FROM_JSON(Mode, mode_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -53,8 +55,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->defenceMode_ == nullptr
         && this->dir_ == nullptr && this->exclusiveDir_ == nullptr && this->exclusiveFile_ == nullptr && this->exclusiveFileType_ == nullptr && this->inclusiveFile_ == nullptr
-        && this->inclusiveFileType_ == nullptr && this->lang_ == nullptr && this->localBackupDir_ == nullptr && this->mode_ == nullptr && this->sourceIp_ == nullptr
-        && this->uuid_ == nullptr; };
+        && this->inclusiveFileType_ == nullptr && this->lang_ == nullptr && this->localBackupDir_ == nullptr && this->mode_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->sourceIp_ == nullptr && this->uuid_ == nullptr; };
     // defenceMode Field Functions 
     bool hasDefenceMode() const { return this->defenceMode_ != nullptr;};
     void deleteDefenceMode() { this->defenceMode_ = nullptr;};
@@ -125,6 +127,13 @@ namespace Models
     inline ModifyWebLockCreateConfigRequest& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyWebLockCreateConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -142,8 +151,8 @@ namespace Models
   protected:
     // The defense mode. Valid values:
     // 
-    // - **block**: Blocks requests.
-    // - **audit**: Generates alerts.
+    // - **block**: Block.
+    // - **audit**: Alert.
     // 
     // This parameter is required.
     shared_ptr<string> defenceMode_ {};
@@ -151,13 +160,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dir_ {};
-    // The directory that does not require web tamper-proofing (excluded directory).
-    // > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+    // The directory to exclude from web tamper-proofing.
+    // > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
     shared_ptr<string> exclusiveDir_ {};
-    // The files that do not require web tamper-proofing (excluded files).
-    // > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+    // The files to exclude from web tamper-proofing.
+    // > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
     shared_ptr<string> exclusiveFile_ {};
-    // The file types that do not require web tamper-proofing (excluded file types). Separate multiple file types with a semicolon. Valid values:
+    // The file types to exclude from web tamper-proofing. Separate multiple file types with semicolons. Valid values:
     // - php
     // - jsp
     // - asp
@@ -173,12 +182,12 @@ namespace Models
     // - gif
     // - png
     // 
-    // > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+    // > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
     shared_ptr<string> exclusiveFileType_ {};
-    // The files that require protection.
-    // > If the defense pattern **Mode** is set to **whitelist**, you must configure this parameter.
+    // The files to protect.
+    // > You must configure this parameter when the defense pattern **Mode** is set to **whitelist**.
     shared_ptr<string> inclusiveFile_ {};
-    // The file types that require web tamper-proofing. Separate multiple file types with a semicolon. Valid values:
+    // The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
     // - php
     // - jsp
     // - asp
@@ -194,7 +203,7 @@ namespace Models
     // - gif
     // - png
     // 
-    // > If the defense pattern **Mode** is set to **whitelist**, you must configure this parameter.
+    // > You must configure this parameter when the defense pattern **Mode** is set to **whitelist**.
     shared_ptr<string> inclusiveFileType_ {};
     // The language of the request and response. Valid values:
     // - **zh**: Chinese
@@ -204,11 +213,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> localBackupDir_ {};
-    // The protection mode of the directory. Valid values:
+    // The protection mode for the directory. Valid values:
     // - **whitelist**: Whitelist mode. Protects the added protected directories and file types.
-    // - **blacklist**: Blacklist mode. Protects all subdirectories, file types, and specified files under the added protected directory that are not excluded.
+    // - **blacklist**: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
     shared_ptr<string> mode_ {};
-    // The source IP address.
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
     // The UUID of the server for which you want to add a protected directory.
     // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.

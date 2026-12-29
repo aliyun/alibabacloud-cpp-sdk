@@ -139,16 +139,16 @@ namespace Models
 
 
     protected:
-      // The rule conditions in JSON format. Valid keys:
+      // The rule conditions. The value is in JSON format. Valid keys:
       // - **condition**: The matching condition.
       // - **type**: The matching type.
       // - **value**: The matching value.
       shared_ptr<string> conditions_ {};
-      // The keyword of the alert metric.
+      // The keyword of the alert item.
       shared_ptr<string> eventKey_ {};
-      // The name of the alert metric.
+      // The name of the alert item.
       shared_ptr<string> eventName_ {};
-      // The alerting type. Valid values:
+      // The Alarm Metric for alerting. Valid values:
       // - **sensitiveFile**: Sensitive file.
       shared_ptr<string> eventType_ {};
       // The primary key of the alert handling rule.
@@ -158,7 +158,7 @@ namespace Models
       // The operation code. Valid values:
       // - **whitelist**: Whitelist.
       shared_ptr<string> operationCode_ {};
-      // The rule scope in JSON format. Valid keys:
+      // The rule scope. The value is in JSON format. Valid keys:
       // - **type**: The scope type.
       // - **value**: The scope value.
       shared_ptr<string> scenarios_ {};
@@ -208,17 +208,17 @@ namespace Models
 
 
   protected:
-    // The status code returned by the API request.
+    // The status code returned by the request.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<GetImageEventOperationResponseBody::Data> data_ {};
-    // The message returned by the API request.
+    // The message returned by the request.
     shared_ptr<string> message_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The status of the query result. Valid values:
-    // - **true**: Success.
-    // - **false**: Failure.
+    // Indicates whether the request was successful. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

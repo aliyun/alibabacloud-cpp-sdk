@@ -103,38 +103,34 @@ namespace Models
 
 
   protected:
-    // The alerts for which you want the chatbot to send notifications. The value is a JSON array that contains the following fields:
+    // The notification scope. The value is a JSON array that contains the following keys:
+    // - **type**: the type of the notification scope. Valid values:
+    // - **configItemList**: the list of check item notification configurations. The value is a JSON array that contains the following keys:
+    //     - **key**: the key of the check item notification configuration.
+    //     - **valueList**: the values of the check item notification configuration. The value is a JSON array.
     // 
-    // *   **type**: the types of alerts. The valid values are listed in the "Additional description of parameters" section in this topic.
-    // 
-    // *   **configItemList**: the list of check items. The value is a JSON array that contains the following fields:
-    // 
-    //     *   **key**: the key of the check item.
-    //     *   **valueList**: the values of the check item. The value of valueList is a JSON array.
-    // 
-    // > For more information about the value of this parameter, see the "Addition description of parameters" section in this topic.
+    // > For more information about the valid values, refer to the supplementary parameter descriptions.
     shared_ptr<string> configList_ {};
-    // The language of the notifications. Valid values:
-    // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // The language of the notification.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> dingTalkLang_ {};
-    // The IDs of asset groups for which you want the chatbot to send notifications. The value is a JSON array.
+    // The IDs of the asset groups for threat detection notifications. The value is a JSON array.
     // 
-    // > You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to query the IDs of asset groups.
+    // > The value is a JSON array. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to query the IDs of the asset groups.
     shared_ptr<string> groupIdList_ {};
-    // The ID of the chatbot.
-    // 
-    // > You can call the [DescribeDingTalk](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-describedingtalk/?spm=a2c63.p38356.0.0.681e4360Qd1eb1) operation to query the IDs of chatbots.
+    // Specifies the ID of the notification chatbot to modify.
+    // > You can call the [DescribeDingTalk](~~DescribeDingTalk~~) operation to query the value of this parameter.
     shared_ptr<int64_t> id_ {};
-    // The time interval at which the chatbot sends notifications.
-    // 
-    // > The value **0** indicates unlimited.
+    // The notification frequency, in seconds.
+    // > A value of **0** indicates that the notification frequency is not limited.
     shared_ptr<int64_t> intervalTime_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the chatbot.
     // 
-    // > The name of a chatbot must be 2 to 64 characters in length.
+    // > The DingTalk notification name must be 2 to 64 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> ruleActionName_ {};

@@ -48,6 +48,8 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The task type. Valid values:
     // - **VIRUS_VUL_SCHEDULE_SCAN**: Virus scan.

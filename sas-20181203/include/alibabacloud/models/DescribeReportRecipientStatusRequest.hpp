@@ -66,15 +66,17 @@ namespace Models
 
 
   protected:
-    // The language type of the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The email addresses of the contacts. Separate multiple email addresses with commas (,).
+    // The email addresses of the contacts. Separate multiple email addresses with commas.
     // 
     // This parameter is required.
     shared_ptr<string> recipients_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};

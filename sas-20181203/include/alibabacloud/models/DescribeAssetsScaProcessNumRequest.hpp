@@ -62,11 +62,13 @@ namespace Models
   protected:
     // The type of the application process. Default value: java. Valid values:
     // 
-    // - **java**: Java process.
-    // - **php**: PHP process.
+    // - **java**: Java processes.
+    // - **php**: PHP processes.
     shared_ptr<string> bizType_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The UUIDs of the servers.
+    // The list of server UUIDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> uuidList_ {};

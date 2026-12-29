@@ -86,19 +86,21 @@ namespace Models
   protected:
     // The alias of the vulnerability.
     shared_ptr<string> aliasName_ {};
-    // The page number of the returned page. Default value: **1**.
+    // The number of the page to return. Default value: **1**, which indicates the first page.
     shared_ptr<int32_t> currentPage_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The settings for the number of automatically fixable vulnerability configurations to return on each page in a paged query. Default value: **10**, which indicates that 10 automatically fixable vulnerability configurations are displayed on each page.
+    // Specifies the number of auto-fixable vulnerability configurations to return per page. Default value: **10**, which indicates that 10 auto-fixable vulnerability configurations are returned per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The vulnerability type. Valid values:
     // 
-    // - **cve**: Linux software vulnerability.
-    // - **sys**: Windows system vulnerability.
+    // - **cve**: Linux software vulnerability
+    // - **sys**: Windows system vulnerability
     shared_ptr<string> type_ {};
   };
 

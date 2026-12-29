@@ -96,16 +96,19 @@ namespace Models
   protected:
     // The name of the application.
     shared_ptr<string> appName_ {};
-    // The ID of the container cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
+    // The ID of the container cluster to query.
+    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve the value of this parameter.
     shared_ptr<string> clusterId_ {};
-    // The page number of the current page in a paging query.
+    // The page number of the current page when paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // The name of the image.
     shared_ptr<string> imageName_ {};
     // The namespace of the image.
     shared_ptr<string> namespace_ {};
-    // The maximum number of entries to return on each page in a paging query. Default value: 20.
+    // The maximum number of entries to return on each page when paging in a paged query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

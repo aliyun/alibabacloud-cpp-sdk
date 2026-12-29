@@ -84,16 +84,18 @@ namespace Models
 
 
   protected:
-    // The region where the anti-ransomware backup service is deployed.
+    // The region where the anti-ransomware backup service is located.
     // 
     // This parameter is required.
     shared_ptr<string> backupRegionId_ {};
-    // The Settings for the page number of the current page during paging in a paged query. Default value: **1**.
+    // The page number of the current page for a paged query. You can adjust the paging Settings to specify the page number. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
+    // The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
     shared_ptr<string> machineRemark_ {};
-    // The maximum number of entries to return per page during paging in a paged query.
+    // The maximum number of entries to return per page for a paged query. This parameter controls the paging behavior.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The backup status. Valid values:
     // - **completed**: Successful.

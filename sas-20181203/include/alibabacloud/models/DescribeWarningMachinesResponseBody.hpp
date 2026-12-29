@@ -225,59 +225,61 @@ namespace Models
 
 
     protected:
-      // The type of cloud product assets.
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the types of cloud product assets.
+      // The type of the cloud service asset.
+      // 
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
       shared_ptr<string> assetType_ {};
-      // The edition of Security Center that is authorized to protect the asset. Valid values:
+      // The authorization version of the asset. Valid values:
       // 
-      // *   **1**: Basic edition
-      // *   **6**: Anti-virus edition
-      // *   **5**: Advanced edition
-      // *   **3**: Enterprise edition
-      // *   **7**: Ultimate edition
-      // *   **10**: Value-added Plan edition
+      // - **1**: Free Edition
+      // - **6**: Anti-virus Edition
+      // - **5**: Advanced Edition
+      // - **3**: Enterprise Edition
+      // - **7**: Ultimate Edition
+      // - **10**: Value-added Service Edition
       shared_ptr<int32_t> authVersion_ {};
-      // Indicates whether Security Center is authorized to protect the asset. Valid values:
+      // Specifies whether the asset is bound to an authorization. Valid values:
       // 
-      // *   **true**
-      // *   **false**
+      // - **true**: The asset is bound to an authorization.
+      // - **false**: The asset is not bound to an authorization.
       shared_ptr<bool> bind_ {};
       // The container ID.
       shared_ptr<string> containerId_ {};
-      // The name of the container.
+      // The container name.
       shared_ptr<string> containerName_ {};
-      // The number of **high-risk** items on the server.
+      // The number of **high-risk** check items on the server.
       shared_ptr<int32_t> highWarningCount_ {};
-      // The server ID.
+      // The instance ID of the server.
       shared_ptr<string> instanceId_ {};
-      // The name of the server.
+      // The name of the server instance.
       shared_ptr<string> instanceName_ {};
       // The public IP address of the server.
       shared_ptr<string> internetIp_ {};
       // The private IP address of the server.
       shared_ptr<string> intranetIp_ {};
-      // The number of **low-risk** items on the server.
+      // The number of **low-risk** check items on the server.
       shared_ptr<int32_t> lowWarningCount_ {};
-      // The number of **medium-risk** items on the server.
+      // The number of **medium-risk** check items on the server.
       shared_ptr<int32_t> mediumWarningCount_ {};
-      // Indicates whether the agent is online. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
+      // Specifies whether the client is online. Valid values:
+      // - **true**: Online.
+      // - **false**: Offline.
       shared_ptr<bool> online_ {};
-      // The number of the check items that passed the baseline check on the server.
+      // The number of check items that the server passed.
       shared_ptr<int32_t> passCount_ {};
-      // Indicates whether a port on the server is accessible over the Internet. Valid values:
+      // Specifies whether the server has ports exposed to the Internet. Valid values:
       // 
-      // *   **true**
-      // *   **false**
+      // - **true**: The server has ports exposed to the Internet.
+      // 
+      // - **false**: The server does not have ports exposed to the Internet.
       shared_ptr<bool> portOpen_ {};
-      // The ID of the region in which the server is deployed.
+      // The region ID of the server.
       shared_ptr<string> regionId_ {};
-      // The verification status of the risk item after the risk item is fixed. Valid values:
+      // The verification status of the risk item after the baseline check risk item is fixed. Valid values:
       // 
-      // *   **1**: complete
-      // *   **2**: verifying
+      // - **1**: Completed 
+      // 
+      // - **2**: Verifying
       shared_ptr<int32_t> status_ {};
       // The UUID of the server on which the baseline check is performed.
       shared_ptr<string> uuid_ {};
@@ -330,17 +332,17 @@ namespace Models
 
 
   protected:
-    // The number of entries returned on the current page.
+    // The number of server entries returned on the current page in a paging query.
     shared_ptr<int32_t> count_ {};
-    // The page number of the returned page.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The number of entries returned per page. Default value: **10**.
+    // The number of server entries returned per page in a paging query. Default value: **10**, which indicates that 10 server entries are returned per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of returned server entries.
     shared_ptr<int32_t> totalCount_ {};
-    // The information about the servers.
+    // The details of the servers.
     shared_ptr<vector<DescribeWarningMachinesResponseBody::WarningMachines>> warningMachines_ {};
   };
 

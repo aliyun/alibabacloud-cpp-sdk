@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The primary key ID of the database.
+      // The database primary key ID.
       shared_ptr<int64_t> id_ {};
     };
 
@@ -111,16 +111,15 @@ namespace Models
   protected:
     // The HTTP status code.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<SetImageSensitiveFileStatusResponseBody::Data> data_ {};
-    // The returned message.
+    // The message returned for the request.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // Specifies whether the call was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

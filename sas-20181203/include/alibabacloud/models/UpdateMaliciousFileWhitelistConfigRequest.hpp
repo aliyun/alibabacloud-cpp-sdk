@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(FieldValue, fieldValue_);
       DARABONBA_PTR_TO_JSON(Operator, operator_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
       DARABONBA_PTR_TO_JSON(TargetValue, targetValue_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(FieldValue, fieldValue_);
       DARABONBA_PTR_FROM_JSON(Operator, operator_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
       DARABONBA_PTR_FROM_JSON(TargetValue, targetValue_);
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->configId_ == nullptr
         && this->eventName_ == nullptr && this->field_ == nullptr && this->fieldValue_ == nullptr && this->operator_ == nullptr && this->remark_ == nullptr
-        && this->source_ == nullptr && this->targetType_ == nullptr && this->targetValue_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->source_ == nullptr && this->targetType_ == nullptr && this->targetValue_ == nullptr; };
     // configId Field Functions 
     bool hasConfigId() const { return this->configId_ != nullptr;};
     void deleteConfigId() { this->configId_ = nullptr;};
@@ -90,6 +92,13 @@ namespace Models
     inline UpdateMaliciousFileWhitelistConfigRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateMaliciousFileWhitelistConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // source Field Functions 
     bool hasSource() const { return this->source_ != nullptr;};
     void deleteSource() { this->source_ = nullptr;};
@@ -112,30 +121,33 @@ namespace Models
 
 
   protected:
-    // The rule ID. This parameter is optional. If you do not specify this parameter, a whitelist rule is created.
+    // The rule ID. This parameter is optional. If you do not specify this parameter, a new whitelist rule is created.
     shared_ptr<int64_t> configId_ {};
     // The alerting name. Valid values:
-    // - ALL: all Alarm Metric.
+    // - ALL: all Alarm Metric
     shared_ptr<string> eventName_ {};
     // The field to be whitelisted.
     shared_ptr<string> field_ {};
     // The value of the field to be whitelisted.
     shared_ptr<string> fieldValue_ {};
-    // The operator used for rule matching. Valid values:
-    // - strEqual: string equals.
+    // The operator used for rule evaluation. Valid values:
+    // - strEqual: string equality
     shared_ptr<string> operator_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The business source. Valid values:
-    // - agentless: agentless detection.
+    // - agentless: agentless detection
     shared_ptr<string> source_ {};
-    // The type of the target scope. Valid values:
+    // The type of the target to which the rule applies. Valid values:
     // - ALL: all assets
-    // - SELECTION_KEY: assets selected by using the asset selection component.
+    // - SELECTION_KEY: assets selected by using the asset selection component
     shared_ptr<string> targetType_ {};
-    // The target scope. Valid values:
+    // The scope of the target to which the rule applies. Valid values:
     // - ALL: all assets
-    // - Other values: the key of the asset scope selected by using the asset selection component.
+    // - Other values: the key of the asset scope selected by using the asset selection component
     shared_ptr<string> targetValue_ {};
   };
 

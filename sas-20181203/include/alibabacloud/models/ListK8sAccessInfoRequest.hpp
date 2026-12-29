@@ -90,12 +90,14 @@ namespace Models
     shared_ptr<string> aliyunYundunGatewayPopName_ {};
     // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> aliyunYundunGatewayProjectName_ {};
-    // Optional. If you specify this parameter, only the standalone installation records for the current multi-cloud lifecycle under the trusted tenant are queried.
+    // Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.
     shared_ptr<string> clusterId_ {};
-    // The language of the request and response messages. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // The language of the request and response. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

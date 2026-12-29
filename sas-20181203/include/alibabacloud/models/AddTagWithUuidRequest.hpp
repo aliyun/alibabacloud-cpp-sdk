@@ -48,13 +48,12 @@ namespace Models
 
 
   protected:
-    // The name of the tag.
+    // The tag name.
     // 
     // This parameter is required.
     shared_ptr<string> tagName_ {};
-    // The UUIDs of the servers. Separate multiple UUIDs with commas (,).
-    // 
-    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+    // The list of server UUIDs. Separate multiple UUIDs with commas (,).
+    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
     shared_ptr<string> uuidList_ {};
   };
 

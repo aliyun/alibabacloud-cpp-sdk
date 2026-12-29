@@ -222,7 +222,7 @@ namespace Models
 
 
   protected:
-    // The number of at-risk servers.
+    // The number of vulnerable servers.
     shared_ptr<int32_t> riskMachine_ {};
     // The number of scanned servers.
     shared_ptr<int32_t> scanMachine_ {};
@@ -230,29 +230,29 @@ namespace Models
     shared_ptr<int32_t> maliciousFile_ {};
     // The number of vulnerabilities.
     shared_ptr<int32_t> vulnerability_ {};
-    // The timestamp of the last scan, in milliseconds.
+    // The timestamp of the last scan time, in milliseconds.
     shared_ptr<int64_t> lastTaskTime_ {};
     // The total number of baseline check items.
     shared_ptr<int32_t> baselineCheckCount_ {};
     // The total number of application vulnerabilities.
     shared_ptr<int32_t> scaVulCount_ {};
-    // The total number of system vulnerability records.
+    // The total number of system vulnerability.
     shared_ptr<int32_t> cveVulCount_ {};
-    // The total number of Windows system vulnerability records.
+    // The total number of Windows system vulnerability.
     shared_ptr<int32_t> sysVulCount_ {};
     // The total number of sensitive files.
     shared_ptr<int32_t> sensitiveFileCount_ {};
-    // The estimated detection size, in GB. This field is not returned by the batch statistics operation.
+    // The estimated detection volume, in GB. This field is not returned by the batch statistics operation.
     shared_ptr<int64_t> estimateUsedSize_ {};
     // The number of Linux software vulnerabilities.
     shared_ptr<int32_t> cveNum_ {};
-    // The number of urgent vulnerabilities. This field is 0 when ImageVul is true.
+    // The number of emergency vulnerabilities. If ImageVul is set to true, the value of this field is 0.
     shared_ptr<int32_t> emgNum_ {};
-    // The number of Windows system vulnerability items. This field is 0 when ImageVul is true.
+    // The number of Windows system vulnerability. If ImageVul is set to true, the value of this field is 0.
     shared_ptr<int32_t> sysNum_ {};
-    // The number of Web-CMS vulnerabilities. This field is 0 when ImageVul is true.
+    // The number of Web-CMS vulnerabilities. If ImageVul is set to true, the value of this field is 0.
     shared_ptr<int32_t> cmsNum_ {};
-    // The number of application vulnerabilities. This field is 0 when ImageVul is true.
+    // The number of application vulnerabilities. If ImageVul is set to true, the value of this field is 0.
     shared_ptr<int32_t> appNum_ {};
     // The number of software constituency parsing (SCA) vulnerabilities.
     shared_ptr<int32_t> scaNum_ {};
@@ -262,7 +262,7 @@ namespace Models
     shared_ptr<int32_t> vulLaterSum_ {};
     // The number of low-priority vulnerabilities.
     shared_ptr<int32_t> vulNntfSum_ {};
-    // The number of high-priority vulnerabilities in the system vulnerability category (Linux software vulnerabilities and Windows system vulnerability items).
+    // The number of high-priority system vulnerability, including Linux software vulnerabilities and Windows system vulnerability.
     shared_ptr<int32_t> sysAsapNum_ {};
   };
 

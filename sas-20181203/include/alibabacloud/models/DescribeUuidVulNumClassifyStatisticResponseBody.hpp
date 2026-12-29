@@ -52,7 +52,7 @@ namespace Models
 
 
   protected:
-    // The vulnerability statistics grouped by asset unique identifier. The key of the map is the server UUID or image ID specified in the request.
+    // The vulnerability statistics returned based on the unique identifiers of assets. The keys of the map are the server UUIDs or image IDs specified in the request.
     shared_ptr<map<string, DataValue>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

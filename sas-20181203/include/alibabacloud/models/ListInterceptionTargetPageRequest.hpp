@@ -119,22 +119,24 @@ namespace Models
   protected:
     // The application name of the network object.
     shared_ptr<string> appName_ {};
-    // Specifies the page number from which to display the query results. Default value: **1**.
+    // The number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The list of images contained in the network object.
+    // The list of images included in the network object.
     shared_ptr<vector<string>> imageList_ {};
     // The namespace of the network object.
     shared_ptr<string> namespace_ {};
-    // Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-    // > Do not leave this parameter empty.
+    // The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Specify a value for PageSize.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The list of tags contained in the network object.
+    // The list of tags included in the network object.
     shared_ptr<vector<string>> tagList_ {};
     // The name of the network object.
     shared_ptr<string> targetName_ {};
     // The object type. Valid values:
-    // - IMAGE: Image.
+    // - IMAGE: image
     shared_ptr<string> targetType_ {};
   };
 

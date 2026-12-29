@@ -174,27 +174,27 @@ namespace Models
 
 
     protected:
-      // The number of vulnerabilities to be fixed with the **High** priority on the current day.
+      // The number of unfixed vulnerabilities with the **High** priority on the current day.
       shared_ptr<int32_t> asapCount_ {};
-      // The numbers of vulnerabilities to be fixed with the High priority at each statistical time point.
+      // The numbers of unfixed vulnerabilities with the High priority at each statistical time point.
       shared_ptr<vector<string>> asapList_ {};
-      // The statistical time points in the trend chart of vulnerabilities to be fixed.
+      // The statistical time points in the trend chart of unfixed vulnerabilities.
       shared_ptr<vector<string>> dateArray_ {};
-      // The number of vulnerabilities to be fixed with the **Medium** priority on the current day.
+      // The number of unfixed vulnerabilities with the **Medium** priority on the current day.
       shared_ptr<int32_t> laterCount_ {};
-      // The numbers of vulnerabilities to be fixed with the Medium priority at each statistical time point.
+      // The numbers of unfixed vulnerabilities with the Medium priority at each statistical time point.
       shared_ptr<vector<string>> laterList_ {};
-      // The priorities of vulnerabilities to be fixed included in the statistics.
+      // The priorities of unfixed vulnerabilities that are included in the statistics.
       shared_ptr<vector<string>> levelsOn_ {};
-      // The number of vulnerabilities to be fixed with the **Low** priority on the current day.
+      // The number of unfixed vulnerabilities with the **Low** priority on the current day.
       shared_ptr<int32_t> nntfCount_ {};
-      // The numbers of vulnerabilities to be fixed with the Low priority at each statistical time point.
+      // The numbers of unfixed vulnerabilities with the Low priority at each statistical time point.
       shared_ptr<vector<string>> nntfList_ {};
-      // The statistical time periods for vulnerabilities to be fixed.
+      // The statistical time periods for unfixed vulnerabilities.
       shared_ptr<vector<string>> timeArray_ {};
-      // The total number of vulnerabilities to be fixed on the current day.
+      // The total number of unfixed vulnerabilities on the current day.
       shared_ptr<int32_t> totalCount_ {};
-      // The numbers of vulnerabilities to be fixed at each statistical time point.
+      // The numbers of unfixed vulnerabilities at each statistical time point.
       shared_ptr<vector<string>> valueArray_ {};
     };
 
@@ -332,27 +332,27 @@ namespace Models
 
 
     protected:
-      // The statistical time points in the trend chart of pending alerts.
+      // The statistical time points in the trend chart of unhandled alerts.
       shared_ptr<vector<string>> dateArray_ {};
-      // The severity levels of pending alerts included in the statistics.
+      // The severity levels of unhandled alerts that are included in the statistics.
       shared_ptr<vector<string>> levelsOn_ {};
-      // The number of alerts with the **Reminder** severity level detected on the current day.
+      // The number of alerts at the **Reminder** severity level that were detected on the current day.
       shared_ptr<int32_t> remindCount_ {};
-      // The numbers of alerts with the Reminder severity level that occurred at each statistical time point.
+      // The numbers of alerts at the Reminder severity level that occurred at each statistical time point.
       shared_ptr<vector<string>> remindList_ {};
-      // The number of alerts with the **Urgent** severity level that occurred on the current day.
+      // The number of alerts at the **Urgent** severity level that occurred on the current day.
       shared_ptr<int32_t> seriousCount_ {};
-      // The numbers of alert events with the Urgent severity level that occurred at each statistical time point.
+      // The numbers of alert events at the Urgent severity level that occurred at each statistical time point.
       shared_ptr<vector<string>> seriousList_ {};
-      // The number of alerts with the **Suspicious** severity level that occurred on the current day.
+      // The number of alerts at the **Suspicious** severity level that occurred on the current day.
       shared_ptr<int32_t> suspiciousCount_ {};
-      // The numbers of alert events with the Suspicious severity level that occurred at each statistical time point.
+      // The numbers of alert events at the Suspicious severity level that occurred at each statistical time point.
       shared_ptr<vector<string>> suspiciousList_ {};
-      // The statistical time periods for the same alerts.
+      // The identical alert statistical time periods.
       shared_ptr<vector<string>> timeArray_ {};
-      // The total number of pending alerts on the current day.
+      // The total number of unhandled alerts on the current day.
       shared_ptr<int32_t> totalCount_ {};
-      // The numbers of pending alerts at each statistical time point.
+      // The numbers of unhandled alerts at each statistical time point.
       shared_ptr<vector<string>> valueArray_ {};
     };
 
@@ -490,27 +490,27 @@ namespace Models
 
 
     protected:
-      // The statistical time points in the trend chart of baseline check issues.
+      // The statistical time points in the trend chart of baseline issues.
       shared_ptr<vector<string>> dateArray_ {};
-      // The number of high-risk baseline check issues on the current day.
+      // The number of high-risk baseline issues on the current day.
       shared_ptr<int32_t> highCount_ {};
-      // The numbers of high-risk baseline check issues at each statistical time point.
+      // The numbers of high-risk baseline issues at each statistical time point.
       shared_ptr<vector<string>> highList_ {};
-      // The risk levels of baseline check issues included in the statistics.
+      // The risk levels of baselines that are included in the statistics.
       shared_ptr<vector<string>> levelsOn_ {};
-      // The number of low-risk baseline check issues on the current day.
+      // The number of low-risk baseline issues on the current day.
       shared_ptr<int32_t> lowCount_ {};
-      // The numbers of low-risk baseline check issues that occurred at each statistical time point.
+      // The numbers of low-risk baseline issues that occurred at each statistical time point.
       shared_ptr<vector<string>> lowList_ {};
-      // The number of medium-risk baseline check issues on the current day.
+      // The number of medium-risk baseline issues on the current day.
       shared_ptr<int32_t> mediumCount_ {};
-      // The numbers of medium-risk baseline check issues that occurred at each statistical time point.
+      // The numbers of medium-risk baseline issues that occurred at each statistical time point.
       shared_ptr<vector<string>> mediumList_ {};
-      // The statistical time periods for baseline check issues.
+      // The baseline statistical time periods.
       shared_ptr<vector<string>> timeArray_ {};
-      // The total number of baseline check issues on the current day.
+      // The total number of baseline issues on the current day.
       shared_ptr<int32_t> totalCount_ {};
-      // The total numbers of baseline check issues at each statistical time point.
+      // The total numbers of baseline issues at each statistical time point.
       shared_ptr<vector<string>> valueArray_ {};
     };
 
@@ -628,17 +628,17 @@ namespace Models
   protected:
     // The statistical details of attacks.
     shared_ptr<DescribeSecurityStatInfoResponseBody::AttackEvent> attackEvent_ {};
-    // The statistical details of baseline check issues.
+    // The statistical details of baseline issues.
     shared_ptr<DescribeSecurityStatInfoResponseBody::HealthCheck> healthCheck_ {};
-    // The ID of the request.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The statistical details of pending alerts.
+    // The statistical details of unhandled alerts.
     shared_ptr<DescribeSecurityStatInfoResponseBody::SecurityEvent> securityEvent_ {};
     // Indicates whether the query was successful. Valid values:
     // - **true**: Successful.
     // - **false**: Failed.
     shared_ptr<bool> success_ {};
-    // The statistics information of vulnerabilities to be fixed.
+    // The statistics information of unfixed vulnerabilities.
     shared_ptr<DescribeSecurityStatInfoResponseBody::Vulnerability> vulnerability_ {};
   };
 

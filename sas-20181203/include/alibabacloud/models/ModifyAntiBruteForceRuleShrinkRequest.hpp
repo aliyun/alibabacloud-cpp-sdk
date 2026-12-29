@@ -133,24 +133,24 @@ namespace Models
 
 
   protected:
-    // Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:
+    // Specifies whether the added defense rule against brute-force attacks is set as the default policy in Settings. Valid values:
     // 
     // - **true**: Sets the rule as the default policy.
     // 
     // - **false**: Does not set the rule as the default policy.
     shared_ptr<bool> defaultRule_ {};
-    // The threshold for the number of account logon failures. Valid values:
+    // The threshold for the number of logon failures. Valid values:
     // 
-    // - **2**: 2
-    // - **3**: 3
-    // - **4**: 4
-    // - **5**: 5
-    // - **10**: 10
-    // - **50**: 50
-    // - **80**: 80
-    // - **100**: 100
+    // - **2**: 2 times
+    // - **3**: 3 times
+    // - **4**: 4 times
+    // - **5**: 5 times
+    // - **10**: 10 times
+    // - **50**: 50 times
+    // - **80**: 80 times
+    // - **100**: 100 times
     shared_ptr<int32_t> failCount_ {};
-    // The duration for which account logon is prohibited, in minutes. Valid values:
+    // The duration for which logons are prohibited, in minutes. Valid values:
     // 
     // - **5**: 5 minutes
     // - **15**: 15 minutes
@@ -161,7 +161,7 @@ namespace Models
     // - **720**: 12 hours
     // - **1440**: 24 hours
     // - **10080**: 7 days
-    // - **52560000**: Permanent (100 years)
+    // - **52560000**: permanent (100 years)
     shared_ptr<int32_t> forbiddenTime_ {};
     // The ID of the defense rule against brute-force attacks.
     // 
@@ -169,13 +169,15 @@ namespace Models
     shared_ptr<int64_t> id_ {};
     // The name of the defense rule against brute-force attacks.
     shared_ptr<string> name_ {};
-    // The protocol types supported for interception by the defense rule against brute-force attacks.
+    // The protocol types that the defense rule against brute-force attacks supports blocking.
     shared_ptr<string> protocolTypeShrink_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The time threshold for account logon failures, in minutes. Valid values:
+    // The time threshold for logon failures, in minutes. Valid values:
     // 
     // - **1**: 1 minute
     // - **2**: 2 minutes

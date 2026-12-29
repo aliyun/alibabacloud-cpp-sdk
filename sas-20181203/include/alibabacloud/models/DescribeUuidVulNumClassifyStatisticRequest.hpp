@@ -62,8 +62,10 @@ namespace Models
     // - false: The Uuids parameter specifies server UUIDs.
     // Default value: false.
     shared_ptr<bool> imageVul_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The unique identifier of the asset. If ImageVul is false, specify the server UUID. If ImageVul is true, specify the image ID. Separate multiple values with commas (,).
+    // The unique identifiers of the assets. If ImageVul is set to false, specify the UUIDs of the servers. If ImageVul is set to true, specify the image IDs. Separate multiple values with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> uuids_ {};

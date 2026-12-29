@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The number of entries on the current page in a paged query.
+      // The number of entries returned on the current page in a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paged query.
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries per page in a paged query.
+      // The maximum number of entries returned per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -193,27 +193,27 @@ namespace Models
 
 
     protected:
-      // The alias of the baseline category.
+      // The alias of the primary baseline category.
       shared_ptr<string> baselineClassAlias_ {};
-      // The key of the baseline category.
+      // The key of the primary baseline category.
       shared_ptr<string> baselineClassKey_ {};
       // The alias of the baseline sub-item.
       shared_ptr<string> baselineItemAlias_ {};
       // The key of the baseline sub-item.
       shared_ptr<string> baselineItemKey_ {};
-      // The alias of the baseline name.
+      // The alias of the primary baseline name.
       shared_ptr<string> baselineNameAlias_ {};
-      // The key of the baseline name.
+      // The key of the primary baseline name.
       shared_ptr<string> baselineNameKey_ {};
       // The fix status of the baseline risk. Valid values:
       // - **0**: unfixed
       // - **1**: fixed
       // - **2**: pending verification
-      // - **3**: fix failed.
+      // - **3**: fix failed
       shared_ptr<int32_t> status_ {};
       // The whitelist status of the baseline check item. Valid values:
       // - **0**: not whitelisted
-      // - **1**: whitelisted.
+      // - **1**: whitelisted
       shared_ptr<int32_t> whiteList_ {};
     };
 
@@ -247,7 +247,7 @@ namespace Models
   protected:
     // The list of image baseline data.
     shared_ptr<vector<DescribeImageBaselineItemListResponseBody::BaselineItemInfos>> baselineItemInfos_ {};
-    // The pagination information of the query results.
+    // The pagination information of the query result.
     shared_ptr<DescribeImageBaselineItemListResponseBody::PageInfo> pageInfo_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

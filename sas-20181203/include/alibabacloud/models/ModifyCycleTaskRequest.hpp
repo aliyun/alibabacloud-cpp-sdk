@@ -122,7 +122,7 @@ namespace Models
 
   protected:
     // The ID of the configuration.
-    // >Call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
+    // > You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> configId_ {};
@@ -140,18 +140,18 @@ namespace Models
     // - **day**: day.
     // - **hour**: hour.
     shared_ptr<string> periodUnit_ {};
-    // The task end time, in hours.
+    // The end time of the task, in hours.
     shared_ptr<int32_t> targetEndTime_ {};
-    // The task start time, in hours.
+    // The start time of the task, in hours.
     shared_ptr<int32_t> targetStartTime_ {};
-    // The node name. Valid values:
-    // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
-    // - **IMAGE_SCAN**: image scan.
+    // The name of the task. Valid values:
+    // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
+    // - **IMAGE_SCAN**: image scanning.
     // - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
     shared_ptr<string> taskName_ {};
-    // The node type. Valid values:
-    // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
-    // - **IMAGE_SCAN**: image scan.
+    // The type of the task. Valid values:
+    // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
+    // - **IMAGE_SCAN**: image scanning.
     // - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
     shared_ptr<string> taskType_ {};
   };

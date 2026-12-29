@@ -186,9 +186,9 @@ namespace Models
 
 
   protected:
-    // The page number of the current page returned for a paging query.
+    // The page number of the current page during paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The end timestamp.
+    // The timestamp of the end time.
     shared_ptr<int64_t> endTime_ {};
     // The public IP address of the asset to query.
     shared_ptr<string> internetIp_ {};
@@ -199,37 +199,39 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The name of the instance.
+    // The instance name.
     shared_ptr<string> machineName_ {};
-    // The maximum number of entries per page returned for a paging query.
+    // The maximum number of entries to return on each page during paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // Specifies whether to query the root task list. Valid values:
+    // Specifies whether to query root tasks. Valid values:
     // 
-    // - **true**: root task
-    // - **false**: subtask
+    // - **true**: root tasks
+    // - **false**: subtasks
     shared_ptr<bool> rootTask_ {};
     // The ID of the root task.
     shared_ptr<string> rootTaskId_ {};
-    // The start timestamp.
+    // The timestamp of the start time.
     shared_ptr<int64_t> startTime_ {};
-    // The scan status. Valid values:
+    // The detection status. Valid values:
     // 
-    // - **1**: scanning
+    // - **1**: detecting
     // - **2**: completed
     // - **3**: failed
     // - **4**: timed out
     shared_ptr<int32_t> status_ {};
-    // The name of the scan target.
+    // The name of the detection object.
     shared_ptr<string> targetName_ {};
-    // The object type of the scan target. Valid values:
+    // The object type of the scanned object. Valid values:
     // 
     // - **1**: snapshot 
     // - **2**: image
     shared_ptr<int32_t> targetType_ {};
-    // The ID of the root task. Specify this parameter to query the subtasks of a root task.
+    // The ID of the root task. This parameter is required if you query the subtasks under a root task.
     shared_ptr<string> taskId_ {};
-    // The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
+    // The list of task IDs to return. A maximum of 100 IDs can be specified. RootTask must be specified, and this parameter cannot be specified together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is also specified, the intersection is returned.
     shared_ptr<string> taskIdListShrink_ {};
     // The UUID of the server to query.
     shared_ptr<string> uuid_ {};

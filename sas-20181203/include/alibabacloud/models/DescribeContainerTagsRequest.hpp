@@ -103,36 +103,34 @@ namespace Models
 
 
   protected:
-    // The name of the application.
+    // The application name.
     shared_ptr<string> appName_ {};
-    // The ID of the cluster to which the container belongs.
-    // 
-    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+    // The ID of the container cluster to query.
+    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the parameter value.
     shared_ptr<string> clusterId_ {};
     // The number of the page to return. Default value: **1**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The name of the attribute that is used for the query. Valid values:
+    // The search field. Valid values:
     // 
-    // - **namespace**: the namespace
-    // 
-    // - **appName**: the application name
-    // 
-    // - **image**: the image
-    // 
-    // - **tag**: the tag
+    // - **namespace**: The namespace.
+    // - **appName**: The application name.
+    // - **image**: The image.
+    // - **tag**: The tag.
     // 
     // This parameter is required.
     shared_ptr<string> fieldName_ {};
-    // The value of the attribute that is used for the query.
+    // The value corresponding to the search field.
     shared_ptr<string> fieldValue_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The number of entries to return on each page. Default value: 200.
+    // The maximum number of entries to return on each page during paging for a paged query. Default value: 200.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the Resource Directory (folder).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter value.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -96,10 +96,10 @@ namespace Models
   protected:
     // The page number of the returned page. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The alert name. Valid values:
-    // - ALL: all alert types
+    // The alerting name. Valid values:
+    // - ALL: all Alarm Metric types
     shared_ptr<string> eventName_ {};
-    // The event IDs.
+    // The event ID.
     // 
     // >Notice: **[Deprecated]**</notice>
     shared_ptr<int64_t> idList_ {};
@@ -107,8 +107,10 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paging query. Default value: 20.
+    // Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The business source. This parameter can be left empty. Default value: agentless.
     shared_ptr<string> source_ {};

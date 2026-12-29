@@ -116,24 +116,26 @@ namespace Models
 
   protected:
     // The ID of the container cluster to query.
-    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
     shared_ptr<string> clusterId_ {};
-    // The query condition of the baseline.
+    // The query condition for baselines.
     shared_ptr<string> criteria_ {};
-    // The query type of the baselines to query. Valid values:
+    // The query type for the baselines to query. Valid values:
     // 
     // - **BaselineNameAlias**: baseline name
     // 
-    // - **BaselineClassAlias**: baseline category.
+    // - **BaselineClassAlias**: baseline category
     shared_ptr<string> criteriaType_ {};
-    // The page number to display from the returned results. Minimum value: **1**. Default value: **1**, which indicates that the first page is displayed.
+    // The page number of the page to return. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The language type for requests and responses. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page in a paged query. Default value: **20**.
+    // The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level of the baselines to query. Separate multiple levels with commas (,). Valid values:
     // 
@@ -141,9 +143,9 @@ namespace Models
     // 
     // - **medium**: medium risk
     // 
-    // - **low**: low risk.
+    // - **low**: low risk
     shared_ptr<string> riskLevel_ {};
-    // The collection of scan ranges.
+    // The scan ranges.
     shared_ptr<vector<string>> scanRange_ {};
   };
 

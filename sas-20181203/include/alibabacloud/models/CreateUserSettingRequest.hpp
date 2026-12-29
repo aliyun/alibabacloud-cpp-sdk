@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The list of alert notification levels.
     shared_ptr<string> alertLevels_ {};
-    // The number of days to retain false positive alerts.
+    // The number of days to retain invalid alerts.
     shared_ptr<int32_t> invalidWarningKeepDays_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

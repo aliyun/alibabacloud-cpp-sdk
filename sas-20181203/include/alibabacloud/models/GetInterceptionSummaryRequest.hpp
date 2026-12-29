@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.
-    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+    // The ID of the cluster to query. This parameter applies only to the InterceptionCountInDays response parameter. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the cluster ID.
     shared_ptr<string> clusterId_ {};
     // The list of excluded cluster types.
     shared_ptr<vector<string>> excludeClusterTypes_ {};
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

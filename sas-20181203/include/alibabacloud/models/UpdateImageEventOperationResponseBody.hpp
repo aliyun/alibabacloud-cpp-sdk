@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The ID of the alert handling rule, which is the same as the alert handling rule ID in the request parameters.
+      // The ID of the alert handling rule, which is the same as the ID specified in the request.
       shared_ptr<int64_t> id_ {};
     };
 
@@ -109,15 +109,15 @@ namespace Models
 
 
   protected:
-    // The status code returned by the API request.
+    // The status code returned.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<UpdateImageEventOperationResponseBody::Data> data_ {};
     // The message returned for the request.
     shared_ptr<string> message_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The status of the request response. Valid values:
+    // The status of the response. Valid values:
     // 
     // - **true**: The request was successful.
     // - **false**: The request failed.

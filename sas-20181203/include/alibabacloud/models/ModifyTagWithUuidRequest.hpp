@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyTagWithUuidRequest& obj) { 
       DARABONBA_PTR_TO_JSON(MachineTypes, machineTypes_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TagId, tagId_);
       DARABONBA_PTR_TO_JSON(TagList, tagList_);
       DARABONBA_PTR_TO_JSON(Target, target_);
@@ -21,6 +22,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ModifyTagWithUuidRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(MachineTypes, machineTypes_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TagId, tagId_);
       DARABONBA_PTR_FROM_JSON(TagList, tagList_);
       DARABONBA_PTR_FROM_JSON(Target, target_);
@@ -38,12 +40,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->machineTypes_ == nullptr
-        && this->tagId_ == nullptr && this->tagList_ == nullptr && this->target_ == nullptr && this->uuidList_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->tagId_ == nullptr && this->tagList_ == nullptr && this->target_ == nullptr && this->uuidList_ == nullptr; };
     // machineTypes Field Functions 
     bool hasMachineTypes() const { return this->machineTypes_ != nullptr;};
     void deleteMachineTypes() { this->machineTypes_ = nullptr;};
     inline string getMachineTypes() const { DARABONBA_PTR_GET_DEFAULT(machineTypes_, "") };
     inline ModifyTagWithUuidRequest& setMachineTypes(string machineTypes) { DARABONBA_PTR_SET_VALUE(machineTypes_, machineTypes) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyTagWithUuidRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // tagId Field Functions 
@@ -75,38 +84,38 @@ namespace Models
 
 
   protected:
-    // The type of the asset to query. If you do not specify this parameter, the tags of all asset types are queried. Valid values:
+    // The type of the asset to be modified. Valid values:
+    // - **ecs**: servers, including Alibaba Cloud and non-Alibaba Cloud servers.
+    // - **cloud_product**: cloud services.
     // 
-    // *   **ecs**: server
-    // *   **cloud_product**: Alibaba Cloud service
+    // > If you do not specify this parameter, the default asset type is **ecs**.
     shared_ptr<string> machineTypes_ {};
-    // The ID of the tag that you want to manage.
+    // The ID of the member account (Alibaba Cloud account) in the resource folder.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The ID of the tag to be modified.
     // 
-    // >  You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the IDs of tags.
+    // > You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the ID of the asset tag.
     shared_ptr<string> tagId_ {};
-    // The names of the tags that you want to manage. Separate multiple tag names with commas (,).
+    // The list of names of the tags to be modified. Separate multiple tag names with commas (,).
     // 
-    // >  You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the names of tags.
+    // > You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the list of names of the asset tags.
     // 
     // This parameter is required.
     shared_ptr<string> tagList_ {};
-    // The details of the server for which you want to manage the tag. The value of this parameter is in the JSON format and contains the following fields:
+    // The configuration information of the servers for host asset tag management. This parameter is in JSON format and includes the following fields:
     // 
-    // *   **Target**: the UUID of the server that you want to add or remove.
-    // 
-    // *   **targetType**: the method by which the server is added. Valid values:
-    // 
-    //     *   **uuid**: by server
-    //     *   **groupId**: by server group
-    // 
-    // *   **flag**: the operation that you want to perform on the server. Valid values:
-    // 
-    //     *   **del**: removes the tag from the server.
-    //     *   **add**: adds the tag to the server.
+    // - **Target**: the UUID of the server to be added or removed.
+    // - **targetType**: the add mode for effective assets. Valid values:
+    //     - **uuid**: Add by single server.
+    //     - **groupId**: Add by server group.
+    // - **flag**: the specific operation on the asset. Valid values:
+    //     - **del**: Remove the server from the rule.
+    //     - **add**: Add the server to the rule.
     shared_ptr<string> target_ {};
-    // The UUIDs of the servers.
+    // The list of UUIDs of the asset instances under the tag to be modified. Separate multiple UUIDs with commas (,).
     // 
-    // >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the list of UUIDs of the asset instances under the asset tag. If this parameter is left empty, all asset instances under the tag specified by the **TagList** parameter are cleared.
     shared_ptr<string> uuidList_ {};
   };
 

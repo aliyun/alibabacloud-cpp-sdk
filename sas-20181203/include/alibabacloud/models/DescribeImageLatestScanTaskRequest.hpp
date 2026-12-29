@@ -48,10 +48,12 @@ namespace Models
 
 
   protected:
-    // The digest of the image.
+    // The digest value of the image.
     // 
     // This parameter is required.
     shared_ptr<string> digest_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

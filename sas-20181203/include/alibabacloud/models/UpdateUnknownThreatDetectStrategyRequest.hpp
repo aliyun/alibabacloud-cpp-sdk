@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DurationDaysAfterStop, durationDaysAfterStop_);
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(Name, name_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StudyMode, studyMode_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateUnknownThreatDetectStrategyRequest& obj) { 
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DurationDaysAfterStop, durationDaysAfterStop_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StudyMode, studyMode_);
     };
     UpdateUnknownThreatDetectStrategyRequest() = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->durationDaysAfterInit_ == nullptr
-        && this->durationDaysAfterStop_ == nullptr && this->id_ == nullptr && this->name_ == nullptr && this->studyMode_ == nullptr; };
+        && this->durationDaysAfterStop_ == nullptr && this->id_ == nullptr && this->name_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->studyMode_ == nullptr; };
     // durationDaysAfterInit Field Functions 
     bool hasDurationDaysAfterInit() const { return this->durationDaysAfterInit_ != nullptr;};
     void deleteDurationDaysAfterInit() { this->durationDaysAfterInit_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     inline UpdateUnknownThreatDetectStrategyRequest& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateUnknownThreatDetectStrategyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // studyMode Field Functions 
     bool hasStudyMode() const { return this->studyMode_ != nullptr;};
     void deleteStudyMode() { this->studyMode_ = nullptr;};
@@ -75,9 +84,9 @@ namespace Models
 
 
   protected:
-    // Specifies the number of days the model continues to learn after initial creation.
+    // The number of days to continue learning after the model is initially created.
     shared_ptr<int32_t> durationDaysAfterInit_ {};
-    // Specifies the number of days without new processes before the model stops.
+    // The number of days after which the model stops if no new processes are added.
     shared_ptr<int32_t> durationDaysAfterStop_ {};
     // The ID of the policy to delete.
     // 
@@ -85,6 +94,9 @@ namespace Models
     shared_ptr<string> id_ {};
     // The Policy Name.
     shared_ptr<string> name_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The whitelist mode. Valid values:
     // 
     // - **hash**: process hash

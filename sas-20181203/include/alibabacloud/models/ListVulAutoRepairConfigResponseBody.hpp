@@ -109,15 +109,15 @@ namespace Models
     protected:
       // The alias of the vulnerability.
       shared_ptr<string> aliasName_ {};
-      // The ID of the configuration for the automatically fixable vulnerability.
+      // The ID of the auto-fixable vulnerability configuration.
       shared_ptr<int64_t> id_ {};
       // The name of the vulnerability.
       shared_ptr<string> name_ {};
       // The reason why the vulnerability can be automatically fixed.
       shared_ptr<string> reason_ {};
       // The vulnerability type. Valid values:
-      // - **cve**: Linux vulnerability.
-      // - **sys**: Windows vulnerability.
+      // - **cve**: Linux vulnerability
+      // - **sys**: Windows vulnerability
       shared_ptr<string> type_ {};
     };
 
@@ -177,13 +177,13 @@ namespace Models
 
 
     protected:
-      // The number of configurations for automatically fixable vulnerabilities on the current page.
+      // The number of auto-fixable vulnerability configurations returned on the current page.
       shared_ptr<int32_t> count_ {};
       // The current page number during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of configurations for automatically fixable vulnerabilities to return on each page during paging in a paged query. Default value: **10**, which indicates that 10 configurations for automatically fixable vulnerabilities are displayed on each page.
+      // The number of auto-fixable vulnerability configurations returned per page during paging in a paged query. Default value: **10**, which indicates that 10 auto-fixable vulnerability configurations are displayed per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of configurations for automatically fixable vulnerabilities.
+      // The total number of auto-fixable vulnerability configurations returned.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -244,7 +244,7 @@ namespace Models
 
 
   protected:
-    // The status code. A value of **200** indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.
+    // The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
@@ -254,12 +254,12 @@ namespace Models
     shared_ptr<ListVulAutoRepairConfigResponseBody::PageInfo> pageInfo_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
+    // Indicates whether the request was successful. Valid values:
     // 
-    // - **true**: The request is successful.
-    // - **false**: The request fails.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
-    // The list of configurations for automatically fixable vulnerabilities.
+    // The list of auto-fixable vulnerability configurations.
     shared_ptr<vector<ListVulAutoRepairConfigResponseBody::VulAutoRepairConfigList>> vulAutoRepairConfigList_ {};
   };
 

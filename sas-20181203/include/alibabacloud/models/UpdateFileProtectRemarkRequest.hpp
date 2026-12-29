@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IntranetIp, intranetIp_);
       DARABONBA_PTR_TO_JSON(Operation, operation_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(SelectAllAcrossPages, selectAllAcrossPages_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
@@ -40,6 +41,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IntranetIp, intranetIp_);
       DARABONBA_PTR_FROM_JSON(Operation, operation_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(SelectAllAcrossPages, selectAllAcrossPages_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
@@ -58,8 +60,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertLevels_ == nullptr
         && this->endTime_ == nullptr && this->id_ == nullptr && this->idList_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr
-        && this->internetIp_ == nullptr && this->intranetIp_ == nullptr && this->operation_ == nullptr && this->remark_ == nullptr && this->ruleName_ == nullptr
-        && this->selectAllAcrossPages_ == nullptr && this->startTime_ == nullptr && this->uuid_ == nullptr; };
+        && this->internetIp_ == nullptr && this->intranetIp_ == nullptr && this->operation_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleName_ == nullptr && this->selectAllAcrossPages_ == nullptr && this->startTime_ == nullptr && this->uuid_ == nullptr; };
     // alertLevels Field Functions 
     bool hasAlertLevels() const { return this->alertLevels_ != nullptr;};
     void deleteAlertLevels() { this->alertLevels_ = nullptr;};
@@ -136,6 +138,13 @@ namespace Models
     inline UpdateFileProtectRemarkRequest& setRemark(vector<string> && remark) { DARABONBA_PTR_SET_RVALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateFileProtectRemarkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleName Field Functions 
     bool hasRuleName() const { return this->ruleName_ != nullptr;};
     void deleteRuleName() { this->ruleName_ = nullptr;};
@@ -183,15 +192,18 @@ namespace Models
     shared_ptr<string> intranetIp_ {};
     // The type of operation performed on the file. Valid values:
     // 
-    // - **DELETE**: Delete the file.
-    // - **WRITE**: Write to the file.
-    // - **READ**: Read the file.
-    // - **RENAME**: Rename the file.
-    // - **CHOWN**: Change the file owner and file group.
+    // - **DELETE**: File deletion.
+    // - **WRITE**: File write.
+    // - **READ**: File read.
+    // - **RENAME**: File rename.
+    // - **CHOWN**: File owner and group change.
     shared_ptr<string> operation_ {};
     // The remarks.
     shared_ptr<vector<string>> remark_ {};
-    // The rule name.
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The name of the rule.
     shared_ptr<string> ruleName_ {};
     // Specifies whether to select all items across pages. Valid values:
     // - **true**: Yes.

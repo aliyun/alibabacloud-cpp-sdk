@@ -60,10 +60,13 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The list of configuration types. A single query supports a maximum of 50 configuration types.
+    // The list of configuration types.
+    // > A single query supports a maximum of 50 configuration types.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> typeList_ {};

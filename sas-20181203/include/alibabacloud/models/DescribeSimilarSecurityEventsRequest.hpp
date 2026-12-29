@@ -94,20 +94,22 @@ namespace Models
 
 
   protected:
-    // Specifies the page number of the returned page to query. Default value: **1**.
+    // Specifies the page number of the returned results. Default value: **1**, which indicates that the first page is returned.
     shared_ptr<int32_t> currentPage_ {};
     // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The number of alert events to return on each page during a paged query. Default value: **20**.
+    // The number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned on each page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The source IP address.
+    // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
-    // The ID of the query task. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain the task ID.
+    // The ID of the query task. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> taskId_ {};

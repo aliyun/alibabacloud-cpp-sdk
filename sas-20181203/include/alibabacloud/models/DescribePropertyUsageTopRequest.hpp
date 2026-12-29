@@ -48,8 +48,10 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The Asset Fingerprints type. Valid values:
+    // The type of Asset Fingerprints. Valid values:
     // 
     // - **port**: port
     // - **process**: process

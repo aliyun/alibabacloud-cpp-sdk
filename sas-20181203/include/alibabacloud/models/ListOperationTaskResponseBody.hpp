@@ -90,7 +90,7 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page in a paging query.
+      // The number of entries displayed on the current page in a paging query.
       shared_ptr<int32_t> count_ {};
       // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
@@ -280,7 +280,7 @@ namespace Models
       shared_ptr<int64_t> checkId_ {};
       // The name of the check item.
       shared_ptr<string> checkShowName_ {};
-      // The processing time of the task. The value is a UNIX timestamp. Unit: milliseconds.
+      // The processing time of the task. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> dealTime_ {};
       // The error code returned when the operation task fails.
       shared_ptr<string> errorCode_ {};
@@ -292,46 +292,46 @@ namespace Models
       shared_ptr<bool> instanceFreed_ {};
       // The ID of the server instance.
       shared_ptr<string> instanceId_ {};
-      // The timestamp of the latest check. Unit: milliseconds.
+      // The timestamp of the latest check, in milliseconds.
       shared_ptr<int64_t> lastCheckTime_ {};
       // The region ID of the server.
       shared_ptr<string> regionId_ {};
       // The repair type supported by the check item. Valid values:
       // 
       // - **1**: Supports repair and rollback.
-      // - **2**: Supports repair but does not support rollback.
+      // - **2**: Supports repair but not rollback.
       // - **3**: Redirects to a third-party platform for operations.
       shared_ptr<int32_t> repairSupportType_ {};
       // The risk level of the scanned alert. Valid values:
       // 
-      // - **high**: High risk.
-      // - **medium**: Medium risk.
-      // - **low**: Low risk.
+      // - **high**: High.
+      // - **medium**: Medium.
+      // - **low**: Low.
       shared_ptr<string> riskLevel_ {};
       // The ID of the root task.
       shared_ptr<string> rootTaskId_ {};
       // The status of the task. Valid values:
       // 
-      // - **INIT**: Initialized.
-      // - **FAIL**: Processing failed.
-      // - **THROTTLING**: Repairing concurrently.
-      // - **IN_BACKUP**: Backing up.
-      // - **BACKED_UP**: Backed up.
-      // - **BACKUP_FAIL**: Backup failed.
-      // - **REPAIRING**: Repairing.
-      // - **REPAIR_SUCCESS**: Repair succeeded.
-      // - **REPAIR_FAIL**: Repair failed.
-      // - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success.
-      // - **REPAIR_SUCCESS_UNVERIFIED**: Verification of repair success failed.
-      // - **REPAIR_SUCCESS_VERIFIED**: Verification of repair success succeeded.
-      // - **REPAIR_RE_EXECUTE**: Re-executing repair.
-      // - **ROLL_BACKING**: Rolling back.
-      // - **ROLL_BACKED**: Rolled back.
-      // - **ROLL_BACK_FAIL**: Rollback failed.
-      // - **ROLL_BACK_INIT**: Rollback initiated.
-      // - **ROLL_BACK_VERIFYING**: Verifying rollback success.
-      // - **ROLL_BACK_UNVERIFIED**: Verification of rollback success failed.
-      // - **ROLL_BACK_VERIFIED**: Rollback success verified.
+      // - **INIT**: initialized
+      // - **FAIL**: failed
+      // - **THROTTLING**: throttled
+      // - **IN_BACKUP**: backing up
+      // - **BACKED_UP**: backed up
+      // - **BACKUP_FAIL**: backup failed
+      // - **REPAIRING**: repairing
+      // - **REPAIR_SUCCESS**: repair succeeded
+      // - **REPAIR_FAIL**: repair failed
+      // - **REPAIR_SUCCESS_VERIFYING**: verifying repair success
+      // - **REPAIR_SUCCESS_UNVERIFIED**: repair success verification failed
+      // - **REPAIR_SUCCESS_VERIFIED**: repair success verified
+      // - **REPAIR_RE_EXECUTE**: re-executing repair
+      // - **ROLL_BACKING**: rolling back
+      // - **ROLL_BACKED**: rolled back
+      // - **ROLL_BACK_FAIL**: rollback failed
+      // - **ROLL_BACK_INIT**: rollback initiated
+      // - **ROLL_BACK_VERIFYING**: verifying rollback success
+      // - **ROLL_BACK_UNVERIFIED**: rollback success verification failed
+      // - **ROLL_BACK_VERIFIED**: rollback success verified
       shared_ptr<string> status_ {};
       // The display status of the repair task.
       shared_ptr<string> statusShowName_ {};
@@ -342,8 +342,8 @@ namespace Models
       // The ID of the operation task.
       shared_ptr<string> taskId_ {};
       // The type of the operation task to query. Valid values:
-      // - REPAIR: Repair.
-      // - ROLLBACK: Rollback.
+      // - REPAIR: repair
+      // - ROLLBACK: rollback
       shared_ptr<string> type_ {};
     };
 
@@ -377,9 +377,9 @@ namespace Models
   protected:
     // The list of detailed instance information for the operation tasks.
     shared_ptr<vector<ListOperationTaskResponseBody::OperationTasks>> operationTasks_ {};
-    // The paging information for a paging query.
+    // The page information for a paging query.
     shared_ptr<ListOperationTaskResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+    // The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

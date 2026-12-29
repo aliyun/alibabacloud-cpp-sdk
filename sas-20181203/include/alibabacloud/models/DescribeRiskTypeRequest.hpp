@@ -57,17 +57,15 @@ namespace Models
 
 
   protected:
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
-    // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The data source. Valid values:
-    // 
-    // *   **default**: host baseline
-    // *   **agentless**: agentless baseline
+    // - **default**: server baseline
+    // - **agentless**: agentless baseline
     shared_ptr<string> source_ {};
-    // The source IP address of the request.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
   };
 

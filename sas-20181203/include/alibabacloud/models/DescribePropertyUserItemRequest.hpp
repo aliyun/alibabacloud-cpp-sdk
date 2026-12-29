@@ -75,10 +75,18 @@ namespace Models
 
 
   protected:
+    // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
+    // Specifies whether to forcibly refresh the data to be queried. Valid values:
+    // - **true**: Forcibly refreshes the data.
+    // - **false**: Does not forcibly refresh the data.
     shared_ptr<bool> forceFlush_ {};
+    // The maximum number of entries per page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The account information of Asset Fingerprints.
     shared_ptr<string> user_ {};
   };
 

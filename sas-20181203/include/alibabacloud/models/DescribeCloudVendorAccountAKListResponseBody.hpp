@@ -92,9 +92,9 @@ namespace Models
     protected:
       // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page during paging.
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page during paging.
+      // The maximum number of entries returned per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -236,7 +236,7 @@ namespace Models
 
 
       protected:
-        // The exception message of the module.
+        // The error message of the module.
         shared_ptr<string> message_ {};
         // The code of the module. Valid values:
         // - **HOST**: Host.
@@ -259,12 +259,12 @@ namespace Models
         // The error message for log audit access.
         shared_ptr<string> trailMessage_ {};
         // The accessed state of log audit. Valid values:
-        // - **init**: Initialization.
-        // - **verify**: Authenticate.
+        // - **init**: Initializing.
+        // - **verify**: Verifying.
         // - **enable**: Enabled.
         // - **disable**: Disabled.
-        // - **error**: Error.
-        // - **timeout**: Timed out.
+        // - **error**: Abnormal.
+        // - **timeout**: Verification timed out.
         shared_ptr<string> trailStatus_ {};
       };
 
@@ -377,14 +377,14 @@ namespace Models
       shared_ptr<vector<CloudVendorAccountAKs::AuthModules>> authModules_ {};
       // The account ID.
       // 
-      // > The account ID of the connected cloud service provider.
+      // > The account ID of the connected cloud provider.
       shared_ptr<string> ctdrCloudUserId_ {};
       // The extended information.
       // 
-      // > Used to record the extended information of different vendors.
-      // > Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the vendor is **OracleCloud**, this parameter contains the following keys: **fingerprint**, which indicates the fingerprint; **tenancy**, which indicates the tenant; and **domain**, which indicates the region to which the connected account belongs.
+      // > Used to record the extended information of different providers.
+      // > Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the provider is **OracleCloud**, this parameter contains the following keys: **fingerprint**, which indicates the fingerprint; **tenancy**, which indicates the tenant; and **domain**, which indicates the region to which the connected account belongs.
       shared_ptr<string> extendInfo_ {};
-      // The exception message of the AK.
+      // The error message of the AK.
       shared_ptr<string> message_ {};
       // The ID of the AK parameter.
       shared_ptr<string> secretId_ {};
@@ -398,9 +398,9 @@ namespace Models
       // - **0**: Enabled.
       // - **1**: Disabled.
       shared_ptr<int32_t> status_ {};
-      // The cloud service provider. Valid values:
+      // The cloud asset provider. Valid values:
       // - **Tencent**: Tencent Cloud.
-      // - **HUAWEICLOUD**: Huawei Cloud.
+      // - **HUAWEICLOUD**: HUAWEI CLOUD.
       // - **Azure**: Azure.
       // - **AWS**: AWS.
       // - **VOLCENGINE**: Volcengine.
@@ -451,7 +451,7 @@ namespace Models
 
 
   protected:
-    // The list of AK information.
+    // The list of AKs.
     shared_ptr<vector<DescribeCloudVendorAccountAKListResponseBody::CloudVendorAccountAKs>> cloudVendorAccountAKs_ {};
     // The pagination information.
     shared_ptr<DescribeCloudVendorAccountAKListResponseBody::PageInfo> pageInfo_ {};

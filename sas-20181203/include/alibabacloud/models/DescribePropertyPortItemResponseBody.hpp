@@ -81,8 +81,11 @@ namespace Models
 
 
     protected:
+      // The number of servers corresponding to the port.
       shared_ptr<int32_t> count_ {};
+      // The listening port number.
       shared_ptr<string> port_ {};
+      // The network protocol corresponding to the port.
       shared_ptr<string> proto_ {};
     };
 
@@ -142,9 +145,13 @@ namespace Models
 
 
     protected:
+      // The number of entries returned on the current page in a paging query.
       shared_ptr<int32_t> count_ {};
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
+      // The maximum number of entries per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -176,8 +183,11 @@ namespace Models
 
 
   protected:
+    // The pagination information.
     shared_ptr<DescribePropertyPortItemResponseBody::PageInfo> pageInfo_ {};
+    // The port information.
     shared_ptr<vector<DescribePropertyPortItemResponseBody::PropertyItems>> propertyItems_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

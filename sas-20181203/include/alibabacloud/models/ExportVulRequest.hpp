@@ -106,9 +106,9 @@ namespace Models
 
 
     protected:
-      // The name of the component.
+      // The component name.
       shared_ptr<string> entityName_ {};
-      // The version of the component.
+      // The component version.
       shared_ptr<string> entityVersion_ {};
     };
 
@@ -262,53 +262,54 @@ namespace Models
   protected:
     // The name of the vulnerability.
     shared_ptr<string> aliasName_ {};
-    // The asset type where the vulnerability resides. Separate multiple types with commas (,). Valid values:
-    // - **ECS**: server asset
-    // - **CONTAINER**: container asset
+    // The asset type of the vulnerability. Separate multiple types with commas (,). Valid values:
+    // - **ECS**: Server asset
+    // - **CONTAINER**: Container asset
     shared_ptr<string> assetType_ {};
-    // The additional vulnerability type when you query application vulnerabilities. You must configure this parameter when you query application vulnerabilities, which means the Type parameter is set to app. Set the value to **sca**.
+    // The additional vulnerability type used when you query application vulnerabilities. You must set this parameter when you query application vulnerabilities (that is, Type is set to **app**). Set this parameter to **sca**.
     // 
-    // > If you set this parameter to **sca**, you can query application vulnerabilities (type **app**) and software composition analysis (type **sca**) vulnerabilities. If you do not set this parameter, only application vulnerabilities are queried.
+    // > If this parameter is set to **sca**, you can query application vulnerabilities (**app** type) and software composition analysis (**sca** type) vulnerabilities. If this parameter is not set, only application vulnerabilities are queried.
     shared_ptr<string> attachTypes_ {};
     // The name of the container affected by the vulnerabilities to be queried.
     shared_ptr<string> containerName_ {};
     // The end time of the first scan.
-    // > The value is a UNIX timestamp. Unit: milliseconds.
+    // > The value is a timestamp in milliseconds.
     shared_ptr<int64_t> createTsEnd_ {};
     // The start time of the first scan.
-    // > The value is a UNIX timestamp. Unit: milliseconds.
+    // > The value is a timestamp in milliseconds.
     shared_ptr<int64_t> createTsStart_ {};
     // The CVE ID.
     shared_ptr<string> cveId_ {};
     // Specifies whether the vulnerabilities to be queried are fixed. Valid values:
     // 
-    // - **y**: fixed
-    // - **n**: unfixed
+    // - **y**: Fixed.
+    // - **n**: Unfixed.
     shared_ptr<string> dealed_ {};
-    // The ID of the asset group to which the servers affected by the vulnerabilities to be queried belong.
+    // The ID of the asset group to which the servers with the vulnerabilities to be queried belong.
     // > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the value of this parameter.
     shared_ptr<string> groupId_ {};
     // The name of the image affected by the vulnerabilities to be queried.
     shared_ptr<string> imageName_ {};
-    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - zh: Chinese
     // - en: English
     shared_ptr<string> lang_ {};
     // The priorities of the vulnerabilities to be queried. Separate multiple priorities with commas (,). Valid values:
     // 
-    // - **asap**: high
-    // - **later**: medium
-    // - **nntf**: low
+    // - **asap**: High
+    // - **later**: Medium
+    // - **nntf**: Low
     shared_ptr<string> necessity_ {};
     // The path of the process affected by the vulnerabilities to be queried.
     shared_ptr<string> path_ {};
     // Specifies whether Runtime Application Self-Protection (RASP) supports real-time protection against the vulnerability. Valid values:
     // 
-    // - **0**: not supported
-    // - **1**: supported
+    // - **0**: Not supported.
+    // - **1**: Supported.
     shared_ptr<int32_t> raspDefend_ {};
-    // The ID of the resource directory account.
+    // The ID of the member account (Alibaba Cloud account) in the resource directory.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The tags used for filtering. Valid values:
     // 
@@ -326,7 +327,7 @@ namespace Models
     // - **Remote utilization**
     // - **EXP exists**
     // - **Available**
-    // - **Elevation of privilege**
+    // - **Privilege escalation**
     // - **Code execution**
     shared_ptr<string> searchTags_ {};
     // The type of the vulnerabilities to be exported. Valid values:
@@ -334,17 +335,17 @@ namespace Models
     // - **cve**: Linux software vulnerability
     // - **sys**: Windows system vulnerability
     // - **cms**: Web-CMS vulnerability
-    // - **app**: application vulnerability
-    // - **emg**: emergency vulnerability
+    // - **app**: Application vulnerability
+    // - **emg**: Emergency vulnerability
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};
     // The UUIDs of the servers on which you want to query vulnerabilities. Separate multiple UUIDs with commas (,).
     shared_ptr<string> uuids_ {};
-    // The IDs of the VPC-connected instances where the vulnerabilities to be queried reside. Separate multiple IDs with commas (,).
+    // The IDs of the VPC-connected instances on which you want to query vulnerabilities. Separate multiple IDs with commas (,).
     // > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the value of this parameter.
     shared_ptr<string> vpcInstanceIds_ {};
-    // The list of vulnerability component information.
+    // The vulnerability component information list.
     shared_ptr<vector<ExportVulRequest::VulEntityList>> vulEntityList_ {};
   };
 

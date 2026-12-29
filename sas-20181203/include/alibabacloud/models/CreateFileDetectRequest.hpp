@@ -113,33 +113,35 @@ namespace Models
 
   protected:
     // Specifies whether to identify and decompress compressed packages. Valid values:
-    // - **true**: Yes.
-    // - **false**: No.
+    // - **true**: yes
+    // - **false**: no
     shared_ptr<bool> decompress_ {};
-    // The maximum number of files to decompress. The maximum value is 1000.
+    // The maximum number of files to decompress. Maximum value: 1000.
     // 
     // This parameter is required when Decompress is set to true.
     shared_ptr<int32_t> decompressMaxFileCount_ {};
-    // The maximum number of decompression layers when nested compressed packages exist at multiple levels within a compressed package. The maximum value is 5.
+    // The maximum number of decompression layers when a compressed package contains nested compressed packages at multiple levels. Maximum value: 5.
     // 
     // This parameter is required when Decompress is set to true.
     shared_ptr<int32_t> decompressMaxLayer_ {};
-    // The download URL of the file. You can specify a file download URL (a public URL) to directly trigger file detection without uploading the file in advance.
+    // The download URL of the file. You can specify a publicly accessible download URL to directly trigger file detection without uploading the file in advance.
     shared_ptr<string> downloadUrl_ {};
-    // The unique identifier of the file. This parameter is required and must be the MD5 or SHA-256 hash of the file.
+    // The unique identifier of the file. This parameter is required and must be set to the MD5 or SHA-256 hash value of the file.
     shared_ptr<string> hashKey_ {};
     // The storage key of the file in the OSS bucket.
     // 
-    // If you push the file for detection by using DownloadUrl, you do not need to specify this parameter. You can obtain this parameter by calling the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation.
+    // If you submit a file for detection by using a download URL, you do not need to specify this parameter. You can obtain this parameter by calling the [CreateFileDetectUploadUrl](~~CreateFileDetectUploadUrl~~) operation.
     // 
-    // Note: When Type is set to 0 and DownloadUrl is not provided, this parameter is required and must be obtained by calling CreateFileDetectUploadUrl.
+    // Note: If Type is set to 0 and DownloadUrl is not specified, this parameter is required and must be obtained by calling the CreateFileDetectUploadUrl operation.
     shared_ptr<string> ossKey_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The IP address of the access source.
+    // The IP address of the request source.
     shared_ptr<string> sourceIp_ {};
     // The type of the file to be detected. Valid values:
     // 
-    // - **0**: malicious file detection.
+    // - **0**: malicious file detection
     // 
     // This parameter is required.
     shared_ptr<int32_t> type_ {};

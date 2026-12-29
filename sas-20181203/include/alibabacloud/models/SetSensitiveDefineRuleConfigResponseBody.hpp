@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The custom primary key.
+      // The primary key of the custom configuration.
       shared_ptr<int64_t> id_ {};
     };
 
@@ -109,18 +109,18 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code returned by the request.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<SetSensitiveDefineRuleConfigResponseBody::Data> data_ {};
-    // The returned message.
+    // The message returned by the request.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 
-    // *   **true**
-    // *   **false**
+    // - **true**: yes.
+    // - **false**: no.
     shared_ptr<bool> success_ {};
   };
 

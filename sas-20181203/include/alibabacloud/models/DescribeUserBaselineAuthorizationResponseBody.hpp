@@ -59,6 +59,9 @@ namespace Models
 
 
     protected:
+      // The authorization status for cloud platform configuration checks. Valid values:
+      // - **0**: Authorization disabled. You cannot use the cloud platform configuration check feature when authorization is disabled.
+      // - **1**: Authorization enabled. You can use the cloud platform configuration check feature only when authorization is enabled.
       shared_ptr<int32_t> status_ {};
     };
 
@@ -81,7 +84,9 @@ namespace Models
 
 
   protected:
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // The authorization information for cloud baseline configuration checks.
     shared_ptr<DescribeUserBaselineAuthorizationResponseBody::UserBaselineAuthorization> userBaselineAuthorization_ {};
   };
 

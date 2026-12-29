@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PolicyId, policyId_);
       DARABONBA_PTR_TO_JSON(PolicyName, policyName_);
       DARABONBA_PTR_TO_JSON(PolicyStatus, policyStatus_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Retention, retention_);
       DARABONBA_PTR_TO_JSON(SpeedLimiter, speedLimiter_);
     };
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PolicyId, policyId_);
       DARABONBA_PTR_FROM_JSON(PolicyName, policyName_);
       DARABONBA_PTR_FROM_JSON(PolicyStatus, policyStatus_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Retention, retention_);
       DARABONBA_PTR_FROM_JSON(SpeedLimiter, speedLimiter_);
     };
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->accountName_ == nullptr
         && this->accountPassword_ == nullptr && this->fullPlan_ == nullptr && this->incPlan_ == nullptr && this->policyId_ == nullptr && this->policyName_ == nullptr
-        && this->policyStatus_ == nullptr && this->retention_ == nullptr && this->speedLimiter_ == nullptr; };
+        && this->policyStatus_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->retention_ == nullptr && this->speedLimiter_ == nullptr; };
     // accountName Field Functions 
     bool hasAccountName() const { return this->accountName_ != nullptr;};
     void deleteAccountName() { this->accountName_ = nullptr;};
@@ -101,6 +103,13 @@ namespace Models
     inline ModifyUniBackupPolicyRequest& setPolicyStatus(string policyStatus) { DARABONBA_PTR_SET_VALUE(policyStatus_, policyStatus) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyUniBackupPolicyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // retention Field Functions 
     bool hasRetention() const { return this->retention_ != nullptr;};
     void deleteRetention() { this->retention_ = nullptr;};
@@ -116,7 +125,7 @@ namespace Models
 
 
   protected:
-    // The username of the database account.
+    // The name of the database account.
     shared_ptr<string> accountName_ {};
     // The password of the database account.
     shared_ptr<string> accountPassword_ {};
@@ -125,28 +134,31 @@ namespace Models
     // - **start**: the backup start time.
     // - **interval**: the interval.
     // - **type**: the unit of the interval.
-    // - **days**: the days of the week on which the backup is performed.
+    // - **days**: the days of the week when the backup is performed.
     Darabonba::Json fullPlan_ {};
     // The incremental backup policy. The value is in JSON format and contains the following fields:
     // - **start**: the backup start time.
     // - **interval**: the interval.
     // - **type**: the unit of the interval.
-    // - **days**: the days of the week on which the backup is performed.
+    // - **days**: the days of the week when the backup is performed.
     Darabonba::Json incPlan_ {};
-    // The ID of the anti-ransomware backup policy for databases.
-    // >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+    // The ID of the database anti-ransomware backup policy.
+    // > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> policyId_ {};
-    // The name of the anti-ransomware backup policy for databases.
+    // The name of the database anti-ransomware backup policy.
     shared_ptr<string> policyName_ {};
     // The status of the policy. Valid values:
     // - **enabled**: The policy is enabled.
     // - **disabled**: The policy is disabled.
     shared_ptr<string> policyStatus_ {};
-    // The number of days for which backup snapshots are retained.
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The retention period of backup snapshots, in days.
     shared_ptr<int32_t> retention_ {};
-    // The network bandwidth throttling for backup network bandwidth. Unit: bytes.
+    // The network bandwidth throttling for backups. Unit: bytes.
     shared_ptr<int64_t> speedLimiter_ {};
   };
 

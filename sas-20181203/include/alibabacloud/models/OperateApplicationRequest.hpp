@@ -15,10 +15,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const OperateApplicationRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ContainerWebDefenseApplicationDTOS, containerWebDefenseApplicationDTOS_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
     };
     friend void from_json(const Darabonba::Json& j, OperateApplicationRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ContainerWebDefenseApplicationDTOS, containerWebDefenseApplicationDTOS_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
     };
     OperateApplicationRequest() = default ;
@@ -88,29 +90,28 @@ namespace Models
 
 
     protected:
-      // The ID of the cluster to which the container belongs.
-      // 
-      // >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the cluster ID.
+      // The ID of the container cluster to query.
+      // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
       // 
       // This parameter is required.
       shared_ptr<string> clusterId_ {};
-      // Specifies whether to apply the configuration to the asset. Valid values:
+      // The configuration identifier of the application. Valid values:
       // 
-      // *   **add**: applied
-      // *   **del**: not applied
+      // - **add**: Applies to the asset.
+      // - **del**: Does not apply to the asset.
       // 
       // This parameter is required.
       shared_ptr<string> flag_ {};
-      // The application ID. If the application is newly added, you do not need to specify this parameter.
+      // The unique identifier of the application. This parameter is not required when you add an application.
       shared_ptr<int64_t> id_ {};
-      // The value of the application tag.
+      // The tag value of the application.
       // 
       // This parameter is required.
       shared_ptr<string> tag_ {};
     };
 
     virtual bool empty() const override { return this->containerWebDefenseApplicationDTOS_ == nullptr
-        && this->ruleId_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->ruleId_ == nullptr; };
     // containerWebDefenseApplicationDTOS Field Functions 
     bool hasContainerWebDefenseApplicationDTOS() const { return this->containerWebDefenseApplicationDTOS_ != nullptr;};
     void deleteContainerWebDefenseApplicationDTOS() { this->containerWebDefenseApplicationDTOS_ = nullptr;};
@@ -118,6 +119,13 @@ namespace Models
     inline vector<OperateApplicationRequest::ContainerWebDefenseApplicationDTOS> getContainerWebDefenseApplicationDTOS() { DARABONBA_PTR_GET(containerWebDefenseApplicationDTOS_, vector<OperateApplicationRequest::ContainerWebDefenseApplicationDTOS>) };
     inline OperateApplicationRequest& setContainerWebDefenseApplicationDTOS(const vector<OperateApplicationRequest::ContainerWebDefenseApplicationDTOS> & containerWebDefenseApplicationDTOS) { DARABONBA_PTR_SET_VALUE(containerWebDefenseApplicationDTOS_, containerWebDefenseApplicationDTOS) };
     inline OperateApplicationRequest& setContainerWebDefenseApplicationDTOS(vector<OperateApplicationRequest::ContainerWebDefenseApplicationDTOS> && containerWebDefenseApplicationDTOS) { DARABONBA_PTR_SET_RVALUE(containerWebDefenseApplicationDTOS_, containerWebDefenseApplicationDTOS) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline OperateApplicationRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleId Field Functions 
@@ -128,11 +136,14 @@ namespace Models
 
 
   protected:
-    // The container application that is protected from being tampered with.
+    // The list of applications for container tamper-proofing.
     // 
     // This parameter is required.
     shared_ptr<vector<OperateApplicationRequest::ContainerWebDefenseApplicationDTOS>> containerWebDefenseApplicationDTOS_ {};
-    // The ID of the rule.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The rule ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> ruleId_ {};

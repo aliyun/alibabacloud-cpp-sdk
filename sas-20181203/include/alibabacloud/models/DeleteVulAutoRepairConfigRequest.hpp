@@ -69,11 +69,13 @@ namespace Models
 
 
   protected:
-    // The alias of the vulnerability.
+    // The vulnerability alias.
     shared_ptr<string> aliasName_ {};
     // The list of configuration IDs to delete.
-    // > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve the configuration IDs.
+    // > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve configuration IDs.
     shared_ptr<vector<int64_t>> configIdList_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The vulnerability type. Valid values: 
     // - cve: Linux software vulnerability. 

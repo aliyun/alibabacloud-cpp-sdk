@@ -60,7 +60,7 @@ namespace Models
 
 
     protected:
-      // The text content of the log.
+      // The text content of the log entry.
       shared_ptr<string> text_ {};
     };
 

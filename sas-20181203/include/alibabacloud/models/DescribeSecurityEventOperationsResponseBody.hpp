@@ -119,13 +119,13 @@ namespace Models
 
 
       protected:
-        // The name of the field to be whitelisted in the whitelist rule.
+        // The alias of the field to be whitelisted that can be configured in the whitelist rule.
         shared_ptr<string> filedAliasName_ {};
-        // The field to be whitelisted in the whitelist rule.
+        // The field to be whitelisted that can be configured in the whitelist rule.
         shared_ptr<string> filedName_ {};
         // The rule value for configuring the whitelist rule.
         shared_ptr<string> markMisValue_ {};
-        // The specific operations supported for adding to the whitelist.
+        // The information about the specific operations supported for adding to the whitelist.
         shared_ptr<vector<string>> supportedMisType_ {};
       };
 
@@ -205,20 +205,20 @@ namespace Models
 
 
       protected:
-        // The name of the field to be whitelisted in the configured whitelist rule.
+        // The alias of the field to be whitelisted in the configured whitelist rule.
         shared_ptr<string> filedAliasName_ {};
         // The field to be whitelisted in the configured whitelist rule.
         shared_ptr<string> filedName_ {};
         // The wildcard in the configured whitelist rule. Valid values:
-        // - **contains**: contains
-        // - **notContains**: does not contain
-        // - **regex**: regular expression
-        // - **strEqual**: equals
-        // - **strNotEqual**: does not equal
+        // - **contains**: Contains.
+        // - **notContains**: Does not contain.
+        // - **regex**: Regular expression.
+        // - **strEqual**: Equal to.
+        // - **strNotEqual**: Not equal to.
         shared_ptr<string> markMisType_ {};
         // The rule value of the configured whitelist rule.
         shared_ptr<string> markMisValue_ {};
-        // The specific operations supported for adding to the whitelist.
+        // The information about the specific operations supported for adding to the whitelist.
         shared_ptr<vector<string>> supportedMisType_ {};
         // The UUID of the server where the alert event occurred.
         shared_ptr<string> uuid_ {};
@@ -326,27 +326,27 @@ namespace Models
 
 
       protected:
-        // The description of the whitelist configuration for precise defense.
+        // The description of the whitelist handling for precise defense.
         shared_ptr<string> description_ {};
-        // Specifies whether the value of the current whitelisted field can be modified. Valid values:
-        // - **CUSTOM**: modifiable
-        // - **SYSTEM**: not modifiable
+        // Indicates whether the value of the current whitelisted field can be modified. Valid values:
+        // - **CUSTOM**: Modifiable.
+        // - **SYSTEM**: Unmodifiable.
         shared_ptr<string> fillType_ {};
-        // The maximum length of the value for the whitelist configuration of precise defense.
+        // The maximum length of the input for the whitelist handling information for precise defense.
         shared_ptr<int32_t> maxLength_ {};
-        // The minimum length of the value for the whitelist configuration of precise defense.
+        // The minimum length of the input for the whitelist handling information for precise defense.
         shared_ptr<int32_t> minLength_ {};
-        // The name of the field that can be whitelisted for precise defense.
+        // The name of the field supported for whitelisting in precise defense.
         shared_ptr<string> name_ {};
-        // Specifies whether the parameter is required. Valid values:
-        // - **true**: required
-        // - **false**: not required
+        // Indicates whether the parameter is required. Valid values:
+        // - **true**: Required.
+        // - **false**: Optional.
         shared_ptr<bool> required_ {};
-        // The display name of the field to be whitelisted in the whitelist rule.
+        // The display name of the field to be whitelisted that can be configured in the whitelist rule.
         shared_ptr<string> showName_ {};
-        // The display name of the field that can be whitelisted for precise defense.
+        // The display name of the field supported for whitelisting in precise defense.
         shared_ptr<string> showValue_ {};
-        // The value of the field that can be whitelisted for precise defense.
+        // The value of the field supported for whitelisting in precise defense.
         shared_ptr<string> value_ {};
       };
 
@@ -401,37 +401,37 @@ namespace Models
 
 
     protected:
-      // The list of whitelist configurations for precise defense.
+      // The list of whitelist handling information for precise defense.
       shared_ptr<vector<SecurityEventOperationsResponse::MappingMarkFields>> mappingMarkFields_ {};
-      // The list of configurations for the **advance_mark_mis_info** operation.
+      // The list of configuration information when the handling method is **advance_mark_mis_info**.
       shared_ptr<vector<SecurityEventOperationsResponse::MarkField>> markField_ {};
-      // The list of available configuration types for the whitelist operation.
+      // The list of configuration types available for the whitelist operation.
       shared_ptr<vector<SecurityEventOperationsResponse::MarkFieldsSource>> markFieldsSource_ {};
-      // The operation for handling the alert. Valid values:
+      // The handling method for the alert. Valid values:
       // 
-      // - **block_ip**: block
-      // - **advance_mark_mis_info**: add to whitelist
-      // - **ignore**: ignore
-      // - **manual_handled**: manually handled
-      // - **kill_process**: terminate process
-      // - **cleanup**: deep scan and remove
-      // - **kill_and_quara**: virus scan and removal
-      // - **disable_malicious_defense**: disable malicious behavior defense
-      // - **client_problem_check**: troubleshoot
-      // - **quara**: quarantine
-      // - **defense_mark_mis_info**: defend without notification
-      // - **rm_defense_mark_mis_info**: enable message notification
-      // - **rm_mark_mis_info**: remove from whitelist
-      // - **cancle_manual**: cancel manual handling
+      // - **block_ip**: Block.
+      // - **advance_mark_mis_info**: Add to whitelist.
+      // - **ignore**: Ignore.
+      // - **manual_handled**: Manually handled.
+      // - **kill_process**: Terminate process.
+      // - **cleanup**: Deep scan and remove.
+      // - **kill_and_quara**: Scan and remove viruses.
+      // - **disable_malicious_defense**: Disable malicious behavior defense.
+      // - **client_problem_check**: Troubleshoot.
+      // - **quara**: Quarantine.
+      // - **defense_mark_mis_info**: Defend only without notification.
+      // - **rm_defense_mark_mis_info**: Enable message notification.
+      // - **rm_mark_mis_info**: Remove from whitelist.
+      // - **cancle_manual**: Cancel manual handling.
       shared_ptr<string> operationCode_ {};
-      // The configuration of the sub-operation for handling the alert event.
+      // The configuration of the sub-operation for the alert event handling method.
       // 
       // > This parameter is required only when the value of **OperationCode** is **kill_and_quara** or **block_ip**. If **OperationCode** is set to other values, this parameter can be left empty.
       shared_ptr<string> operationParams_ {};
-      // Specifies whether the current edition of Security Center allows you to handle this alert. Valid values:
+      // Indicates whether the current edition of Security Center supports handling this alert. Valid values:
       // 
-      // - **true**: allowed
-      // - **false**: not allowed
+      // - **true**: Supported.
+      // - **false**: Not supported.
       shared_ptr<bool> userCanOperate_ {};
     };
 
@@ -454,9 +454,9 @@ namespace Models
 
 
   protected:
-    // The request ID. Alibaba Cloud generates a unique identifier for each request to help troubleshoot and locate issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The list of details about the operations for handling the alert event.
+    // The detailed list of operations available for handling alert events.
     shared_ptr<vector<DescribeSecurityEventOperationsResponseBody::SecurityEventOperationsResponse>> securityEventOperationsResponse_ {};
   };
 

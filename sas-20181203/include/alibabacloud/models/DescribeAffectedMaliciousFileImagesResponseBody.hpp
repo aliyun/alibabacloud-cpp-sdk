@@ -92,9 +92,9 @@ namespace Models
     protected:
       // The number of images with malicious samples returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page when using paging. Minimum value: **1**. Default value: **1**.
+      // Specifies the page number of the current page returned for a paging query. Pages start from **1**. Default value: **1**.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries per page when using paging. Default value: **20**.
+      // Specifies the maximum number of entries to return on each page in a paging query. Default value: **20**.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of images in which malicious samples are detected.
       shared_ptr<int32_t> totalCount_ {};
@@ -404,25 +404,25 @@ namespace Models
 
 
     protected:
-      // The ID of the cluster.
+      // The cluster ID.
       shared_ptr<string> clusterId_ {};
-      // The name of the cluster.
+      // The cluster name.
       shared_ptr<string> clusterName_ {};
-      // The ID of the container.
+      // The container ID.
       shared_ptr<string> containerId_ {};
-      // The digest of the image.
+      // The image digest.
       shared_ptr<string> digest_ {};
       // The download URL of the malicious sample.
       shared_ptr<string> downloadUrl_ {};
-      // The file path of the image.
+      // The path of the image file.
       shared_ptr<string> filePath_ {};
       // The timestamp of the first scan.
       shared_ptr<int64_t> firstScanTimestamp_ {};
       // The highlighted text.
       shared_ptr<string> highLight_ {};
-      // The ID of the alert event.
+      // The alert event ID.
       shared_ptr<int64_t> id_ {};
-      // The name of the image.
+      // The image name.
       shared_ptr<string> image_ {};
       // The UUID of the image.
       shared_ptr<string> imageUuid_ {};
@@ -436,12 +436,12 @@ namespace Models
       shared_ptr<int64_t> latestScanTimestamp_ {};
       // The timestamp of the latest verification.
       shared_ptr<int64_t> latestVerifyTimestamp_ {};
-      // The layer of the image.
+      // The image layer.
       shared_ptr<string> layer_ {};
-      // The severity level of the malicious image sample. Valid values:
-      // - **serious**: urgent
-      // - **suspicious**: suspicious
-      // - **remind**: reminder.
+      // The priority level of the malicious image sample. Valid values:
+      // - **serious**: Urgent
+      // - **suspicious**: Suspicious
+      // - **remind**: Reminder
       shared_ptr<string> level_ {};
       // The MD5 hash of the malicious file.
       shared_ptr<string> maliciousMd5_ {};
@@ -458,21 +458,21 @@ namespace Models
       // The region ID of the image repository.
       shared_ptr<string> repoRegionId_ {};
       // The processing status of the malicious image sample. Valid values:
-      // - **0**: unhandled
-      // - **1**: handled
-      // - **2**: verifying
-      // - **3**: added to whitelist.
+      // - **0**: Unhandled
+      // - **1**: Handled
+      // - **2**: Verifying
+      // - **3**: Whitelisted
       shared_ptr<int32_t> status_ {};
-      // The tag of the image.
+      // The image tag.
       shared_ptr<string> tag_ {};
-      // The ID of the scan target.
+      // The ID of the scanned object.
       shared_ptr<string> targetId_ {};
-      // The name of the scan target.
+      // The name of the scanned object.
       shared_ptr<string> targetName_ {};
       // The object type of the scan target. Valid values:
       // 
-      // - **ECS_IMAGE**: image.
-      // - **ECS_SNAPSHOT**: snapshot.
+      // - **ECS_IMAGE**: Image
+      // - **ECS_SNAPSHOT**: Snapshot
       shared_ptr<string> targetType_ {};
       // The UUID of the server.
       shared_ptr<string> uuid_ {};
@@ -510,7 +510,7 @@ namespace Models
     shared_ptr<vector<DescribeAffectedMaliciousFileImagesResponseBody::AffectedMaliciousFileImagesResponse>> affectedMaliciousFileImagesResponse_ {};
     // The pagination information.
     shared_ptr<DescribeAffectedMaliciousFileImagesResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

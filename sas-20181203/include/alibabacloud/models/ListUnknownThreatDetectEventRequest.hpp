@@ -131,16 +131,16 @@ namespace Models
 
   protected:
     // The analysis result. Valid values:
-    // - **black**: Abnormal process
-    // - **white**: Normal process
+    // - **black**: Abnormal process.
+    // - **white**: Normal process.
     shared_ptr<string> analyzeResult_ {};
     // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // The unique identifier of the file.
     shared_ptr<string> hashKey_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
     // The maximum number of entries to return on each page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
@@ -148,8 +148,10 @@ namespace Models
     shared_ptr<string> parentProcessPath_ {};
     // The path of the process.
     shared_ptr<string> processPath_ {};
-    // The keyword used to filter results by instance name or IP address.
+    // Filters alerts by instance name or IP address.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The status of the event. Valid values:
     // 

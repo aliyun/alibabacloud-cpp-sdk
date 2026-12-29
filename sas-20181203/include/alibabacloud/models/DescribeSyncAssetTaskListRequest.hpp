@@ -84,16 +84,19 @@ namespace Models
 
 
   protected:
-    // Specifies the page number of the page to return. Default value: 1.
+    // Specifies the page number of the returned page. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The end timestamp of the IDC scan task to query, in milliseconds.
+    // The end timestamp of the IDC scan task to query. Unit: milliseconds.
     shared_ptr<int64_t> endTime_ {};
-    // Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.
+    // Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Specify a value for PageSize.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The start timestamp of the IDC scan task to query, in milliseconds.
+    // The start timestamp of the IDC scan task to query. Unit: milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The name of the task.
+    // The task name.
     shared_ptr<string> taskName_ {};
   };
 

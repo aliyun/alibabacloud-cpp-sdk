@@ -124,40 +124,48 @@ namespace Models
     // The attacked asset. You can specify the instance name, public IP address, or private IP address.
     shared_ptr<string> attackInstance_ {};
     // The attack type. Valid values:
-    // - 9: SQL Server brute-force attacks.
-    // - 5: SSH brute-force attacks.
-    // - 6: RDP brute-force attacks.
-    // - 101: Java Struts2 attack interception.
-    // - 102: Redis attack interception.
-    // - 103: AntSword WebShell communication.
-    // - 104: China Chopper WebShell communication.
-    // - 133: XISE WebShell communication.
-    // - 161: WebShell upload.
-    // - 209: PHP WebShell upload.
-    // - 210: JSP WebShell upload.
-    // - 211: ASP WebShell upload.
-    // - 215: WebShell upload with special suffix.
-    // - ai_webshell: Intelligent defense against WebShell upload.
-    // - java_common_rce: Interception of common Java RCE vulnerabilities.
-    // - alinet_webrce: Adaptive web attack defense.
+    // - 9: SQL Server brute-force attacks
+    // - 5: SSH brute-force attacks
+    // - 6: RDP brute-force attacks
+    // - 101: Java Struts2 attack interception
+    // - 102: Redis attack interception
+    // - 103: AntSword WebShell communication
+    // - 104: China Chopper WebShell communication
+    // - 133: XISE WebShell communication
+    // - 161: WebShell upload
+    // - 209: PHP WebShell upload
+    // - 210: JSP WebShell upload
+    // - 211: ASP WebShell upload
+    // - 215: WebShell upload with special suffix
+    // - ai_webshell: Intelligent defense against WebShell upload
+    // - java_common_rce: Interception of common Java RCE vulnerabilities
+    // - alinet_webrce: Adaptive web attack defense
     shared_ptr<string> attackType_ {};
-    // The page number of the current page for a paging query.
+    // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The attack target ports.
+    // The Attack Target Ports.
     shared_ptr<string> dstPort_ {};
-    // The timestamp of the end time. This parameter is required. If it is not provided, the API returns an HTTP 400 error.
+    // The timestamp of the end time.
+    // 
+    // This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error.
     shared_ptr<int64_t> endTime_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page for a paging query.
+    // The maximum number of entries to return on each page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The attack source IP addresses.
+    // The Attack Source IP Addresses.
     shared_ptr<string> srcIp_ {};
-    // The timestamp of the start time. The value is a UNIX timestamp in milliseconds. This parameter is required. If it is not provided, the API returns an HTTP 400 error.
+    // The timestamp of the start time.
+    // 
+    // The value is a UNIX timestamp in milliseconds.
+    // 
+    // This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error.
     shared_ptr<int64_t> startTime_ {};
   };
 

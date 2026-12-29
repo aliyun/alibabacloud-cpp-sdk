@@ -105,15 +105,15 @@ namespace Models
   protected:
     // The type of the application process. Default value: **java**. Valid values:
     // 
-    // - **java**: Java process
-    // - **php**: PHP process
+    // - **java**: java process
+    // - **php**: php process
     shared_ptr<string> bizType_ {};
     // The startup parameter.
     // > Only prefix match is supported. Fuzzy match is not supported.
     shared_ptr<string> cmdline_ {};
     // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 10. If this parameter is left empty, 10 entries are returned by default.
+    // The maximum number of entries to return on each page during paging in a paged query. Default value: 10. If the PageSize parameter is left empty, 10 entries are returned by default.
     // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
     // The process ID.
@@ -121,6 +121,8 @@ namespace Models
     shared_ptr<string> pid_ {};
     // The asset information to query. You can set this parameter to the asset name, public IP address, or private IP address. Fuzzy match is supported.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The UUID of the server.
     // >- You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.

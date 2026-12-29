@@ -66,10 +66,12 @@ namespace Models
 
 
   protected:
+    // The ID of the member account in the resource directory, which is an Alibaba Cloud account.
+    // >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The ID of the alert event.
-    // > You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain this parameter.
+    // >You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to retrieve this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> securityEventId_ {};

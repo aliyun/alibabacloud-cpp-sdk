@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The language type for the request and response. Default value: **zh**. Valid values:
+    // Sets the language type for requests and received messages. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
     // 

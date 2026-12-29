@@ -321,7 +321,7 @@ namespace Models
       shared_ptr<int64_t> firstTime_ {};
       // The time when the event was handled. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> handleTime_ {};
-      // The ID of the event.
+      // The event ID.
       shared_ptr<int64_t> id_ {};
       // The name of the server instance.
       shared_ptr<string> instanceName_ {};
@@ -337,22 +337,22 @@ namespace Models
       // - **WRITE**: File write.
       // - **READ**: File read.
       // - **RENAME**: File rename.
-      // - **CHOWN**: Change of file owner and group.
+      // - **CHOWN**: File owner and group change.
       shared_ptr<string> operation_ {};
-      // The type of the operating system. Valid values:
+      // The operating system type. Valid values:
       // 
       // - **windows**: Windows.
       // - **linux**: Linux.
       shared_ptr<string> platform_ {};
       // The path of the process.
       shared_ptr<string> procPath_ {};
-      // The permissions of the process.
+      // The process permissions.
       shared_ptr<string> procPermission_ {};
       // The process ID of the event.
       shared_ptr<string> processId_ {};
       // The remarks.
       shared_ptr<string> remark_ {};
-      // The action of the rule. Valid values:
+      // The rule action. Valid values:
       // 
       // - **block**: Block.
       // 
@@ -360,7 +360,7 @@ namespace Models
       shared_ptr<string> ruleAction_ {};
       // The name of the rule.
       shared_ptr<string> ruleName_ {};
-      // The status of the event. Valid values:
+      // The event status. Valid values:
       // 
       // - 0: Unhandled. 
       // - 1: Handled.

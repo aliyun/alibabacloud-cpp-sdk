@@ -70,6 +70,8 @@ namespace Models
     shared_ptr<int64_t> currentPage_ {};
     // The maximum number of entries to return on each page in a paging query.
     shared_ptr<int64_t> pageSize_ {};
+    // The ID of the member account of the resource directory (Alibaba Cloud account).
+    // > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The ID of the switch associated with the rule.
     shared_ptr<string> switchId_ {};

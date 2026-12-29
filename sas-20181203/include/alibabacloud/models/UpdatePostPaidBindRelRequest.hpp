@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(ProductCode, productCode_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(UpdateIfNecessary, updateIfNecessary_);
     };
     friend void from_json(const Darabonba::Json& j, UpdatePostPaidBindRelRequest& obj) { 
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(ProductCode, productCode_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(UpdateIfNecessary, updateIfNecessary_);
     };
     UpdatePostPaidBindRelRequest() = default ;
@@ -104,11 +106,11 @@ namespace Models
       // - **true**: Yes.
       // - **false**: No.
       shared_ptr<bool> bindAll_ {};
-      // Specifies the type of free quota used for the binding action.
+      // The type of free quota used for the binding action.
       shared_ptr<string> freeType_ {};
-      // Specifies the list of server UUIDs.
+      // The list of server UUIDs.
       shared_ptr<vector<string>> uuidList_ {};
-      // Specifies the Security Center protection edition to bind. Valid values:  
+      // The Security Center protection edition to bind. Valid values:  
       // - **1**: Free Edition 
       // - **3**: Enterprise Edition
       // - **5**: Premium Edition
@@ -119,7 +121,7 @@ namespace Models
 
     virtual bool empty() const override { return this->autoBind_ == nullptr
         && this->autoBindVersion_ == nullptr && this->bindAction_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->productCode_ == nullptr
-        && this->updateIfNecessary_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->updateIfNecessary_ == nullptr; };
     // autoBind Field Functions 
     bool hasAutoBind() const { return this->autoBind_ != nullptr;};
     void deleteAutoBind() { this->autoBind_ = nullptr;};
@@ -164,6 +166,13 @@ namespace Models
     inline UpdatePostPaidBindRelRequest& setProductCode(string productCode) { DARABONBA_PTR_SET_VALUE(productCode_, productCode) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdatePostPaidBindRelRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // updateIfNecessary Field Functions 
     bool hasUpdateIfNecessary() const { return this->updateIfNecessary_ != nullptr;};
     void deleteUpdateIfNecessary() { this->updateIfNecessary_ = nullptr;};
@@ -173,25 +182,31 @@ namespace Models
 
   protected:
     // Specifies whether to enable automatic binding for newly added assets. Valid values:
-    // - **0**: Disable.
-    // - **1**: Enable.
+    // - **0**: Disabled.
+    // - **1**: Enabled.
     shared_ptr<int32_t> autoBind_ {};
-    // Specifies the protection edition to automatically bind to newly added assets. Valid values:
+    // The edition to automatically bind to newly added assets. Valid values:
     // - **1**: Free Edition 
     // - **3**: Enterprise Edition
     // - **5**: Premium Edition
     // - **6**: Anti-virus Edition    
     // - **7**: Ultimate Edition
     shared_ptr<int32_t> autoBindVersion_ {};
-    // Specifies the action parameters for the binding operation.
+    // The action parameters for binding.
     shared_ptr<vector<UpdatePostPaidBindRelRequest::BindAction>> bindAction_ {};
-    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to perform a dry run on the request. true: performs a dry run and does not perform the actual operation. false: performs the actual operation. Default value: false.
+    // Specifies whether to perform a dry run on the request. Valid values:
+    // - true: performs a dry run only and does not perform the actual operation.
+    // - false: performs the actual operation.
+    // Default value: false.
     shared_ptr<bool> dryRun_ {};
-    // Specifies the abbreviated name of the cloud service. Valid values:
+    // The abbreviation of the cloud service. Valid values:
     // - **sas**: Security Center
     shared_ptr<string> productCode_ {};
+    // The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies whether to forcibly upgrade the edition.
     shared_ptr<bool> updateIfNecessary_ {};
   };

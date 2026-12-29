@@ -66,20 +66,22 @@ namespace Models
 
 
   protected:
-    // The language type of the request and response messages. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // The language of the request and response messages. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The project code. Valid values:
     // 
-    // - **customize_report**: Custom report.
+    // - **customize_report**: custom report
     // 
     // This parameter is required.
     shared_ptr<string> projectCode_ {};
     // The report ID.
     // 
-    // > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
+    // > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to retrieve this parameter.
     shared_ptr<string> reportId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

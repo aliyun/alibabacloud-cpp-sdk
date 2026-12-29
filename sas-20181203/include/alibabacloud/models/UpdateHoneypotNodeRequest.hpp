@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AvailableProbeNum, availableProbeNum_);
       DARABONBA_PTR_TO_JSON(NodeId, nodeId_);
       DARABONBA_PTR_TO_JSON(NodeName, nodeName_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SecurityGroupProbeIpList, securityGroupProbeIpList_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateHoneypotNodeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AvailableProbeNum, availableProbeNum_);
       DARABONBA_PTR_FROM_JSON(NodeId, nodeId_);
       DARABONBA_PTR_FROM_JSON(NodeName, nodeName_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SecurityGroupProbeIpList, securityGroupProbeIpList_);
     };
     UpdateHoneypotNodeRequest() = default ;
@@ -37,7 +39,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->availableProbeNum_ == nullptr
-        && this->nodeId_ == nullptr && this->nodeName_ == nullptr && this->securityGroupProbeIpList_ == nullptr; };
+        && this->nodeId_ == nullptr && this->nodeName_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->securityGroupProbeIpList_ == nullptr; };
     // availableProbeNum Field Functions 
     bool hasAvailableProbeNum() const { return this->availableProbeNum_ != nullptr;};
     void deleteAvailableProbeNum() { this->availableProbeNum_ = nullptr;};
@@ -59,6 +61,13 @@ namespace Models
     inline UpdateHoneypotNodeRequest& setNodeName(string nodeName) { DARABONBA_PTR_SET_VALUE(nodeName_, nodeName) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline UpdateHoneypotNodeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // securityGroupProbeIpList Field Functions 
     bool hasSecurityGroupProbeIpList() const { return this->securityGroupProbeIpList_ != nullptr;};
     void deleteSecurityGroupProbeIpList() { this->securityGroupProbeIpList_ = nullptr;};
@@ -73,7 +82,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> availableProbeNum_ {};
-    // The ID of the management node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+    // The ID of the management node.
+    // >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
@@ -81,6 +91,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> nodeName_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of allowed CIDR blocks.
     shared_ptr<vector<string>> securityGroupProbeIpList_ {};
   };

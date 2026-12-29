@@ -75,9 +75,9 @@ namespace Models
 
 
   protected:
-    // The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
+    // The IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
     // 
-    // > You must specify either **InstanceIds** or **Uuids** to successfully call this operation. If you specify **InstanceIds**, you must also specify **Region** and **Os**.
+    // > You must specify either **InstanceIds** or **Uuids** to call this operation. If you specify **InstanceIds**, you must also specify **Region** and **Os**.
     shared_ptr<string> instanceIds_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
@@ -89,7 +89,7 @@ namespace Models
     // 
     // - **windows**: Windows
     shared_ptr<string> os_ {};
-    // The region where the server resides. This includes but is not limited to the following regions:
+    // The region where the server resides. Valid values include but are not limited to:
     // 
     // - cn-hangzhou: Hangzhou
     // 
@@ -101,9 +101,9 @@ namespace Models
     // 
     // - cn-shenzhen: Shenzhen
     shared_ptr<string> region_ {};
-    // The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
+    // The UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
     // 
-    // > You must specify either **InstanceIds** or **Uuids** to successfully call this operation.
+    // > You must specify either **InstanceIds** or **Uuids** to call this operation.
     shared_ptr<string> uuids_ {};
   };
 

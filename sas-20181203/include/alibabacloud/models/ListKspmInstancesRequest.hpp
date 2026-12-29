@@ -89,36 +89,36 @@ namespace Models
 
 
     protected:
-      // The subtype of the product. The asset type and subtype. Valid values:
+      // The subtype of the asset. Valid values:
       // 
       // - **0**: Workload
-      //     * **0**: Pod
-      //     * **1**: DaemonSet
-      //     * **2**: StatefulSet
+      //     *  **0**: Pod
+      //     *  **1**: DaemonSet
+      //     *  **2**: StatefulSet
       // - **1**: Service
-      //     * **0**: Service
+      //     *  **0**: Service
       // - **2**: Namespace
-      //     * **0**: Namespace
+      //     *  **0**: Namespace
       // - **3**: Authorization
-      //     * **0**: Role
-      //     * **1**: ClusterRole
-      //     * **2**: ClusterRoleBinding
-      //     * **3**: RoleBinding
-      //     * **4**: ServiceAccount
+      //     *  **0**: Role
+      //     *  **1**: ClusterRole
+      //     *  **2**: ClusterRoleBinding
+      //     *  **3**: RoleBinding
+      //     *  **4**: ServiceAccount
       // - **4**: Storage
-      //     * **0**: PersistentVolume
-      //     * **1**: PersistentVolumeClaim
-      //     * **2**: StorageClass
+      //     *  **0**: PersistentVolume
+      //     *  **1**: PersistentVolumeClaim
+      //     *  **2**: StorageClass
       // - **5**: Container
-      //     * **0**: Image
+      //     *  **0**: Image
       // - **6**: Network
-      //     * **0**: Route
-      //     * **0**: Ingress
+      //     *  **0**: Route
+      //     *  **0**: Ingress
       // - **7**: Configuration
-      //     * **0**: ConfigMap
+      //     *  **0**: ConfigMap
       // - **8**: Policies
-      //     * **0**: LimitRanges
-      //     * **1**: ResourceQuota
+      //     *  **0**: LimitRanges
+      //     *  **1**: ResourceQuota
       shared_ptr<int32_t> assetSubType_ {};
       // The type of the asset. Valid values:
       // 
@@ -193,26 +193,28 @@ namespace Models
   protected:
     // The list of asset type information for Kubernetes assets.
     shared_ptr<vector<ListKspmInstancesRequest::CloudAssetTypes>> cloudAssetTypes_ {};
-    // Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:
+    // Sets the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:
     // 
     // - **name**: the search field.
     // - **value**: the value of the search field.
-    // - **logicalExp**: the logical relationship between multiple conditions. Valid values:
-    //     - **OR**: The conditions have an **OR** logical relationship.
-    //     - **AND**: The conditions have an **AND** logical relationship.
-    // > You can search by region, instance name, instance ID, alert status, risk status, and tags.
+    // - **logicalExp**: the logical relationship between multiple search conditions. Valid values:
+    //     - **OR**: The conditions are connected by the OR operator.
+    //     - **AND**: The conditions are connected by the AND operator.
+    // > You can search for assets by region, instance name, instance ID, alert status, risk status, and tag.
     shared_ptr<string> criteria_ {};
     // The page number of the page to return. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies the logical relationship between multiple search conditions. Valid values:
+    // Sets the logical relationship between multiple search conditions. Valid values:
     // 
-    // - **OR**: The search conditions have an **OR** logical relationship.
-    // - **AND**: The search conditions have an **AND** logical relationship.
+    // - **OR**: The conditions are connected by the OR operator.
+    // - **AND**: The conditions are connected by the AND operator.
     shared_ptr<string> logicalExp_ {};
-    // The maximum number of entries to return on each page in a paged query. Default value: 20.
+    // The maximum number of entries to return on each page for paging in a paged query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the region where the instance resides.
     shared_ptr<string> regionId_ {};
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const SetBuildRiskDefineRuleConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Config, config_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, SetBuildRiskDefineRuleConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Config, config_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     SetBuildRiskDefineRuleConfigRequest() = default ;
     SetBuildRiskDefineRuleConfigRequest(const SetBuildRiskDefineRuleConfigRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->config_ == nullptr; };
+    virtual bool empty() const override { return this->config_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // config Field Functions 
     bool hasConfig() const { return this->config_ != nullptr;};
     void deleteConfig() { this->config_ = nullptr;};
@@ -37,12 +40,22 @@ namespace Models
     inline SetBuildRiskDefineRuleConfigRequest& setConfig(string config) { DARABONBA_PTR_SET_VALUE(config_, config) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline SetBuildRiskDefineRuleConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The risk items in the risk scan configuration for image build instructions. Valid values:
-    // - **classKey**: the ClassKey field value from RuleTree
-    // - **ruleList**: the RuleKey field values under RuleList
+    // The risk items for the risk scan configuration of image build instructions. Valid values:
+    // - **classKey**: the value of the ClassKey field in RuleTree
+    // - **ruleList**: the value of the RuleKey field in RuleList
     // > Call the [GetBuildRiskDefineRuleConfig](~~GetBuildRiskDefineRuleConfig~~) operation to obtain this parameter.
     shared_ptr<string> config_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

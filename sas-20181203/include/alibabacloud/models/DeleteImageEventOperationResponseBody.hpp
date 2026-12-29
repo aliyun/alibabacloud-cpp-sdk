@@ -109,17 +109,17 @@ namespace Models
 
 
   protected:
-    // The status code of the API call.
+    // The status code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<DeleteImageEventOperationResponseBody::Data> data_ {};
-    // The message returned in the response.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

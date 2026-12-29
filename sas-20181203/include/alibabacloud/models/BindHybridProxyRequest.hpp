@@ -55,7 +55,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterName_ {};
-    // The UUIDs of the servers connected to the proxy.
+    // The UUIDs of the machines to connect to the proxy.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> yundunUuids_ {};

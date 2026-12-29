@@ -88,9 +88,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> blockIp_ {};
-    // The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
-    // - **in**: Inbound.
-    // - **out**: Outbound.
+    // The direction of traffic for the IP address blocked by the server brute-force attacks prevention policy. Valid values:
+    // - **in**: inbound
+    // - **out**: outbound
     // 
     // This parameter is required.
     shared_ptr<string> bound_ {};
@@ -98,6 +98,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> expireTime_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The list of servers.

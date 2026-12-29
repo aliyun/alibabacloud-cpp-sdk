@@ -48,10 +48,12 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule ID.
-    // > You can call the [ListSasContainerWebDefenseRule](~~ListSasContainerWebDefenseRule~~) operation to obtain this parameter.
-    // This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
+    // > You can call the [ListSasContainerWebDefenseRule](~~ListSasContainerWebDefenseRule~~) operation to obtain the value of this parameter.
+    // This parameter is required. If you do not specify this parameter, the API returns HTTP 400 and the error code -101.
     shared_ptr<int64_t> ruleId_ {};
   };
 

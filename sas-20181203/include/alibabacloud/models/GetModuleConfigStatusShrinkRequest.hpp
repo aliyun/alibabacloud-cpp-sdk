@@ -52,6 +52,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> moduleNamesShrink_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // >Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
