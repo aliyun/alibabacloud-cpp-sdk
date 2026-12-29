@@ -67,7 +67,7 @@ namespace Models
 
 
     protected:
-      // 事实表 ID。调用 SubmitFactTable 时传给 ModelId。
+      // The ID of the fact table. Pass this value to ModelId when you call SubmitFactTable.
       shared_ptr<int64_t> modelId_ {};
     };
 
@@ -118,17 +118,17 @@ namespace Models
 
 
   protected:
-    // 请求结果码。请求失败时结合 Message 排查参数、权限或业务校验错误。
+    // The result code of the request. If the request fails, check Message to troubleshoot parameter, permission, or business validation errors.
     shared_ptr<string> code_ {};
-    // 本次保存的事实表草稿标识。
+    // The identifier of the fact table draft saved in this request.
     shared_ptr<UpdateFactTableResponseBody::Data> data_ {};
-    // 本次请求的 HTTP 状态码。业务是否成功以 Success 和具体操作结果为准。
+    // The HTTP status code of the request. The success of the business operation depends on the Success field and the specific operation result.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // 请求结果说明。请求失败时请结合 Code 和 RequestId 定位问题。
+    // The result message of the request. If the request fails, check Code and RequestId to locate the issue.
     shared_ptr<string> message_ {};
-    // 本次请求的追踪 ID。排查接口错误时提供此值，不可用作模型 ID 或异步查询凭证。
+    // The trace ID of the request. Provide this value when troubleshooting API errors. Do not use it as a model ID or an asynchronous query credential.
     shared_ptr<string> requestId_ {};
-    // 本次请求是否成功。false 时检查 Code 和 Message。true 时读取 Data。
+    // Indicates whether the request is successful. If the value is false, check Code and Message. If the value is true, read Data.
     shared_ptr<bool> success_ {};
   };
 

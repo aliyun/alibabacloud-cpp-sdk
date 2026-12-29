@@ -144,13 +144,13 @@ namespace Models
 
 
   protected:
-    // The error code. OK indicates that the request is successful.
+    // The error code of the request. A value of OK indicates that the request is normal.
     shared_ptr<string> code_ {};
     // Data
     shared_ptr<GetGranularityBySummaryIdResponseBody::Data> data_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The error message.
+    // The error message of the request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -123,7 +123,7 @@ namespace Models
         shared_ptr<int64_t> appKey_ {};
         // The name of the application.
         shared_ptr<string> appName_ {};
-        // The number of exceptions for the application.
+        // The number of errors for the application.
         shared_ptr<int64_t> errorCount_ {};
       };
 
@@ -176,9 +176,9 @@ namespace Models
       protected:
         // The name of the API.
         shared_ptr<string> apiName_ {};
-        // The ID of the API.
+        // The code of the API.
         shared_ptr<int64_t> appId_ {};
-        // The number of exceptions for the API.
+        // The number of errors for the API.
         shared_ptr<int64_t> errorCount_ {};
       };
 
@@ -203,9 +203,9 @@ namespace Models
 
 
     protected:
-      // The APIs affected by the exceptions.
+      // The APIs impacted by errors.
       shared_ptr<vector<Data::ErrorApiList>> errorApiList_ {};
-      // The applications affected by the exceptions.
+      // The applications impacted by errors.
       shared_ptr<vector<Data::ErrorAppList>> errorAppList_ {};
     };
 
@@ -256,13 +256,13 @@ namespace Models
 
 
   protected:
-    // The backend response code.
+    // The backend status code.
     shared_ptr<string> code_ {};
-    // The summary of API exception impacts.
+    // The summary of invocation error impacts.
     shared_ptr<GetDataServiceApiErrorImpactResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The backend exception details.
+    // The backend error details.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

@@ -64,6 +64,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(Nullable, nullable_);
         DARABONBA_PTR_TO_JSON(SeqNumber, seqNumber_);
+        DARABONBA_PTR_TO_JSON(StandardRuleInfo, standardRuleInfo_);
         DARABONBA_PTR_TO_JSON(TableGuid, tableGuid_);
         DARABONBA_PTR_TO_JSON(TableName, tableName_);
         DARABONBA_PTR_TO_JSON(VisitCount30d, visitCount30d_);
@@ -90,6 +91,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(Nullable, nullable_);
         DARABONBA_PTR_FROM_JSON(SeqNumber, seqNumber_);
+        DARABONBA_PTR_FROM_JSON(StandardRuleInfo, standardRuleInfo_);
         DARABONBA_PTR_FROM_JSON(TableGuid, tableGuid_);
         DARABONBA_PTR_FROM_JSON(TableName, tableName_);
         DARABONBA_PTR_FROM_JSON(VisitCount30d, visitCount30d_);
@@ -105,12 +107,89 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class StandardRuleInfo : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const StandardRuleInfo& obj) { 
+          DARABONBA_PTR_TO_JSON(Code, code_);
+          DARABONBA_PTR_TO_JSON(Env, env_);
+          DARABONBA_PTR_TO_JSON(Id, id_);
+          DARABONBA_PTR_TO_JSON(Name, name_);
+          DARABONBA_PTR_TO_JSON(StandardSetId, standardSetId_);
+        };
+        friend void from_json(const Darabonba::Json& j, StandardRuleInfo& obj) { 
+          DARABONBA_PTR_FROM_JSON(Code, code_);
+          DARABONBA_PTR_FROM_JSON(Env, env_);
+          DARABONBA_PTR_FROM_JSON(Id, id_);
+          DARABONBA_PTR_FROM_JSON(Name, name_);
+          DARABONBA_PTR_FROM_JSON(StandardSetId, standardSetId_);
+        };
+        StandardRuleInfo() = default ;
+        StandardRuleInfo(const StandardRuleInfo &) = default ;
+        StandardRuleInfo(StandardRuleInfo &&) = default ;
+        StandardRuleInfo(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~StandardRuleInfo() = default ;
+        StandardRuleInfo& operator=(const StandardRuleInfo &) = default ;
+        StandardRuleInfo& operator=(StandardRuleInfo &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->code_ == nullptr
+        && this->env_ == nullptr && this->id_ == nullptr && this->name_ == nullptr && this->standardSetId_ == nullptr; };
+        // code Field Functions 
+        bool hasCode() const { return this->code_ != nullptr;};
+        void deleteCode() { this->code_ = nullptr;};
+        inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+        inline StandardRuleInfo& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+        // env Field Functions 
+        bool hasEnv() const { return this->env_ != nullptr;};
+        void deleteEnv() { this->env_ = nullptr;};
+        inline string getEnv() const { DARABONBA_PTR_GET_DEFAULT(env_, "") };
+        inline StandardRuleInfo& setEnv(string env) { DARABONBA_PTR_SET_VALUE(env_, env) };
+
+
+        // id Field Functions 
+        bool hasId() const { return this->id_ != nullptr;};
+        void deleteId() { this->id_ = nullptr;};
+        inline int64_t getId() const { DARABONBA_PTR_GET_DEFAULT(id_, 0L) };
+        inline StandardRuleInfo& setId(int64_t id) { DARABONBA_PTR_SET_VALUE(id_, id) };
+
+
+        // name Field Functions 
+        bool hasName() const { return this->name_ != nullptr;};
+        void deleteName() { this->name_ = nullptr;};
+        inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+        inline StandardRuleInfo& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+        // standardSetId Field Functions 
+        bool hasStandardSetId() const { return this->standardSetId_ != nullptr;};
+        void deleteStandardSetId() { this->standardSetId_ = nullptr;};
+        inline int64_t getStandardSetId() const { DARABONBA_PTR_GET_DEFAULT(standardSetId_, 0L) };
+        inline StandardRuleInfo& setStandardSetId(int64_t standardSetId) { DARABONBA_PTR_SET_VALUE(standardSetId_, standardSetId) };
+
+
+      protected:
+        // The code of the standard.
+        shared_ptr<string> code_ {};
+        // The stage of the standard. Valid values: PROD and DEV. This parameter corresponds to the StandardStage parameter in the GetStandard operation.
+        shared_ptr<string> env_ {};
+        // The ID of the standard. You can use this ID to query the standard details.
+        shared_ptr<int64_t> id_ {};
+        // The name of the standard.
+        shared_ptr<string> name_ {};
+        // The ID of the standard set.
+        shared_ptr<int64_t> standardSetId_ {};
+      };
+
       virtual bool empty() const override { return this->classifyId_ == nullptr
         && this->classifyName_ == nullptr && this->comment_ == nullptr && this->createTime_ == nullptr && this->creator_ == nullptr && this->dataSourceId_ == nullptr
         && this->dataSourceType_ == nullptr && this->dataType_ == nullptr && this->defaultValue_ == nullptr && this->displayName_ == nullptr && this->env_ == nullptr
         && this->guid_ == nullptr && this->isForeignKey_ == nullptr && this->isPartitionColumn_ == nullptr && this->isPrimaryKey_ == nullptr && this->lastModifier_ == nullptr
         && this->levelAbbreviation_ == nullptr && this->modifyTime_ == nullptr && this->name_ == nullptr && this->nullable_ == nullptr && this->seqNumber_ == nullptr
-        && this->tableGuid_ == nullptr && this->tableName_ == nullptr && this->visitCount30d_ == nullptr; };
+        && this->standardRuleInfo_ == nullptr && this->tableGuid_ == nullptr && this->tableName_ == nullptr && this->visitCount30d_ == nullptr; };
       // classifyId Field Functions 
       bool hasClassifyId() const { return this->classifyId_ != nullptr;};
       void deleteClassifyId() { this->classifyId_ = nullptr;};
@@ -258,6 +337,15 @@ namespace Models
       inline ColumnList& setSeqNumber(int32_t seqNumber) { DARABONBA_PTR_SET_VALUE(seqNumber_, seqNumber) };
 
 
+      // standardRuleInfo Field Functions 
+      bool hasStandardRuleInfo() const { return this->standardRuleInfo_ != nullptr;};
+      void deleteStandardRuleInfo() { this->standardRuleInfo_ = nullptr;};
+      inline const vector<ColumnList::StandardRuleInfo> & getStandardRuleInfo() const { DARABONBA_PTR_GET_CONST(standardRuleInfo_, vector<ColumnList::StandardRuleInfo>) };
+      inline vector<ColumnList::StandardRuleInfo> getStandardRuleInfo() { DARABONBA_PTR_GET(standardRuleInfo_, vector<ColumnList::StandardRuleInfo>) };
+      inline ColumnList& setStandardRuleInfo(const vector<ColumnList::StandardRuleInfo> & standardRuleInfo) { DARABONBA_PTR_SET_VALUE(standardRuleInfo_, standardRuleInfo) };
+      inline ColumnList& setStandardRuleInfo(vector<ColumnList::StandardRuleInfo> && standardRuleInfo) { DARABONBA_PTR_SET_RVALUE(standardRuleInfo_, standardRuleInfo) };
+
+
       // tableGuid Field Functions 
       bool hasTableGuid() const { return this->tableGuid_ != nullptr;};
       void deleteTableGuid() { this->tableGuid_ = nullptr;};
@@ -280,19 +368,19 @@ namespace Models
 
 
     protected:
-      // The data classification ID.
+      // The ID of the data classification.
       shared_ptr<int64_t> classifyId_ {};
-      // The data classification name.
+      // The name of the data classification.
       shared_ptr<string> classifyName_ {};
       // The field comment.
       shared_ptr<string> comment_ {};
-      // The creation time, in the YYYY-MM-DD HH:mm:ss format.
+      // The creation time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
       // The creator.
       shared_ptr<string> creator_ {};
-      // The data source ID.
+      // The ID of the data source.
       shared_ptr<int64_t> dataSourceId_ {};
-      // The data source type.
+      // The type of the data source.
       shared_ptr<string> dataSourceType_ {};
       // The data type.
       shared_ptr<string> dataType_ {};
@@ -300,28 +388,30 @@ namespace Models
       shared_ptr<string> defaultValue_ {};
       // The display name of the field.
       shared_ptr<string> displayName_ {};
-      // The environment to which the table belongs. Valid values: dev and prod.
+      // The environment to which the column belongs. Valid values: dev and prod.
       shared_ptr<string> env_ {};
       // The GUID of the column.
       shared_ptr<string> guid_ {};
-      // Specifies whether the column is a foreign key.
+      // Indicates whether the field is a foreign key.
       shared_ptr<bool> isForeignKey_ {};
-      // Specifies whether the column is a partition key.
+      // Indicates whether the field is a partition key.
       shared_ptr<bool> isPartitionColumn_ {};
-      // Specifies whether the column is a primary key.
+      // Indicates whether the field is a primary key.
       shared_ptr<bool> isPrimaryKey_ {};
-      // The last modifier.
+      // The user who last modified the field.
       shared_ptr<string> lastModifier_ {};
-      // The abbreviation of the data classification level.
+      // The abbreviation of the data level.
       shared_ptr<string> levelAbbreviation_ {};
-      // The modification time, in the YYYY-MM-DD HH:mm:ss format.
+      // The update time. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> modifyTime_ {};
-      // The field name.
+      // The name of the field.
       shared_ptr<string> name_ {};
-      // Specifies whether the column can be null.
+      // Indicates whether the field is nullable.
       shared_ptr<bool> nullable_ {};
-      // The ordinal number.
+      // The sequence number.
       shared_ptr<int32_t> seqNumber_ {};
+      // The summary of the standard associated with the field. If the query is not enabled, this parameter is empty. If the query is enabled but no standard is associated, an empty array is returned.
+      shared_ptr<vector<ColumnList::StandardRuleInfo>> standardRuleInfo_ {};
       // The GUID of the table.
       shared_ptr<string> tableGuid_ {};
       // The table name.
@@ -379,15 +469,15 @@ namespace Models
   protected:
     // The backend response code.
     shared_ptr<string> code_ {};
-    // The list of columns in the asset table.
+    // The list of asset table columns.
     shared_ptr<vector<GetTableColumnsResponseBody::ColumnList>> columnList_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The details of the backend response exception.
+    // The backend exception details.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Specifies whether the request is successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

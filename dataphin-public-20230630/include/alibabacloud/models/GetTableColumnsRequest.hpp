@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const GetTableColumnsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Catalog, catalog_);
+      DARABONBA_PTR_TO_JSON(IncludeStandards, includeStandards_);
       DARABONBA_PTR_TO_JSON(OpTenantId, opTenantId_);
       DARABONBA_PTR_TO_JSON(OpUserId, opUserId_);
       DARABONBA_PTR_TO_JSON(TableGuid, tableGuid_);
@@ -21,6 +22,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, GetTableColumnsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Catalog, catalog_);
+      DARABONBA_PTR_FROM_JSON(IncludeStandards, includeStandards_);
       DARABONBA_PTR_FROM_JSON(OpTenantId, opTenantId_);
       DARABONBA_PTR_FROM_JSON(OpUserId, opUserId_);
       DARABONBA_PTR_FROM_JSON(TableGuid, tableGuid_);
@@ -38,12 +40,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->catalog_ == nullptr
-        && this->opTenantId_ == nullptr && this->opUserId_ == nullptr && this->tableGuid_ == nullptr && this->tableName_ == nullptr; };
+        && this->includeStandards_ == nullptr && this->opTenantId_ == nullptr && this->opUserId_ == nullptr && this->tableGuid_ == nullptr && this->tableName_ == nullptr; };
     // catalog Field Functions 
     bool hasCatalog() const { return this->catalog_ != nullptr;};
     void deleteCatalog() { this->catalog_ = nullptr;};
     inline string getCatalog() const { DARABONBA_PTR_GET_DEFAULT(catalog_, "") };
     inline GetTableColumnsRequest& setCatalog(string catalog) { DARABONBA_PTR_SET_VALUE(catalog_, catalog) };
+
+
+    // includeStandards Field Functions 
+    bool hasIncludeStandards() const { return this->includeStandards_ != nullptr;};
+    void deleteIncludeStandards() { this->includeStandards_ = nullptr;};
+    inline bool getIncludeStandards() const { DARABONBA_PTR_GET_DEFAULT(includeStandards_, false) };
+    inline GetTableColumnsRequest& setIncludeStandards(bool includeStandards) { DARABONBA_PTR_SET_VALUE(includeStandards_, includeStandards) };
 
 
     // opTenantId Field Functions 
@@ -75,15 +84,17 @@ namespace Models
 
 
   protected:
-    // The catalog of the asset table, which is the name of the business unit or project space.
+    // The catalog of the asset table, which is the name of the business unit or project.
     shared_ptr<string> catalog_ {};
+    // Specifies whether to return the standards associated with the fields. Default value: false. Standards are queried only when this parameter is set to true.
+    shared_ptr<bool> includeStandards_ {};
     // The tenant ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operating user.
+    // The ID of the operator.
     shared_ptr<string> opUserId_ {};
-    // The GUID of the table. If this parameter is specified, it is used for priority query, and the Catalog and TableName parameters are not required and will be ignored even if specified.
+    // The GUID of the table. If this parameter is specified, it takes precedence, and the Catalog and TableName parameters are ignored even if they are specified.
     shared_ptr<string> tableGuid_ {};
     // The table name.
     shared_ptr<string> tableName_ {};

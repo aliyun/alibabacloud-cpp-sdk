@@ -1435,9 +1435,9 @@ CreateAdHocFileResponse Client::createAdHocFile(const CreateAdHocFileRequest &re
 }
 
 /**
- * @summary 创建原子指标草稿
+ * @summary Creates a draft of an atomic metric. Released in version 6.5.0.
  *
- * @description 创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。
+ * @description Creates a draft of a native atomic metric. Provide one computing logic for each required time granularity of an online business entity. The time field can be omitted when the source is an event fact table. An event time field is required for a process fact table. A time format is also required for dimension tables and snapshot fact tables. After creation, call UpdateAtomicIndex or SubmitAtomicIndex by using Data.AtomicIndexId.
  *
  * @param tmpReq CreateAtomicIndexRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1488,9 +1488,9 @@ CreateAtomicIndexResponse Client::createAtomicIndexWithOptions(const CreateAtomi
 }
 
 /**
- * @summary 创建原子指标草稿
+ * @summary Creates a draft of an atomic metric. Released in version 6.5.0.
  *
- * @description 创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。
+ * @description Creates a draft of a native atomic metric. Provide one computing logic for each required time granularity of an online business entity. The time field can be omitted when the source is an event fact table. An event time field is required for a process fact table. A time format is also required for dimension tables and snapshot fact tables. After creation, call UpdateAtomicIndex or SubmitAtomicIndex by using Data.AtomicIndexId.
  *
  * @param request CreateAtomicIndexRequest
  * @return CreateAtomicIndexResponse
@@ -9133,7 +9133,7 @@ GetDataServiceApiDocumentResponse Client::getDataServiceApiDocument(const GetDat
 }
 
 /**
- * @summary Retrieves the summary of API exception impacts.
+ * @summary Retrieves the summary of API error impacts.
  *
  * @param request GetDataServiceApiErrorImpactRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9180,7 +9180,7 @@ GetDataServiceApiErrorImpactResponse Client::getDataServiceApiErrorImpactWithOpt
 }
 
 /**
- * @summary Retrieves the summary of API exception impacts.
+ * @summary Retrieves the summary of API error impacts.
  *
  * @param request GetDataServiceApiErrorImpactRequest
  * @return GetDataServiceApiErrorImpactResponse
@@ -10369,9 +10369,9 @@ GetFileStorageCredentialWithEnvResponse Client::getFileStorageCredentialWithEnv(
 }
 
 /**
- * @summary Retrieves the statistical granularity information of an aggregate logical table. Available from version 6.4.0.
+ * @summary Retrieves the statistical granularity information of a summary logical table. Available since version 6.4.0.
  *
- * @description Queries the statistical granularity of an aggregate logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.
+ * @description Queries the statistical granularity of a summary logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.
  *
  * @param request GetGranularityBySummaryIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10422,9 +10422,9 @@ GetGranularityBySummaryIdResponse Client::getGranularityBySummaryIdWithOptions(c
 }
 
 /**
- * @summary Retrieves the statistical granularity information of an aggregate logical table. Available from version 6.4.0.
+ * @summary Retrieves the statistical granularity information of a summary logical table. Available since version 6.4.0.
  *
- * @description Queries the statistical granularity of an aggregate logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.
+ * @description Queries the statistical granularity of a summary logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.
  *
  * @param request GetGranularityBySummaryIdRequest
  * @return GetGranularityBySummaryIdResponse
@@ -10711,7 +10711,7 @@ GetInstanceUpDownStreamResponse Client::getInstanceUpDownStream(const GetInstanc
 }
 
 /**
- * @summary Retrieves a list of workspaces with authorized knowledge graphs. Release version: v6.3.0.
+ * @summary Retrieves a list of workspaces with authorized knowledge graphs. Available since version v6.3.0.
  *
  * @param request GetKgAuthorizedWorkspacesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10746,7 +10746,7 @@ GetKgAuthorizedWorkspacesResponse Client::getKgAuthorizedWorkspacesWithOptions(c
 }
 
 /**
- * @summary Retrieves a list of workspaces with authorized knowledge graphs. Release version: v6.3.0.
+ * @summary Retrieves a list of workspaces with authorized knowledge graphs. Available since version v6.3.0.
  *
  * @param request GetKgAuthorizedWorkspacesRequest
  * @return GetKgAuthorizedWorkspacesResponse
@@ -14545,7 +14545,7 @@ GetTableColumnLineagesResponse Client::getTableColumnLineages(const GetTableColu
 }
 
 /**
- * @summary Queries the fields of Dataphin tables in the asset inventory. Supported table types include logical dimension tables, logical fact tables, logical aggregate tables, logical tag tables, logical table views, physical tables, physical views, and materialized views. Released in version 5.4.2.
+ * @summary Queries the fields of Dataphin tables in the asset inventory. Supported table types include logical dimension tables, logical fact tables, logical aggregate tables, logical tag tables, logical table views, physical tables, physical views, and materialized views. Released in v5.4.2.
  *
  * @param request GetTableColumnsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14556,6 +14556,10 @@ GetTableColumnsResponse Client::getTableColumnsWithOptions(const GetTableColumns
   json query = {};
   if (!!request.hasCatalog()) {
     query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasIncludeStandards()) {
+    query["IncludeStandards"] = request.getIncludeStandards();
   }
 
   if (!!request.hasOpTenantId()) {
@@ -14592,7 +14596,7 @@ GetTableColumnsResponse Client::getTableColumnsWithOptions(const GetTableColumns
 }
 
 /**
- * @summary Queries the fields of Dataphin tables in the asset inventory. Supported table types include logical dimension tables, logical fact tables, logical aggregate tables, logical tag tables, logical table views, physical tables, physical views, and materialized views. Released in version 5.4.2.
+ * @summary Queries the fields of Dataphin tables in the asset inventory. Supported table types include logical dimension tables, logical fact tables, logical aggregate tables, logical tag tables, logical table views, physical tables, physical views, and materialized views. Released in v5.4.2.
  *
  * @param request GetTableColumnsRequest
  * @return GetTableColumnsResponse
@@ -18533,7 +18537,7 @@ ListRectifyFlowResponse Client::listRectifyFlow(const ListRectifyFlowRequest &re
 }
 
 /**
- * @summary Retrieves a paginated list of permission operation logs.
+ * @summary Retrieves a paginated list of permission operations.
  *
  * @param tmpReq ListResourcePermissionOperationLogRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18576,7 +18580,7 @@ ListResourcePermissionOperationLogResponse Client::listResourcePermissionOperati
 }
 
 /**
- * @summary Retrieves a paginated list of permission operation logs.
+ * @summary Retrieves a paginated list of permission operations.
  *
  * @param request ListResourcePermissionOperationLogRequest
  * @return ListResourcePermissionOperationLogResponse
@@ -22771,9 +22775,9 @@ SubmitDimTableResponse Client::submitDimTable(const SubmitDimTableRequest &reque
 }
 
 /**
- * @summary 提交事实表
+ * @summary Submits a fact table. Available since version 6.5.0.
  *
- * @description 提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+ * @description Submits the current draft of a fact table. This operation applies to logical fact tables. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying. After a successful submission, check PublishRequired. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
  *
  * @param request SubmitFactTableRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22820,9 +22824,9 @@ SubmitFactTableResponse Client::submitFactTableWithOptions(const SubmitFactTable
 }
 
 /**
- * @summary 提交事实表
+ * @summary Submits a fact table. Available since version 6.5.0.
  *
- * @description 提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+ * @description Submits the current draft of a fact table. This operation applies to logical fact tables. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying. After a successful submission, check PublishRequired. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
  *
  * @param request SubmitFactTableRequest
  * @return SubmitFactTableResponse
@@ -25009,9 +25013,9 @@ UpdateEnumDimTableResponse Client::updateEnumDimTable(const UpdateEnumDimTableRe
 }
 
 /**
- * @summary 更新事实表草稿
+ * @summary Updates a fact table draft. Released in version 6.5.0.
  *
- * @description 保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。
+ * @description Saves the working version of an event, snapshot, or process fact table. Omit Attributes and Sources when modifying only basic information or scheduling configurations. Before adjusting the structure, call GetFactTable to query the draft and retain the original field IDs. After changing sources, you can call ParseLogicalTableDependency to reparse and save scheduling dependencies. Call SubmitFactTable after saving. Multi-transaction fact tables are not supported.
  *
  * @param tmpReq UpdateFactTableRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25066,9 +25070,9 @@ UpdateFactTableResponse Client::updateFactTableWithOptions(const UpdateFactTable
 }
 
 /**
- * @summary 更新事实表草稿
+ * @summary Updates a fact table draft. Released in version 6.5.0.
  *
- * @description 保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。
+ * @description Saves the working version of an event, snapshot, or process fact table. Omit Attributes and Sources when modifying only basic information or scheduling configurations. Before adjusting the structure, call GetFactTable to query the draft and retain the original field IDs. After changing sources, you can call ParseLogicalTableDependency to reparse and save scheduling dependencies. Call SubmitFactTable after saving. Multi-transaction fact tables are not supported.
  *
  * @param request UpdateFactTableRequest
  * @return UpdateFactTableResponse

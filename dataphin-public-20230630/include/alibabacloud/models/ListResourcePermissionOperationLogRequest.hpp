@@ -97,10 +97,7 @@ namespace Models
       shared_ptr<int32_t> pageSize_ {};
       // The search keyword.
       shared_ptr<string> searchText_ {};
-      // The tab type. Valid values:
-      // 
-      // - TABLE: table.
-      // - DATASOURCE: data source.
+      // The tab name. Valid values: TABLE: table. DATASOURCE: data source.
       // 
       // This parameter is required.
       shared_ptr<string> tabType_ {};

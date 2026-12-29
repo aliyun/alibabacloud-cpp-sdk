@@ -193,9 +193,9 @@ namespace Models
       protected:
         // The description of the graph workspace.
         shared_ptr<string> description_ {};
-        // The time when the graph workspace was created.
+        // The creation time of the graph workspace.
         shared_ptr<string> gmtCreate_ {};
-        // The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published.
+        // The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> lastPublishTime_ {};
         // The latest publish version of the graph workspace. This parameter is empty if the workspace has never been successfully published.
         shared_ptr<int32_t> lastPublishVersion_ {};

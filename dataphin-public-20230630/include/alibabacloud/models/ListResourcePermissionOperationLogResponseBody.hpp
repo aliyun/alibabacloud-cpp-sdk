@@ -143,14 +143,11 @@ namespace Models
 
 
         protected:
-          // The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.
+          // The account ID.
           shared_ptr<string> id_ {};
           // The account name.
           shared_ptr<string> name_ {};
-          // The authorized account type. Valid values:
-          // - PERSONAL: personal account.
-          // - PRODUCE: production account.
-          // - USER_GROUP: user group.
+          // The authorized account type.
           shared_ptr<string> type_ {};
         };
 
@@ -243,9 +240,9 @@ namespace Models
           protected:
             // The display name.
             shared_ptr<string> displayName_ {};
-            // The environment identifier. Valid values:
-            // - DEV: development.
-            // - PROD: production.
+            // The environment identifier. Valid values: 
+            // - DEV
+            // - PROD
             shared_ptr<string> env_ {};
             // The project ID.
             shared_ptr<int64_t> id_ {};
@@ -311,9 +308,9 @@ namespace Models
           protected:
             // The display name.
             shared_ptr<string> displayName_ {};
-            // The environment identifier. Valid values:
-            // - DEV: development.
-            // - PROD: production.
+            // The environment identifier. Valid values: 
+            // - DEV
+            // - PROD
             shared_ptr<string> env_ {};
             // Id
             shared_ptr<string> id_ {};
@@ -383,23 +380,23 @@ namespace Models
           // The display name of the resource.
           shared_ptr<string> displayName_ {};
           // The resource environment. Valid values:
-          // - DEV: development.
-          // - PROD: production.
+          // - DEV
+          // - PROD
           shared_ptr<string> env_ {};
-          // The permission resource ID.
+          // The ID of the permission resource.
           shared_ptr<string> id_ {};
-          // The permission resource name.
+          // The name of the permission resource.
           shared_ptr<string> name_ {};
           // The project.
           shared_ptr<ResourceInfo::ProjectInfo> projectInfo_ {};
           // The resource type. Valid values:
-          // - PHYSICAL_TABLE: physical table.
-          // - PHYSICAL_VIEW: physical view.
-          // - LOGICAL_TABLE: fact logical table.
-          // - LOGICAL_VIEW: fact logical view.
-          // - REALTIME_LOGICAL_TABLE: real-time meta table.
-          // - REALTIME_MIRROR_TABLE: real-time meta table.
-          // - DATASOURCE: data source.
+          // - PHYSICAL_TABLE: physical table
+          // - PHYSICAL_VIEW: physical view
+          // - LOGICAL_TABLE: logical fact table
+          // - LOGICAL_VIEW: logical fact view
+          // - REALTIME_LOGICAL_TABLE: real-time metadata table
+          // - REALTIME_MIRROR_TABLE: real-time mirror table
+          // - DATASOURCE: data source
           shared_ptr<string> type_ {};
         };
 
@@ -441,14 +438,14 @@ namespace Models
 
 
         protected:
-          // The expiration time.
+          // The expiration time. The value is a UNIX timestamp in milliseconds.
           shared_ptr<string> endTime_ {};
           // The validity period type. Valid values:
-          // - CUSTOM: custom
-          // - LONG_TERM: long-term validity
-          // - DAYS_30: valid for 30 days
-          // - DAYS_90: valid for 90 days
-          // - DAYS_180: valid for 180 days
+          // - CUSTOM: Custom.
+          // - LONG_TERM: Long-term.
+          // - DAYS_30: 30 days.
+          // - DAYS_90: 90 days.
+          // - DAYS_180: 180 days.
           shared_ptr<string> type_ {};
         };
 
@@ -499,14 +496,17 @@ namespace Models
 
 
         protected:
-          // The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.
+          // The account ID.
+          // - Individual account: the userId in Dataphin.
+          // - Production account: the UserId, which can be obtained by calling the GetProjectProduceUser operation.
+          // - User group: the user group ID, which can be obtained by calling the ListUserGroup operation.
           shared_ptr<string> id_ {};
           // The account name.
           shared_ptr<string> name_ {};
-          // The authorized account type. Valid values:
-          // - PERSONAL: personal account.
-          // - PRODUCE: production account.
-          // - USER_GROUP: user group.
+          // The authorization account type. Valid values:
+          // - PERSONAL: individual account
+          // - PRODUCE: production account
+          // - USER_GROUP: user group
           shared_ptr<string> type_ {};
         };
 
@@ -587,19 +587,18 @@ namespace Models
       protected:
         // The operator.
         shared_ptr<Data::Account> account_ {};
-        // The authorization scope of the table. Valid values:
-        // 
-        // - selectTable: specified table
-        // - projectAllTable: all tables in the project
-        // - bizUnitAllLogicTable: all logical tables in the business unit
+        // The authorization scope for tables. Valid values:
+        // - selectTable: Specified table.
+        // - projectAllTable: All tables in the project.
+        // - bizUnitAllLogicTable: All logical tables in the business unit.
         shared_ptr<string> authScope_ {};
         // The operation ID.
         shared_ptr<int64_t> operateId_ {};
-        // The operation time.
+        // The operation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> operateTime_ {};
         // The operation type. Valid values:
-        // - APPLY: apply.
-        // - GRANT: grant.
+        // - APPLY: application
+        // - GRANT: authorization
         shared_ptr<string> operateType_ {};
         // The validity period settings.
         shared_ptr<Data::Period> period_ {};
@@ -607,7 +606,7 @@ namespace Models
         shared_ptr<string> reason_ {};
         // The permission resource.
         shared_ptr<Data::ResourceInfo> resourceInfo_ {};
-        // The authorized object.
+        // The authorization target.
         shared_ptr<Data::TargetAccount> targetAccount_ {};
       };
 
@@ -630,7 +629,7 @@ namespace Models
 
 
     protected:
-      // The paged records.
+      // The paginated records.
       shared_ptr<vector<PageResult::Data>> data_ {};
       // The total number of records.
       shared_ptr<int64_t> totalCount_ {};
@@ -683,17 +682,17 @@ namespace Models
 
 
   protected:
-    // The error code. A value of OK indicates that the request was successful.
+    // The error code. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The paged query result.
+    // The paging query result.
     shared_ptr<ListResourcePermissionOperationLogResponseBody::PageResult> pageResult_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 
