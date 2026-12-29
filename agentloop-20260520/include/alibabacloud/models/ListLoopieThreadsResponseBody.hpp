@@ -182,7 +182,7 @@ namespace Models
 
 
     protected:
-      // The session attributes. For global assistant sessions, the entry_type is global_assistant. The agentspace and business_region attributes represent the business workspace and region, respectively.
+      // The session attributes. For global assistant sessions, the entry_type attribute is global_assistant. The agentspace and business_region attributes indicate the business workspace and region, respectively.
       shared_ptr<map<string, string>> attributes_ {};
       // The time when the session was created.
       shared_ptr<string> createTime_ {};
@@ -194,9 +194,9 @@ namespace Models
       shared_ptr<string> title_ {};
       // The time when the session was last updated.
       shared_ptr<string> updateTime_ {};
-      // The project and workspace information associated with the session.
+      // The information about the project and workspace associated with the session.
       shared_ptr<Threads::Variables> variables_ {};
-      // The session version number. The server generates this value when creating or updating a session. It may be a 19-digit integer. Read it as a 64-bit signed integer.
+      // The session version number. The server generates this value when creating or updating a session. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.
       shared_ptr<int64_t> version_ {};
     };
 

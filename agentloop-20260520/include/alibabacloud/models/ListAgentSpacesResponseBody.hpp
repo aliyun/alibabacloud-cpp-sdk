@@ -47,6 +47,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(mseNamespace, mseNamespace_);
         DARABONBA_PTR_TO_JSON(regionId, regionId_);
+        DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
         DARABONBA_PTR_TO_JSON(slsProject, slsProject_);
         DARABONBA_PTR_TO_JSON(tags, tags_);
         DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
@@ -58,6 +59,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(mseNamespace, mseNamespace_);
         DARABONBA_PTR_FROM_JSON(regionId, regionId_);
+        DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
         DARABONBA_PTR_FROM_JSON(slsProject, slsProject_);
         DARABONBA_PTR_FROM_JSON(tags, tags_);
         DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
@@ -164,7 +166,7 @@ namespace Models
 
 
       protected:
-        // The attach method for the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.
+        // The binding method of the MSE namespace. AutoCreated indicates that the namespace is automatically created by AgentLoop. UserSelected indicates that an existing namespace is selected and bound during the creation of the AgentSpace.
         shared_ptr<string> bindType_ {};
         // The ID of the MSE namespace.
         shared_ptr<string> namespaceId_ {};
@@ -174,7 +176,7 @@ namespace Models
 
       virtual bool empty() const override { return this->agentSpace_ == nullptr
         && this->cmsWorkspace_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->mseNamespace_ == nullptr && this->regionId_ == nullptr
-        && this->slsProject_ == nullptr && this->tags_ == nullptr && this->updateTime_ == nullptr; };
+        && this->resourceGroupId_ == nullptr && this->slsProject_ == nullptr && this->tags_ == nullptr && this->updateTime_ == nullptr; };
       // agentSpace Field Functions 
       bool hasAgentSpace() const { return this->agentSpace_ != nullptr;};
       void deleteAgentSpace() { this->agentSpace_ = nullptr;};
@@ -219,6 +221,13 @@ namespace Models
       inline AgentSpaces& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+      // resourceGroupId Field Functions 
+      bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+      void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+      inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+      inline AgentSpaces& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
       // slsProject Field Functions 
       bool hasSlsProject() const { return this->slsProject_ != nullptr;};
       void deleteSlsProject() { this->slsProject_ = nullptr;};
@@ -257,9 +266,11 @@ namespace Models
       shared_ptr<AgentSpaces::MseNamespace> mseNamespace_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
+      // The resource group ID.
+      shared_ptr<string> resourceGroupId_ {};
       // The name of the Simple Log Service project.
       shared_ptr<string> slsProject_ {};
-      // Returns only AgentSpace tags that are active in the current region and match the local instance. An empty array is returned when it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. Omission of this field does not indicate the absence of tags.
+      // Returns only the tags of AgentSpaces that are active in the current region and match the local instance. The value is an empty array if it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. The omission of this field does not indicate the absence of tags.
       shared_ptr<vector<AgentSpaces::Tags>> tags_ {};
       // The update time.
       // 
@@ -307,11 +318,11 @@ namespace Models
 
 
   protected:
-    // The AgentSpaces information.
+    // The AgentSpace information.
     shared_ptr<vector<ListAgentSpacesResponseBody::AgentSpaces>> agentSpaces_ {};
     // The maximum number of returned results.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. This parameter is empty if no next page exists.
+    // The pagination token. This parameter is empty if there is no next page.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

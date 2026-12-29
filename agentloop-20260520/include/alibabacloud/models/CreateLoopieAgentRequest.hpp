@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The description of the agent. The existing description is not updated when you repeatedly create the agent.
     shared_ptr<string> description_ {};
+    // The business name of the Loopie assistant. This parameter is required. Set this parameter to agentloop_bot.
     shared_ptr<string> name_ {};
   };
 

@@ -84,11 +84,17 @@ namespace Models
 
 
   protected:
+    // The time when the agent was created. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.
     shared_ptr<string> createdAt_ {};
+    // The description submitted in the current request. After a repeated creation, you can call GetLoopieAgent to query the saved description.
     shared_ptr<string> description_ {};
+    // The business name of the Loopie assistant. This name is used when creating a session.
     shared_ptr<string> name_ {};
+    // The unique identifier of the request, which is used for troubleshooting.
     shared_ptr<string> requestId_ {};
+    // The time when the agent was last updated. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.
     shared_ptr<string> updatedAt_ {};
+    // The ID of the Alibaba Cloud account to which the agent belongs.
     shared_ptr<string> userId_ {};
   };
 

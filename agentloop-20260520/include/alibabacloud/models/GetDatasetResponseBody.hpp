@@ -165,15 +165,25 @@ namespace Models
 
 
     protected:
+      // The author or publisher of the dataset.
       shared_ptr<string> author_ {};
+      // The ID of the source entry in the data marketplace.
       shared_ptr<string> catalogId_ {};
+      // The SPDX identifier of the open-source license.
       shared_ptr<string> license_ {};
+      // The full text of the open-source license.
       shared_ptr<string> licenseText_ {};
+      // The name of the source dataset.
       shared_ptr<string> name_ {};
+      // The content of the open-source attribution notice.
       shared_ptr<string> notice_ {};
+      // The version identifier of the source dataset.
       shared_ptr<string> releaseId_ {};
+      // The SHA-256 checksum of the source data package.
       shared_ptr<string> sha256_ {};
+      // The URL of the upstream open-source repository.
       shared_ptr<string> sourceUrl_ {};
+      // The variant identifier of the source dataset.
       shared_ptr<string> variantId_ {};
     };
 
@@ -274,9 +284,9 @@ namespace Models
   protected:
     // The name of the agent space.
     shared_ptr<string> agentSpace_ {};
-    // 复制自数据广场时的开源许可证与来源归属快照信息。
+    // The snapshot information of the open-source license and source attribution when copied from the data marketplace.
     shared_ptr<GetDatasetResponseBody::Attribution> attribution_ {};
-    // The time when the resource was created in RFC 3339 format.
+    // The time when the resource was created, in RFC 3339 format.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
     shared_ptr<string> createTime_ {};
@@ -290,13 +300,13 @@ namespace Models
     shared_ptr<map<string, vector<string>>> labels_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The table schema of the dataset.
     shared_ptr<map<string, IndexKey>> schema_ {};
     // The data retention period in days.
     shared_ptr<int32_t> ttlDays_ {};
-    // The time when the resource was last updated in RFC 3339 format.
+    // The time when the resource was last updated, in RFC 3339 format.
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
     shared_ptr<string> updateTime_ {};

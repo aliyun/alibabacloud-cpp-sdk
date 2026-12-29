@@ -187,25 +187,25 @@ namespace Models
       shared_ptr<vector<Darabonba::Json>> agents_ {};
       // The list of generated artifacts.
       shared_ptr<vector<Darabonba::Json>> artifacts_ {};
-      // The current call ID.
+      // The ID of the current call.
       shared_ptr<string> callId_ {};
-      // The list of message contents. Read the value field in segments where the type is text to obtain the text.
+      // The list of message contents. Read the value field in the fragment where type is text to obtain the text.
       shared_ptr<vector<Darabonba::Json>> contents_ {};
-      // The supplementary description of the message. This field may not be returned.
+      // The supplementary description of the message, which may not be returned.
       shared_ptr<string> detail_ {};
       // The list of events carried in the message.
       shared_ptr<vector<Darabonba::Json>> events_ {};
-      // The parent call ID.
+      // The ID of the parent call.
       shared_ptr<string> parentCallId_ {};
       // The role of the message sender.
       shared_ptr<string> role_ {};
-      // The legacy message sequence number. This field may not be returned. Process messages in the order they arrive.
+      // The legacy message sequence number, which may not be returned. Process messages in the order they arrive.
       shared_ptr<int32_t> seq_ {};
-      // The message timestamp as a string in nanoseconds.
+      // The message timestamp, represented as a string in nanoseconds.
       shared_ptr<string> timestamp_ {};
       // The list of tools involved in the current message.
       shared_ptr<vector<Darabonba::Json>> tools_ {};
-      // The message type. This field may not be returned. Determine the content type based on the type field in contents.
+      // The message type, which may not be returned. Determine the content type based on the type field in contents.
       shared_ptr<string> type_ {};
       // The protocol version of the message.
       shared_ptr<string> version_ {};
@@ -237,9 +237,9 @@ namespace Models
 
 
   protected:
-    // The messages contained in the current event. The text may be partial, so you must continue to read subsequent events.
+    // The messages contained in the current event. It may contain only partial text, so you must continue to read subsequent events.
     shared_ptr<vector<CreateChatResponseBody::Messages>> messages_ {};
-    // The request ID.
+    // The ID of the current request.
     shared_ptr<string> requestId_ {};
     // The trace ID of the conversation.
     shared_ptr<string> traceId_ {};

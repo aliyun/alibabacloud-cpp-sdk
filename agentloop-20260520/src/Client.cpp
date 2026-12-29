@@ -221,6 +221,10 @@ CreateAgentSpaceResponse Client::createAgentSpaceWithOptions(const CreateAgentSp
     body["mseNamespaceId"] = request.getMseNamespaceId();
   }
 
+  if (!!request.hasResourceGroupId()) {
+    body["resourceGroupId"] = request.getResourceGroupId();
+  }
+
   if (!!request.hasTrajectoryEmbeddingEnabled()) {
     body["trajectoryEmbeddingEnabled"] = request.getTrajectoryEmbeddingEnabled();
   }
@@ -261,10 +265,10 @@ CreateAgentSpaceResponse Client::createAgentSpace(const CreateAgentSpaceRequest 
 }
 
 /**
- * @summary Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+ * @summary Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).
  *
- * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
- * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+ * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+ * Sending concurrent `create` requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop, set the action to `stop`.
  *
  * @param request CreateChatRequest
  * @param headers map
@@ -331,10 +335,10 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+ * @summary Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).
  *
- * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
- * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+ * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+ * Sending concurrent `create` requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop, set the action to `stop`.
  *
  * @param request CreateChatRequest
  * @param headers map
@@ -387,10 +391,10 @@ CreateChatResponse Client::createChatWithOptions(const CreateChatRequest &reques
 }
 
 /**
- * @summary Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+ * @summary Sends a message to a Loopie session and receives responses through Server-Sent Events (SSE).
  *
- * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
- * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+ * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+ * Sending concurrent `create` requests in the same session aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop, set the action to `stop`.
  *
  * @param request CreateChatRequest
  * @return CreateChatResponse
@@ -1144,9 +1148,9 @@ CreateGymResponse Client::createGym(const string &agentSpace, const CreateGymReq
 }
 
 /**
- * @summary 为当前主账号创建 Loopie 智能体。
+ * @summary Creates a Loopie agent for the current Alibaba Cloud account.
  *
- * @description 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+ * @description Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.
  *
  * @param request CreateLoopieAgentRequest
  * @param headers map
@@ -1183,9 +1187,9 @@ CreateLoopieAgentResponse Client::createLoopieAgentWithOptions(const CreateLoopi
 }
 
 /**
- * @summary 为当前主账号创建 Loopie 智能体。
+ * @summary Creates a Loopie agent for the current Alibaba Cloud account.
  *
- * @description 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+ * @description Call this operation once before using the global assistant for the first time, and set name to agentloop_bot. Repeatedly creating an agent with the same name under the same Alibaba Cloud account returns a success response and retains the existing configurations. After creation, you can call GetLoopieAgent to query the agent or call CreateLoopieThread to create a session.
  *
  * @param request CreateLoopieAgentRequest
  * @return CreateLoopieAgentResponse
@@ -1197,9 +1201,9 @@ CreateLoopieAgentResponse Client::createLoopieAgent(const CreateLoopieAgentReque
 }
 
 /**
- * @summary Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+ * @summary Requests temporary upload credentials to directly upload files to the Loopie artifact directory.
  *
- * @description Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+ * @description Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
  *
  * @param request CreateLoopieArtifactUploadTokenRequest
  * @param headers map
@@ -1236,9 +1240,9 @@ CreateLoopieArtifactUploadTokenResponse Client::createLoopieArtifactUploadTokenW
 }
 
 /**
- * @summary Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+ * @summary Requests temporary upload credentials to directly upload files to the Loopie artifact directory.
  *
- * @description Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+ * @description Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format, and ensure that the file field is placed at the end. The form key is the dir concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
  *
  * @param request CreateLoopieArtifactUploadTokenRequest
  * @return CreateLoopieArtifactUploadTokenResponse
@@ -1250,9 +1254,9 @@ CreateLoopieArtifactUploadTokenResponse Client::createLoopieArtifactUploadToken(
 }
 
 /**
- * @summary Creates a Loopie session and returns the session ID for sending messages and querying history.
+ * @summary Creates a Loopie session and returns the session ID used to send messages and query history.
  *
- * @description Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+ * @description Before using this operation for the first time, call `CreateLoopieAgent` to initialize `agentloop_bot`. In `attributes`, `agentspace`, `entry_type` (fixed to `global_assistant`), and `business_region` are required. Save the returned `threadId` and reuse it in subsequent conversations. Repeated calls create multiple sessions.
  *
  * @param request CreateLoopieThreadRequest
  * @param headers map
@@ -1297,9 +1301,9 @@ CreateLoopieThreadResponse Client::createLoopieThreadWithOptions(const string &n
 }
 
 /**
- * @summary Creates a Loopie session and returns the session ID for sending messages and querying history.
+ * @summary Creates a Loopie session and returns the session ID used to send messages and query history.
  *
- * @description Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+ * @description Before using this operation for the first time, call `CreateLoopieAgent` to initialize `agentloop_bot`. In `attributes`, `agentspace`, `entry_type` (fixed to `global_assistant`), and `business_region` are required. Save the returned `threadId` and reuse it in subsequent conversations. Repeated calls create multiple sessions.
  *
  * @param request CreateLoopieThreadRequest
  * @return CreateLoopieThreadResponse
@@ -2506,7 +2510,7 @@ ExecuteQueryResponse Client::executeQuery(const string &agentSpace, const string
 }
 
 /**
- * @summary Queries the AgentSpace.
+ * @summary Queries an AgentSpace.
  *
  * @param request GetAgentSpaceRequest
  * @param headers map
@@ -2533,7 +2537,7 @@ GetAgentSpaceResponse Client::getAgentSpaceWithOptions(const string &agentSpace,
 }
 
 /**
- * @summary Queries the AgentSpace.
+ * @summary Queries an AgentSpace.
  *
  * @param request GetAgentSpaceRequest
  * @return GetAgentSpaceResponse
@@ -2678,7 +2682,7 @@ GetContextStoreAPIKeyResponse Client::getContextStoreAPIKey(const string &agentS
 /**
  * @summary Queries the description, field structure, labels, and favorite status of a dataset.
  *
- * @description If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
+ * @description If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
  *
  * @param request GetDatasetRequest
  * @param headers map
@@ -2713,7 +2717,7 @@ GetDatasetResponse Client::getDatasetWithOptions(const string &agentSpace, const
 /**
  * @summary Queries the description, field structure, labels, and favorite status of a dataset.
  *
- * @description If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
+ * @description If no version is specified, this operation queries the current dataset. If a created version number is provided, it queries the corresponding historical version. You can obtain the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
  *
  * @param request GetDatasetRequest
  * @return GetDatasetResponse
@@ -3128,9 +3132,9 @@ GetLoopieArtifactDownloadUrlResponse Client::getLoopieArtifactDownloadUrl(const 
 }
 
 /**
- * @summary Queries the title, status, and context of a Loopie session by session ID.
+ * @summary Queries the title, status, and context of a Loopie thread based on the thread ID.
  *
- * @description Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+ * @description Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.
  *
  * @param request GetLoopieThreadRequest
  * @param headers map
@@ -3157,9 +3161,9 @@ GetLoopieThreadResponse Client::getLoopieThreadWithOptions(const string &name, c
 }
 
 /**
- * @summary Queries the title, status, and context of a Loopie session by session ID.
+ * @summary Queries the title, status, and context of a Loopie thread based on the thread ID.
  *
- * @description Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+ * @description Obtain the threadId from CreateLoopieThread or ListLoopieThreads. To read historical messages, call GetLoopieThreadData.
  *
  * @param request GetLoopieThreadRequest
  * @return GetLoopieThreadResponse
@@ -3173,7 +3177,7 @@ GetLoopieThreadResponse Client::getLoopieThread(const string &name, const string
 /**
  * @summary Queries the historical messages of a Loopie session by session ID by using paging.
  *
- * @description Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+ * @description Use the `threadId` returned by `CreateLoopieThread` or `ListLoopieThreads`. Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, use it to query the next page of the same session. The structure of a single message is consistent with the `CreateChat` response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
  *
  * @param request GetLoopieThreadDataRequest
  * @param headers map
@@ -3212,7 +3216,7 @@ GetLoopieThreadDataResponse Client::getLoopieThreadDataWithOptions(const string 
 /**
  * @summary Queries the historical messages of a Loopie session by session ID by using paging.
  *
- * @description Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+ * @description Use the `threadId` returned by `CreateLoopieThread` or `ListLoopieThreads`. Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, use it to query the next page of the same session. The structure of a single message is consistent with the `CreateChat` response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
  *
  * @param request GetLoopieThreadDataRequest
  * @return GetLoopieThreadDataResponse
@@ -3618,6 +3622,10 @@ ListAgentSpacesResponse Client::listAgentSpacesWithOptions(const ListAgentSpaces
 
   if (!!request.hasRegionId()) {
     query["regionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResourceGroupId()) {
+    query["resourceGroupId"] = request.getResourceGroupId();
   }
 
   if (!!request.hasTagShrink()) {
@@ -4346,9 +4354,9 @@ ListGymsResponse Client::listGyms(const string &agentSpace, const ListGymsReques
 }
 
 /**
- * @summary Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+ * @summary Queries the Loopie artifact files and subdirectory in a specified folder by using paging.
  *
- * @description The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+ * @description The session artifact directory uses `threads/{threadId}/`, and the upload directory uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
  *
  * @param request ListLoopieArtifactsRequest
  * @param headers map
@@ -4389,9 +4397,9 @@ ListLoopieArtifactsResponse Client::listLoopieArtifactsWithOptions(const string 
 }
 
 /**
- * @summary Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+ * @summary Queries the Loopie artifact files and subdirectory in a specified folder by using paging.
  *
- * @description The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+ * @description The session artifact directory uses `threads/{threadId}/`, and the upload directory uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
  *
  * @param request ListLoopieArtifactsRequest
  * @return ListLoopieArtifactsResponse
@@ -4403,9 +4411,9 @@ ListLoopieArtifactsResponse Client::listLoopieArtifacts(const string &name, cons
 }
 
 /**
- * @summary Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+ * @summary Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.
  *
- * @description Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+ * @description Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.
  *
  * @param request ListLoopieThreadsRequest
  * @param headers map
@@ -4466,9 +4474,9 @@ ListLoopieThreadsResponse Client::listLoopieThreadsWithOptions(const string &nam
 }
 
 /**
- * @summary Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+ * @summary Queries the Loopie session list by paging to retrieve information such as session IDs, titles, and statuses.
  *
- * @description Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+ * @description Omit nextToken in the first request. If a non-empty nextToken is returned, continue pagination with the same filter conditions, even if the threads array on the current page is empty. When filtering for global assistant sessions, filter by attributes.entry_type equal to global_assistant in the returned items.
  *
  * @param request ListLoopieThreadsRequest
  * @return ListLoopieThreadsResponse

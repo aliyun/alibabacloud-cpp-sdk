@@ -92,11 +92,11 @@ namespace Models
 
 
     protected:
-      // Indicates whether the item is a folder. A value of true indicates a folder, and a value of false indicates a file.
+      // Indicates whether the item is a directory. A value of true indicates a directory, and a value of false indicates a file.
       shared_ptr<bool> isDirectory_ {};
-      // The last modified time of the file. An empty string may be returned for a folder.
+      // The last modified time of the file. An empty string may be returned for a directory.
       shared_ptr<string> lastModified_ {};
-      // The relative path of the file or folder. When downloading a file, pass the file path as artifactPath.
+      // The relative path of the file or directory. When downloading a file, pass the file path as the artifactPath parameter.
       shared_ptr<string> path_ {};
       // The size of the file, in bytes.
       shared_ptr<int64_t> size_ {};
@@ -135,11 +135,11 @@ namespace Models
 
 
   protected:
-    // The list of files and subdirectories in the current folder.
+    // The list of files and subdirectories in the current directory.
     shared_ptr<vector<ListLoopieArtifactsResponseBody::Artifacts>> artifacts_ {};
-    // The maximum number of files and folders to return per page.
+    // The maximum number of files and directories to return per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next page. If this parameter is not returned or is empty, the last page is reached.
+    // The pagination token for the next page. If this parameter is not returned or is empty, it indicates that the last page is reached.
     shared_ptr<string> nextToken_ {};
     // The unique identifier of the request, which is used for troubleshooting.
     shared_ptr<string> requestId_ {};

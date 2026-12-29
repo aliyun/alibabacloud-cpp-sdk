@@ -82,7 +82,7 @@ namespace Models
     shared_ptr<vector<Darabonba::Json>> data_ {};
     // The maximum number of records to return per page.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token for the next page. If this parameter is not empty, use it as the nextToken for the next request. If this parameter is not returned or is empty, stop pagination.
+    // The pagination token for the next page. If this value is not empty, use it as the nextToken parameter in the next request. If this value is not returned or is empty, stop pagination.
     shared_ptr<string> nextToken_ {};
     // The unique identifier of the request, which is used for troubleshooting.
     shared_ptr<string> requestId_ {};

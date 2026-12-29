@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The ID of the new session. Pass this value when you call CreateChat to send messages.
+    // The ID of the new session. Pass this value when you call CreateChat to send a message.
     shared_ptr<string> threadId_ {};
   };
 

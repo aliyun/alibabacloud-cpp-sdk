@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(mseNamespace, mseNamespace_);
       DARABONBA_PTR_TO_JSON(regionId, regionId_);
       DARABONBA_PTR_TO_JSON(requestId, requestId_);
+      DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(slsProject, slsProject_);
       DARABONBA_PTR_TO_JSON(tags, tags_);
       DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(mseNamespace, mseNamespace_);
       DARABONBA_PTR_FROM_JSON(regionId, regionId_);
       DARABONBA_PTR_FROM_JSON(requestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(slsProject, slsProject_);
       DARABONBA_PTR_FROM_JSON(tags, tags_);
       DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
@@ -141,7 +143,7 @@ namespace Models
 
 
     protected:
-      // The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that you select and attach an existing namespace when creating the AgentSpace.
+      // The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.
       shared_ptr<string> bindType_ {};
       // The ID of the MSE namespace.
       shared_ptr<string> namespaceId_ {};
@@ -151,7 +153,8 @@ namespace Models
 
     virtual bool empty() const override { return this->agentSpace_ == nullptr
         && this->cmsWorkspace_ == nullptr && this->cmsWorkspaceBindType_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->mseNamespace_ == nullptr
-        && this->regionId_ == nullptr && this->requestId_ == nullptr && this->slsProject_ == nullptr && this->tags_ == nullptr && this->updateTime_ == nullptr; };
+        && this->regionId_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->slsProject_ == nullptr && this->tags_ == nullptr
+        && this->updateTime_ == nullptr; };
     // agentSpace Field Functions 
     bool hasAgentSpace() const { return this->agentSpace_ != nullptr;};
     void deleteAgentSpace() { this->agentSpace_ = nullptr;};
@@ -210,6 +213,13 @@ namespace Models
     inline GetAgentSpaceResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+    // resourceGroupId Field Functions 
+    bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+    void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+    inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+    inline GetAgentSpaceResponseBody& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
     // slsProject Field Functions 
     bool hasSlsProject() const { return this->slsProject_ != nullptr;};
     void deleteSlsProject() { this->slsProject_ = nullptr;};
@@ -252,6 +262,8 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
+    // The ID of the resource group.
+    shared_ptr<string> resourceGroupId_ {};
     // The name of the Simple Log Service project.
     shared_ptr<string> slsProject_ {};
     // The complete standard tags of the active AgentSpace in the current region. An empty array is returned if it is confirmed that no tags exist. This field is omitted if the AgentSpace is not active or the tags cannot be determined. The omission of this field does not indicate that no tags exist.

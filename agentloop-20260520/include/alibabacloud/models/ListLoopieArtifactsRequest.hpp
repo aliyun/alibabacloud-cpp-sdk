@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The path of the folder to list. You can specify threads/{threadId}/ or upload/ and their subdirectories. The maximum length of the path is 1,024 bytes.
+    // The directory path to list. You can specify threads/{threadId}/ or upload/ and their subdirectories. The path can be up to 1024 bytes in length.
     // 
     // This parameter is required.
     shared_ptr<string> artifactPath_ {};
-    // The maximum number of files and folders to return per page.
+    // The maximum number of files and directories to return per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Omit this parameter for the first query. For subsequent queries in the same folder, pass the nextToken value from the previous response.
+    // The pagination token. Omit this parameter for the first query. For subsequent queries of the same directory, pass the nextToken value from the previous response.
     shared_ptr<string> nextToken_ {};
   };
 

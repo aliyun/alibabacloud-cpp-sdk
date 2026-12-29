@@ -136,7 +136,7 @@ namespace Models
     shared_ptr<string> artifactPath_ {};
     // The OSS object key prefix. Concatenate the file name to this prefix to form the key of the upload form.
     shared_ptr<string> dir_ {};
-    // The expiration time of the upload credential. The value is a UNIX timestamp in seconds.
+    // The expiration time of the upload credential, which is a UNIX timestamp in seconds.
     shared_ptr<int64_t> expire_ {};
     // The form submission URL of OSS PostObject.
     shared_ptr<string> host_ {};

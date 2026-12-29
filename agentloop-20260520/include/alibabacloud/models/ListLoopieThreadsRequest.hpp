@@ -109,7 +109,7 @@ namespace Models
     shared_ptr<bool> includeMission_ {};
     // The maximum number of records to return per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Omit this parameter in the first query. In subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.
+    // The pagination token. Omit this parameter in the first query. For subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.
     shared_ptr<string> nextToken_ {};
     // A reserved parameter. Omit this parameter when querying global assistant sessions.
     shared_ptr<string> objectId_ {};

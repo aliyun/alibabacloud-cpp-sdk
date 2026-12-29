@@ -161,23 +161,23 @@ namespace Models
 
 
   protected:
-    // The session attributes. For a global assistant session, the entry_type is global_assistant. The agentspace and business_region represent the business space and region, respectively.
+    // The thread attributes. For a global assistant thread, the entry_type is global_assistant. The agentspace and business_region fields represent the business workspace and region, respectively.
     shared_ptr<map<string, string>> attributes_ {};
-    // The time when the session was created.
+    // The time when the thread was created.
     shared_ptr<string> createTime_ {};
     // The unique identifier of the request, which is used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The session status, such as active or archived. The status of a completed session may be archived. This field can be empty if it is not set.
+    // The thread status, such as active or archived. The status of a thread with completed conversations may be archived. If the status is not set, this field may be empty.
     shared_ptr<string> status_ {};
-    // The session ID.
+    // The thread ID.
     shared_ptr<string> threadId_ {};
-    // The session title.
+    // The thread title.
     shared_ptr<string> title_ {};
-    // The time when the session was last updated.
+    // The time when the thread was last updated.
     shared_ptr<string> updateTime_ {};
-    // The project and workspace information associated with the session.
+    // The project and workspace information associated with the thread.
     shared_ptr<GetLoopieThreadResponseBody::Variables> variables_ {};
-    // The session version number. The server generates this value when a session is created or updated. It may be a 19-digit integer. Read this value as a 64-bit signed integer.
+    // The thread version number. The server generates this value when a thread is created or updated. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.
     shared_ptr<int64_t> version_ {};
   };
 
