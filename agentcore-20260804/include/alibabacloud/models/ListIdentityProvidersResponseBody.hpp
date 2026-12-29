@@ -133,9 +133,12 @@ namespace Models
 
 
       protected:
-        // When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.
+        // When the mode is SelectedDepartments, at least one non-empty department ID must be included, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
         shared_ptr<vector<string>> departmentIds_ {};
-        // AllAuthorized: the full authorization scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. A valid mode must be provided and verified by the backend when syncScope is explicitly submitted.
+        // The scope mode. Valid values:
+        // - AllAuthorized: all authorized scope, limited by the application address book authorization
+        // - SelectedDepartments: selected departments and all their sub-departments
+        // When explicitly submitting syncScope, a valid mode must be provided and is verified by the backend.
         shared_ptr<string> mode_ {};
       };
 
@@ -144,12 +147,14 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Saml& obj) { 
           DARABONBA_PTR_TO_JSON(bindingType, bindingType_);
           DARABONBA_PTR_TO_JSON(entityId, entityId_);
+          DARABONBA_PTR_TO_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_TO_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_TO_JSON(x509Certificates, x509Certificates_);
         };
         friend void from_json(const Darabonba::Json& j, Saml& obj) { 
           DARABONBA_PTR_FROM_JSON(bindingType, bindingType_);
           DARABONBA_PTR_FROM_JSON(entityId, entityId_);
+          DARABONBA_PTR_FROM_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_FROM_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_FROM_JSON(x509Certificates, x509Certificates_);
         };
@@ -165,7 +170,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->bindingType_ == nullptr
-        && this->entityId_ == nullptr && this->loginUrl_ == nullptr && this->x509Certificates_ == nullptr; };
+        && this->entityId_ == nullptr && this->jitProvisionEnabled_ == nullptr && this->loginUrl_ == nullptr && this->x509Certificates_ == nullptr; };
         // bindingType Field Functions 
         bool hasBindingType() const { return this->bindingType_ != nullptr;};
         void deleteBindingType() { this->bindingType_ = nullptr;};
@@ -178,6 +183,13 @@ namespace Models
         void deleteEntityId() { this->entityId_ = nullptr;};
         inline string getEntityId() const { DARABONBA_PTR_GET_DEFAULT(entityId_, "") };
         inline Saml& setEntityId(string entityId) { DARABONBA_PTR_SET_VALUE(entityId_, entityId) };
+
+
+        // jitProvisionEnabled Field Functions 
+        bool hasJitProvisionEnabled() const { return this->jitProvisionEnabled_ != nullptr;};
+        void deleteJitProvisionEnabled() { this->jitProvisionEnabled_ = nullptr;};
+        inline bool getJitProvisionEnabled() const { DARABONBA_PTR_GET_DEFAULT(jitProvisionEnabled_, false) };
+        inline Saml& setJitProvisionEnabled(bool jitProvisionEnabled) { DARABONBA_PTR_SET_VALUE(jitProvisionEnabled_, jitProvisionEnabled) };
 
 
         // loginUrl Field Functions 
@@ -197,13 +209,15 @@ namespace Models
 
 
       protected:
-        // Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.
+        // Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual entry. The query returns the short name.
         shared_ptr<string> bindingType_ {};
-        // Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        // Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
-        // Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
+        // The switch is disabled by default during initial configuration. If omitted during an update, the saved value is retained.
+        shared_ptr<bool> jitProvisionEnabled_ {};
+        // Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         shared_ptr<string> loginUrl_ {};
-        // A non-empty array is required for manual input. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
+        // A non-empty array is required for manual entry. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
         shared_ptr<vector<string>> x509Certificates_ {};
       };
 
@@ -215,6 +229,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(clientId, clientId_);
           DARABONBA_PTR_TO_JSON(discoveryEndpoint, discoveryEndpoint_);
           DARABONBA_PTR_TO_JSON(issuer, issuer_);
+          DARABONBA_PTR_TO_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_TO_JSON(jwksUri, jwksUri_);
           DARABONBA_PTR_TO_JSON(pkceRequired, pkceRequired_);
           DARABONBA_PTR_TO_JSON(scopes, scopes_);
@@ -228,6 +243,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(clientId, clientId_);
           DARABONBA_PTR_FROM_JSON(discoveryEndpoint, discoveryEndpoint_);
           DARABONBA_PTR_FROM_JSON(issuer, issuer_);
+          DARABONBA_PTR_FROM_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_FROM_JSON(jwksUri, jwksUri_);
           DARABONBA_PTR_FROM_JSON(pkceRequired, pkceRequired_);
           DARABONBA_PTR_FROM_JSON(scopes, scopes_);
@@ -247,8 +263,9 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->authorizationEndpoint_ == nullptr
-        && this->clientAuthMethod_ == nullptr && this->clientId_ == nullptr && this->discoveryEndpoint_ == nullptr && this->issuer_ == nullptr && this->jwksUri_ == nullptr
-        && this->pkceRequired_ == nullptr && this->scopes_ == nullptr && this->ssoMappingClaim_ == nullptr && this->tokenEndpoint_ == nullptr && this->userinfoEndpoint_ == nullptr; };
+        && this->clientAuthMethod_ == nullptr && this->clientId_ == nullptr && this->discoveryEndpoint_ == nullptr && this->issuer_ == nullptr && this->jitProvisionEnabled_ == nullptr
+        && this->jwksUri_ == nullptr && this->pkceRequired_ == nullptr && this->scopes_ == nullptr && this->ssoMappingClaim_ == nullptr && this->tokenEndpoint_ == nullptr
+        && this->userinfoEndpoint_ == nullptr; };
         // authorizationEndpoint Field Functions 
         bool hasAuthorizationEndpoint() const { return this->authorizationEndpoint_ != nullptr;};
         void deleteAuthorizationEndpoint() { this->authorizationEndpoint_ = nullptr;};
@@ -282,6 +299,13 @@ namespace Models
         void deleteIssuer() { this->issuer_ = nullptr;};
         inline string getIssuer() const { DARABONBA_PTR_GET_DEFAULT(issuer_, "") };
         inline Oidc& setIssuer(string issuer) { DARABONBA_PTR_SET_VALUE(issuer_, issuer) };
+
+
+        // jitProvisionEnabled Field Functions 
+        bool hasJitProvisionEnabled() const { return this->jitProvisionEnabled_ != nullptr;};
+        void deleteJitProvisionEnabled() { this->jitProvisionEnabled_ = nullptr;};
+        inline bool getJitProvisionEnabled() const { DARABONBA_PTR_GET_DEFAULT(jitProvisionEnabled_, false) };
+        inline Oidc& setJitProvisionEnabled(bool jitProvisionEnabled) { DARABONBA_PTR_SET_VALUE(jitProvisionEnabled_, jitProvisionEnabled) };
 
 
         // jwksUri Field Functions 
@@ -329,27 +353,29 @@ namespace Models
 
 
       protected:
-        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.
         shared_ptr<string> authorizationEndpoint_ {};
-        // Default value: client_secret_post. If the value is none, PKCE must be enabled.
+        // The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
         shared_ptr<string> clientAuthMethod_ {};
         // The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
         shared_ptr<string> clientId_ {};
-        // The absolute HTTPS discovery endpoint. This is mutually exclusive with manually entered endpoints.
+        // The absolute HTTPS discovery endpoint. This field is mutually exclusive with manually entered endpoints.
         shared_ptr<string> discoveryEndpoint_ {};
         // The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
         shared_ptr<string> issuer_ {};
-        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        // The switch is disabled by default during initial configuration. If omitted during an update, the saved value is retained.
+        shared_ptr<bool> jitProvisionEnabled_ {};
+        // The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.
         shared_ptr<string> jwksUri_ {};
-        // Default value: true. This parameter must be set to true when no client authentication is used.
+        // Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
         shared_ptr<bool> pkceRequired_ {};
-        // An array of strings that must include openid. Default values: openid, profile, and email.
+        // The array of strings. The array must contain openid. Default values: openid, profile, and email.
         shared_ptr<vector<string>> scopes_ {};
-        // The name of the claim in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. In queries, the oidc field returns the saved value, and the oidcConfiguration field returns the actual upstream value, which may be empty.
+        // The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
         shared_ptr<string> ssoMappingClaim_ {};
-        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL required for manual mode. Do not specify this field in discovery mode.
         shared_ptr<string> tokenEndpoint_ {};
-        // The absolute HTTPS URL optional for manual mode. Do not specify this parameter in discovery mode.
+        // The optional absolute HTTPS URL for manual mode. Do not specify this field in discovery mode.
         shared_ptr<string> userinfoEndpoint_ {};
       };
 
@@ -461,17 +487,17 @@ namespace Models
         shared_ptr<string> appId_ {};
         // The AppKey of the DingTalk application. Required when the binding type is DingTalk.
         shared_ptr<string> appKey_ {};
-        // The SAML Binding URI in the historical metadata snapshot. Use saml.bindingType for CustomSSO updates.
+        // The SAML Binding URI in the historical metadata snapshot. For CustomSSO updates, use saml.bindingType.
         shared_ptr<string> binding_ {};
-        // The certificate string in the historical metadata snapshot. Use saml.x509Certificates to edit the configuration, and do not submit the old metadata.
+        // The certificate string in the historical metadata snapshot. To edit the configuration, use saml.x509Certificates and do not submit the old metadata.
         shared_ptr<string> certificates_ {};
         // The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
         shared_ptr<string> corpId_ {};
-        // Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        // Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
-        // Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
+        // Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         shared_ptr<string> loginUrl_ {};
-        // The HTTP or HTTPS address of the customer\"s self-built proxy, used to call WeCom APIs.
+        // The HTTP or HTTPS address of the customer\"s self-built proxy, used to call the WeCom API.
         shared_ptr<string> proxyUrl_ {};
       };
 
@@ -480,12 +506,14 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Configuration& obj) { 
           DARABONBA_PTR_TO_JSON(bindingType, bindingType_);
           DARABONBA_PTR_TO_JSON(entityId, entityId_);
+          DARABONBA_PTR_TO_JSON(jitProvisionStatus, jitProvisionStatus_);
           DARABONBA_PTR_TO_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_TO_JSON(ssoStatus, ssoStatus_);
         };
         friend void from_json(const Darabonba::Json& j, Configuration& obj) { 
           DARABONBA_PTR_FROM_JSON(bindingType, bindingType_);
           DARABONBA_PTR_FROM_JSON(entityId, entityId_);
+          DARABONBA_PTR_FROM_JSON(jitProvisionStatus, jitProvisionStatus_);
           DARABONBA_PTR_FROM_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_FROM_JSON(ssoStatus, ssoStatus_);
         };
@@ -501,7 +529,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->bindingType_ == nullptr
-        && this->entityId_ == nullptr && this->loginUrl_ == nullptr && this->ssoStatus_ == nullptr; };
+        && this->entityId_ == nullptr && this->jitProvisionStatus_ == nullptr && this->loginUrl_ == nullptr && this->ssoStatus_ == nullptr; };
         // bindingType Field Functions 
         bool hasBindingType() const { return this->bindingType_ != nullptr;};
         void deleteBindingType() { this->bindingType_ = nullptr;};
@@ -514,6 +542,13 @@ namespace Models
         void deleteEntityId() { this->entityId_ = nullptr;};
         inline string getEntityId() const { DARABONBA_PTR_GET_DEFAULT(entityId_, "") };
         inline Configuration& setEntityId(string entityId) { DARABONBA_PTR_SET_VALUE(entityId_, entityId) };
+
+
+        // jitProvisionStatus Field Functions 
+        bool hasJitProvisionStatus() const { return this->jitProvisionStatus_ != nullptr;};
+        void deleteJitProvisionStatus() { this->jitProvisionStatus_ = nullptr;};
+        inline string getJitProvisionStatus() const { DARABONBA_PTR_GET_DEFAULT(jitProvisionStatus_, "") };
+        inline Configuration& setJitProvisionStatus(string jitProvisionStatus) { DARABONBA_PTR_SET_VALUE(jitProvisionStatus_, jitProvisionStatus) };
 
 
         // loginUrl Field Functions 
@@ -531,11 +566,13 @@ namespace Models
 
 
       protected:
-        // Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.
+        // Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual entry. The query returns the short name.
         shared_ptr<string> bindingType_ {};
-        // Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        // Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
-        // Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
+        // The actual upstream status. Valid values: Enabled and Disabled.
+        shared_ptr<string> jitProvisionStatus_ {};
+        // Required when manually filled in. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         shared_ptr<string> loginUrl_ {};
         // The actual switch value. Valid values: Enabled and Disabled. This value is not equivalent to the expected loginEnabled value saved in AC.
         shared_ptr<string> ssoStatus_ {};
@@ -661,15 +698,15 @@ namespace Models
 
 
     protected:
-      // The actual SAML configuration is read back on demand only by GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
+      // The actual SAML configuration is read back on demand only by the GetIdentityProvider operation. SCIM queries and preparations return the actual received status and URL.
       shared_ptr<Items::Configuration> configuration_ {};
-      // The creation time in UTC format compliant with RFC 3339.
+      // The creation time in UTC format based on RFC 3339.
       shared_ptr<string> createdAt_ {};
-      // The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned when the user pool is not activated.
+      // The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned if the user pool is not activated.
       shared_ptr<string> eventSubscriptionCallbackUrl_ {};
       // The type of the external identity provider. Valid values: DingTalk and Feishu.
       shared_ptr<string> identityProviderType_ {};
-      // The login callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned when the user pool is not activated.
+      // The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned if the user pool is not activated.
       shared_ptr<string> loginCallbackUrl_ {};
       // Specifies whether workspace users are allowed to log on through this external identity provider.
       shared_ptr<bool> loginEnabled_ {};
@@ -677,17 +714,26 @@ namespace Models
       shared_ptr<Items::Metadata> metadata_ {};
       // The security summary of the expected configuration. Credentials are not included. The original SAML fields and meanings are retained.
       shared_ptr<Items::Oidc> oidc_ {};
-      // Currently, only SAML is supported. It may not be returned when no valid configuration is saved. OIDC placeholder initialization is not supported.
+      // Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. OIDC placeholder initialization is not supported.
       shared_ptr<string> protocol_ {};
-      // Supports either XML input or complete manual input. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if not configured.
+      // The input supports either XML or full manual entry. The query returns the standardized configuration and does not return the original XML. This field can be omitted if it is not configured.
       shared_ptr<Items::Saml> saml_ {};
-      // The binding status. Valid values: CONFIGURED (the configuration is accepted and waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is completed), READY (the binding is in effect), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting), and DISCONNECT_FAILED (disconnection failed).
+      // The binding status. Valid values:
+      // - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
+      // - SYNCING: Organization members are being synchronized.
+      // - SYNCED: The synchronization of organization members is completed.
+      // - READY: The binding is in effect.
+      // - SYNC_FAILED: The synchronization of organization members failed.
+      // - UPDATING: The configuration is being updated.
+      // - UPDATE_FAILED: The configuration update failed.
+      // - DISCONNECTING: The unbinding is in progress.
+      // - DISCONNECT_FAILED: The unbinding failed.
       shared_ptr<string> status_ {};
-      // Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by this external identity provider.
+      // Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users from this external identity provider.
       shared_ptr<bool> syncEnabled_ {};
-      // Follows the department-based sync scope definition. If omitted during creation, it defaults to AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger full synchronization.
+      // Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
       shared_ptr<Items::SyncScope> syncScope_ {};
-      // The time of the last modification in UTC format compliant with RFC 3339.
+      // The time of the last modification in UTC format based on RFC 3339.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -768,11 +814,11 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of external identity providers.
     shared_ptr<vector<ListIdentityProvidersResponseBody::Items>> items_ {};
-    // The maximum number of records per page that takes effect in this query.
+    // The maximum number of records per page for the current query.
     shared_ptr<int32_t> maxResults_ {};
-    // The response message. Returns an error description when the request fails.
+    // The response message. Returns an error description if the request fails.
     shared_ptr<string> message_ {};
-    // The cursor for the next page. Empty when there is no next page.
+    // The token for the next page. Empty if there is no next page.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

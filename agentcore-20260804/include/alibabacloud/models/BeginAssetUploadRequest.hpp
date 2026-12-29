@@ -44,7 +44,6 @@ namespace Models
         DARABONBA_PTR_TO_JSON(sourceETag, sourceETag_);
         DARABONBA_PTR_TO_JSON(sourceModifiedTime, sourceModifiedTime_);
         DARABONBA_PTR_TO_JSON(sourceUri, sourceUri_);
-        DARABONBA_PTR_TO_JSON(tags, tags_);
       };
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
         DARABONBA_PTR_FROM_JSON(assetId, assetId_);
@@ -56,7 +55,6 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(sourceETag, sourceETag_);
         DARABONBA_PTR_FROM_JSON(sourceModifiedTime, sourceModifiedTime_);
         DARABONBA_PTR_FROM_JSON(sourceUri, sourceUri_);
-        DARABONBA_PTR_FROM_JSON(tags, tags_);
       };
       Body() = default ;
       Body(const Body &) = default ;
@@ -253,7 +251,7 @@ namespace Models
 
       virtual bool empty() const override { return this->assetId_ == nullptr
         && this->chunkConfiguration_ == nullptr && this->contentType_ == nullptr && this->fileName_ == nullptr && this->metadata_ == nullptr && this->overwrite_ == nullptr
-        && this->sourceETag_ == nullptr && this->sourceModifiedTime_ == nullptr && this->sourceUri_ == nullptr && this->tags_ == nullptr; };
+        && this->sourceETag_ == nullptr && this->sourceModifiedTime_ == nullptr && this->sourceUri_ == nullptr; };
       // assetId Field Functions 
       bool hasAssetId() const { return this->assetId_ != nullptr;};
       void deleteAssetId() { this->assetId_ = nullptr;};
@@ -321,15 +319,6 @@ namespace Models
       inline Body& setSourceUri(string sourceUri) { DARABONBA_PTR_SET_VALUE(sourceUri_, sourceUri) };
 
 
-      // tags Field Functions 
-      bool hasTags() const { return this->tags_ != nullptr;};
-      void deleteTags() { this->tags_ = nullptr;};
-      inline const vector<string> & getTags() const { DARABONBA_PTR_GET_CONST(tags_, vector<string>) };
-      inline vector<string> getTags() { DARABONBA_PTR_GET(tags_, vector<string>) };
-      inline Body& setTags(const vector<string> & tags) { DARABONBA_PTR_SET_VALUE(tags_, tags) };
-      inline Body& setTags(vector<string> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
-
-
     protected:
       // 资产标识。省略时自动生成。如果同时省略 clientToken，每次请求都将创建新资产。覆盖上传时请指定已有资产的 ID。
       shared_ptr<string> assetId_ {};
@@ -351,8 +340,6 @@ namespace Models
       shared_ptr<int64_t> sourceModifiedTime_ {};
       // 可选的上游原件出处，最长 1024 个字符，由客户声明、系统不核实；用于 SOURCE_URI 系统变量，不传时该变量为空，事件流导入时由系统维护。
       shared_ptr<string> sourceUri_ {};
-      // 当前资产的标签，最多 64 个，每个为 1 至 128 个字符。重复标签会去重。覆盖上传时省略则保留已发布的标签。
-      shared_ptr<vector<string>> tags_ {};
     };
 
     virtual bool empty() const override { return this->body_ == nullptr

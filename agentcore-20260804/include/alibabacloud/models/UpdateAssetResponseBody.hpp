@@ -63,7 +63,6 @@ namespace Models
         DARABONBA_PTR_TO_JSON(sourceType, sourceType_);
         DARABONBA_PTR_TO_JSON(sourceUri, sourceUri_);
         DARABONBA_PTR_TO_JSON(status, status_);
-        DARABONBA_PTR_TO_JSON(tags, tags_);
         DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
         DARABONBA_PTR_TO_JSON(videoChunkCount, videoChunkCount_);
         DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
@@ -89,7 +88,6 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(sourceType, sourceType_);
         DARABONBA_PTR_FROM_JSON(sourceUri, sourceUri_);
         DARABONBA_PTR_FROM_JSON(status, status_);
-        DARABONBA_PTR_FROM_JSON(tags, tags_);
         DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
         DARABONBA_PTR_FROM_JSON(videoChunkCount, videoChunkCount_);
         DARABONBA_PTR_FROM_JSON(workspaceId, workspaceId_);
@@ -147,7 +145,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> key_ {};
-        // The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the field is populated by the schema. In UpdateAsset, if the value is omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 format with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
+        // The string parsed according to the schema type. If omitted or empty during upload, it indicates no value is assigned and is populated by the schema. In UpdateAsset, if omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
         shared_ptr<string> value_ {};
       };
 
@@ -189,9 +187,9 @@ namespace Models
 
 
       protected:
-        // The stable product error code. It does not return internal task identifiers, call stacks, or storage addresses.
+        // The stable product error code. Internal task IDs, stacks, or storage addresses are not returned.
         shared_ptr<string> code_ {};
-        // The redacted error summary that can be displayed to users.
+        // The data masking error summary that can be displayed to users.
         shared_ptr<string> message_ {};
       };
 
@@ -315,17 +313,17 @@ namespace Models
 
 
       protected:
-        // Required for the BY_HEADING strategy. The value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This field is ignored for other strategies and is validated by the backend according to the strategy.
+        // Required for BY_HEADING, with a range of 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and validated by the backend according to the strategy.
         shared_ptr<int32_t> headingLevel_ {};
-        // The maximum chunk size ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.
+        // Ranges from 1 to 6,000 characters. Uses the character length metric of EB, not the token count. If omitted, the server default value is used.
         shared_ptr<int32_t> maxChunkSize_ {};
-        // Valid only for the BY_LENGTH strategy. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This field is ignored for other strategies and is validated by the backend according to the strategy.
+        // Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.
         shared_ptr<int32_t> overlapSize_ {};
-        // The text preprocessing rules applied before chunking.
+        // The text preprocessing rules before chunking.
         shared_ptr<ChunkConfiguration::PreprocessRules> preprocessRules_ {};
-        // Required and non-empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This field is ignored for other strategies.
+        // Required and non-empty for BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
         shared_ptr<string> separator_ {};
-        // The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration in the first phase, only AUTO and BY_SEPARATOR are accepted.
+        // Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates delimiter-based chunking. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.
         // 
         // This parameter is required.
         shared_ptr<string> strategy_ {};
@@ -335,8 +333,8 @@ namespace Models
         && this->audioChunkCount_ == nullptr && this->chunkConfiguration_ == nullptr && this->chunkCount_ == nullptr && this->contentType_ == nullptr && this->createdAt_ == nullptr
         && this->durationMs_ == nullptr && this->enabled_ == nullptr && this->fileName_ == nullptr && this->imageChunkCount_ == nullptr && this->knowledgeBaseId_ == nullptr
         && this->lastError_ == nullptr && this->metadata_ == nullptr && this->name_ == nullptr && this->publishedResultAvailable_ == nullptr && this->sizeBytes_ == nullptr
-        && this->sourceModifiedTime_ == nullptr && this->sourceType_ == nullptr && this->sourceUri_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr
-        && this->updatedAt_ == nullptr && this->videoChunkCount_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->sourceModifiedTime_ == nullptr && this->sourceType_ == nullptr && this->sourceUri_ == nullptr && this->status_ == nullptr && this->updatedAt_ == nullptr
+        && this->videoChunkCount_ == nullptr && this->workspaceId_ == nullptr; };
       // assetId Field Functions 
       bool hasAssetId() const { return this->assetId_ != nullptr;};
       void deleteAssetId() { this->assetId_ = nullptr;};
@@ -483,15 +481,6 @@ namespace Models
       inline Data& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
-      // tags Field Functions 
-      bool hasTags() const { return this->tags_ != nullptr;};
-      void deleteTags() { this->tags_ = nullptr;};
-      inline const vector<string> & getTags() const { DARABONBA_PTR_GET_CONST(tags_, vector<string>) };
-      inline vector<string> getTags() { DARABONBA_PTR_GET(tags_, vector<string>) };
-      inline Data& setTags(const vector<string> & tags) { DARABONBA_PTR_SET_VALUE(tags_, tags) };
-      inline Data& setTags(vector<string> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
-
-
       // updatedAt Field Functions 
       bool hasUpdatedAt() const { return this->updatedAt_ != nullptr;};
       void deleteUpdatedAt() { this->updatedAt_ = nullptr;};
@@ -520,7 +509,7 @@ namespace Models
       shared_ptr<int32_t> audioChunkCount_ {};
       // The effective chunking configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
       shared_ptr<Data::ChunkConfiguration> chunkConfiguration_ {};
-      // The total number of chunks in the currently published result. This value is 0 before the first publishing. During re-chunking or editing, the count still reflects the published result.
+      // The total number of chunks in the currently published result. This value is 0 before the first publishing. During re-chunking or editing, the published result is still counted.
       shared_ptr<int32_t> chunkCount_ {};
       // The MIME type of the uploaded original file for the asset.
       shared_ptr<string> contentType_ {};
@@ -528,7 +517,7 @@ namespace Models
       shared_ptr<string> createdAt_ {};
       // The total duration of the audio or video in milliseconds.
       shared_ptr<int64_t> durationMs_ {};
-      // Indicates whether the asset is enabled. If disabled, the asset is excluded from normal viewing, retrieval, and downloading. Management APIs remain subject to management permissions.
+      // Indicates whether the asset is enabled. If disabled, the asset is excluded from regular viewing, retrieval, and downloading. Management APIs remain subject to management permissions.
       shared_ptr<bool> enabled_ {};
       // The file name of the currently uploaded original file. Modifying the display name does not change this value.
       shared_ptr<string> fileName_ {};
@@ -536,26 +525,24 @@ namespace Models
       shared_ptr<int32_t> imageChunkCount_ {};
       // The knowledge base to which the asset belongs.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The data masking error for the current upload or processing. This does not include internal credentials, paths, and run IDs.
+      // The data masking error for the current upload or processing. This error does not contain internal credentials, paths, or run IDs.
       shared_ptr<Data::LastError> lastError_ {};
-      // The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite previous effective values until new results are published.
+      // The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projections do not overwrite previous effective values until new results are published.
       shared_ptr<vector<Data::Metadata>> metadata_ {};
       // The display name of the asset. By default, the uploaded file name is used. You can modify the display name by calling UpdateAsset.
       shared_ptr<string> name_ {};
-      // Indicates whether the published result is available. This value is true if a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.
+      // Indicates whether the published result is available. This value is true when a published version exists and the asset is neither disabled nor deleted. This value may still be true when re-chunking or editing fails, and is false when the first processing fails.
       shared_ptr<bool> publishedResultAvailable_ {};
       // The size of the current original file in bytes. This value is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.
       shared_ptr<int64_t> sizeBytes_ {};
       // The last modification time of the source file in UTC epoch milliseconds. This value is not returned if it is not provided.
       shared_ptr<int64_t> sourceModifiedTime_ {};
-      // The import channel of the asset, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.
+      // The import channel of the asset, such as UPLOAD or OSS. This value is recorded by the platform based on the trusted access path and is not used to grant access permissions.
       shared_ptr<string> sourceType_ {};
-      // The URI of the original source. This is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.
+      // The URI of the original file source. This URI is used only for tracing. It does not serve as download authorization and does not trigger server-side fetching.
       shared_ptr<string> sourceUri_ {};
-      // The current upload or processing status of the document. Poll GetAsset for upload, rebuild, and chunk text editing operations. PENDING indicates waiting for processing, PROCESSING indicates processing in progress, COMPLETED indicates that publishing is complete, and FAILED indicates a final failure with the cause returned in lastError. This does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.
+      // The current upload or processing status of the document. You can poll GetAsset for the status of uploads, rebuilds, and chunk text edits. PENDING indicates that the task is waiting to be processed. PROCESSING indicates that the task is being processed. COMPLETED indicates that publishing is complete. FAILED indicates that the task ultimately failed, and lastError is returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.
       shared_ptr<string> status_ {};
-      // The currently published tags of the asset. This is an empty array if no tags are added.
-      shared_ptr<vector<string>> tags_ {};
       // The time in ISO 8601 UTC format.
       shared_ptr<string> updatedAt_ {};
       // The number of published video chunks. Representative frames are not counted separately.
@@ -613,13 +600,13 @@ namespace Models
   protected:
     // The stable result code.
     shared_ptr<string> code_ {};
-    // The management attributes, chunking configuration snapshot, and processing status. Metadata is returned based on the effective view. Patches that affect retrieval return the previous effective values until asynchronous publishing is complete. Acceptance does not indicate that the new result is published. Poll the status in GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError.
+    // The asset details, including management attributes, chunking configuration snapshot, and processing status. Metadata is echoed based on the effective view. Patches that affect retrieval return the previous effective values until asynchronous publishing is complete. Acceptance of the request does not indicate that the new result is published. Poll the status of GetAsset until it reaches COMPLETED or FAILED. For the cause of a failure, refer to lastError.
     shared_ptr<UpdateAssetResponseBody::Data> data_ {};
     // The actual HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The description of the data masking result.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

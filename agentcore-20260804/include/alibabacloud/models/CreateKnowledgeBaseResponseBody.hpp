@@ -43,7 +43,6 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
-        DARABONBA_PTR_TO_JSON(assetTagsEnabled, assetTagsEnabled_);
         DARABONBA_PTR_TO_JSON(chunkConfiguration, chunkConfiguration_);
         DARABONBA_PTR_TO_JSON(configurationMode, configurationMode_);
         DARABONBA_PTR_TO_JSON(createdAt, createdAt_);
@@ -64,7 +63,6 @@ namespace Models
         DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
-        DARABONBA_PTR_FROM_JSON(assetTagsEnabled, assetTagsEnabled_);
         DARABONBA_PTR_FROM_JSON(chunkConfiguration, chunkConfiguration_);
         DARABONBA_PTR_FROM_JSON(configurationMode, configurationMode_);
         DARABONBA_PTR_FROM_JSON(createdAt, createdAt_);
@@ -179,11 +177,11 @@ namespace Models
 
 
       protected:
-        // KEYWORD indicates keyword retrieve, VECTOR indicates AISearch, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
+        // KEYWORD indicates keyword retrieve, VECTOR indicates AISearch retrieve, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
         shared_ptr<string> mode_ {};
-        // The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
+        // The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalized fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
         shared_ptr<string> rankAlgorithm_ {};
-        // Specifies whether reranking is enabled by default. This parameter applies to all three search modes. The value explicitly specified in the request overrides this configuration. If neither is specified, the default value is false.
+        // Specifies whether to enable reranking by default. This parameter applies to all three search modes. The value explicitly specified in the request overrides this configuration. If neither is specified, the default value is false.
         shared_ptr<bool> rerankEnabled_ {};
         // The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The value specified in the request takes precedence over this configuration. If neither is specified, qwen3-rerank is used.
         shared_ptr<string> rerankModel_ {};
@@ -191,7 +189,7 @@ namespace Models
         shared_ptr<int32_t> rrfK_ {};
         // The default number of results to return. A maximum of 100 results can be returned. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.
         shared_ptr<int32_t> topK_ {};
-        // The vector path weight for WEIGHTED fusion. The default value is 0.7. The keyword path weight is 1 minus this value.
+        // The vector weight for the WEIGHTED algorithm. The default value is 0.7. The keyword weight is 1 minus this value.
         shared_ptr<double> vectorWeight_ {};
       };
 
@@ -280,13 +278,13 @@ namespace Models
 
 
         protected:
-          // Default value: AUTO. Slices video automatically based on video content. When explicitly set to FIXED_DURATION, slices video by fixed duration, and the last segment retains the remaining duration.
+          // The video slicing strategy. Default value: AUTO, which slices video content automatically. When explicitly set to FIXED_DURATION, the video is sliced by fixed duration, and the last slice retains the remaining duration.
           shared_ptr<string> chunkStrategy_ {};
-          // If omitted, the value is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+          // The image embedding dimension. If omitted, the value is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
           shared_ptr<int32_t> embeddingDimension_ {};
           // The embedding model used for video slice frames. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.
           shared_ptr<string> embeddingModel_ {};
-          // Required only when chunkStrategy is set to FIXED_DURATION. An integer from 1 to 600, in seconds. Do not pass this parameter for automatic slicing.
+          // The duration of each video slice in seconds. This parameter is required only when chunkStrategy is set to FIXED_DURATION. Valid values: integers from 1 to 600. Do not pass this parameter when automatic slicing is used.
           shared_ptr<int32_t> segmentSeconds_ {};
         };
 
@@ -433,17 +431,17 @@ namespace Models
 
 
           protected:
-            // Takes effect only when BY_HEADING is used. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value are used as chunk boundaries.
+            // The heading level for chunking. This parameter takes effect only when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as chunk boundaries.
             shared_ptr<int32_t> headingLevel_ {};
-            // The maximum number of characters per chunk ranges from 1 to 6000. Default value: 512.
+            // The maximum number of characters per chunk. Valid values: 1 to 6000. Default value: 512.
             shared_ptr<int32_t> maxChunkSize_ {};
-            // Takes effect only when BY_LENGTH is used. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.
+            // The number of overlapping characters between adjacent chunks. This parameter takes effect only when the strategy is BY_LENGTH. The value must be greater than or equal to 0 and less than maxChunkSize. Default value: 0.
             shared_ptr<int32_t> overlapSize_ {};
-            // The text preprocessing rules before chunking.
+            // The text preprocessing rules applied before chunking.
             shared_ptr<ChunkConfiguration::PreprocessRules> preprocessRules_ {};
-            // Required and non-empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+            // The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
             shared_ptr<string> separator_ {};
-            // Default value: AUTO, which chunks text automatically based on content. BY_SEPARATOR chunks text by separator.
+            // The chunking strategy. If omitted, the default value is AUTO, which chunks content automatically. BY_SEPARATOR indicates chunking by separator.
             shared_ptr<string> strategy_ {};
           };
 
@@ -473,11 +471,11 @@ namespace Models
 
 
         protected:
-          // Automatic chunking is used by default. Modifications apply to newly uploaded or reprocessed documents.
+          // The text chunking configuration. By default, automatic chunking is used. Modifications apply to newly uploaded or reprocessed documents.
           shared_ptr<Text::ChunkConfiguration> chunkConfiguration_ {};
-          // Default value: 1024. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This parameter cannot be modified after creation.
+          // The text embedding dimension. Default value: 1024. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This parameter cannot be modified after creation.
           shared_ptr<int32_t> embeddingDimension_ {};
-          // Optional in custom mode. Default value: text-embedding-v4. Omit this parameter in intelligent mode. This parameter cannot be modified after creation.
+          // The text embedding model. This parameter is optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this parameter in intelligent mode. This parameter cannot be modified after creation.
           shared_ptr<string> embeddingModel_ {};
         };
 
@@ -528,9 +526,9 @@ namespace Models
 
 
         protected:
-          // AUTO allows the system to slice images automatically. SINGLE_IMAGE creates one slice per image. Default value in intelligent mode: AUTO. Default value in custom mode: SINGLE_IMAGE.
+          // The image slicing strategy. AUTO indicates automatic slicing by the system. SINGLE_IMAGE indicates one slice per image. Default value in intelligent mode: AUTO. Default value in custom mode: SINGLE_IMAGE.
           shared_ptr<string> chunkStrategy_ {};
-          // If omitted, the value is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+          // The image embedding dimension. If omitted, the value is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
           shared_ptr<int32_t> embeddingDimension_ {};
           // The embedding model shared by embedded images in documents and standalone images. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.
           shared_ptr<string> embeddingModel_ {};
@@ -574,9 +572,9 @@ namespace Models
 
 
         protected:
-          // AUTO slices audio automatically based on speech content. FIXED_DURATION slices audio by fixed duration. Default value: AUTO.
+          // The audio slicing strategy. AUTO indicates automatic slicing based on speech content. FIXED_DURATION indicates slicing by fixed duration. Default value: AUTO.
           shared_ptr<string> chunkStrategy_ {};
-          // An integer from 1 to 600, in seconds. Required only when chunkStrategy is set to FIXED_DURATION. Do not pass this parameter for automatic slicing.
+          // The duration of each audio slice in seconds. Valid values: integers from 1 to 600. This parameter is required only when chunkStrategy is set to FIXED_DURATION. Do not pass this parameter when automatic slicing is used.
           shared_ptr<int32_t> segmentSeconds_ {};
         };
 
@@ -635,11 +633,11 @@ namespace Models
 
 
       protected:
-        // When multimodal is not enabled, only DOCUMENT is allowed. When enabled, if this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass ["DOCUMENT"] to allow only documents, or ["IMAGE"] to allow only standalone images. When multimodal is enabled and document uploads are allowed, omitting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.
+        // The allowed file types for upload. When multimodal is disabled, only DOCUMENT is allowed. When multimodal is enabled and this parameter is omitted or an empty array is passed, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass ["DOCUMENT"] to allow only documents, or ["IMAGE"] to allow only standalone images. When multimodal is enabled and document uploads are allowed, omitting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.
         shared_ptr<vector<string>> assetTypes_ {};
-        // Settings are available only when AUDIO uploads are allowed. After audio transcription, the text embedding model is used. Omit audio when using the default configurations.
+        // Settings can be configured only when AUDIO upload is allowed. After audio transcription, the text embedding model is used. Omit audio when using the default configurations.
         shared_ptr<Multimodal::Audio> audio_ {};
-        // Default value: false. Only the document body is parsed, and images in the document are not extracted separately. If set to true, the processing and retrieval of document illustrations and standalone media are supported. This parameter cannot be modified after creation.
+        // Specifies whether multimodal is enabled. Default value: false. If set to false, only the document body is parsed, and images in the document are not extracted separately. If set to true, the processing and retrieval of document illustrations and standalone media are supported. This parameter cannot be modified after creation.
         shared_ptr<bool> enabled_ {};
         // Applies to images embedded in documents and standalone images. Omit image when using the default configurations.
         shared_ptr<Multimodal::Image> image_ {};
@@ -705,17 +703,20 @@ namespace Models
 
 
       protected:
-        // The name of the metadata field for the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system-controlled fields.
+        // The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system-controlled fields.
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The type of the field. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.
+        // The type of the field. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
         // The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.
         shared_ptr<string> value_ {};
-        // CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the customer. The value mode cannot be modified after the schema is created.
+        // Specifies the value mode. Valid values:
+        // - CONSTANT: Indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload.
+        // - SYSTEM_VARIABLE: Indicates that the value is generated by the system and cannot be overwritten by the customer.
+        // The mode cannot be modified after the schema is created.
         // 
         // This parameter is required.
         shared_ptr<string> valueMode_ {};
@@ -759,7 +760,7 @@ namespace Models
 
 
       protected:
-        // The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.
+        // The stable product error code. Internal task identifiers, stack traces, or storage addresses are not returned.
         shared_ptr<string> code_ {};
         // The masked error summary that can be displayed to users.
         shared_ptr<string> message_ {};
@@ -849,19 +850,19 @@ namespace Models
 
 
       protected:
-        // The version of the verified coverage list.
+        // The version of the verified coverage manifest.
         shared_ptr<string> coverageVersion_ {};
-        // The status of the key based on the current key probe. Valid values: AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, and DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the value is PENDING_VERIFICATION.
+        // Returns AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE based on the current key usage probe. Returns PENDING_VERIFICATION if no real-time probe is performed.
         shared_ptr<string> keyStatus_ {};
         // The masked key ID returned for identification purposes only.
         shared_ptr<string> maskedKeyId_ {};
-        // NONE indicates that resource-level KMS encryption is not enabled, PLATFORM_MANAGED indicates platform-managed encryption, and CUSTOMER_MANAGED indicates customer-managed keys.
+        // NONE indicates that resource-level KMS encryption is disabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys.
         shared_ptr<string> mode_ {};
-        // Specifies whether protected processing is enabled for the resource. The key is still verified before processing.
+        // Indicates whether protected processing is enabled for the resource. The key is still verified before processing.
         shared_ptr<bool> protectedProcessingEnabled_ {};
-        // Specifies whether the published version of the knowledge base can be queried through existing search endpoints. This is independent of the verification status for the physical encryption of index replicas.
+        // Specifies whether published versions of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of physical encryption for index replicas.
         shared_ptr<bool> protectedSearchEnabled_ {};
-        // This field is omitted in NONE mode. UNVERIFIED indicates that the coverage is pending verification. ORIGINALS_ONLY indicates original files. ORIGINALS_AND_PROCESSING indicates original files and processed artifacts. OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.
+        // Omitted in NONE mode. UNVERIFIED indicates that the coverage is pending verification. ORIGINALS_ONLY indicates original files. ORIGINALS_AND_PROCESSING indicates original files and processed artifacts. OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.
         shared_ptr<string> scope_ {};
       };
 
@@ -985,34 +986,27 @@ namespace Models
 
 
       protected:
-        // Required for BY_HEADING, ranging from 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend based on the strategy.
+        // The heading level. This parameter is required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
         shared_ptr<int32_t> headingLevel_ {};
-        // Ranges from 1 to 6000 characters. Uses the character length metric of EB, not the token count. If omitted, the server-side default value is used.
+        // The maximum chunk size. Valid values: 1 to 6000 characters. This parameter uses the character length metric of EB, not the token count. If omitted, the server-side default value is used.
         shared_ptr<int32_t> maxChunkSize_ {};
-        // Takes effect only for BY_LENGTH, in characters. Default value: 0. Valid values must be greater than or equal to 0 and less than the effective maxChunkSize, ensuring the length does not exceed the maximum chunk size after overlapping. Ignored for other strategies and validated by the backend based on the strategy.
+        // The overlap size in characters. This parameter takes effect only when the strategy is BY_LENGTH. Default value: 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring that the chunk size does not exceed the maximum limit after overlapping. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
         shared_ptr<int32_t> overlapSize_ {};
-        // The text preprocessing rules before chunking.
+        // The text preprocessing rules applied before chunking.
         shared_ptr<ChunkConfiguration::PreprocessRules> preprocessRules_ {};
-        // Required and non-empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+        // The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
         shared_ptr<string> separator_ {};
-        // Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the initial phase.
+        // The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.
         // 
         // This parameter is required.
         shared_ptr<string> strategy_ {};
       };
 
-      virtual bool empty() const override { return this->assetTagsEnabled_ == nullptr
-        && this->chunkConfiguration_ == nullptr && this->configurationMode_ == nullptr && this->createdAt_ == nullptr && this->description_ == nullptr && this->embeddingDimension_ == nullptr
-        && this->embeddingModel_ == nullptr && this->encryption_ == nullptr && this->knowledgeBaseId_ == nullptr && this->lastError_ == nullptr && this->metadataSchema_ == nullptr
-        && this->multimodal_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->searchConfiguration_ == nullptr && this->status_ == nullptr
-        && this->tenantId_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
-      // assetTagsEnabled Field Functions 
-      bool hasAssetTagsEnabled() const { return this->assetTagsEnabled_ != nullptr;};
-      void deleteAssetTagsEnabled() { this->assetTagsEnabled_ = nullptr;};
-      inline bool getAssetTagsEnabled() const { DARABONBA_PTR_GET_DEFAULT(assetTagsEnabled_, false) };
-      inline Data& setAssetTagsEnabled(bool assetTagsEnabled) { DARABONBA_PTR_SET_VALUE(assetTagsEnabled_, assetTagsEnabled) };
-
-
+      virtual bool empty() const override { return this->chunkConfiguration_ == nullptr
+        && this->configurationMode_ == nullptr && this->createdAt_ == nullptr && this->description_ == nullptr && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr
+        && this->encryption_ == nullptr && this->knowledgeBaseId_ == nullptr && this->lastError_ == nullptr && this->metadataSchema_ == nullptr && this->multimodal_ == nullptr
+        && this->name_ == nullptr && this->regionId_ == nullptr && this->searchConfiguration_ == nullptr && this->status_ == nullptr && this->tenantId_ == nullptr
+        && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
       // chunkConfiguration Field Functions 
       bool hasChunkConfiguration() const { return this->chunkConfiguration_ != nullptr;};
       void deleteChunkConfiguration() { this->chunkConfiguration_ = nullptr;};
@@ -1152,39 +1146,37 @@ namespace Models
 
 
     protected:
-      // Specifies whether asset tags can be set and filtered by using the tags parameter of SearchKnowledgeBase.
-      shared_ptr<bool> assetTagsEnabled_ {};
-      // The valid configuration with parsed default values. Affects only subsequently newly uploaded or explicitly reprocessed assets.
+      // The valid configuration with parsed default values. This configuration affects only subsequently newly uploaded or explicitly reprocessed assets.
       shared_ptr<Data::ChunkConfiguration> chunkConfiguration_ {};
-      // The configuration mode selected during creation. AUTO indicates intelligent configuration, and CUSTOM indicates custom configuration. This mode cannot be changed after creation.
+      // The configuration mode selected during creation. AUTO indicates intelligent configuration, and CUSTOM indicates custom configuration. You cannot change the configuration mode after creation.
       shared_ptr<string> configurationMode_ {};
       // The time in ISO 8601 UTC format.
       shared_ptr<string> createdAt_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The vector dimensions that actually take effect. Default value: 1024. It cannot be modified after creation.
+      // The vector dimensions that actually take effect. Default value: 1024. This parameter cannot be modified after creation.
       shared_ptr<int32_t> embeddingDimension_ {};
       // The name of the model that actually takes effect. It cannot be modified after creation. Default value: text-embedding-v4.
       shared_ptr<string> embeddingModel_ {};
-      // The encryption configuration of the knowledge base. To query the real-time key status, call GetKnowledgeBase.
+      // The encryption configuration of the knowledge base. To check the real-time key status, call GetKnowledgeBase.
       shared_ptr<Data::Encryption> encryption_ {};
       // The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.
       shared_ptr<string> knowledgeBaseId_ {};
       // The masked error summary when a lifecycle operation fails.
       shared_ptr<Data::LastError> lastError_ {};
-      // The metadata field definition determined during creation. It cannot be modified after creation and includes constant or system variable configurations.
+      // The metadata schema. It is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.
       shared_ptr<vector<Data::MetadataSchema>> metadataSchema_ {};
-      // In intelligent mode, only the multimodal switch enabled and the actually allowed file types assetTypes are returned. In custom mode, the text configuration is returned through multimodal.text, and the enabled image, audio, and video configurations are also returned. When creating a knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return positions.
+      // In intelligent mode, only the multimodal switch enabled and the allowed file types assetTypes are returned. In custom mode, the text configuration is returned through multimodal.text, and the enabled image, audio, and video configurations are returned. When you create a knowledge base, if you pass embeddingModel, embeddingDimension, or chunkConfiguration at the top level, the response also returns these three parameters at the top level. Updates do not change the return location.
       shared_ptr<Data::Multimodal> multimodal_ {};
       // The display name of the knowledge base.
       shared_ptr<string> name_ {};
-      // The region where the knowledge base is located. This is consistent with the workspace to which it belongs and is maintained by the server.
+      // The region where the knowledge base is located. This region is the same as that of the associated workspace and is maintained by the server.
       shared_ptr<string> regionId_ {};
-      // The effective search configuration with resolved platform default values. This configuration can be overridden by a single search request.
+      // The effective search configuration with resolved platform defaults, which can be overridden by a single search request.
       shared_ptr<Data::SearchConfiguration> searchConfiguration_ {};
-      // You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the creation is successful. CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion is accepted, GetKnowledgeBase returns that the resource does not exist, and ListKnowledgeBases no longer displays the resource while the backend continues the cleanup process. For the cause of a creation failure, see lastError.
+      // You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the creation is successful. CreateFailed indicates that the creation failed. The response to a deletion request may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.
       shared_ptr<string> status_ {};
-      // The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the knowledge base belongs. Client-specified values or modifications are not accepted.
+      // The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which it belongs. It cannot be specified or modified by the client.
       shared_ptr<string> tenantId_ {};
       // The time in ISO 8601 UTC format.
       shared_ptr<string> updatedAt_ {};

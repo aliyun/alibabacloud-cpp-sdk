@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Submit business parameters as described in this operation. The body parameters of public APIs are mapped to backend wrappers by the gateway. Do not mix them with backend direct connection body wrappers.
+    // Submit business parameters as described in this operation. The body parameters of public APIs are mapped to the backend wrapper by the gateway. Do not mix them with the backend direct connection body wrapper.
     shared_ptr<string> bodyShrink_ {};
   };
 

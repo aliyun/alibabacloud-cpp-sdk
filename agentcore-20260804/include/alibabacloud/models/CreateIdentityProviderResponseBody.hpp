@@ -128,12 +128,14 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Saml& obj) { 
           DARABONBA_PTR_TO_JSON(bindingType, bindingType_);
           DARABONBA_PTR_TO_JSON(entityId, entityId_);
+          DARABONBA_PTR_TO_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_TO_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_TO_JSON(x509Certificates, x509Certificates_);
         };
         friend void from_json(const Darabonba::Json& j, Saml& obj) { 
           DARABONBA_PTR_FROM_JSON(bindingType, bindingType_);
           DARABONBA_PTR_FROM_JSON(entityId, entityId_);
+          DARABONBA_PTR_FROM_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_FROM_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_FROM_JSON(x509Certificates, x509Certificates_);
         };
@@ -149,7 +151,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->bindingType_ == nullptr
-        && this->entityId_ == nullptr && this->loginUrl_ == nullptr && this->x509Certificates_ == nullptr; };
+        && this->entityId_ == nullptr && this->jitProvisionEnabled_ == nullptr && this->loginUrl_ == nullptr && this->x509Certificates_ == nullptr; };
         // bindingType Field Functions 
         bool hasBindingType() const { return this->bindingType_ != nullptr;};
         void deleteBindingType() { this->bindingType_ = nullptr;};
@@ -162,6 +164,13 @@ namespace Models
         void deleteEntityId() { this->entityId_ = nullptr;};
         inline string getEntityId() const { DARABONBA_PTR_GET_DEFAULT(entityId_, "") };
         inline Saml& setEntityId(string entityId) { DARABONBA_PTR_SET_VALUE(entityId_, entityId) };
+
+
+        // jitProvisionEnabled Field Functions 
+        bool hasJitProvisionEnabled() const { return this->jitProvisionEnabled_ != nullptr;};
+        void deleteJitProvisionEnabled() { this->jitProvisionEnabled_ = nullptr;};
+        inline bool getJitProvisionEnabled() const { DARABONBA_PTR_GET_DEFAULT(jitProvisionEnabled_, false) };
+        inline Saml& setJitProvisionEnabled(bool jitProvisionEnabled) { DARABONBA_PTR_SET_VALUE(jitProvisionEnabled_, jitProvisionEnabled) };
 
 
         // loginUrl Field Functions 
@@ -185,6 +194,8 @@ namespace Models
         shared_ptr<string> bindingType_ {};
         // Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
+        // 首次配置默认关闭，更新省略时保留已保存的值。
+        shared_ptr<bool> jitProvisionEnabled_ {};
         // Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         shared_ptr<string> loginUrl_ {};
         // Required for manual entry. It must be a non-empty array that uses PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
@@ -199,6 +210,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(clientId, clientId_);
           DARABONBA_PTR_TO_JSON(discoveryEndpoint, discoveryEndpoint_);
           DARABONBA_PTR_TO_JSON(issuer, issuer_);
+          DARABONBA_PTR_TO_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_TO_JSON(jwksUri, jwksUri_);
           DARABONBA_PTR_TO_JSON(pkceRequired, pkceRequired_);
           DARABONBA_PTR_TO_JSON(scopes, scopes_);
@@ -212,6 +224,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(clientId, clientId_);
           DARABONBA_PTR_FROM_JSON(discoveryEndpoint, discoveryEndpoint_);
           DARABONBA_PTR_FROM_JSON(issuer, issuer_);
+          DARABONBA_PTR_FROM_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_FROM_JSON(jwksUri, jwksUri_);
           DARABONBA_PTR_FROM_JSON(pkceRequired, pkceRequired_);
           DARABONBA_PTR_FROM_JSON(scopes, scopes_);
@@ -231,8 +244,9 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->authorizationEndpoint_ == nullptr
-        && this->clientAuthMethod_ == nullptr && this->clientId_ == nullptr && this->discoveryEndpoint_ == nullptr && this->issuer_ == nullptr && this->jwksUri_ == nullptr
-        && this->pkceRequired_ == nullptr && this->scopes_ == nullptr && this->ssoMappingClaim_ == nullptr && this->tokenEndpoint_ == nullptr && this->userinfoEndpoint_ == nullptr; };
+        && this->clientAuthMethod_ == nullptr && this->clientId_ == nullptr && this->discoveryEndpoint_ == nullptr && this->issuer_ == nullptr && this->jitProvisionEnabled_ == nullptr
+        && this->jwksUri_ == nullptr && this->pkceRequired_ == nullptr && this->scopes_ == nullptr && this->ssoMappingClaim_ == nullptr && this->tokenEndpoint_ == nullptr
+        && this->userinfoEndpoint_ == nullptr; };
         // authorizationEndpoint Field Functions 
         bool hasAuthorizationEndpoint() const { return this->authorizationEndpoint_ != nullptr;};
         void deleteAuthorizationEndpoint() { this->authorizationEndpoint_ = nullptr;};
@@ -266,6 +280,13 @@ namespace Models
         void deleteIssuer() { this->issuer_ = nullptr;};
         inline string getIssuer() const { DARABONBA_PTR_GET_DEFAULT(issuer_, "") };
         inline Oidc& setIssuer(string issuer) { DARABONBA_PTR_SET_VALUE(issuer_, issuer) };
+
+
+        // jitProvisionEnabled Field Functions 
+        bool hasJitProvisionEnabled() const { return this->jitProvisionEnabled_ != nullptr;};
+        void deleteJitProvisionEnabled() { this->jitProvisionEnabled_ = nullptr;};
+        inline bool getJitProvisionEnabled() const { DARABONBA_PTR_GET_DEFAULT(jitProvisionEnabled_, false) };
+        inline Oidc& setJitProvisionEnabled(bool jitProvisionEnabled) { DARABONBA_PTR_SET_VALUE(jitProvisionEnabled_, jitProvisionEnabled) };
 
 
         // jwksUri Field Functions 
@@ -323,6 +344,8 @@ namespace Models
         shared_ptr<string> discoveryEndpoint_ {};
         // The absolute HTTPS issuer of the external IdP. It cannot be changed in place after configuration.
         shared_ptr<string> issuer_ {};
+        // 首次配置默认关闭，更新省略时保留已保存的值。
+        shared_ptr<bool> jitProvisionEnabled_ {};
         // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> jwksUri_ {};
         // Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when client authentication is not used.
@@ -342,12 +365,14 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Configuration& obj) { 
           DARABONBA_PTR_TO_JSON(bindingType, bindingType_);
           DARABONBA_PTR_TO_JSON(entityId, entityId_);
+          DARABONBA_PTR_TO_JSON(jitProvisionStatus, jitProvisionStatus_);
           DARABONBA_PTR_TO_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_TO_JSON(ssoStatus, ssoStatus_);
         };
         friend void from_json(const Darabonba::Json& j, Configuration& obj) { 
           DARABONBA_PTR_FROM_JSON(bindingType, bindingType_);
           DARABONBA_PTR_FROM_JSON(entityId, entityId_);
+          DARABONBA_PTR_FROM_JSON(jitProvisionStatus, jitProvisionStatus_);
           DARABONBA_PTR_FROM_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_FROM_JSON(ssoStatus, ssoStatus_);
         };
@@ -363,7 +388,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->bindingType_ == nullptr
-        && this->entityId_ == nullptr && this->loginUrl_ == nullptr && this->ssoStatus_ == nullptr; };
+        && this->entityId_ == nullptr && this->jitProvisionStatus_ == nullptr && this->loginUrl_ == nullptr && this->ssoStatus_ == nullptr; };
         // bindingType Field Functions 
         bool hasBindingType() const { return this->bindingType_ != nullptr;};
         void deleteBindingType() { this->bindingType_ = nullptr;};
@@ -376,6 +401,13 @@ namespace Models
         void deleteEntityId() { this->entityId_ = nullptr;};
         inline string getEntityId() const { DARABONBA_PTR_GET_DEFAULT(entityId_, "") };
         inline Configuration& setEntityId(string entityId) { DARABONBA_PTR_SET_VALUE(entityId_, entityId) };
+
+
+        // jitProvisionStatus Field Functions 
+        bool hasJitProvisionStatus() const { return this->jitProvisionStatus_ != nullptr;};
+        void deleteJitProvisionStatus() { this->jitProvisionStatus_ = nullptr;};
+        inline string getJitProvisionStatus() const { DARABONBA_PTR_GET_DEFAULT(jitProvisionStatus_, "") };
+        inline Configuration& setJitProvisionStatus(string jitProvisionStatus) { DARABONBA_PTR_SET_VALUE(jitProvisionStatus_, jitProvisionStatus) };
 
 
         // loginUrl Field Functions 
@@ -397,6 +429,8 @@ namespace Models
         shared_ptr<string> bindingType_ {};
         // Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
+        // 上游实际状态，取值为 Enabled 或 Disabled。
+        shared_ptr<string> jitProvisionStatus_ {};
         // Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         shared_ptr<string> loginUrl_ {};
         // The actual switch value, which can be Enabled or Disabled. It is not equivalent to the expected loginEnabled value saved in the AC.

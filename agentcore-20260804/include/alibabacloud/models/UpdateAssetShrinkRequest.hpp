@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // At least one of the following fields must be provided: name, enabled, metadata, or chunkConfiguration.
+    // At least one of name, enabled, metadata, or chunkConfiguration must be provided.
     // 
     // This parameter is required.
     shared_ptr<string> bodyShrink_ {};

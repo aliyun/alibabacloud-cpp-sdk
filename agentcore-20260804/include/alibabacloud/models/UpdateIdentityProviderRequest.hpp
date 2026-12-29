@@ -103,7 +103,7 @@ namespace Models
       protected:
         // For SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. For AllAuthorized, pass an empty array or omit it.
         shared_ptr<vector<string>> departmentIds_ {};
-        // AllAuthorized: the full authorization scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
+        // AllAuthorized: the full authorization scope, subject to the application directory authorization limits. SelectedDepartments: the selected departments and all their sub-departments. When you explicitly submit syncScope, you must provide a valid mode, which is verified by the backend.
         shared_ptr<string> mode_ {};
       };
 
@@ -112,6 +112,7 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Saml& obj) { 
           DARABONBA_PTR_TO_JSON(bindingType, bindingType_);
           DARABONBA_PTR_TO_JSON(entityId, entityId_);
+          DARABONBA_PTR_TO_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_TO_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_TO_JSON(metadataXml, metadataXml_);
           DARABONBA_PTR_TO_JSON(x509Certificates, x509Certificates_);
@@ -119,6 +120,7 @@ namespace Models
         friend void from_json(const Darabonba::Json& j, Saml& obj) { 
           DARABONBA_PTR_FROM_JSON(bindingType, bindingType_);
           DARABONBA_PTR_FROM_JSON(entityId, entityId_);
+          DARABONBA_PTR_FROM_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_FROM_JSON(loginUrl, loginUrl_);
           DARABONBA_PTR_FROM_JSON(metadataXml, metadataXml_);
           DARABONBA_PTR_FROM_JSON(x509Certificates, x509Certificates_);
@@ -135,7 +137,7 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->bindingType_ == nullptr
-        && this->entityId_ == nullptr && this->loginUrl_ == nullptr && this->metadataXml_ == nullptr && this->x509Certificates_ == nullptr; };
+        && this->entityId_ == nullptr && this->jitProvisionEnabled_ == nullptr && this->loginUrl_ == nullptr && this->metadataXml_ == nullptr && this->x509Certificates_ == nullptr; };
         // bindingType Field Functions 
         bool hasBindingType() const { return this->bindingType_ != nullptr;};
         void deleteBindingType() { this->bindingType_ = nullptr;};
@@ -148,6 +150,13 @@ namespace Models
         void deleteEntityId() { this->entityId_ = nullptr;};
         inline string getEntityId() const { DARABONBA_PTR_GET_DEFAULT(entityId_, "") };
         inline Saml& setEntityId(string entityId) { DARABONBA_PTR_SET_VALUE(entityId_, entityId) };
+
+
+        // jitProvisionEnabled Field Functions 
+        bool hasJitProvisionEnabled() const { return this->jitProvisionEnabled_ != nullptr;};
+        void deleteJitProvisionEnabled() { this->jitProvisionEnabled_ = nullptr;};
+        inline bool getJitProvisionEnabled() const { DARABONBA_PTR_GET_DEFAULT(jitProvisionEnabled_, false) };
+        inline Saml& setJitProvisionEnabled(bool jitProvisionEnabled) { DARABONBA_PTR_SET_VALUE(jitProvisionEnabled_, jitProvisionEnabled) };
 
 
         // loginUrl Field Functions 
@@ -176,13 +185,15 @@ namespace Models
       protected:
         // HTTP-Redirect or HTTP-POST. Required for manual entry. The query returns the short name.
         shared_ptr<string> bindingType_ {};
-        // Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.
+        // Required for manual entry. It must be non-empty and up to 2,048 characters in length. The existing configuration does not support replacement. It is different from our Entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
-        // Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        // Specifies whether to trigger automatic creation of a user when the user performs logon through SAML for the first time (JIT). A value of true enables the feature, and a value of false triggers shutdown. You can enable it directly during the initial configuration. If omitted, the default value is false. If omitted during an update, the original value is retained. JIT and SCIM synchronization are mutually exclusive. The shutdown of JIT retains the created users.
+        shared_ptr<bool> jitProvisionEnabled_ {};
+        // Required for manual entry. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
         shared_ptr<string> loginUrl_ {};
-        // The input is the XML text of a single IdP EntityDescriptor, with a maximum size of 1 MiB. It is not a URL or file path. It is mutually exclusive with the four manually entered fields. DTD and external entities are prohibited. If two SSO bindings are declared at the same time, HTTP-POST takes precedence.
+        // The input is the XML text of a single IdP EntityDescriptor, up to 1 MiB in size. It is not a URL or file path. It is mutually exclusive with the four manual entry fields. DTD and external entities are prohibited. If both SSO bindings are declared at the same time, HTTP-POST takes precedence.
         shared_ptr<string> metadataXml_ {};
-        // Required for manual entry. It must be a non-empty array and use PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.
+        // Required for manual entry. It must be a non-empty array using PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.
         shared_ptr<vector<string>> x509Certificates_ {};
       };
 
@@ -196,6 +207,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(clientSecret, clientSecret_);
           DARABONBA_PTR_TO_JSON(discoveryEndpoint, discoveryEndpoint_);
           DARABONBA_PTR_TO_JSON(issuer, issuer_);
+          DARABONBA_PTR_TO_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_TO_JSON(jwksUri, jwksUri_);
           DARABONBA_PTR_TO_JSON(pkceRequired, pkceRequired_);
           DARABONBA_PTR_TO_JSON(scopes, scopes_);
@@ -211,6 +223,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(clientSecret, clientSecret_);
           DARABONBA_PTR_FROM_JSON(discoveryEndpoint, discoveryEndpoint_);
           DARABONBA_PTR_FROM_JSON(issuer, issuer_);
+          DARABONBA_PTR_FROM_JSON(jitProvisionEnabled, jitProvisionEnabled_);
           DARABONBA_PTR_FROM_JSON(jwksUri, jwksUri_);
           DARABONBA_PTR_FROM_JSON(pkceRequired, pkceRequired_);
           DARABONBA_PTR_FROM_JSON(scopes, scopes_);
@@ -231,8 +244,8 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->authorizationEndpoint_ == nullptr
         && this->clientAuthMethod_ == nullptr && this->clientId_ == nullptr && this->clientPrivateKey_ == nullptr && this->clientSecret_ == nullptr && this->discoveryEndpoint_ == nullptr
-        && this->issuer_ == nullptr && this->jwksUri_ == nullptr && this->pkceRequired_ == nullptr && this->scopes_ == nullptr && this->ssoMappingClaim_ == nullptr
-        && this->tokenEndpoint_ == nullptr && this->userinfoEndpoint_ == nullptr; };
+        && this->issuer_ == nullptr && this->jitProvisionEnabled_ == nullptr && this->jwksUri_ == nullptr && this->pkceRequired_ == nullptr && this->scopes_ == nullptr
+        && this->ssoMappingClaim_ == nullptr && this->tokenEndpoint_ == nullptr && this->userinfoEndpoint_ == nullptr; };
         // authorizationEndpoint Field Functions 
         bool hasAuthorizationEndpoint() const { return this->authorizationEndpoint_ != nullptr;};
         void deleteAuthorizationEndpoint() { this->authorizationEndpoint_ = nullptr;};
@@ -280,6 +293,13 @@ namespace Models
         void deleteIssuer() { this->issuer_ = nullptr;};
         inline string getIssuer() const { DARABONBA_PTR_GET_DEFAULT(issuer_, "") };
         inline Oidc& setIssuer(string issuer) { DARABONBA_PTR_SET_VALUE(issuer_, issuer) };
+
+
+        // jitProvisionEnabled Field Functions 
+        bool hasJitProvisionEnabled() const { return this->jitProvisionEnabled_ != nullptr;};
+        void deleteJitProvisionEnabled() { this->jitProvisionEnabled_ = nullptr;};
+        inline bool getJitProvisionEnabled() const { DARABONBA_PTR_GET_DEFAULT(jitProvisionEnabled_, false) };
+        inline Oidc& setJitProvisionEnabled(bool jitProvisionEnabled) { DARABONBA_PTR_SET_VALUE(jitProvisionEnabled_, jitProvisionEnabled) };
 
 
         // jwksUri Field Functions 
@@ -333,21 +353,23 @@ namespace Models
         shared_ptr<string> clientAuthMethod_ {};
         // The client ID of the external IdP.
         shared_ptr<string> clientId_ {};
-        // The external client private key.
+        // The client private key of the external IdP.
         shared_ptr<string> clientPrivateKey_ {};
-        // The external client secret.
+        // The client secret of the external IdP.
         shared_ptr<string> clientSecret_ {};
-        // The OIDC Discovery URL.
+        // The OIDC discovery endpoint.
         shared_ptr<string> discoveryEndpoint_ {};
-        // OIDC Issuer
+        // The issuer identifier of the OIDC identity provider. This value must match the iss claim in the ID token.
         shared_ptr<string> issuer_ {};
-        // The JWKS URL.
+        // Specifies whether to enable the automatic creation of a user upon the first OIDC logon (JIT). Valid values: true (enabled) and false (shutdown). Default value: false. If you do not specify this parameter during the initial configuration, the default value is used. If you do not specify this parameter during an update, the original value is retained. JIT is mutually exclusive with SCIM synchronization. JIT shutdown retains the users that have already been created.
+        shared_ptr<bool> jitProvisionEnabled_ {};
+        // The JWKS URI.
         shared_ptr<string> jwksUri_ {};
-        // Specifies whether to enable PKCE.
+        // Specifies whether to enable Proof Key for Code Exchange (PKCE).
         shared_ptr<bool> pkceRequired_ {};
-        // OIDC Scopes
+        // The list of scopes for the OIDC logon request. The list must include openid. You can add profile and email as needed.
         shared_ptr<vector<string>> scopes_ {};
-        // The name of the ID token claim used to associate an OIDC logon user with an existing synchronized user. The value of this claim should be consistent with the externalId of the SCIM user. For example, Microsoft Entra ID can use oid and map the SCIM externalId to the objectId of the user.
+        // The name of the ID token claim used to associate the OIDC logon user with an existing synchronized user. The value of this claim must match the externalId of the SCIM user. For example, for Microsoft Entra ID, you can use oid and map the SCIM externalId to the objectId of the user.
         shared_ptr<string> ssoMappingClaim_ {};
         // The token endpoint.
         shared_ptr<string> tokenEndpoint_ {};
@@ -475,27 +497,27 @@ namespace Models
 
 
       protected:
-        // The AgentId on the details page of the WeCom self-built application. Pass it as a string. If you omit this parameter, the saved value is used.
+        // The AgentId on the details page of the WeCom self-built application. Pass it as a string. If omitted, the saved value is used.
         shared_ptr<string> agentId_ {};
-        // The Feishu App ID. It can be omitted during an update to retain the saved value. The merged Feishu configuration of the old and new values must contain this item.
+        // The Lark App ID. You can omit it during an update to retain the saved value. The merged Lark configuration of the old and new values must contain this item.
         shared_ptr<string> appId_ {};
-        // The DingTalk AppKey. It can be omitted during an update to retain the saved value. The merged DingTalk configuration of the old and new values must contain this item.
+        // The DingTalk AppKey. You can omit it during an update to retain the saved value. The merged DingTalk configuration of the old and new values must contain this item.
         shared_ptr<string> appKey_ {};
-        // The vendor application secret. If omitted during an update, the saved value is retained. You can submit this field separately to update the secret. The explicit value cannot be empty. It is sensitive input and is not echoed in the response.
+        // The vendor application secret. If omitted during an update, the saved value is retained. You can submit this field separately to update the secret. The explicit value must not be empty. It is sensitive input and is not echoed in the response.
         shared_ptr<string> appSecret_ {};
-        // When you configure incremental synchronization, enter the token of the WeCom address book event receiving server to verify the callback signature. If you omit this parameter, the saved value is used. The response does not echo this value.
+        // When you configure incremental synchronization, enter the token of the WeCom directory event receiving server to verify the callback signature. If omitted, the saved value is used. It is not echoed in the response.
         shared_ptr<string> callbackToken_ {};
-        // The secret in "Management Tools > Address Book Synchronization" of WeCom. Configure it separately from the secret of the self-built application. If you omit this parameter, the saved value is used. The response does not echo this value.
+        // The secret in "Management Tools > Directory Synchronization" of WeCom. Configure it separately from the secret of the self-built application. If omitted, the saved value is used. It is not echoed in the response.
         shared_ptr<string> contactSyncSecret_ {};
-        // The enterprise ID of DingTalk or WeCom. If you omit this parameter, the saved value is used. The merged configuration must include this field.
+        // The enterprise ID for DingTalk or WeCom. If omitted, the saved value is used. The merged configuration must contain this item.
         shared_ptr<string> corpId_ {};
-        // When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages. If you omit this parameter, the saved value is used. The response does not echo this value.
+        // When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages. If omitted, the saved value is used. It is not echoed in the response.
         shared_ptr<string> encodingAesKey_ {};
-        // Required when synchronization is enabled for DingTalk and Feishu. It is sensitive input and is unrelated to the SCIM token.
+        // Required when synchronization is enabled for DingTalk and Lark. It is sensitive input and is unrelated to the SCIM token.
         shared_ptr<string> encryptKey_ {};
-        // The HTTP or HTTPS base URL used to proxy WeCom API requests. Use HTTPS, such as https://proxy.example.com. Do not enter the address book callback path. If you omit this parameter, the saved value is used.
+        // The HTTP or HTTPS base URL used to proxy WeCom API requests. We recommend that you use HTTPS, such as `https://proxy.example.com`. Do not enter the directory callback path. If omitted, the saved value is used.
         shared_ptr<string> proxyUrl_ {};
-        // Required when synchronization is enabled for DingTalk and Feishu. It is sensitive input and is unrelated to the SCIM token.
+        // Required when synchronization is enabled for DingTalk and Lark. It is sensitive input and is unrelated to the SCIM token.
         shared_ptr<string> verificationToken_ {};
       };
 
@@ -560,19 +582,19 @@ namespace Models
 
 
     protected:
-      // Specifies whether to allow members to log on through the configured identity provider. Before you enable CustomSSO, you must save a valid SAML or OIDC configuration. Disabling logon retains the existing configuration and does not disable SCIM synchronization. If an asynchronous failure occurs, this expected value does not indicate that the change has taken effect on the upstream side.
+      // Specifies whether to allow members to log on through the configured identity provider. Before CustomSSO is enabled, a valid SAML or OIDC configuration must be saved. Disabling logon retains the existing configuration, which is not equivalent to disabling SCIM synchronization. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.
       shared_ptr<bool> loginEnabled_ {};
-      // The vendor configurations for DingTalk, Lark, and WeCom support partial updates. Omitted fields retain the saved values. The submitted values must not be null, empty strings, or blank strings. The complete configuration is verified after merging. CustomSSO updates use the protocol and the corresponding saml or oidc configuration and do not accept this field. The response does not contain vendor keys.
+      // The vendor configurations for DingTalk, Lark, and WeCom support partial updates: omitted fields retain the saved values, and the submitted values must not be null, empty strings, or blank strings. The complete configuration is verified after merging. CustomSSO updates use the protocol and the corresponding saml or oidc configuration, and do not accept this field. The returned value does not contain vendor keys.
       shared_ptr<Body::Metadata> metadata_ {};
-      // The OIDC logon configuration for CustomSSO, which is mutually exclusive with the saml configuration. It is used to configure an external IdP and does not carry SCIM user synchronization. The client secret and private key are used only as sensitive input and are not echoed in the response.
+      // The OIDC logon configuration for CustomSSO. This configuration is mutually exclusive with the SAML configuration. It is used to configure an external IdP and does not support SCIM-based user synchronization. The client secret and private key are used only as sensitive inputs and are not returned in the response.
       shared_ptr<Body::Oidc> oidc_ {};
-      // The logon protocol for CustomSSO. Valid values: SAML and OIDC. When you submit the protocol configuration, use the protocol value corresponding to saml or oidc. You can omit this parameter if you only modify loginEnabled. DingTalk and Lark do not accept this field.
+      // The logon protocol for CustomSSO. SAML and OIDC are supported. When you submit the protocol configuration, use the protocol value corresponding to saml or oidc. You can omit this parameter if you only modify loginEnabled. DingTalk and Lark do not accept this field.
       shared_ptr<string> protocol_ {};
-      // The SAML configuration for CustomSSO. Choose either metadataXml or the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Feishu do not accept this field.
+      // The SAML configuration for CustomSSO. Choose either metadataXml or the four manual entry fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Lark do not accept this field.
       shared_ptr<Body::Saml> saml_ {};
-      // Specifies whether to enable address book synchronization. If you omit this parameter, the original value is retained. For DingTalk and Lark, this switch controls the incremental synchronization of subsequent address book change events. For WeCom, enabling this switch for the first time triggers a full synchronization. To receive subsequent incremental events, you must configure address book callbacks. CustomSSO does not accept this field. You must use UpdateIdentityProviderSCIM.
+      // Specifies whether to enable directory synchronization. If omitted, the original value is retained. For DingTalk and Lark, this switch controls the incremental synchronization of subsequent directory change events. For WeCom, enabling it for the first time triggers a full synchronization. To receive subsequent incremental events, you must configure directory callbacks. CustomSSO does not accept this field. You must use UpdateIdentityProviderSCIM.
       shared_ptr<bool> syncEnabled_ {};
-      // Only DingTalk and Lark support setting the synchronization scope. Omit this field for WeCom. If you omit this parameter or pass null during an update, the original scope is retained. Saving the scope does not automatically perform a full synchronization.
+      // Only DingTalk and Lark support setting the synchronization scope. Omit this field for WeCom. If omitted or set to null during an update, the original scope is retained. Saving the scope does not automatically execute a full synchronization.
       shared_ptr<Body::SyncScope> syncScope_ {};
     };
 
@@ -587,7 +609,7 @@ namespace Models
 
 
   protected:
-    // Submit business parameters as described in this operation. The body parameters of public APIs are mapped to backend wrappers by the gateway. Do not mix them with backend direct connection body wrappers.
+    // Submit business parameters as described in this operation. The body parameters of public APIs are mapped to the backend wrapper by the gateway. Do not mix them with the backend direct connection body wrapper.
     shared_ptr<UpdateIdentityProviderRequest::Body> body_ {};
   };
 

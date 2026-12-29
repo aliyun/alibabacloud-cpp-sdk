@@ -179,13 +179,13 @@ namespace Models
 
 
         protected:
-          // The normalized score of the fusion stage. This score is not returned if the stage is not involved.
+          // The normalized score of the fusion stage. This score is not returned if the stage is not used.
           shared_ptr<double> fusion_ {};
-          // The normalized score of the keyword channel. This score is not returned if the channel is not involved.
+          // The normalized score of the keyword channel. This score is not returned if the channel is not used.
           shared_ptr<double> keyword_ {};
-          // The normalized score of the reranking stage. This score is not returned if the stage is not involved.
+          // The normalized score of the reranking stage. This score is not returned if the stage is not used.
           shared_ptr<double> rerank_ {};
-          // The normalized score of the vector channel. This field is not returned if the vector stage is not involved.
+          // The normalized score for the vector channel. This field is not returned if the vector channel is not involved.
           shared_ptr<double> vector_ {};
           // The normalized score of the visual vector channel for the image-text model. This score is returned only when a visual vector match occurs.
           shared_ptr<double> visual_ {};
@@ -312,7 +312,7 @@ namespace Models
           shared_ptr<int64_t> endMs_ {};
           // The sequence number of the image at the corresponding location, starting from 1.
           shared_ptr<int32_t> figure_ {};
-          // The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
+          // The type of location. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
           shared_ptr<string> kind_ {};
           // The timestamp in milliseconds of the video frame matched by visual retrieval.
           shared_ptr<int64_t> matchedFrameMs_ {};
@@ -463,25 +463,25 @@ namespace Models
         shared_ptr<string> assetName_ {};
         // The logical sequence number starting from 1 within the published asset.
         shared_ptr<int32_t> chunkSeq_ {};
-        // The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
+        // The opaque token passed back as-is during updates. It is verified against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start/stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
         shared_ptr<string> chunkToken_ {};
         // The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.
         shared_ptr<string> chunkType_ {};
-        // The chunk content that has passed the permission, enablement status, and published version validations.
+        // The chunk content that has passed the permission, enablement status, and published version verification.
         shared_ptr<string> content_ {};
-        // The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.
+        // The source of the text. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.
         shared_ptr<string> contentSource_ {};
         // The MIME type of the media file corresponding to the signed URL.
         shared_ptr<string> contentType_ {};
         // The UTC time when the signed media URL expires.
         shared_ptr<string> expiresAt_ {};
-        // The file name that matches the published original file, which is not affected by changes to the asset display name.
+        // The file name consistent with the published original file, which is not affected by changes to the asset display name.
         shared_ptr<string> fileName_ {};
         // The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.
         shared_ptr<Chunks::Location> location_ {};
-        // The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
+        // The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
         shared_ptr<string> mediaToken_ {};
-        // The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.
+        // The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to expiresAt. Do not persist or log this URL.
         shared_ptr<string> mediaUrl_ {};
         // The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.
         shared_ptr<double> score_ {};
@@ -521,7 +521,7 @@ namespace Models
     protected:
       // The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.
       shared_ptr<vector<Data::Chunks>> chunks_ {};
-      // The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.
+      // The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.
       shared_ptr<string> scoreType_ {};
       // The server-side processing duration for this knowledge base retrieval, in milliseconds.
       shared_ptr<int64_t> timeSpent_ {};
