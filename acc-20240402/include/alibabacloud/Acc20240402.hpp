@@ -87,6 +87,23 @@ namespace Acc20240402
        * @return ListImageCachesResponse
        */
       Models::ListImageCachesResponse listImageCaches(const Models::ListImageCachesRequest &request);
+
+      /**
+       * @summary Queries available image caches that match the specified conditions.
+       *
+       * @param request MatchImageCacheRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return MatchImageCacheResponse
+       */
+      Models::MatchImageCacheResponse matchImageCacheWithOptions(const Models::MatchImageCacheRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries available image caches that match the specified conditions.
+       *
+       * @param request MatchImageCacheRequest
+       * @return MatchImageCacheResponse
+       */
+      Models::MatchImageCacheResponse matchImageCache(const Models::MatchImageCacheRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace Acc20240402

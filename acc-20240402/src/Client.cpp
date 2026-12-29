@@ -335,5 +335,55 @@ ListImageCachesResponse Client::listImageCaches(const ListImageCachesRequest &re
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listImageCachesWithOptions(request, runtime);
 }
+
+/**
+ * @summary Queries available image caches that match the specified conditions.
+ *
+ * @param request MatchImageCacheRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return MatchImageCacheResponse
+ */
+MatchImageCacheResponse Client::matchImageCacheWithOptions(const MatchImageCacheRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasImage()) {
+    query["Image"] = request.getImage();
+  }
+
+  if (!!request.hasPlatform()) {
+    query["Platform"] = request.getPlatform();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "MatchImageCache"},
+    {"version" , "2024-04-02"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<MatchImageCacheResponse>();
+}
+
+/**
+ * @summary Queries available image caches that match the specified conditions.
+ *
+ * @param request MatchImageCacheRequest
+ * @return MatchImageCacheResponse
+ */
+MatchImageCacheResponse Client::matchImageCache(const MatchImageCacheRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return matchImageCacheWithOptions(request, runtime);
+}
 } // namespace AlibabaCloud
 } // namespace Acc20240402

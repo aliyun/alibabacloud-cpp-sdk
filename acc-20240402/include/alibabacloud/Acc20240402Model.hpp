@@ -16,5 +16,8 @@
 #include <alibabacloud/models/ListImageCachesRequest.hpp>
 #include <alibabacloud/models/ListImageCachesResponseBody.hpp>
 #include <alibabacloud/models/ListImageCachesResponse.hpp>
+#include <alibabacloud/models/MatchImageCacheRequest.hpp>
+#include <alibabacloud/models/MatchImageCacheResponseBody.hpp>
+#include <alibabacloud/models/MatchImageCacheResponse.hpp>
 
 #endif
