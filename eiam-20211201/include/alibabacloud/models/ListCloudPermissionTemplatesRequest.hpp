@@ -121,29 +121,29 @@ namespace Models
 
 
   protected:
-    // The approval exemption status. Valid values: enabled and disabled. If this parameter is not specified, this condition is not applied and is intersected with other conditions.
+    // The status of the approval exemption configuration.
     shared_ptr<string> approvalExemptStatus_ {};
     // The ID of the cloud account.
     // 
     // This parameter is required.
     shared_ptr<string> cloudAccountId_ {};
-    // The prefix of the template name used for matching.
+    // Filters the results by template name prefix.
     shared_ptr<string> cloudPermissionTemplateNamePrefix_ {};
-    // The sharing mode of the permission template used for filtering. Valid values: shared and exclusive. If this parameter is not specified, no filtering is applied.
+    // Filters the results by permission template sharing mode. Valid values: shared and exclusive. If you do not specify this parameter, no filtering is applied.
     shared_ptr<string> cloudPermissionTemplateSharingMode_ {};
-    // The usage type of the permission template used for filtering. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
+    // Filters the results by permission template usage type. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
     shared_ptr<string> cloudPermissionTemplateUsageType_ {};
-    // The creator type used for filtering. Valid values: idaas_admin and idaas_user.
+    // Filters the results by creator type. Valid values: idaas_admin and idaas_user.
     shared_ptr<string> creatorType_ {};
     // The ID of the IDaaS EIAM instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The maximum number of entries to return on each page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.
+    // The maximum number of entries to return per page when paging. Default value: 20. Maximum value: 100.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token. Set this parameter to the value of NextToken returned from the previous API call.
+    // The query token. Set this parameter to the value of NextToken returned from the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is not specified, this condition is not applied and is intersected with other conditions.
+    // The status of the permission template.
     shared_ptr<string> status_ {};
   };
 

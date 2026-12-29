@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CloudPermissionTemplateUsageType, cloudPermissionTemplateUsageType_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+      DARABONBA_PTR_TO_JSON(PermissionEntityType, permissionEntityType_);
       DARABONBA_PTR_TO_JSON(RoleMaxSessionDurationSeconds, roleMaxSessionDurationSeconds_);
       DARABONBA_PTR_TO_JSON(StsTokenDefaultDurationSeconds, stsTokenDefaultDurationSeconds_);
     };
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CloudPermissionTemplateUsageType, cloudPermissionTemplateUsageType_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+      DARABONBA_PTR_FROM_JSON(PermissionEntityType, permissionEntityType_);
       DARABONBA_PTR_FROM_JSON(RoleMaxSessionDurationSeconds, roleMaxSessionDurationSeconds_);
       DARABONBA_PTR_FROM_JSON(StsTokenDefaultDurationSeconds, stsTokenDefaultDurationSeconds_);
     };
@@ -150,16 +152,16 @@ namespace Models
       shared_ptr<vector<string>> groupIds_ {};
       // The list of organizational unit IDs.
       shared_ptr<vector<string>> organizationalUnitIds_ {};
-      // The type of the applicable scope. Valid values: global and custom.
+      // The type of the application scope. Valid values: global and custom.
       shared_ptr<string> scopeType_ {};
-      // The list of user IDs.
+      // The list of account IDs.
       shared_ptr<vector<string>> userIds_ {};
     };
 
     virtual bool empty() const override { return this->allowRequest_ == nullptr
         && this->applicableScope_ == nullptr && this->approvalExemptStatus_ == nullptr && this->clientToken_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountResources_ == nullptr
-        && this->cloudPermissionTemplateName_ == nullptr && this->cloudPermissionTemplateUsageType_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->roleMaxSessionDurationSeconds_ == nullptr
-        && this->stsTokenDefaultDurationSeconds_ == nullptr; };
+        && this->cloudPermissionTemplateName_ == nullptr && this->cloudPermissionTemplateUsageType_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->permissionEntityType_ == nullptr
+        && this->roleMaxSessionDurationSeconds_ == nullptr && this->stsTokenDefaultDurationSeconds_ == nullptr; };
     // allowRequest Field Functions 
     bool hasAllowRequest() const { return this->allowRequest_ != nullptr;};
     void deleteAllowRequest() { this->allowRequest_ = nullptr;};
@@ -234,6 +236,13 @@ namespace Models
     inline CreateCloudPermissionTemplateRequest& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
+    // permissionEntityType Field Functions 
+    bool hasPermissionEntityType() const { return this->permissionEntityType_ != nullptr;};
+    void deletePermissionEntityType() { this->permissionEntityType_ = nullptr;};
+    inline string getPermissionEntityType() const { DARABONBA_PTR_GET_DEFAULT(permissionEntityType_, "") };
+    inline CreateCloudPermissionTemplateRequest& setPermissionEntityType(string permissionEntityType) { DARABONBA_PTR_SET_VALUE(permissionEntityType_, permissionEntityType) };
+
+
     // roleMaxSessionDurationSeconds Field Functions 
     bool hasRoleMaxSessionDurationSeconds() const { return this->roleMaxSessionDurationSeconds_ != nullptr;};
     void deleteRoleMaxSessionDurationSeconds() { this->roleMaxSessionDurationSeconds_ = nullptr;};
@@ -249,11 +258,11 @@ namespace Models
 
 
   protected:
-    // Specifies whether users are allowed to apply for the permission template. Default value: true.
+    // Specifies whether to allow users to apply for the permission template. Default value: true.
     shared_ptr<bool> allowRequest_ {};
     // The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
     shared_ptr<CreateCloudPermissionTemplateRequest::ApplicableScope> applicableScope_ {};
-    // The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+    // The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this parameter is set to enabled, confirmed high-risk policies are rejected.
     shared_ptr<string> approvalExemptStatus_ {};
     // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
@@ -275,9 +284,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.
+    // The permission entity type. A value of cloud_account_role indicates a cloud role, and a value of cloud_account_user_group indicates a RAM user group. Default value: cloud_account_role.
+    shared_ptr<string> permissionEntityType_ {};
+    // This parameter is ignored for user group templates. Unit: seconds. For human roles, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine roles, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200 for human roles and 43200 for machine roles.
     shared_ptr<int32_t> roleMaxSessionDurationSeconds_ {};
-    // The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
+    // This parameter is ignored for user group templates. Unit: seconds. This parameter applies only to machine templates and cannot be greater than the maximum session duration of the role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
     shared_ptr<int32_t> stsTokenDefaultDurationSeconds_ {};
   };
 

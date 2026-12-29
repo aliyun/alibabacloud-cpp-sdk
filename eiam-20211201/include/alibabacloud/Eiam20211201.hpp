@@ -4065,7 +4065,7 @@ namespace Eiam20211201
       Models::ListClientPublicKeysResponse listClientPublicKeys(const Models::ListClientPublicKeysRequest &request);
 
       /**
-       * @summary Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+       * @summary Queries the cloud account resource list with paging.
        *
        * @param request ListCloudAccountResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4074,7 +4074,7 @@ namespace Eiam20211201
       Models::ListCloudAccountResourcesResponse listCloudAccountResourcesWithOptions(const Models::ListCloudAccountResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+       * @summary Queries the cloud account resource list with paging.
        *
        * @param request ListCloudAccountResourcesRequest
        * @return ListCloudAccountResourcesResponse
@@ -4099,7 +4099,7 @@ namespace Eiam20211201
       Models::ListCloudAccountResourcesForCloudPermissionTemplateResponse listCloudAccountResourcesForCloudPermissionTemplate(const Models::ListCloudAccountResourcesForCloudPermissionTemplateRequest &request);
 
       /**
-       * @summary Queries the information of one or more cloud roles by using paging.
+       * @summary Queries the information of one or more cloud account roles by using paging.
        *
        * @param request ListCloudAccountRolesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4108,7 +4108,7 @@ namespace Eiam20211201
       Models::ListCloudAccountRolesResponse listCloudAccountRolesWithOptions(const Models::ListCloudAccountRolesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information of one or more cloud roles by using paging.
+       * @summary Queries the information of one or more cloud account roles by using paging.
        *
        * @param request ListCloudAccountRolesRequest
        * @return ListCloudAccountRolesResponse
@@ -4116,7 +4116,7 @@ namespace Eiam20211201
       Models::ListCloudAccountRolesResponse listCloudAccountRoles(const Models::ListCloudAccountRolesRequest &request);
 
       /**
-       * @summary Queries the information about one or more cloud accounts by using paging.
+       * @summary Queries the information of one or more cloud accounts by using paging.
        *
        * @param request ListCloudAccountsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4125,7 +4125,7 @@ namespace Eiam20211201
       Models::ListCloudAccountsResponse listCloudAccountsWithOptions(const Models::ListCloudAccountsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about one or more cloud accounts by using paging.
+       * @summary Queries the information of one or more cloud accounts by using paging.
        *
        * @param request ListCloudAccountsRequest
        * @return ListCloudAccountsResponse
@@ -4133,7 +4133,7 @@ namespace Eiam20211201
       Models::ListCloudAccountsResponse listCloudAccounts(const Models::ListCloudAccountsRequest &request);
 
       /**
-       * @summary Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+       * @summary Queries the information of one or more permission templates by paging.
        *
        * @param request ListCloudPermissionTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4142,7 +4142,7 @@ namespace Eiam20211201
       Models::ListCloudPermissionTemplatesResponse listCloudPermissionTemplatesWithOptions(const Models::ListCloudPermissionTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+       * @summary Queries the information of one or more permission templates by paging.
        *
        * @param request ListCloudPermissionTemplatesRequest
        * @return ListCloudPermissionTemplatesResponse

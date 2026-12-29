@@ -41,6 +41,7 @@ namespace Models
     class CloudAccountResources : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const CloudAccountResources& obj) { 
+        DARABONBA_PTR_TO_JSON(AccessKeyStatus, accessKeyStatus_);
         DARABONBA_PTR_TO_JSON(CloudAccountId, cloudAccountId_);
         DARABONBA_PTR_TO_JSON(CloudAccountResourceEntityId, cloudAccountResourceEntityId_);
         DARABONBA_PTR_TO_JSON(CloudAccountResourceEntityType, cloudAccountResourceEntityType_);
@@ -52,6 +53,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(UpdateTime, updateTime_);
       };
       friend void from_json(const Darabonba::Json& j, CloudAccountResources& obj) { 
+        DARABONBA_PTR_FROM_JSON(AccessKeyStatus, accessKeyStatus_);
         DARABONBA_PTR_FROM_JSON(CloudAccountId, cloudAccountId_);
         DARABONBA_PTR_FROM_JSON(CloudAccountResourceEntityId, cloudAccountResourceEntityId_);
         DARABONBA_PTR_FROM_JSON(CloudAccountResourceEntityType, cloudAccountResourceEntityType_);
@@ -147,23 +149,30 @@ namespace Models
 
 
       protected:
-        // The JSON document of the Tencent Cloud CAM policy. This is returned only for Tencent Cloud accounts.
+        // The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.
         shared_ptr<string> camPolicyDocument_ {};
-        // The type of the Tencent Cloud CAM policy. Valid values: qcs and local. This is returned only for Tencent Cloud accounts.
+        // The type of the Tencent Cloud CAM policy. Valid values: qcs, local. Returned only for Tencent Cloud accounts.
         shared_ptr<string> camPolicyType_ {};
-        // The JSON document of the AWS IAM policy. This is returned only for AWS cloud accounts.
+        // The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.
         shared_ptr<string> iamPolicyDocument_ {};
-        // The type of the AWS IAM policy. Valid values: aws and local. This is returned only for AWS cloud accounts.
+        // The type of the AWS IAM policy. Valid values: aws, local. Returned only for AWS cloud accounts.
         shared_ptr<string> iamPolicyType_ {};
-        // The JSON document of the RAM policy. This is returned only by the Get API operation.
+        // The JSON string of the RAM policy document. This is returned only by the Get operation.
         shared_ptr<string> ramPolicyDocument_ {};
-        // The type of the RAM policy. Valid values: system and custom.
+        // The type of the RAM policy. Valid values: system, custom.
         shared_ptr<string> ramPolicyType_ {};
       };
 
-      virtual bool empty() const override { return this->cloudAccountId_ == nullptr
-        && this->cloudAccountResourceEntityId_ == nullptr && this->cloudAccountResourceEntityType_ == nullptr && this->cloudAccountResourceId_ == nullptr && this->cloudAccountResourceMeta_ == nullptr && this->cloudAccountResourceName_ == nullptr
-        && this->createTime_ == nullptr && this->description_ == nullptr && this->updateTime_ == nullptr; };
+      virtual bool empty() const override { return this->accessKeyStatus_ == nullptr
+        && this->cloudAccountId_ == nullptr && this->cloudAccountResourceEntityId_ == nullptr && this->cloudAccountResourceEntityType_ == nullptr && this->cloudAccountResourceId_ == nullptr && this->cloudAccountResourceMeta_ == nullptr
+        && this->cloudAccountResourceName_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->updateTime_ == nullptr; };
+      // accessKeyStatus Field Functions 
+      bool hasAccessKeyStatus() const { return this->accessKeyStatus_ != nullptr;};
+      void deleteAccessKeyStatus() { this->accessKeyStatus_ = nullptr;};
+      inline string getAccessKeyStatus() const { DARABONBA_PTR_GET_DEFAULT(accessKeyStatus_, "") };
+      inline CloudAccountResources& setAccessKeyStatus(string accessKeyStatus) { DARABONBA_PTR_SET_VALUE(accessKeyStatus_, accessKeyStatus) };
+
+
       // cloudAccountId Field Functions 
       bool hasCloudAccountId() const { return this->cloudAccountId_ != nullptr;};
       void deleteCloudAccountId() { this->cloudAccountId_ = nullptr;};
@@ -230,9 +239,14 @@ namespace Models
 
 
     protected:
+      // Returned only for RAM users. Valid values:
+      // - active: At least one AccessKey is enabled.
+      // - inactive: No AccessKey is enabled, or no AccessKey exists.
+      // - unknown: The status cannot be confirmed.
+      shared_ptr<string> accessKeyStatus_ {};
       // The ID of the cloud account to which the resource belongs.
       shared_ptr<string> cloudAccountId_ {};
-      // The identifier of the resource entity, which is a unique remote identifier.
+      // The unique identifier of the resource entity on the remote end.
       shared_ptr<string> cloudAccountResourceEntityId_ {};
       // The resource entity type. Valid values: ram_role.
       shared_ptr<string> cloudAccountResourceEntityType_ {};
@@ -292,13 +306,13 @@ namespace Models
   protected:
     // The list of cloud account resources.
     shared_ptr<vector<ListCloudAccountResourcesResponseBody::CloudAccountResources>> cloudAccountResources_ {};
-    // The maximum number of entries per page for paging in a paged query.
+    // The maximum number of entries returned per page in a paging query.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token returned in the current call. You can use this token for the next paginated query.
+    // The pagination token returned in the current call. You can use this token to query the next page.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

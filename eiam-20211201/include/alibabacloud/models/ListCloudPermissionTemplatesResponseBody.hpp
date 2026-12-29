@@ -146,9 +146,9 @@ namespace Models
 
 
       protected:
-        // The error code returned when initialization fails.
+        // The error code returned when the initialization fails.
         shared_ptr<string> errorCode_ {};
-        // The error message returned when initialization fails.
+        // The error message returned when the initialization fails.
         shared_ptr<string> errorMessage_ {};
         // The initialization result. Valid values: success and failed.
         shared_ptr<string> result_ {};
@@ -271,13 +271,13 @@ namespace Models
 
 
       protected:
-        // The list of specified group IDs. This parameter has a value when ScopeType is set to custom.
+        // The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.
         shared_ptr<vector<string>> groupIds_ {};
-        // The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.
+        // The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.
         shared_ptr<vector<string>> organizationalUnitIds_ {};
         // The type of the applicable scope. Valid values: global and custom.
         shared_ptr<string> scopeType_ {};
-        // The list of specified user IDs. This parameter has a value when ScopeType is set to custom.
+        // The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.
         shared_ptr<vector<string>> userIds_ {};
       };
 
@@ -448,13 +448,13 @@ namespace Models
 
 
     protected:
-      // Specifies whether users are allowed to apply for the template.
+      // Specifies whether users are allowed to apply for the permission template.
       shared_ptr<bool> allowRequest_ {};
       // The applicable scope of the permission template.
       shared_ptr<CloudPermissionTemplates::ApplicableScope> applicableScope_ {};
-      // The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+      // Specifies whether the template is exempt from approval.
       shared_ptr<string> approvalExemptStatus_ {};
-      // The ID of the associated cloud account.
+      // The ID of the cloud account to which the template belongs.
       shared_ptr<string> cloudAccountId_ {};
       // The creator information of the permission template.
       shared_ptr<CloudPermissionTemplates::CloudPermissionTemplateCreator> cloudPermissionTemplateCreator_ {};
@@ -464,7 +464,7 @@ namespace Models
       shared_ptr<CloudPermissionTemplates::CloudPermissionTemplateInitResult> cloudPermissionTemplateInitResult_ {};
       // The name of the permission template.
       shared_ptr<string> cloudPermissionTemplateName_ {};
-      // The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.
+      // The ID of the application that owns the exclusive template. This parameter is empty for shared templates.
       shared_ptr<string> cloudPermissionTemplateOwnerId_ {};
       // The owner type of the exclusive template. Valid values: application (M2M applications) and user (human users). This parameter is empty for shared templates.
       shared_ptr<string> cloudPermissionTemplateOwnerType_ {};
@@ -482,13 +482,13 @@ namespace Models
       shared_ptr<string> permissionEntityExternalId_ {};
       // The ID of the associated CloudAccountRole.
       shared_ptr<string> permissionEntityId_ {};
-      // The type of the permission entity. Fixed value: cloud_account_role.
+      // The type of the permission entity. Valid value: cloud_account_role.
       shared_ptr<string> permissionEntityType_ {};
-      // The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.
+      // The maximum session duration of the role.
       shared_ptr<int32_t> roleMaxSessionDurationSeconds_ {};
       // The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
       shared_ptr<string> status_ {};
-      // The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+      // The default validity duration of the Security Token Service (STS) token for applications.
       shared_ptr<int32_t> stsTokenDefaultDurationSeconds_ {};
       // The last update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
@@ -538,7 +538,7 @@ namespace Models
     shared_ptr<vector<ListCloudPermissionTemplatesResponseBody::CloudPermissionTemplates>> cloudPermissionTemplates_ {};
     // The maximum number of entries per page in a paged query.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token returned by the current call for the next paged query.
+    // The pagination token returned by the current call. Use this token to retrieve the next page.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

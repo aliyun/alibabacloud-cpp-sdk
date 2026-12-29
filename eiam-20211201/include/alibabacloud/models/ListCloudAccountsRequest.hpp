@@ -83,11 +83,12 @@ namespace Models
 
     protected:
       // The name of the filter field. Valid values:
+      // 
       // - CloudAccountId: the ID of the cloud account.
       // - CloudAccountExternalId: the external unique identifier of the cloud account.
       // - CloudAccountVendorType: the type of the cloud account.
       shared_ptr<string> name_ {};
-      // The list of values for the filter field.
+      // The values of the filter field.
       shared_ptr<vector<string>> value_ {};
     };
 
@@ -146,9 +147,9 @@ namespace Models
 
 
   protected:
-    // The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+    // The health status of the cloud account.
     shared_ptr<string> cloudAccountHealth_ {};
-    // The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+    // The prefix of the cloud account name.
     shared_ptr<string> cloudAccountNameStartsWith_ {};
     // The filter conditions.
     shared_ptr<vector<ListCloudAccountsRequest::Filter>> filter_ {};
@@ -157,13 +158,16 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
     // The maximum number of entries per page.
+    // 
     // - If this parameter is not specified, the default value is 20.
+    // 
     // - The maximum value is 100.
     shared_ptr<int32_t> maxResults_ {};
     // The token that specifies the starting position of the next page.
-    // - If this parameter is not specified, the query starts from the first page by default.
+    // 
+    // - If this parameter is not specified, the query starts from the first page.
     shared_ptr<string> nextToken_ {};
-    // The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+    // The privilege status.
     shared_ptr<string> privilegeStatus_ {};
   };
 

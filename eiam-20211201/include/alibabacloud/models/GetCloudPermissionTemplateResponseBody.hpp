@@ -140,9 +140,9 @@ namespace Models
 
 
       protected:
-        // The error code returned when the initialization fails.
+        // The error code returned when initialization fails.
         shared_ptr<string> errorCode_ {};
-        // The error message returned when the initialization fails.
+        // The error message returned when initialization fails.
         shared_ptr<string> errorMessage_ {};
         // The initialization result. Valid values: success and failed.
         shared_ptr<string> result_ {};
@@ -199,9 +199,7 @@ namespace Models
         shared_ptr<string> creatorId_ {};
         // The name of the creator.
         shared_ptr<string> creatorName_ {};
-        // The type of the creator. Valid values:
-        // - idaas_admin: Created by an administrator.
-        // - idaas_user: Created by a user.
+        // The type of the creator. Valid values: idaas_admin and idaas_user.
         shared_ptr<string> creatorType_ {};
       };
 
@@ -444,13 +442,13 @@ namespace Models
 
 
     protected:
-      // Specifies whether users are allowed to apply for the permission template.
+      // Specifies whether users are allowed to apply.
       shared_ptr<bool> allowRequest_ {};
       // The applicable scope of the permission template.
       shared_ptr<CloudPermissionTemplate::ApplicableScope> applicableScope_ {};
-      // The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.
+      // The approval exemption status of the template. Valid values: enabled and disabled. Default value: disabled.
       shared_ptr<string> approvalExemptStatus_ {};
-      // The ID of the cloud account.
+      // The ID of the cloud account to which the template belongs.
       shared_ptr<string> cloudAccountId_ {};
       // The creator information of the permission template.
       shared_ptr<CloudPermissionTemplate::CloudPermissionTemplateCreator> cloudPermissionTemplateCreator_ {};
@@ -487,11 +485,11 @@ namespace Models
       shared_ptr<string> permissionEntityId_ {};
       // The type of the permission entity. Valid value: cloud_account_role.
       shared_ptr<string> permissionEntityType_ {};
-      // The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.
+      // The maximum session duration of the role, in seconds. For human users, it specifies the upper limit of the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit of the STS role session duration. This parameter may not be returned if it is not configured.
       shared_ptr<int32_t> roleMaxSessionDurationSeconds_ {};
       // The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
       shared_ptr<string> status_ {};
-      // The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+      // The default validity period of the STS token for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. This parameter may not be returned if it is not configured.
       shared_ptr<int32_t> stsTokenDefaultDurationSeconds_ {};
       // The last update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};

@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_LISTCLOUDACCOUNTRESOURCESREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_LISTCLOUDACCOUNTRESOURCESREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -15,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ListCloudAccountResourcesRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CloudAccountId, cloudAccountId_);
       DARABONBA_PTR_TO_JSON(CloudAccountResourceEntityType, cloudAccountResourceEntityType_);
+      DARABONBA_PTR_TO_JSON(CloudAccountResourceIds, cloudAccountResourceIds_);
       DARABONBA_PTR_TO_JSON(CloudAccountResourceNameContains, cloudAccountResourceNameContains_);
       DARABONBA_PTR_TO_JSON(CloudAccountResourceNamePrefix, cloudAccountResourceNamePrefix_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
@@ -24,6 +26,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, ListCloudAccountResourcesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CloudAccountId, cloudAccountId_);
       DARABONBA_PTR_FROM_JSON(CloudAccountResourceEntityType, cloudAccountResourceEntityType_);
+      DARABONBA_PTR_FROM_JSON(CloudAccountResourceIds, cloudAccountResourceIds_);
       DARABONBA_PTR_FROM_JSON(CloudAccountResourceNameContains, cloudAccountResourceNameContains_);
       DARABONBA_PTR_FROM_JSON(CloudAccountResourceNamePrefix, cloudAccountResourceNamePrefix_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
@@ -42,8 +45,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->cloudAccountId_ == nullptr
-        && this->cloudAccountResourceEntityType_ == nullptr && this->cloudAccountResourceNameContains_ == nullptr && this->cloudAccountResourceNamePrefix_ == nullptr && this->instanceId_ == nullptr && this->maxResults_ == nullptr
-        && this->nextToken_ == nullptr; };
+        && this->cloudAccountResourceEntityType_ == nullptr && this->cloudAccountResourceIds_ == nullptr && this->cloudAccountResourceNameContains_ == nullptr && this->cloudAccountResourceNamePrefix_ == nullptr && this->instanceId_ == nullptr
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
     // cloudAccountId Field Functions 
     bool hasCloudAccountId() const { return this->cloudAccountId_ != nullptr;};
     void deleteCloudAccountId() { this->cloudAccountId_ = nullptr;};
@@ -56,6 +59,15 @@ namespace Models
     void deleteCloudAccountResourceEntityType() { this->cloudAccountResourceEntityType_ = nullptr;};
     inline string getCloudAccountResourceEntityType() const { DARABONBA_PTR_GET_DEFAULT(cloudAccountResourceEntityType_, "") };
     inline ListCloudAccountResourcesRequest& setCloudAccountResourceEntityType(string cloudAccountResourceEntityType) { DARABONBA_PTR_SET_VALUE(cloudAccountResourceEntityType_, cloudAccountResourceEntityType) };
+
+
+    // cloudAccountResourceIds Field Functions 
+    bool hasCloudAccountResourceIds() const { return this->cloudAccountResourceIds_ != nullptr;};
+    void deleteCloudAccountResourceIds() { this->cloudAccountResourceIds_ = nullptr;};
+    inline const vector<string> & getCloudAccountResourceIds() const { DARABONBA_PTR_GET_CONST(cloudAccountResourceIds_, vector<string>) };
+    inline vector<string> getCloudAccountResourceIds() { DARABONBA_PTR_GET(cloudAccountResourceIds_, vector<string>) };
+    inline ListCloudAccountResourcesRequest& setCloudAccountResourceIds(const vector<string> & cloudAccountResourceIds) { DARABONBA_PTR_SET_VALUE(cloudAccountResourceIds_, cloudAccountResourceIds) };
+    inline ListCloudAccountResourcesRequest& setCloudAccountResourceIds(vector<string> && cloudAccountResourceIds) { DARABONBA_PTR_SET_RVALUE(cloudAccountResourceIds_, cloudAccountResourceIds) };
 
 
     // cloudAccountResourceNameContains Field Functions 
@@ -100,15 +112,17 @@ namespace Models
     shared_ptr<string> cloudAccountId_ {};
     // Filters resources by entity type. Valid values: ram_policy.
     shared_ptr<string> cloudAccountResourceEntityType_ {};
-    // Fuzzy matches the resource name. This is equivalent to LIKE \"%value%\".
+    // The list of CMDB resource IDs. You can specify 1 to 100 CMDB resource IDs. The results are intersected with other filter conditions.
+    shared_ptr<vector<string>> cloudAccountResourceIds_ {};
+    // The keyword used for fuzzy matching the resource name. This is equivalent to the LIKE \"%value%\" condition.
     shared_ptr<string> cloudAccountResourceNameContains_ {};
-    // Matches resources by the prefix of the resource name.
+    // The prefix of the resource name used for matching.
     shared_ptr<string> cloudAccountResourceNamePrefix_ {};
     // The ID of the IDaaS EIAM instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The maximum number of entries per page for paging in a paged query. Default value: 20. Maximum value: 100.
+    // The maximum number of entries to return per page in a paging query. Default value: 20. Maximum value: 100.
     shared_ptr<int64_t> maxResults_ {};
     // The pagination token. Set the value to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};

@@ -53,6 +53,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(PrivilegeHostingState, privilegeHostingState_);
         DARABONBA_PTR_TO_JSON(PrivilegeStatus, privilegeStatus_);
         DARABONBA_PTR_TO_JSON(UpdateTime, updateTime_);
+        DARABONBA_PTR_TO_JSON(UserSsoError, userSsoError_);
+        DARABONBA_PTR_TO_JSON(UserSsoStatus, userSsoStatus_);
       };
       friend void from_json(const Darabonba::Json& j, CloudAccount& obj) { 
         DARABONBA_PTR_FROM_JSON(CloudAccountExternalId, cloudAccountExternalId_);
@@ -73,6 +75,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(PrivilegeHostingState, privilegeHostingState_);
         DARABONBA_PTR_FROM_JSON(PrivilegeStatus, privilegeStatus_);
         DARABONBA_PTR_FROM_JSON(UpdateTime, updateTime_);
+        DARABONBA_PTR_FROM_JSON(UserSsoError, userSsoError_);
+        DARABONBA_PTR_FROM_JSON(UserSsoStatus, userSsoStatus_);
       };
       CloudAccount() = default ;
       CloudAccount(const CloudAccount &) = default ;
@@ -85,6 +89,50 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class UserSsoError : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const UserSsoError& obj) { 
+          DARABONBA_PTR_TO_JSON(Code, code_);
+          DARABONBA_PTR_TO_JSON(Message, message_);
+        };
+        friend void from_json(const Darabonba::Json& j, UserSsoError& obj) { 
+          DARABONBA_PTR_FROM_JSON(Code, code_);
+          DARABONBA_PTR_FROM_JSON(Message, message_);
+        };
+        UserSsoError() = default ;
+        UserSsoError(const UserSsoError &) = default ;
+        UserSsoError(UserSsoError &&) = default ;
+        UserSsoError(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~UserSsoError() = default ;
+        UserSsoError& operator=(const UserSsoError &) = default ;
+        UserSsoError& operator=(UserSsoError &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->code_ == nullptr
+        && this->message_ == nullptr; };
+        // code Field Functions 
+        bool hasCode() const { return this->code_ != nullptr;};
+        void deleteCode() { this->code_ = nullptr;};
+        inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+        inline UserSsoError& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+        // message Field Functions 
+        bool hasMessage() const { return this->message_ != nullptr;};
+        void deleteMessage() { this->message_ = nullptr;};
+        inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+        inline UserSsoError& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+      protected:
+        // The error code.
+        shared_ptr<string> code_ {};
+        // The error cause.
+        shared_ptr<string> message_ {};
+      };
+
       class PrivilegeHostingError : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const PrivilegeHostingError& obj) { 
@@ -322,14 +370,14 @@ namespace Models
 
 
       protected:
-        // The error cause. This field returns a value when the health check status is unhealthy.
+        // The error reason. This field returns a value when the health check status is unhealthy.
         shared_ptr<CloudAccountHealthCheckResult::ErrorReason> errorReason_ {};
         // The last check time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> lastCheckTime_ {};
         // The health check result of the cloud account. Valid values:
         // 
-        // - success: Succeeded.
-        // - failed: Failed.
+        // - success: Success
+        // - failed: Failed
         shared_ptr<string> result_ {};
       };
 
@@ -337,7 +385,7 @@ namespace Models
         && this->cloudAccountHealth_ == nullptr && this->cloudAccountHealthCheckResult_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountName_ == nullptr && this->cloudAccountOwner_ == nullptr
         && this->cloudAccountProviderConfig_ == nullptr && this->cloudAccountProviderName_ == nullptr && this->cloudAccountSite_ == nullptr && this->cloudAccountVendorType_ == nullptr && this->createTime_ == nullptr
         && this->description_ == nullptr && this->instanceId_ == nullptr && this->privilegeApplicationIds_ == nullptr && this->privilegeHostingError_ == nullptr && this->privilegeHostingState_ == nullptr
-        && this->privilegeStatus_ == nullptr && this->updateTime_ == nullptr; };
+        && this->privilegeStatus_ == nullptr && this->updateTime_ == nullptr && this->userSsoError_ == nullptr && this->userSsoStatus_ == nullptr; };
       // cloudAccountExternalId Field Functions 
       bool hasCloudAccountExternalId() const { return this->cloudAccountExternalId_ != nullptr;};
       void deleteCloudAccountExternalId() { this->cloudAccountExternalId_ = nullptr;};
@@ -474,13 +522,29 @@ namespace Models
       inline CloudAccount& setUpdateTime(int64_t updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+      // userSsoError Field Functions 
+      bool hasUserSsoError() const { return this->userSsoError_ != nullptr;};
+      void deleteUserSsoError() { this->userSsoError_ = nullptr;};
+      inline const CloudAccount::UserSsoError & getUserSsoError() const { DARABONBA_PTR_GET_CONST(userSsoError_, CloudAccount::UserSsoError) };
+      inline CloudAccount::UserSsoError getUserSsoError() { DARABONBA_PTR_GET(userSsoError_, CloudAccount::UserSsoError) };
+      inline CloudAccount& setUserSsoError(const CloudAccount::UserSsoError & userSsoError) { DARABONBA_PTR_SET_VALUE(userSsoError_, userSsoError) };
+      inline CloudAccount& setUserSsoError(CloudAccount::UserSsoError && userSsoError) { DARABONBA_PTR_SET_RVALUE(userSsoError_, userSsoError) };
+
+
+      // userSsoStatus Field Functions 
+      bool hasUserSsoStatus() const { return this->userSsoStatus_ != nullptr;};
+      void deleteUserSsoStatus() { this->userSsoStatus_ = nullptr;};
+      inline string getUserSsoStatus() const { DARABONBA_PTR_GET_DEFAULT(userSsoStatus_, "") };
+      inline CloudAccount& setUserSsoStatus(string userSsoStatus) { DARABONBA_PTR_SET_VALUE(userSsoStatus_, userSsoStatus) };
+
+
     protected:
       // The external unique identifier of the cloud account.
       shared_ptr<string> cloudAccountExternalId_ {};
       // The health status of the cloud account. Valid values:
-      // - healthy: Healthy.
-      // - unhealthy: Unhealthy.
-      // - unknown: Unknown.
+      // - healthy: Healthy
+      // - unhealthy: Unhealthy
+      // - unknown: Unknown
       shared_ptr<string> cloudAccountHealth_ {};
       // The health check result of the cloud account.
       shared_ptr<CloudAccount::CloudAccountHealthCheckResult> cloudAccountHealthCheckResult_ {};
@@ -495,16 +559,16 @@ namespace Models
       // The identity provider name.
       shared_ptr<string> cloudAccountProviderName_ {};
       // The cloud account site. Valid values:
-      // - china_mainland: The Chinese mainland.
-      // - global: Global.
+      // - china_mainland: The Chinese mainland
+      // - global: Global
       shared_ptr<string> cloudAccountSite_ {};
       // The cloud account type. Valid values:
       // 
-      // - alibaba_cloud: Alibaba Cloud.
+      // - alibaba_cloud: Alibaba Cloud
       shared_ptr<string> cloudAccountVendorType_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The description of the cloud account.
+      // The cloud account description.
       shared_ptr<string> description_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
@@ -514,18 +578,22 @@ namespace Models
       shared_ptr<CloudAccount::PrivilegeHostingError> privilegeHostingError_ {};
       // The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
       // - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
-      // - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+      // - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete to enter the final state.
       // - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
       // - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
-      // - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.
-      // - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
+      // - hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete to enter the final state.
+      // - hosting_remove_failed: Removal failed. The process to remove hosting encounters an exception. You can view the cause of the failure and initiate removal again.
       shared_ptr<string> privilegeHostingState_ {};
       // The privilege switch status. Valid values:
-      // - enabled: Enabled. The resource is in the effective state and can be used normally.
-      // - disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.
+      // - enabled: Enabled. The resource is in an active state and can be used normally.
+      // - disabled: Disabled. The resource is in a stopped state and no longer takes effect. You can re-enable it to restore the resource.
       shared_ptr<string> privilegeStatus_ {};
       // The last update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
+      // The user SSO operation error.
+      shared_ptr<CloudAccount::UserSsoError> userSsoError_ {};
+      // The user SSO accessed state. Valid values: init (Not prepared), preparing (Preparing), prepared (Prepared), prepare_failed (Preparation failed), enabling (Enabling), enabled (Enabled), enable_failed (Enabling failed), disabled (Disabled), rolling_back (In backoff), and rollback_failed (Backoff failed). Call GetCloudAccount to query the asynchronous result.
+      shared_ptr<string> userSsoStatus_ {};
     };
 
     virtual bool empty() const override { return this->cloudAccount_ == nullptr

@@ -1892,6 +1892,10 @@ CreateCloudPermissionTemplateResponse Client::createCloudPermissionTemplateWithO
     query["InstanceId"] = request.getInstanceId();
   }
 
+  if (!!request.hasPermissionEntityType()) {
+    query["PermissionEntityType"] = request.getPermissionEntityType();
+  }
+
   if (!!request.hasRoleMaxSessionDurationSeconds()) {
     query["RoleMaxSessionDurationSeconds"] = request.getRoleMaxSessionDurationSeconds();
   }
@@ -12040,7 +12044,7 @@ ListClientPublicKeysResponse Client::listClientPublicKeys(const ListClientPublic
 }
 
 /**
- * @summary Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+ * @summary Queries the cloud account resource list with paging.
  *
  * @param request ListCloudAccountResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12055,6 +12059,10 @@ ListCloudAccountResourcesResponse Client::listCloudAccountResourcesWithOptions(c
 
   if (!!request.hasCloudAccountResourceEntityType()) {
     query["CloudAccountResourceEntityType"] = request.getCloudAccountResourceEntityType();
+  }
+
+  if (!!request.hasCloudAccountResourceIds()) {
+    query["CloudAccountResourceIds"] = request.getCloudAccountResourceIds();
   }
 
   if (!!request.hasCloudAccountResourceNameContains()) {
@@ -12095,7 +12103,7 @@ ListCloudAccountResourcesResponse Client::listCloudAccountResourcesWithOptions(c
 }
 
 /**
- * @summary Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+ * @summary Queries the cloud account resource list with paging.
  *
  * @param request ListCloudAccountResourcesRequest
  * @return ListCloudAccountResourcesResponse
@@ -12168,7 +12176,7 @@ ListCloudAccountResourcesForCloudPermissionTemplateResponse Client::listCloudAcc
 }
 
 /**
- * @summary Queries the information of one or more cloud roles by using paging.
+ * @summary Queries the information of one or more cloud account roles by using paging.
  *
  * @param request ListCloudAccountRolesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12227,7 +12235,7 @@ ListCloudAccountRolesResponse Client::listCloudAccountRolesWithOptions(const Lis
 }
 
 /**
- * @summary Queries the information of one or more cloud roles by using paging.
+ * @summary Queries the information of one or more cloud account roles by using paging.
  *
  * @param request ListCloudAccountRolesRequest
  * @return ListCloudAccountRolesResponse
@@ -12238,7 +12246,7 @@ ListCloudAccountRolesResponse Client::listCloudAccountRoles(const ListCloudAccou
 }
 
 /**
- * @summary Queries the information about one or more cloud accounts by using paging.
+ * @summary Queries the information of one or more cloud accounts by using paging.
  *
  * @param request ListCloudAccountsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12293,7 +12301,7 @@ ListCloudAccountsResponse Client::listCloudAccountsWithOptions(const ListCloudAc
 }
 
 /**
- * @summary Queries the information about one or more cloud accounts by using paging.
+ * @summary Queries the information of one or more cloud accounts by using paging.
  *
  * @param request ListCloudAccountsRequest
  * @return ListCloudAccountsResponse
@@ -12304,7 +12312,7 @@ ListCloudAccountsResponse Client::listCloudAccounts(const ListCloudAccountsReque
 }
 
 /**
- * @summary Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+ * @summary Queries the information of one or more permission templates by paging.
  *
  * @param request ListCloudPermissionTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12371,7 +12379,7 @@ ListCloudPermissionTemplatesResponse Client::listCloudPermissionTemplatesWithOpt
 }
 
 /**
- * @summary Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+ * @summary Queries the information of one or more permission templates by paging.
  *
  * @param request ListCloudPermissionTemplatesRequest
  * @return ListCloudPermissionTemplatesResponse
