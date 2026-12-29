@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The order ID.
     shared_ptr<int64_t> orderId_ {};
-    // The request ID. This ID is returned regardless of whether the API call is successful.
+    // The request ID. A request ID is returned regardless of whether the API call is successful.
     shared_ptr<string> requestId_ {};
   };
 

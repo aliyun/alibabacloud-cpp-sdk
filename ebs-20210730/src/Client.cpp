@@ -2793,7 +2793,7 @@ FailoverDiskReplicaPairResponse Client::failoverDiskReplicaPair(const FailoverDi
 }
 
 /**
- * @summary Queries the details of a disk pool.
+ * @summary Retrieves the information of a disk pool.
  *
  * @param request GetDiskPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2834,7 +2834,7 @@ GetDiskPoolResponse Client::getDiskPoolWithOptions(const GetDiskPoolRequest &req
 }
 
 /**
- * @summary Queries the details of a disk pool.
+ * @summary Retrieves the information of a disk pool.
  *
  * @param request GetDiskPoolRequest
  * @return GetDiskPoolResponse
@@ -2901,7 +2901,7 @@ GetReportResponse Client::getReport(const GetReportRequest &request) {
 }
 
 /**
- * @summary Queries the list of DiskPool instances.
+ * @summary Queries a list of DiskPool instances.
  *
  * @param request ListDiskPoolsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2970,7 +2970,7 @@ ListDiskPoolsResponse Client::listDiskPoolsWithOptions(const ListDiskPoolsReques
 }
 
 /**
- * @summary Queries the list of DiskPool instances.
+ * @summary Queries a list of DiskPool instances.
  *
  * @param request ListDiskPoolsRequest
  * @return ListDiskPoolsResponse
@@ -3310,6 +3310,74 @@ ModifyDedicatedBlockStorageClusterAttributeResponse Client::modifyDedicatedBlock
 ModifyDedicatedBlockStorageClusterAttributeResponse Client::modifyDedicatedBlockStorageClusterAttribute(const ModifyDedicatedBlockStorageClusterAttributeRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyDedicatedBlockStorageClusterAttributeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the configuration of a disk pool.
+ *
+ * @param request ModifyDiskPoolAttributeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyDiskPoolAttributeResponse
+ */
+ModifyDiskPoolAttributeResponse Client::modifyDiskPoolAttributeWithOptions(const ModifyDiskPoolAttributeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  json body = {};
+  if (!!request.hasDiskPoolId()) {
+    body["DiskPoolId"] = request.getDiskPoolId();
+  }
+
+  if (!!request.hasDiskPoolName()) {
+    body["DiskPoolName"] = request.getDiskPoolName();
+  }
+
+  if (!!request.hasEnableAutoExpand()) {
+    body["EnableAutoExpand"] = request.getEnableAutoExpand();
+  }
+
+  if (!!request.hasExpandTargetThreshold()) {
+    body["ExpandTargetThreshold"] = request.getExpandTargetThreshold();
+  }
+
+  if (!!request.hasExpandTriggerFreeThreshold()) {
+    body["ExpandTriggerFreeThreshold"] = request.getExpandTriggerFreeThreshold();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ModifyDiskPoolAttribute"},
+    {"version" , "2021-07-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyDiskPoolAttributeResponse>();
+}
+
+/**
+ * @summary Modifies the configuration of a disk pool.
+ *
+ * @param request ModifyDiskPoolAttributeRequest
+ * @return ModifyDiskPoolAttributeResponse
+ */
+ModifyDiskPoolAttributeResponse Client::modifyDiskPoolAttribute(const ModifyDiskPoolAttributeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyDiskPoolAttributeWithOptions(request, runtime);
 }
 
 /**

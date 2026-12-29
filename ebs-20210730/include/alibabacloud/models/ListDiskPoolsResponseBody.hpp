@@ -254,11 +254,11 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud account ID.
+      // The user ID.
       shared_ptr<string> aliUid_ {};
       // The automatic expansion policy.
       shared_ptr<string> autoResizePolicy_ {};
-      // The performance density, which is the throughput provisioned per GiB.
+      // The performance density, which indicates the throughput provisioned per GiB.
       shared_ptr<double> bpsPerGb_ {};
       // The capacity of the DiskPool in GiB.
       shared_ptr<int64_t> capacityGb_ {};
@@ -270,7 +270,7 @@ namespace Models
       shared_ptr<int64_t> deviceCreatedCount_ {};
       // The total capacity of the created cloud disks.
       shared_ptr<int64_t> deviceCreatedSizeGb_ {};
-      // Currently unused.
+      // The currently unused capacity.
       shared_ptr<int64_t> deviceUsedSizeBytes_ {};
       // The cloud disk category. Valid values:
       // 
@@ -359,9 +359,9 @@ namespace Models
   protected:
     // The list of DiskPool instances.
     shared_ptr<vector<ListDiskPoolsResponseBody::DiskPools>> diskPools_ {};
-    // The maximum number of results returned for the current request.
+    // The maximum number of results returned for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The query token. The value is the NextToken value returned by the previous API call.
+    // The query token. The value is the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};

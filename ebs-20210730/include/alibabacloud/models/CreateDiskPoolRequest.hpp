@@ -191,17 +191,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> capacityGb_ {};
-    // The client token used to identify the request.
+    // The client token that is used to identify the request.
     shared_ptr<string> clientToken_ {};
     // The name of the disk pool.
     shared_ptr<string> diskPoolName_ {};
-    // Specifies whether to enable automatic capacity expansion. Default value: true.
+    // Specifies whether to enable automatic capacity expansion. Default value: false.
     shared_ptr<bool> enableAutoExpand_ {};
-    // The automatic scaling capacity equals the total capacity of the DiskPool multiplied by the scaling increment. The scaling increment ranges from 10% to 100% and must be an integer between 10 and 100. Default value: 10.
+    // The expansion step used to calculate the automatically expanded capacity. The expanded capacity equals the total capacity of the disk pool multiplied by the expansion step. Valid values: 0.1 to 1, which corresponds to 10% to 100%. Default value: 0.1.
     shared_ptr<double> expandTargetThreshold_ {};
-    // The percentage of remaining capacity in the disk pool that triggers expansion. When the percentage of remaining capacity in the disk pool is less than or equal to this threshold, automatic expansion of the disk pool is triggered. Valid values: 10 to 50. The value must be an integer. Default value: 20.
+    // The percentage of remaining capacity in the disk pool that triggers capacity expansion. When the percentage of remaining capacity in the disk pool is less than or equal to the trigger threshold, automatic capacity expansion is triggered. Valid values: 0.1 to 0.5, which corresponds to 10% to 50%. Default value: 0.4.
     shared_ptr<double> expandTriggerFreeThreshold_ {};
-    // The billing method. Currently, only the pay-as-you-go billing method is supported. Default value: POSTPAY.
+    // The billing method. Only pay-as-you-go is supported. Default value: POSTPAY.
     shared_ptr<string> paymentType_ {};
     // The region ID.
     // 

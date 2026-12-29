@@ -145,6 +145,9 @@
 #include <alibabacloud/models/ModifyDedicatedBlockStorageClusterAttributeRequest.hpp>
 #include <alibabacloud/models/ModifyDedicatedBlockStorageClusterAttributeResponseBody.hpp>
 #include <alibabacloud/models/ModifyDedicatedBlockStorageClusterAttributeResponse.hpp>
+#include <alibabacloud/models/ModifyDiskPoolAttributeRequest.hpp>
+#include <alibabacloud/models/ModifyDiskPoolAttributeResponseBody.hpp>
+#include <alibabacloud/models/ModifyDiskPoolAttributeResponse.hpp>
 #include <alibabacloud/models/ModifyDiskReplicaGroupRequest.hpp>
 #include <alibabacloud/models/ModifyDiskReplicaGroupResponseBody.hpp>
 #include <alibabacloud/models/ModifyDiskReplicaGroupResponse.hpp>

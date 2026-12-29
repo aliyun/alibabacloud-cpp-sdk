@@ -919,7 +919,7 @@ namespace Ebs20210730
       Models::FailoverDiskReplicaPairResponse failoverDiskReplicaPair(const Models::FailoverDiskReplicaPairRequest &request);
 
       /**
-       * @summary Queries the details of a disk pool.
+       * @summary Retrieves the information of a disk pool.
        *
        * @param request GetDiskPoolRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -928,7 +928,7 @@ namespace Ebs20210730
       Models::GetDiskPoolResponse getDiskPoolWithOptions(const Models::GetDiskPoolRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a disk pool.
+       * @summary Retrieves the information of a disk pool.
        *
        * @param request GetDiskPoolRequest
        * @return GetDiskPoolResponse
@@ -953,7 +953,7 @@ namespace Ebs20210730
       Models::GetReportResponse getReport(const Models::GetReportRequest &request);
 
       /**
-       * @summary Queries the list of DiskPool instances.
+       * @summary Queries a list of DiskPool instances.
        *
        * @param request ListDiskPoolsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -962,7 +962,7 @@ namespace Ebs20210730
       Models::ListDiskPoolsResponse listDiskPoolsWithOptions(const Models::ListDiskPoolsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of DiskPool instances.
+       * @summary Queries a list of DiskPool instances.
        *
        * @param request ListDiskPoolsRequest
        * @return ListDiskPoolsResponse
@@ -1069,6 +1069,23 @@ namespace Ebs20210730
        * @return ModifyDedicatedBlockStorageClusterAttributeResponse
        */
       Models::ModifyDedicatedBlockStorageClusterAttributeResponse modifyDedicatedBlockStorageClusterAttribute(const Models::ModifyDedicatedBlockStorageClusterAttributeRequest &request);
+
+      /**
+       * @summary Modifies the configuration of a disk pool.
+       *
+       * @param request ModifyDiskPoolAttributeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyDiskPoolAttributeResponse
+       */
+      Models::ModifyDiskPoolAttributeResponse modifyDiskPoolAttributeWithOptions(const Models::ModifyDiskPoolAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the configuration of a disk pool.
+       *
+       * @param request ModifyDiskPoolAttributeRequest
+       * @return ModifyDiskPoolAttributeResponse
+       */
+      Models::ModifyDiskPoolAttributeResponse modifyDiskPoolAttribute(const Models::ModifyDiskPoolAttributeRequest &request);
 
       /**
        * @summary Modifies the name, description, or recovery point objective (RPO) of a replication group.

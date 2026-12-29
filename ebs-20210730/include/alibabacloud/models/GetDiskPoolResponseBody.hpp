@@ -329,9 +329,9 @@ namespace Models
     protected:
       // The user ID.
       shared_ptr<string> aliUid_ {};
-      // The automatic scaling policy.
+      // The automatic expansion policy.
       shared_ptr<string> autoResizePolicy_ {};
-      // The performance density, which indicates the throughput delivered per GiB.
+      // The performance density, which is the throughput delivered per GiB.
       shared_ptr<double> bpsPerGb_ {};
       // The capacity of the disk pool in GiB.
       shared_ptr<int64_t> capacityGb_ {};
@@ -343,29 +343,29 @@ namespace Models
       shared_ptr<int64_t> deviceCreatedCount_ {};
       // The total capacity of the created cloud disks.
       shared_ptr<int64_t> deviceCreatedSizeGb_ {};
-      // The cloud disk type. Valid values:
+      // The cloud disk category. Valid values:
       // 
-      // - cloud_agentic_disk: Agentic disk.
+      // - cloud_agentic_disk: Agentic Disk.
       shared_ptr<string> diskCategory_ {};
       // The ID of the disk pool instance.
       shared_ptr<string> diskPoolId_ {};
       // The name of the disk pool.
       shared_ptr<string> diskPoolName_ {};
-      // Specifies whether automatic capacity expansion is enabled. Default value: true.
+      // Specifies whether automatic capacity expansion is enabled. Default value: false.
       shared_ptr<bool> enableAutoExpand_ {};
-      // Specifies whether automatic capacity scale-in is enabled for the cluster. Default value: false. This value cannot be modified.
+      // Specifies whether automatic scale-in is enabled for the cluster. Default value: false. This parameter cannot be modified.
       shared_ptr<bool> enableAutoShrink_ {};
-      // The target capacity for automatic expansion, which is calculated by multiplying the total capacity of the disk pool by the expansion step. The expansion step ranges from 10% to 100%. The value is an integer from 10 to 100. Default value: 10.
+      // The automatic expansion capacity is calculated by multiplying the total capacity of the disk pool by the expansion step. Valid values for the expansion step range from 0.1 to 1, which corresponds to 10% to 100%. Default value: 0.1. This field is currently returned in the AutoResizePolicy field and is not returned separately.
       shared_ptr<double> expandTargetThreshold_ {};
-      // The remaining capacity percentage of the disk pool that triggers expansion. When the remaining capacity percentage of the disk pool is less than or equal to this threshold, automatic expansion is triggered. The threshold ranges from 10% to 50%. The value is an integer from 10 to 50. Default value: 20.
+      // The percentage of remaining capacity in the disk pool that triggers expansion. Automatic expansion is triggered when the percentage of remaining capacity in the disk pool is less than or equal to this threshold. Valid values range from 0.1 to 0.5, which corresponds to 10% to 50%. Default value: 0.4. This field is currently returned in the AutoResizePolicy field and is not returned separately.
       shared_ptr<double> expandTriggerFreeThreshold_ {};
       // The timestamp of the last expansion.
       shared_ptr<int64_t> lastResizeAt_ {};
       // The modification timestamp.
       shared_ptr<int64_t> modifyAt_ {};
-      // The billing method. Only pay-as-you-go is supported. Default value: POSTPAY.
+      // The billing method. Only pay-as-you-go is currently supported. Default value: POSTPAY. This field is currently not returned.
       shared_ptr<string> paymentType_ {};
-      // The region.
+      // The region ID.
       shared_ptr<string> regionId_ {};
       // The ID of the enterprise resource group to which the disk pool belongs.
       shared_ptr<string> resourceGroupId_ {};
@@ -377,9 +377,9 @@ namespace Models
       // - Standard: Basic.
       // Default value: Standard.
       shared_ptr<string> type_ {};
-      // The timestamp of the last type change.
+      // The timestamp of the type change.
       shared_ptr<int64_t> typeChangedAt_ {};
-      // The zone.
+      // The zone ID.
       shared_ptr<string> zoneId_ {};
     };
 

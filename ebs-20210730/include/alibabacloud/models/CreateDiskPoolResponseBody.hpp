@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The ID of the disk pool.
+    // The ID of the disk pool instance.
     shared_ptr<string> diskPoolId_ {};
     // The order ID.
     shared_ptr<int64_t> orderId_ {};
-    // The request ID. This ID is returned regardless of whether the API call is successful.
+    // The request ID. This parameter is returned regardless of whether the call is successful.
     shared_ptr<string> requestId_ {};
   };
 
