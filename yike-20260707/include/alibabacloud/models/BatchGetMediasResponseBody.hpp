@@ -140,6 +140,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(MediaTags, mediaTags_);
           DARABONBA_PTR_TO_JSON(MediaType, mediaType_);
           DARABONBA_PTR_TO_JSON(ModifiedTime, modifiedTime_);
+          DARABONBA_PTR_TO_JSON(ReferenceId, referenceId_);
           DARABONBA_PTR_TO_JSON(Snapshots, snapshots_);
           DARABONBA_PTR_TO_JSON(Source, source_);
           DARABONBA_PTR_TO_JSON(SpriteImages, spriteImages_);
@@ -158,6 +159,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(MediaTags, mediaTags_);
           DARABONBA_PTR_FROM_JSON(MediaType, mediaType_);
           DARABONBA_PTR_FROM_JSON(ModifiedTime, modifiedTime_);
+          DARABONBA_PTR_FROM_JSON(ReferenceId, referenceId_);
           DARABONBA_PTR_FROM_JSON(Snapshots, snapshots_);
           DARABONBA_PTR_FROM_JSON(Source, source_);
           DARABONBA_PTR_FROM_JSON(SpriteImages, spriteImages_);
@@ -178,8 +180,9 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->categoryId_ == nullptr
         && this->categoryName_ == nullptr && this->coverURL_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->inputURL_ == nullptr
-        && this->mediaId_ == nullptr && this->mediaTags_ == nullptr && this->mediaType_ == nullptr && this->modifiedTime_ == nullptr && this->snapshots_ == nullptr
-        && this->source_ == nullptr && this->spriteImages_ == nullptr && this->status_ == nullptr && this->title_ == nullptr && this->userData_ == nullptr; };
+        && this->mediaId_ == nullptr && this->mediaTags_ == nullptr && this->mediaType_ == nullptr && this->modifiedTime_ == nullptr && this->referenceId_ == nullptr
+        && this->snapshots_ == nullptr && this->source_ == nullptr && this->spriteImages_ == nullptr && this->status_ == nullptr && this->title_ == nullptr
+        && this->userData_ == nullptr; };
         // categoryId Field Functions 
         bool hasCategoryId() const { return this->categoryId_ != nullptr;};
         void deleteCategoryId() { this->categoryId_ = nullptr;};
@@ -250,6 +253,13 @@ namespace Models
         inline MediaBasicInfo& setModifiedTime(string modifiedTime) { DARABONBA_PTR_SET_VALUE(modifiedTime_, modifiedTime) };
 
 
+        // referenceId Field Functions 
+        bool hasReferenceId() const { return this->referenceId_ != nullptr;};
+        void deleteReferenceId() { this->referenceId_ = nullptr;};
+        inline string getReferenceId() const { DARABONBA_PTR_GET_DEFAULT(referenceId_, "") };
+        inline MediaBasicInfo& setReferenceId(string referenceId) { DARABONBA_PTR_SET_VALUE(referenceId_, referenceId) };
+
+
         // snapshots Field Functions 
         bool hasSnapshots() const { return this->snapshots_ != nullptr;};
         void deleteSnapshots() { this->snapshots_ = nullptr;};
@@ -301,27 +311,29 @@ namespace Models
         shared_ptr<string> coverURL_ {};
         // The time when the media asset was created.
         shared_ptr<string> createTime_ {};
-        // The description.
+        // The description of the media asset.
         shared_ptr<string> description_ {};
         // The URL of the media asset to be registered in the corresponding system.
         shared_ptr<string> inputURL_ {};
         // The ID of the media asset.
         shared_ptr<string> mediaId_ {};
-        // The tags.
+        // The tags of the media asset.
         shared_ptr<string> mediaTags_ {};
         // The media type of the media asset.
         shared_ptr<string> mediaType_ {};
-        // The time when the media asset was modified.
+        // The time when the media asset was last modified.
         shared_ptr<string> modifiedTime_ {};
+        // The custom unique identifiers defined by the customer.
+        shared_ptr<string> referenceId_ {};
         // The snapshots.
         shared_ptr<string> snapshots_ {};
-        // The source.
+        // The source of the media asset.
         shared_ptr<string> source_ {};
         // The sprite images.
         shared_ptr<string> spriteImages_ {};
-        // The status of the resource.
+        // The status of the media asset.
         shared_ptr<string> status_ {};
-        // The title.
+        // The title of the media asset.
         shared_ptr<string> title_ {};
         // The user data.
         shared_ptr<string> userData_ {};
@@ -594,7 +606,7 @@ namespace Models
         protected:
           // The average frame rate.
           shared_ptr<string> avgFPS_ {};
-          // The bitrate.
+          // The bitrate of the file.
           shared_ptr<string> bitrate_ {};
           // The long name of the codec.
           shared_ptr<string> codecLongName_ {};
@@ -608,15 +620,15 @@ namespace Models
           shared_ptr<string> codecTimeBase_ {};
           // The display aspect ratio.
           shared_ptr<string> dar_ {};
-          // The duration.
+          // The duration of the file.
           shared_ptr<string> duration_ {};
           // The video frame rate.
           shared_ptr<string> fps_ {};
-          // Indicates whether the video stream contains B-frames.
+          // Specifies whether B-frames are present.
           shared_ptr<string> hasBFrames_ {};
-          // The height.
+          // The height of the video.
           shared_ptr<string> height_ {};
-          // The index of the video stream.
+          // The video stream index.
           shared_ptr<string> index_ {};
           // The language.
           shared_ptr<string> lang_ {};
@@ -636,9 +648,9 @@ namespace Models
           shared_ptr<string> sar_ {};
           // The start time.
           shared_ptr<string> startTime_ {};
-          // The timebase.
+          // The time base.
           shared_ptr<string> timebase_ {};
-          // The width.
+          // The width of the video.
           shared_ptr<string> width_ {};
         };
 
@@ -763,7 +775,7 @@ namespace Models
           shared_ptr<string> codecTagString_ {};
           // The time base of the codec.
           shared_ptr<string> codecTimeBase_ {};
-          // The duration.
+          // The duration of the file.
           shared_ptr<string> duration_ {};
           // The index of the audio stream.
           shared_ptr<string> index_ {};
@@ -771,7 +783,7 @@ namespace Models
           shared_ptr<string> lang_ {};
           // The start time.
           shared_ptr<string> startTime_ {};
-          // The timebase.
+          // The time base.
           shared_ptr<string> timebase_ {};
         };
 
@@ -895,13 +907,13 @@ namespace Models
 
 
         protected:
-          // The bitrate.
+          // The bitrate of the file.
           shared_ptr<string> bitrate_ {};
-          // The duration.
+          // The duration of the file.
           shared_ptr<string> duration_ {};
           // The name of the file.
           shared_ptr<string> fileName_ {};
-          // The size of the file, in bytes.
+          // The size of the file in bytes.
           shared_ptr<string> fileSize_ {};
           // The status of the file.
           shared_ptr<string> fileStatus_ {};
@@ -909,13 +921,13 @@ namespace Models
           shared_ptr<string> fileType_ {};
           // The OSS URL of the file.
           shared_ptr<string> fileUrl_ {};
-          // The container format.
+          // The container format of the file.
           shared_ptr<string> formatName_ {};
-          // The height.
+          // The height of the video.
           shared_ptr<string> height_ {};
           // The region where the file is stored.
           shared_ptr<string> region_ {};
-          // The width.
+          // The width of the video.
           shared_ptr<string> width_ {};
         };
 
@@ -1104,7 +1116,7 @@ namespace Models
 
 
         protected:
-          // The bitrate.
+          // The bitrate of the file.
           shared_ptr<string> bitrate_ {};
           // The channel layout.
           shared_ptr<string> channelLayout_ {};
@@ -1120,7 +1132,7 @@ namespace Models
           shared_ptr<string> codecTagString_ {};
           // The time base of the codec.
           shared_ptr<string> codecTimeBase_ {};
-          // The duration.
+          // The duration of the file.
           shared_ptr<string> duration_ {};
           // The audio frame rate.
           shared_ptr<string> fps_ {};
@@ -1138,7 +1150,7 @@ namespace Models
           shared_ptr<string> sampleRate_ {};
           // The start time.
           shared_ptr<string> startTime_ {};
-          // The timebase.
+          // The time base.
           shared_ptr<string> timebase_ {};
         };
 
@@ -1181,9 +1193,9 @@ namespace Models
 
 
       protected:
-        // The audio stream information. A media asset may contain multiple audio streams.
+        // The information about the audio streams. A media asset may contain multiple audio streams.
         shared_ptr<vector<FileInfoList::AudioStreamInfoList>> audioStreamInfoList_ {};
-        // The basic information about the file, including the duration and size.
+        // The basic information of the file, including duration and size.
         shared_ptr<FileInfoList::FileBasicInfo> fileBasicInfo_ {};
         // The subtitle stream information. A media asset may contain multiple subtitle streams.
         shared_ptr<vector<FileInfoList::SubtitleStreamInfoList>> subtitleStreamInfoList_ {};
@@ -1237,7 +1249,7 @@ namespace Models
     protected:
       // The list of file information.
       shared_ptr<vector<MediaInfos::FileInfoList>> fileInfoList_ {};
-      // The basic information about the media asset.
+      // The basic information of the media asset.
       shared_ptr<MediaInfos::MediaBasicInfo> mediaBasicInfo_ {};
       // The dynamic data of the entity.
       shared_ptr<MediaInfos::MediaDynamicInfo> mediaDynamicInfo_ {};
@@ -1277,7 +1289,7 @@ namespace Models
   protected:
     // The IDs that failed to be retrieved.
     shared_ptr<vector<string>> ignoredList_ {};
-    // The collection of media assets that meet the requirements.
+    // The collection of matching media assets.
     shared_ptr<vector<BatchGetMediasResponseBody::MediaInfos>> mediaInfos_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

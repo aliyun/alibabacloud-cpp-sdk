@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the storyboard. This ID is returned by the CreateStoryboard operation and serves as the unique identifier for the storyboard.
+    // The ID of the storyboard. This ID is returned by CreateStoryboard and serves as the unique identifier for the storyboard.
     shared_ptr<string> storyboardId_ {};
   };
 

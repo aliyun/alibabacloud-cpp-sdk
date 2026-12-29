@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const SearchMediaRequest& obj) { 
       DARABONBA_PTR_TO_JSON(BizConfig, bizConfig_);
       DARABONBA_PTR_TO_JSON(CategoryId, categoryId_);
+      DARABONBA_PTR_TO_JSON(IsPublicAsset, isPublicAsset_);
       DARABONBA_PTR_TO_JSON(Match, match_);
       DARABONBA_PTR_TO_JSON(PageNo, pageNo_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
@@ -25,6 +26,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, SearchMediaRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BizConfig, bizConfig_);
       DARABONBA_PTR_FROM_JSON(CategoryId, categoryId_);
+      DARABONBA_PTR_FROM_JSON(IsPublicAsset, isPublicAsset_);
       DARABONBA_PTR_FROM_JSON(Match, match_);
       DARABONBA_PTR_FROM_JSON(PageNo, pageNo_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
@@ -44,8 +46,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bizConfig_ == nullptr
-        && this->categoryId_ == nullptr && this->match_ == nullptr && this->pageNo_ == nullptr && this->pageSize_ == nullptr && this->projectId_ == nullptr
-        && this->scrollToken_ == nullptr && this->sortBy_ == nullptr; };
+        && this->categoryId_ == nullptr && this->isPublicAsset_ == nullptr && this->match_ == nullptr && this->pageNo_ == nullptr && this->pageSize_ == nullptr
+        && this->projectId_ == nullptr && this->scrollToken_ == nullptr && this->sortBy_ == nullptr; };
     // bizConfig Field Functions 
     bool hasBizConfig() const { return this->bizConfig_ != nullptr;};
     void deleteBizConfig() { this->bizConfig_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     void deleteCategoryId() { this->categoryId_ = nullptr;};
     inline int64_t getCategoryId() const { DARABONBA_PTR_GET_DEFAULT(categoryId_, 0L) };
     inline SearchMediaRequest& setCategoryId(int64_t categoryId) { DARABONBA_PTR_SET_VALUE(categoryId_, categoryId) };
+
+
+    // isPublicAsset Field Functions 
+    bool hasIsPublicAsset() const { return this->isPublicAsset_ != nullptr;};
+    void deleteIsPublicAsset() { this->isPublicAsset_ = nullptr;};
+    inline bool getIsPublicAsset() const { DARABONBA_PTR_GET_DEFAULT(isPublicAsset_, false) };
+    inline SearchMediaRequest& setIsPublicAsset(bool isPublicAsset) { DARABONBA_PTR_SET_VALUE(isPublicAsset_, isPublicAsset) };
 
 
     // match Field Functions 
@@ -110,6 +119,8 @@ namespace Models
     // - When you create a category by calling the CreateAssetCategory operation, the category ID is the value of the CategoryId response parameter.
     // - When you query categories by calling the ListAssetCategories operation, the category ID is the value of the CategoryId parameter in the corresponding returned entry.
     shared_ptr<int64_t> categoryId_ {};
+    // Specifies whether to query public media assets.
+    shared_ptr<bool> isPublicAsset_ {};
     // The filter conditions. For syntax rules, see [Media asset search protocol](https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description).
     shared_ptr<string> match_ {};
     // The page number. Default value: 1.

@@ -71,6 +71,9 @@
 #include <alibabacloud/models/GetMediaComprehensionJobRequest.hpp>
 #include <alibabacloud/models/GetMediaComprehensionJobResponseBody.hpp>
 #include <alibabacloud/models/GetMediaComprehensionJobResponse.hpp>
+#include <alibabacloud/models/GetMontageJobRequest.hpp>
+#include <alibabacloud/models/GetMontageJobResponseBody.hpp>
+#include <alibabacloud/models/GetMontageJobResponse.hpp>
 #include <alibabacloud/models/GetProjectRequest.hpp>
 #include <alibabacloud/models/GetProjectResponseBody.hpp>
 #include <alibabacloud/models/GetProjectResponse.hpp>
@@ -143,6 +146,9 @@
 #include <alibabacloud/models/SubmitMediaComprehensionJobRequest.hpp>
 #include <alibabacloud/models/SubmitMediaComprehensionJobResponseBody.hpp>
 #include <alibabacloud/models/SubmitMediaComprehensionJobResponse.hpp>
+#include <alibabacloud/models/SubmitMontageJobRequest.hpp>
+#include <alibabacloud/models/SubmitMontageJobResponseBody.hpp>
+#include <alibabacloud/models/SubmitMontageJobResponse.hpp>
 #include <alibabacloud/models/SubmitStoryboardComposeRequest.hpp>
 #include <alibabacloud/models/SubmitStoryboardComposeResponseBody.hpp>
 #include <alibabacloud/models/SubmitStoryboardComposeResponse.hpp>

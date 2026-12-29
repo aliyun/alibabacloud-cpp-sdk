@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The asset ID, which is the media asset ID obtained after registration.
+      // The artifact ID, which is the media asset ID obtained after registration.
       shared_ptr<string> assetId_ {};
-      // The asset name. The name of the same asset must remain consistent across calls.
+      // The artifact name. The name of the same artifact must remain consistent across consecutive calls.
       shared_ptr<string> name_ {};
-      // The asset status. Valid values: generating, completed, and failed.
+      // The artifact status. Valid values: generating, completed, failed.
       shared_ptr<string> status_ {};
-      // The asset type. Valid values: image, audio, video, document, mainBody, and editing.
+      // The asset type. Valid values: image, audio, video, document, mainBody, editing.
       shared_ptr<string> type_ {};
     };
 
@@ -126,7 +126,7 @@ namespace Models
 
 
   protected:
-    // The list of assets.
+    // The list of artifacts.
     shared_ptr<vector<SubmitStoryboardMaterialGenerateResponseBody::Artifacts>> artifacts_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};

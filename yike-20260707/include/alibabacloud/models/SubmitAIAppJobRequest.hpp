@@ -79,7 +79,7 @@ namespace Models
     shared_ptr<string> appId_ {};
     // The application version.
     shared_ptr<string> appVersion_ {};
-    // Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
+    // Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
     shared_ptr<string> clientToken_ {};
     // The task input.
     shared_ptr<string> inputs_ {};

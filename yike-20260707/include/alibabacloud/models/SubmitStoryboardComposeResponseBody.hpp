@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The asset ID, which is the media asset ID obtained after registration.
+      // The ID of the asset, which is the media asset ID obtained after registration.
       shared_ptr<string> assetId_ {};
-      // The asset name. The name of the same asset must remain consistent across consecutive calls.
+      // The name of the asset. The name of the same asset must remain consistent across calls.
       shared_ptr<string> name_ {};
-      // The asset status. Valid values: generating, completed, and failed.
+      // The status of the asset. Valid values: generating, completed, and failed.
       shared_ptr<string> status_ {};
-      // The asset type. Valid values: image, audio, video, document, mainBody, and editing.
+      // The Asset Type. Valid values: image, audio, video, document, mainBody, and editing.
       shared_ptr<string> type_ {};
     };
 

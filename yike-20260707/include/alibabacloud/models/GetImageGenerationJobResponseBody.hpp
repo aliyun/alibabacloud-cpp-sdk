@@ -36,6 +36,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const ImageGenerationJob& obj) { 
         DARABONBA_PTR_TO_JSON(AspectRatio, aspectRatio_);
         DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
+        DARABONBA_PTR_TO_JSON(ExtendData, extendData_);
         DARABONBA_PTR_TO_JSON(Input, input_);
         DARABONBA_PTR_TO_JSON(JobId, jobId_);
         DARABONBA_PTR_TO_JSON(JobParameters, jobParameters_);
@@ -51,6 +52,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, ImageGenerationJob& obj) { 
         DARABONBA_PTR_FROM_JSON(AspectRatio, aspectRatio_);
         DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
+        DARABONBA_PTR_FROM_JSON(ExtendData, extendData_);
         DARABONBA_PTR_FROM_JSON(Input, input_);
         DARABONBA_PTR_FROM_JSON(JobId, jobId_);
         DARABONBA_PTR_FROM_JSON(JobParameters, jobParameters_);
@@ -75,9 +77,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->aspectRatio_ == nullptr
-        && this->errorMessage_ == nullptr && this->input_ == nullptr && this->jobId_ == nullptr && this->jobParameters_ == nullptr && this->jobType_ == nullptr
-        && this->model_ == nullptr && this->n_ == nullptr && this->output_ == nullptr && this->resolution_ == nullptr && this->scene_ == nullptr
-        && this->status_ == nullptr && this->userData_ == nullptr; };
+        && this->errorMessage_ == nullptr && this->extendData_ == nullptr && this->input_ == nullptr && this->jobId_ == nullptr && this->jobParameters_ == nullptr
+        && this->jobType_ == nullptr && this->model_ == nullptr && this->n_ == nullptr && this->output_ == nullptr && this->resolution_ == nullptr
+        && this->scene_ == nullptr && this->status_ == nullptr && this->userData_ == nullptr; };
       // aspectRatio Field Functions 
       bool hasAspectRatio() const { return this->aspectRatio_ != nullptr;};
       void deleteAspectRatio() { this->aspectRatio_ = nullptr;};
@@ -90,6 +92,13 @@ namespace Models
       void deleteErrorMessage() { this->errorMessage_ = nullptr;};
       inline string getErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(errorMessage_, "") };
       inline ImageGenerationJob& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
+
+
+      // extendData Field Functions 
+      bool hasExtendData() const { return this->extendData_ != nullptr;};
+      void deleteExtendData() { this->extendData_ = nullptr;};
+      inline string getExtendData() const { DARABONBA_PTR_GET_DEFAULT(extendData_, "") };
+      inline ImageGenerationJob& setExtendData(string extendData) { DARABONBA_PTR_SET_VALUE(extendData_, extendData) };
 
 
       // input Field Functions 
@@ -172,13 +181,15 @@ namespace Models
     protected:
       // The aspect ratio of the video.
       shared_ptr<string> aspectRatio_ {};
-      // The error message. The value is a string. This field is returned when the job status is Failed.
+      // The error message. The value is a string and is returned when the job status is Failed.
       shared_ptr<string> errorMessage_ {};
+      // The extended response fields.
+      shared_ptr<string> extendData_ {};
       // The job input.
       shared_ptr<string> input_ {};
       // The job ID.
       shared_ptr<string> jobId_ {};
-      // The job feature configurations. No configuration is required at this time.
+      // The job feature configurations. No configuration is required.
       shared_ptr<string> jobParameters_ {};
       // The job type.
       shared_ptr<string> jobType_ {};
@@ -197,8 +208,8 @@ namespace Models
       shared_ptr<string> scene_ {};
       // The job status. Valid values:
       // - Created: The job is created.
-      // - Queuing: The job is queuing.
-      // - Executing: The job is executing.
+      // - Queuing: The job is queued.
+      // - Executing: The job is being executed.
       // - Finished: The job succeeded.
       // - Failed: The job failed.
       shared_ptr<string> status_ {};

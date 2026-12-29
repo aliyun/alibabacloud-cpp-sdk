@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MediaType, mediaType_);
       DARABONBA_PTR_TO_JSON(Overwrite, overwrite_);
       DARABONBA_PTR_TO_JSON(ProjectId, projectId_);
+      DARABONBA_PTR_TO_JSON(ReferenceId, referenceId_);
       DARABONBA_PTR_TO_JSON(RegisterConfig, registerConfig_);
       DARABONBA_PTR_TO_JSON(Title, title_);
       DARABONBA_PTR_TO_JSON(UserData, userData_);
@@ -43,6 +44,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MediaType, mediaType_);
       DARABONBA_PTR_FROM_JSON(Overwrite, overwrite_);
       DARABONBA_PTR_FROM_JSON(ProjectId, projectId_);
+      DARABONBA_PTR_FROM_JSON(ReferenceId, referenceId_);
       DARABONBA_PTR_FROM_JSON(RegisterConfig, registerConfig_);
       DARABONBA_PTR_FROM_JSON(Title, title_);
       DARABONBA_PTR_FROM_JSON(UserData, userData_);
@@ -62,7 +64,8 @@ namespace Models
     virtual bool empty() const override { return this->bizConfig_ == nullptr
         && this->categoryId_ == nullptr && this->coverURL_ == nullptr && this->description_ == nullptr && this->dynamicMetaData_ == nullptr && this->entityId_ == nullptr
         && this->importSource_ == nullptr && this->inputURL_ == nullptr && this->mediaTags_ == nullptr && this->mediaType_ == nullptr && this->overwrite_ == nullptr
-        && this->projectId_ == nullptr && this->registerConfig_ == nullptr && this->title_ == nullptr && this->userData_ == nullptr && this->yikeAssetConfig_ == nullptr; };
+        && this->projectId_ == nullptr && this->referenceId_ == nullptr && this->registerConfig_ == nullptr && this->title_ == nullptr && this->userData_ == nullptr
+        && this->yikeAssetConfig_ == nullptr; };
     // bizConfig Field Functions 
     bool hasBizConfig() const { return this->bizConfig_ != nullptr;};
     void deleteBizConfig() { this->bizConfig_ = nullptr;};
@@ -147,6 +150,13 @@ namespace Models
     inline ImportMediaRequest& setProjectId(string projectId) { DARABONBA_PTR_SET_VALUE(projectId_, projectId) };
 
 
+    // referenceId Field Functions 
+    bool hasReferenceId() const { return this->referenceId_ != nullptr;};
+    void deleteReferenceId() { this->referenceId_ = nullptr;};
+    inline string getReferenceId() const { DARABONBA_PTR_GET_DEFAULT(referenceId_, "") };
+    inline ImportMediaRequest& setReferenceId(string referenceId) { DARABONBA_PTR_SET_VALUE(referenceId_, referenceId) };
+
+
     // registerConfig Field Functions 
     bool hasRegisterConfig() const { return this->registerConfig_ != nullptr;};
     void deleteRegisterConfig() { this->registerConfig_ = nullptr;};
@@ -188,7 +198,7 @@ namespace Models
     shared_ptr<string> dynamicMetaData_ {};
     // The entity ID.
     shared_ptr<string> entityId_ {};
-    // The source of the media asset. Set this parameter to url.
+    // The source of the media asset. Set the value to url.
     shared_ptr<string> importSource_ {};
     // The URL of the media asset.
     shared_ptr<string> inputURL_ {};
@@ -200,6 +210,8 @@ namespace Models
     shared_ptr<bool> overwrite_ {};
     // The project ID.
     shared_ptr<string> projectId_ {};
+    // The user-defined unique identifier.
+    shared_ptr<string> referenceId_ {};
     // The configuration for registering the media asset.
     shared_ptr<string> registerConfig_ {};
     // The title.

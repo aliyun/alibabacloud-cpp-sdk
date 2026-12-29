@@ -90,9 +90,9 @@ namespace Models
 
 
     protected:
-      // The asset ID. This is the media asset ID obtained after registration.
+      // The asset ID, which is the media asset ID obtained after registration.
       shared_ptr<string> assetId_ {};
-      // The asset name. The name must remain consistent for the same asset across calls.
+      // The asset name. The name of the same asset must remain consistent across consecutive calls.
       shared_ptr<string> name_ {};
       // The asset status. Valid values: generating, completed, and failed.
       shared_ptr<string> status_ {};

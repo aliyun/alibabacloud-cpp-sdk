@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ICE media asset ID.
+    // The ID of the ICE media asset.
     shared_ptr<string> mediaId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

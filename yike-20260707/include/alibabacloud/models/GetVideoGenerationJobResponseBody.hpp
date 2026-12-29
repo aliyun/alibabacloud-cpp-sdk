@@ -37,6 +37,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(AspectRatio, aspectRatio_);
         DARABONBA_PTR_TO_JSON(Duration, duration_);
         DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
+        DARABONBA_PTR_TO_JSON(ExtendData, extendData_);
         DARABONBA_PTR_TO_JSON(Input, input_);
         DARABONBA_PTR_TO_JSON(JobId, jobId_);
         DARABONBA_PTR_TO_JSON(JobParameters, jobParameters_);
@@ -53,6 +54,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(AspectRatio, aspectRatio_);
         DARABONBA_PTR_FROM_JSON(Duration, duration_);
         DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
+        DARABONBA_PTR_FROM_JSON(ExtendData, extendData_);
         DARABONBA_PTR_FROM_JSON(Input, input_);
         DARABONBA_PTR_FROM_JSON(JobId, jobId_);
         DARABONBA_PTR_FROM_JSON(JobParameters, jobParameters_);
@@ -77,9 +79,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->aspectRatio_ == nullptr
-        && this->duration_ == nullptr && this->errorMessage_ == nullptr && this->input_ == nullptr && this->jobId_ == nullptr && this->jobParameters_ == nullptr
-        && this->jobType_ == nullptr && this->model_ == nullptr && this->n_ == nullptr && this->output_ == nullptr && this->resolution_ == nullptr
-        && this->scene_ == nullptr && this->status_ == nullptr && this->userData_ == nullptr; };
+        && this->duration_ == nullptr && this->errorMessage_ == nullptr && this->extendData_ == nullptr && this->input_ == nullptr && this->jobId_ == nullptr
+        && this->jobParameters_ == nullptr && this->jobType_ == nullptr && this->model_ == nullptr && this->n_ == nullptr && this->output_ == nullptr
+        && this->resolution_ == nullptr && this->scene_ == nullptr && this->status_ == nullptr && this->userData_ == nullptr; };
       // aspectRatio Field Functions 
       bool hasAspectRatio() const { return this->aspectRatio_ != nullptr;};
       void deleteAspectRatio() { this->aspectRatio_ = nullptr;};
@@ -99,6 +101,13 @@ namespace Models
       void deleteErrorMessage() { this->errorMessage_ = nullptr;};
       inline string getErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(errorMessage_, "") };
       inline VideoGenerationJob& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
+
+
+      // extendData Field Functions 
+      bool hasExtendData() const { return this->extendData_ != nullptr;};
+      void deleteExtendData() { this->extendData_ = nullptr;};
+      inline string getExtendData() const { DARABONBA_PTR_GET_DEFAULT(extendData_, "") };
+      inline VideoGenerationJob& setExtendData(string extendData) { DARABONBA_PTR_SET_VALUE(extendData_, extendData) };
 
 
       // input Field Functions 
@@ -181,15 +190,17 @@ namespace Models
     protected:
       // The aspect ratio.
       shared_ptr<string> aspectRatio_ {};
-      // The video duration. Unit: seconds.
+      // The video duration, in seconds.
       shared_ptr<string> duration_ {};
-      // The error message. The value is a string and is returned when the task status is Failed.
+      // The error message. This field is of the String type and is returned when the job status is Failed.
       shared_ptr<string> errorMessage_ {};
-      // The task input.
+      // The extended response fields.
+      shared_ptr<string> extendData_ {};
+      // The job input.
       shared_ptr<string> input_ {};
       // The job ID.
       shared_ptr<string> jobId_ {};
-      // The task feature configuration. Currently, no configuration is required.
+      // The job feature configuration. No configuration is required at this time.
       shared_ptr<string> jobParameters_ {};
       // The job type.
       shared_ptr<string> jobType_ {};
@@ -197,8 +208,9 @@ namespace Models
       shared_ptr<string> model_ {};
       // The number of generated videos.
       shared_ptr<int32_t> n_ {};
-      // The generation result. The value is a JSON string that contains the following fields:
-      // Medias: the list of media information (Media objects). The Media object includes the following fields:
+      // The generation result in JSON string format. It contains the following fields:
+      // 
+      // Medias: the list of media information (Media objects). The fields of a Media object include:
       // MediaId: String. The media asset ID.
       // OutputUrl: String. The media URL, including the authentication string.
       shared_ptr<string> output_ {};
@@ -206,14 +218,14 @@ namespace Models
       shared_ptr<string> resolution_ {};
       // The scene type. Currently, only general is supported.
       shared_ptr<string> scene_ {};
-      // The task status. Valid values:
-      // - Created: The task is created.
-      // - Queuing: The task is queuing.
-      // - Executing: The task is executing.
-      // - Finished: The task ran successfully.
-      // - Failed: The task failed.
+      // The job status. Valid values:
+      // - Created: The job is created.
+      // - Queuing: The job is in the queue.
+      // - Executing: The job is being executed.
+      // - Finished: The job succeeded.
+      // - Failed: The job failed.
       shared_ptr<string> status_ {};
-      // The user business information.
+      // The user business data.
       shared_ptr<string> userData_ {};
     };
 
@@ -238,7 +250,7 @@ namespace Models
   protected:
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The video generation task.
+    // The video generation job.
     shared_ptr<GetVideoGenerationJobResponseBody::VideoGenerationJob> videoGenerationJob_ {};
   };
 

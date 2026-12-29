@@ -13,6 +13,7 @@ namespace Models
   class CreateUploadMediaRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateUploadMediaRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(BizConfig, bizConfig_);
       DARABONBA_PTR_TO_JSON(CredentialType, credentialType_);
       DARABONBA_PTR_TO_JSON(EntityId, entityId_);
       DARABONBA_PTR_TO_JSON(FileInfo, fileInfo_);
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(UserData, userData_);
     };
     friend void from_json(const Darabonba::Json& j, CreateUploadMediaRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(BizConfig, bizConfig_);
       DARABONBA_PTR_FROM_JSON(CredentialType, credentialType_);
       DARABONBA_PTR_FROM_JSON(EntityId, entityId_);
       DARABONBA_PTR_FROM_JSON(FileInfo, fileInfo_);
@@ -45,9 +47,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->credentialType_ == nullptr
-        && this->entityId_ == nullptr && this->fileInfo_ == nullptr && this->mediaId_ == nullptr && this->mediaMetaData_ == nullptr && this->overwrite_ == nullptr
-        && this->projectId_ == nullptr && this->storageLocation_ == nullptr && this->userData_ == nullptr; };
+    virtual bool empty() const override { return this->bizConfig_ == nullptr
+        && this->credentialType_ == nullptr && this->entityId_ == nullptr && this->fileInfo_ == nullptr && this->mediaId_ == nullptr && this->mediaMetaData_ == nullptr
+        && this->overwrite_ == nullptr && this->projectId_ == nullptr && this->storageLocation_ == nullptr && this->userData_ == nullptr; };
+    // bizConfig Field Functions 
+    bool hasBizConfig() const { return this->bizConfig_ != nullptr;};
+    void deleteBizConfig() { this->bizConfig_ = nullptr;};
+    inline string getBizConfig() const { DARABONBA_PTR_GET_DEFAULT(bizConfig_, "") };
+    inline CreateUploadMediaRequest& setBizConfig(string bizConfig) { DARABONBA_PTR_SET_VALUE(bizConfig_, bizConfig) };
+
+
     // credentialType Field Functions 
     bool hasCredentialType() const { return this->credentialType_ != nullptr;};
     void deleteCredentialType() { this->credentialType_ = nullptr;};
@@ -112,27 +121,29 @@ namespace Models
 
 
   protected:
-    // The type of the upload credential. Valid values:
-    // - `STS_TOKEN`: the default value, used for direct upload by using the OSS SDK.
-    // - `POST_POLICY`: used for form-based upload.
-    // - `PRESIGNED_URL`: used for pre-signed PUT upload.
-    // - `UPLOAD_TICKET`: the ticket mode, where a real credential is issued only when the ticket is exchanged.
+    // The **business configuration JSON**, which includes ProductionId and FolderId.
+    shared_ptr<string> bizConfig_ {};
+    // The upload credential type. Valid values:
+    // - STS_TOKEN: Default value. Used for direct upload by using the OSS SDK.
+    // - POST_POLICY: Used for form-based upload.
+    // - PRESIGNED_URL: Used for pre-signed PUT upload.
+    // - UPLOAD_TICKET: Ticket mode. The actual credential is issued only when the ticket is exchanged.
     shared_ptr<string> credentialType_ {};
-    // The entity ID. The default value is AiSaasMediaAsset. You can ignore this parameter for general calls.
+    // The entity ID. Default value: AiSaasMediaAsset. You can ignore this parameter for general calls.
     shared_ptr<string> entityId_ {};
-    // The file information in JSON string format. This parameter is required when you create a media asset. The **Type** field is required and can be set to video, audio, or image. The **Name** (file name), **Ext** (file name extension without the dot), and **Size** (size in bytes) fields are optional. This parameter can be omitted when you overwrite an existing media asset (Overwrite=true). If omitted, the original media asset type and source file name extension are used.
+    // The file information, formatted as a JSON string. This parameter is required when creating a new media asset. The Type field is required and valid values are video, audio, and image. Optional fields include Name (file name), Ext (file name extension without the dot), and Size (file size in bytes). This parameter can be omitted when overwriting an existing media asset (Overwrite=true). If omitted, the original media asset type and source file name extension are used.
     shared_ptr<string> fileInfo_ {};
-    // The ID of the existing media asset. This parameter is required when Overwrite is set to true to overwrite the media asset. If CredentialType is set to UPLOAD_TICKET, this parameter indicates a ticket exchange. Do not specify this parameter in other credential modes.
+    // The ID of the existing media asset. This parameter is required when Overwrite is set to true for overwriting an existing media asset. When CredentialType is set to UPLOAD_TICKET, this parameter indicates a ticket exchange. Do not specify this parameter in other credential modes.
     shared_ptr<string> mediaId_ {};
-    // The media asset metadata in JSON string format. This parameter is required when you create a media asset. It can contain the following fields: **Title** (title, defaults to FileInfo.Name if not specified), **Description**, **CateId** (category ID), **Tags** (comma-separated), **BusinessType** (falls back to general for invalid values), **CoverURL**, **DynamicMetaData** (JSON string, such as ProductionId), **ReferenceId** (external reference ID), and **RegisterConfig** (object containing SearchLibName to specify the search library). This parameter can be omitted when you overwrite an existing media asset.
+    // The media metadata, formatted as a JSON string. This parameter is required when creating a new media asset. It can include the following fields: Title (title, defaults to FileInfo.Name if not specified), Description, CateId (category ID), Tags (comma-separated), BusinessType (falls back to general for invalid values), CoverURL, DynamicMetaData (JSON string, such as ProductionId), ReferenceId (external reference ID), and RegisterConfig (object containing SearchLibName to specify the search library). This parameter can be omitted when overwriting an existing media asset.
     shared_ptr<string> mediaMetaData_ {};
-    // Specifies whether to overwrite the existing media asset. Default value: false. If this parameter is set to true, you must specify MediaId. The original media asset is reset (old files, snapshots, and analysis artifacts are cleared, and the status is set to uploading), and a new credential is issued as if it were the first upload.
+    // Specifies whether to overwrite the existing media asset. Default value: false. If this parameter is set to true, MediaId is required. The original media asset is reset by clearing old files, snapshots, and analysis artifacts, and its status is set to uploading. Then, credentials are reissued as if it were the first upload.
     shared_ptr<bool> overwrite_ {};
-    // The project ID. This parameter is written to dynamicMetaData.ProductionId with the highest priority, overwriting the value with the same name in DynamicMetaData, and is automatically paired with the default folder `fd__default`. This parameter is supported only by the default entity. If you specify this parameter for a non-default entity, an `InvalidParameter` error is returned. If you do not specify this parameter, the `ProductionId` is obtained from the existing fallback chain.
+    // The project ID. This parameter has the highest priority and is written to dynamicMetaData.ProductionId, overwriting the value with the same name in DynamicMetaData. It is automatically paired with the default folder fd__default. Only the default entity is supported. If a non-default entity is specified, an InvalidParameter error is returned. If this parameter is not specified, the system falls back to retrieving ProductionId from the existing data.
     shared_ptr<string> projectId_ {};
-    // The specified storage location in the `bucket.endpoint` format. If you do not specify this parameter, a bucket is selected based on the default bucket selection policy.
+    // The specified storage location in the bucket.endpoint format. If this parameter is not specified, the default bucket selection policy is used.
     shared_ptr<string> storageLocation_ {};
-    // The custom user data in JSON string format.
+    // The custom user data, formatted as a JSON string.
     shared_ptr<string> userData_ {};
   };
 
