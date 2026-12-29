@@ -707,6 +707,48 @@ GetQuotaApplicationApprovalResponse Client::getQuotaApplicationApproval(const Ge
 }
 
 /**
+ * @summary 获取配额申请流程信息
+ *
+ * @param request GetQuotaApplicationProgressInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetQuotaApplicationProgressInfoResponse
+ */
+GetQuotaApplicationProgressInfoResponse Client::getQuotaApplicationProgressInfoWithOptions(const GetQuotaApplicationProgressInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasApplicationId()) {
+    body["ApplicationId"] = request.getApplicationId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetQuotaApplicationProgressInfo"},
+    {"version" , "2020-05-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetQuotaApplicationProgressInfoResponse>();
+}
+
+/**
+ * @summary 获取配额申请流程信息
+ *
+ * @param request GetQuotaApplicationProgressInfoRequest
+ * @return GetQuotaApplicationProgressInfoResponse
+ */
+GetQuotaApplicationProgressInfoResponse Client::getQuotaApplicationProgressInfo(const GetQuotaApplicationProgressInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getQuotaApplicationProgressInfoWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the status of the quota template.
  *
  * @description The default status of a quota template is unset (that is, `ServiceStatus` is `0`). You can use the features of the quota template only when its status is enabled (that is, `ServiceStatus` is `1`).
@@ -1836,7 +1878,7 @@ UpdateQuotaAlarmResponse Client::updateQuotaAlarm(const UpdateQuotaAlarmRequest 
 }
 
 /**
- * @summary Withdraws a quota application.
+ * @summary Withdraws a quota increase application.
  *
  * @param request WithdrawQuotaApplicationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1871,7 +1913,7 @@ WithdrawQuotaApplicationResponse Client::withdrawQuotaApplicationWithOptions(con
 }
 
 /**
- * @summary Withdraws a quota application.
+ * @summary Withdraws a quota increase application.
  *
  * @param request WithdrawQuotaApplicationRequest
  * @return WithdrawQuotaApplicationResponse

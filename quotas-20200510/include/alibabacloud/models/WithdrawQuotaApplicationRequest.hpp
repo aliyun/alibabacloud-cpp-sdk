@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the quota application.
+    // The ID of the quota increase application.
     // 
     // This parameter is required.
     shared_ptr<string> applicationId_ {};
-    // The reason for withdrawing the quota increase request.
+    // The reason for withdrawing the quota increase application.
     shared_ptr<string> reason_ {};
   };
 

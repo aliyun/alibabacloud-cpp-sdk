@@ -335,7 +335,7 @@ namespace Models
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMsg_ {};
-    // The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\". For API rate limits, the format is yyyy-MM-dd.
+    // The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\"T\"HH:mm:ss\"Z\". For API rate limits, the format is yyyy-MM-dd.
     shared_ptr<string> generatedAt_ {};
     // The supplementary description of the report status. Use Status to determine the status.
     shared_ptr<string> message_ {};

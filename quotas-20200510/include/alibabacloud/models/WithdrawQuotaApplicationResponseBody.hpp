@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The ID of the quota application.
+    // The ID of the quota increase application.
     shared_ptr<string> applicationId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Specifies whether the call is successful. Valid values:
+    // Indicates whether the call is successful. Valid values:
     // - true: The call is successful.
-    // - false: The call fails.
+    // - false: The call failed.
     shared_ptr<bool> success_ {};
   };
 

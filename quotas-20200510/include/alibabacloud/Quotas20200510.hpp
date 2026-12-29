@@ -252,6 +252,23 @@ namespace Quotas20200510
       Models::GetQuotaApplicationApprovalResponse getQuotaApplicationApproval(const Models::GetQuotaApplicationApprovalRequest &request);
 
       /**
+       * @summary 获取配额申请流程信息
+       *
+       * @param request GetQuotaApplicationProgressInfoRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetQuotaApplicationProgressInfoResponse
+       */
+      Models::GetQuotaApplicationProgressInfoResponse getQuotaApplicationProgressInfoWithOptions(const Models::GetQuotaApplicationProgressInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 获取配额申请流程信息
+       *
+       * @param request GetQuotaApplicationProgressInfoRequest
+       * @return GetQuotaApplicationProgressInfoResponse
+       */
+      Models::GetQuotaApplicationProgressInfoResponse getQuotaApplicationProgressInfo(const Models::GetQuotaApplicationProgressInfoRequest &request);
+
+      /**
        * @summary Queries the status of the quota template.
        *
        * @description The default status of a quota template is unset (that is, `ServiceStatus` is `0`). You can use the features of the quota template only when its status is enabled (that is, `ServiceStatus` is `1`).
@@ -609,7 +626,7 @@ namespace Quotas20200510
       Models::UpdateQuotaAlarmResponse updateQuotaAlarm(const Models::UpdateQuotaAlarmRequest &request);
 
       /**
-       * @summary Withdraws a quota application.
+       * @summary Withdraws a quota increase application.
        *
        * @param request WithdrawQuotaApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -618,7 +635,7 @@ namespace Quotas20200510
       Models::WithdrawQuotaApplicationResponse withdrawQuotaApplicationWithOptions(const Models::WithdrawQuotaApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Withdraws a quota application.
+       * @summary Withdraws a quota increase application.
        *
        * @param request WithdrawQuotaApplicationRequest
        * @return WithdrawQuotaApplicationResponse

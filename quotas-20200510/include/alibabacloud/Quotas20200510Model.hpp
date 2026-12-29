@@ -35,6 +35,9 @@
 #include <alibabacloud/models/GetQuotaApplicationApprovalRequest.hpp>
 #include <alibabacloud/models/GetQuotaApplicationApprovalResponseBody.hpp>
 #include <alibabacloud/models/GetQuotaApplicationApprovalResponse.hpp>
+#include <alibabacloud/models/GetQuotaApplicationProgressInfoRequest.hpp>
+#include <alibabacloud/models/GetQuotaApplicationProgressInfoResponseBody.hpp>
+#include <alibabacloud/models/GetQuotaApplicationProgressInfoResponse.hpp>
 #include <alibabacloud/models/GetQuotaTemplateServiceStatusRequest.hpp>
 #include <alibabacloud/models/GetQuotaTemplateServiceStatusResponseBody.hpp>
 #include <alibabacloud/models/GetQuotaTemplateServiceStatusResponse.hpp>
