@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // InstanceId
+    // The ID of the RocketMQ instance. This parameter is required if you use RocketMQ for message notifications.
     shared_ptr<string> instanceId_ {};
-    // TopicName
+    // The name of the RocketMQ topic. This parameter is required if you use RocketMQ for message notifications.
     shared_ptr<string> topicName_ {};
   };
 

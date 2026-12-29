@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The aesthetic score.
     shared_ptr<double> imageScore_ {};
-    // The URI of the image.
+    // The image URI.
     shared_ptr<string> URI_ {};
   };
 

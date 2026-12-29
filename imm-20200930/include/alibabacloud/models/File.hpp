@@ -852,7 +852,7 @@ namespace Models
   protected:
     // The allowed origins for cross-origin requests.
     shared_ptr<string> accessControlAllowOrigin_ {};
-    // The allowed methods for the cross-origin request.
+    // The methods used in actual requests.
     shared_ptr<string> accessControlRequestMethod_ {};
     // The address information.
     shared_ptr<vector<Address>> addresses_ {};
@@ -862,143 +862,139 @@ namespace Models
     shared_ptr<string> albumArtist_ {};
     // The artist.
     shared_ptr<string> artist_ {};
-    // The cover images for the audio.
+    // The audio covers.
     shared_ptr<vector<Image>> audioCovers_ {};
-    // A list of audio streams.
+    // The list of audio streams.
     shared_ptr<vector<AudioStream>> audioStreams_ {};
     // The bitrate, in bit/s.
     shared_ptr<int64_t> bitrate_ {};
-    // The web cache behavior that the browser should use when the object is downloaded.
+    // Specifies the web page caching behavior when the object is downloaded.
     // 
-    // This parameter is returned only if the Cache-Control HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+    // To set this field, configure the Cache-Control HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
     shared_ptr<string> cacheControl_ {};
     // The composer.
     shared_ptr<string> composer_ {};
-    // The name of the object when it is downloaded.
+    // Specifies the name of the object when it is downloaded.
     // 
-    // This parameter is returned only if the Content-Disposition HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+    // To set this field, configure the Content-Disposition HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
     shared_ptr<string> contentDisposition_ {};
-    // The content encoding format of the object when it is downloaded.
+    // Specifies the content encoding format of the object when it is downloaded.
     // 
-    // This parameter is returned only if the Content-Encoding HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+    // To set this field, configure the Content-Encoding HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
     shared_ptr<string> contentEncoding_ {};
-    // The language of the object content.
+    // The language used for the object content.
     // 
-    // This parameter is returned only if the Content-Language HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+    // To set this field, configure the Content-Language HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
     shared_ptr<string> contentLanguage_ {};
-    // The MD5 hash of the object content.
+    // The MD5 hash value.
     shared_ptr<string> contentMd5_ {};
-    // The content type of the file (MIME type).
+    // The content type (MIME type) of the file.
     shared_ptr<string> contentType_ {};
-    // The time when the metadata was created. The time is in the RFC3339Nano format.
+    // The timestamp when the metadata was created, in RFC3339Nano format.
     shared_ptr<string> createTime_ {};
     // The cropping suggestions for the image.
-    // 
-    // > This feature is not supported.
+    // > Not supported.
     shared_ptr<vector<CroppingSuggestion>> croppingSuggestions_ {};
-    // The custom ID of the file, which you can use to associate the file with an ID in your business system. When the file is indexed into a dataset, this ID is stored as a metadata attribute. We recommend using a globally unique value.
+    // The custom ID of the file. After the file is indexed into a dataset, this ID is stored as a metadata attribute for the row to associate and map with your business system. You can pass this value based on your business requirements, such as associating a URI with an ID in your system. Pass a globally unique value.
     shared_ptr<string> customId_ {};
-    // Custom key-value labels for the file. This parameter is optional and can be used to store business-specific data and to filter queries.
+    // Optional. The list of custom labels for the file. Stores custom key names and key-value pairs for your business, which can be used as filters during queries.
     Darabonba::Json customLabels_ {};
-    // The dataset name. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+    // The name of the dataset. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
     shared_ptr<string> datasetName_ {};
     // The total duration of the video, in seconds.
     shared_ptr<double> duration_ {};
-    // An ETag is generated when an object is created. The ETag identifies the content of an object.
+    // The ETag generated when the object is created. The ETag is used to identify the content of an object.
     shared_ptr<string> ETag_ {};
-    // The original EXIF information of the image, stored as a serialized JSON object. For more information, see [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
+    // The original EXIF information of the image, stored in a serialized JSON object format. For more information, see [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
     shared_ptr<string> EXIF_ {};
-    // A list of document fragments that match the current search content when you use the SemanticQuery API to perform a semantic search.
+    // The list of document fragment elements that match the current search content when you use the SemanticQuery API for semantic search.
     shared_ptr<vector<Element>> elements_ {};
     // The number of figures.
     shared_ptr<int64_t> figureCount_ {};
-    // A list of figures detected by the AI model.
+    // The list of figures. Automatically detected by the AI model.
     shared_ptr<vector<Figure>> figures_ {};
-    // The time when the file was last accessed. The time is in the RFC3339Nano format.
+    // The timestamp when the file was last accessed, in RFC3339Nano format.
     shared_ptr<string> fileAccessTime_ {};
-    // The time when the file was created. The time is in the RFC3339Nano format.
+    // The timestamp when the file was created, in RFC3339Nano format.
     shared_ptr<string> fileCreateTime_ {};
-    // The hash of the file.
+    // The hash value of the file.
     shared_ptr<string> fileHash_ {};
-    // The time when the file was last modified. The time is in the RFC3339Nano format.
+    // The timestamp when the file was last modified, in RFC3339Nano format.
     shared_ptr<string> fileModifiedTime_ {};
-    // The name of the file. For an OSS object, this parameter is the ObjectKey.
+    // The name of the file. For an OSS file, this is the object key.
     shared_ptr<string> filename_ {};
     // The full name of the media format.
     shared_ptr<string> formatLongName_ {};
     // The name of the media format.
     shared_ptr<string> formatName_ {};
-    // The height of the image, in pixels (px).
+    // The height of the image, in pixels.
     shared_ptr<int64_t> imageHeight_ {};
-    // The image score information, detected by an AI model.
+    // The image scoring information. Automatically detected by the AI model.
     shared_ptr<ImageScore> imageScore_ {};
-    // The width of the image, in pixels (px).
+    // The width of the image, in pixels.
     shared_ptr<int64_t> imageWidth_ {};
-    // Summary and description of the file.
-    // 
-    // > Currently not supported
+    // The summary and description of the file.
+    // > Not supported.
     shared_ptr<Insights> insights_ {};
-    // A list of AI-detected labels for the file.
+    // The list of file label information. Automatically detected by the AI model.
     shared_ptr<vector<Label>> labels_ {};
-    // The language in BCP 47 format.
+    // The language, in BCP 47 format.
     shared_ptr<string> language_ {};
-    // The GPS latitude and longitude.
+    // The GPS latitude and longitude information.
     shared_ptr<string> latLong_ {};
     // The media type of the file.
     shared_ptr<string> mediaType_ {};
-    // The OCR results.
-    // 
-    // > This feature is not supported.
+    // The OCR recognition results.
+    // > Not supported.
     shared_ptr<vector<OCRContents>> OCRContents_ {};
     // The text detected in the image.
     shared_ptr<string> OCRTexts_ {};
-    // The CRC-64 value of the object.
+    // The CRC64 value.
     shared_ptr<string> OSSCRC64_ {};
     // The OSS delete marker.
     shared_ptr<string> OSSDeleteMarker_ {};
-    // The expiration time of the OSS object.
+    // The OSS expiration time.
     // 
-    // This parameter is returned only if the Expires HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+    // To set this field, configure the Expires HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
     shared_ptr<string> OSSExpiration_ {};
-    // The type of the OSS object. A common value is `Normal`.
+    // The OSS object type. Generally, the value is `Normal`.
     shared_ptr<string> OSSObjectType_ {};
-    // The storage class of the OSS object.
+    // The OSS bucket type.
     shared_ptr<string> OSSStorageClass_ {};
-    // The tags of the OSS object.
+    // The OSS object tags.
     // 
     // For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
     Darabonba::Json OSSTagging_ {};
-    // The number of tags on the OSS object.
+    // The number of OSS object tags.
     // 
-    // This parameter is returned only if tags are set for the OSS object. For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
+    // To set this field, configure the tags for the OSS object. For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
     shared_ptr<int64_t> OSSTaggingCount_ {};
-    // The URI of the OSS file. This parameter is returned only if the URI is a PDS address.
+    // The URI path of the OSS file. Used only when the URI is a PDS address.
     shared_ptr<string> OSSURI_ {};
-    // The user-defined metadata of the OSS object.
+    // The custom metadata of the OSS object.
     // 
-    // This parameter is returned only if user-defined metadata is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+    // To set this field, configure the custom metadata for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
     Darabonba::Json OSSUserMeta_ {};
-    // The version ID of the OSS object.
+    // The OSS file version.
     // 
-    // This parameter is returned only if versioning is enabled for the bucket. For more information, see [Overview of versioning](https://help.aliyun.com/document_detail/109695.html).
+    // To use this field, enable versioning for the OSS bucket. For more information, see [Versioning overview](https://help.aliyun.com/document_detail/109695.html).
     shared_ptr<string> OSSVersionId_ {};
-    // The access control list (ACL) of the OSS object.
+    // The ACL of the OSS object.
     shared_ptr<string> objectACL_ {};
     // The unique ID of the object.
     shared_ptr<string> objectId_ {};
-    // File index status.
+    // The file status.
     shared_ptr<string> objectStatus_ {};
-    // The type of the object. The value is always **file**.
+    // The object type. The value is fixed as **file**.
     shared_ptr<string> objectType_ {};
-    // The rotation value of the image, read from its EXIF data.
+    // The image orientation value, obtained from the EXIF information.
     // 
-    // This parameter is returned only if this value is available in the EXIF data.
+    // If the EXIF information of the image does not contain this information, this parameter is not returned in the response.
     shared_ptr<int64_t> orientation_ {};
-    // The ID of the Alibaba Cloud account.
+    // The Alibaba Cloud account ID.
     shared_ptr<string> ownerId_ {};
     // The number of pages.
-    // 
-    // > This feature is not supported.
+    // > Not supported.
     shared_ptr<int64_t> pageCount_ {};
     // The performer.
     shared_ptr<string> performer_ {};
@@ -1006,59 +1002,57 @@ namespace Models
     shared_ptr<string> produceTime_ {};
     // The number of programs in the media container.
     shared_ptr<int64_t> programCount_ {};
-    // The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+    // The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     shared_ptr<string> projectName_ {};
-    // The reason the file failed to be indexed.
+    // The reason why file indexing failed.
     shared_ptr<string> reason_ {};
-    // A list of scene elements extracted from the video by the AI model during analysis.
+    // The list of video scene elements extracted after a large AI model analyzes the video.
     shared_ptr<vector<SceneElement>> sceneElements_ {};
-    // Indicates why this file was returned when you use the SemanticQuery API to perform a semantic search.
+    // The list of reasons why the current file is retrieved when you use the SemanticQuery API for semantic search.
     shared_ptr<vector<string>> semanticTypes_ {};
     // The encryption algorithm of the object.
     // 
-    // This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+    // To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
     shared_ptr<string> serverSideDataEncryption_ {};
     // The server-side encryption method.
     // 
-    // This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+    // To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
     shared_ptr<string> serverSideEncryption_ {};
-    // The encryption algorithm used for server-side encryption with customer-provided keys.
+    // The encryption algorithm used for custom server-side encryption of files.
     shared_ptr<string> serverSideEncryptionCustomerAlgorithm_ {};
-    // The ID of the customer master key (CMK) that is managed by KMS.
+    // The customer master key (CMK) managed by KMS.
     // 
-    // This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+    // To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
     shared_ptr<string> serverSideEncryptionKeyId_ {};
     // The size of the file, in bytes.
     shared_ptr<int64_t> size_ {};
-    // The start time of the first frame, in seconds.
+    // The time of the first frame, in seconds.
     shared_ptr<double> startTime_ {};
     // The number of media streams in the media container.
     shared_ptr<int64_t> streamCount_ {};
-    // A list of subtitle streams.
+    // The list of subtitle streams.
     shared_ptr<vector<SubtitleStream>> subtitles_ {};
-    // The timezone.
-    // 
-    // > This feature is not supported.
+    // The time zone.
+    // > Not supported.
     shared_ptr<string> timezone_ {};
     // The title of the file.
     shared_ptr<string> title_ {};
-    // A reserved parameter.
-    // 
-    // > This feature is not supported.
+    // The reserved parameter.
+    // > Not supported.
     shared_ptr<string> travelClusterId_ {};
-    // The address of the file.
+    // The file URI.
     // 
-    // An OSS URI must be in the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the full path to the object, including the file extension.
+    // The OSS address format is oss://${Bucket}/${Object}, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file including the file name extension.
     // 
-    // A PDS URI must be in the `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}` format.
+    // The PDS address format is pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.
     shared_ptr<string> URI_ {};
-    // The time when the metadata was last updated. The time is in the RFC3339Nano format.
+    // The timestamp when the metadata was modified, in the RFC3339Nano format.
     shared_ptr<string> updateTime_ {};
-    // The height of the video, in pixels (px).
+    // The height of the video frame, in pixels.
     shared_ptr<int64_t> videoHeight_ {};
-    // A list of video streams.
+    // The list of video streams.
     shared_ptr<vector<VideoStream>> videoStreams_ {};
-    // The width of the video, in pixels (px).
+    // The width of the video frame, in pixels.
     shared_ptr<int64_t> videoWidth_ {};
   };
 

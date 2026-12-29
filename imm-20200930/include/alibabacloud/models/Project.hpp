@@ -246,43 +246,43 @@ namespace Models
     shared_ptr<string> createTime_ {};
     // The current number of datasets in the project.
     shared_ptr<int64_t> datasetCount_ {};
-    // The maximum number of bindings per dataset. Valid values: 1 to 10. Default value: 10.
+    // The maximum number of bindings for each dataset. Valid values: 1 to 10. Default value: 10.
     shared_ptr<int64_t> datasetMaxBindCount_ {};
-    // The maximum number of metadata entities per dataset. Default value: 10000000000.
+    // The maximum number of metadata entities in each dataset. Default value: 10000000000.
     // 
-    // > This field is reserved for future use and is not enforced.
+    // > This field is reserved and no actual limits are enforced.
     shared_ptr<int64_t> datasetMaxEntityCount_ {};
-    // The maximum number of files per dataset. Valid values: 1 to 100000000. Default value: 100000000.
+    // The maximum number of files in each dataset. Valid values: 1 to 100000000. Default value: 100000000.
     shared_ptr<int64_t> datasetMaxFileCount_ {};
-    // The maximum number of metadata relationships per dataset. Default value: 100000000000.
+    // The maximum number of metadata relations in each dataset. Default value: 100000000000.
     // 
-    // > This field is reserved for future use and is not enforced.
+    // > This field is reserved and no actual limits are enforced.
     shared_ptr<int64_t> datasetMaxRelationCount_ {};
-    // The maximum total file size per dataset, in bytes. After this limit is exceeded, no more indexes can be added. Default value: 90000000000000000.
+    // The maximum total size of files in each dataset. If the limit is exceeded, no more indexes can be added. Default value: 90000000000000000. Unit: bytes.
     shared_ptr<int64_t> datasetMaxTotalFileSize_ {};
     // The description of the project.
     shared_ptr<string> description_ {};
-    // The maximum number of tasks that the project can process per second. This specifies the maximum number of operators across the project that can run in parallel at the same time. Default value: 100.
+    // The maximum number of tasks that the project can process per second. This is the number of operators in the project that can run in parallel at the same time. Default value: 100.
     // 
-    // - Synchronous tasks: if the number of concurrent tasks exceeds this limit, task execution time increases until a timeout occurs.
+    // - Synchronous tasks: If the number of concurrently running tasks exceeds this limit, the task execution time is extended until a timeout occurs.
     // 
-    // - Asynchronous tasks: if the number of concurrent tasks exceeds this limit, tasks are queued for a period of time, which delays task completion. If the queuing time also exceeds the limit (typically tens of minutes), the task returns a failure.
+    // - Asynchronous tasks: If the number of concurrently running tasks exceeds this limit, the tasks are queued for a period of time, which delays task completion. If the queue time also exceeds the limit, which is usually tens of minutes, the task fails.
     shared_ptr<int64_t> engineConcurrency_ {};
     // The current number of files in the project.
     shared_ptr<int64_t> fileCount_ {};
     // The maximum number of datasets in the project. Valid values: 1 to 1000000000. Default value: 1000000000.
     shared_ptr<int64_t> projectMaxDatasetCount_ {};
-    // The project name.
+    // The name of the project.
     shared_ptr<string> projectName_ {};
-    // The maximum number of requests that the project can process per second. This specifies the maximum number of API calls allowed per second for all APIs in the project. Default value: 100.
+    // The maximum number of requests that the project can process per second. This is the number of allowed API calls per second for all APIs associated with the project. Default value: 100.
     shared_ptr<int64_t> projectQueriesPerSecond_ {};
     // The service role.
     shared_ptr<string> serviceRole_ {};
     // The list of tags.
     shared_ptr<vector<Project::Tags>> tags_ {};
-    // The workflow template ID.
+    // The ID of the workflow template.
     shared_ptr<string> templateId_ {};
-    // The current total file size in the project, in bytes.
+    // The current total size of files in the project. Unit: bytes.
     shared_ptr<int64_t> totalFileSize_ {};
     // The timestamp when the project was last modified, in RFC3339Nano format.
     // 

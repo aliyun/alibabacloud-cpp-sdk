@@ -79,15 +79,15 @@ namespace Models
 
 
   protected:
-    // Height
+    // The height in pixels (px).
     shared_ptr<int64_t> height_ {};
-    // Left
+    // The distance of the vertex X-coordinate from the left edge, in pixels (px).
     shared_ptr<int64_t> left_ {};
-    // The polygon coordinate list.
+    // The closed polygon area enclosed by multiple points. This is valid when the boundary describes a polygon box instead of a rectangular box. >Notice: This field and the rectangular area parameters composed of Width, Height, Left, and Top are mutually exclusive. The boundary description can only be a rectangular box or a polygon box, and the specific type matches the shape of the box content.
     shared_ptr<vector<PointInt64>> polygon_ {};
-    // Top
+    // The distance of the vertex Y-coordinate from the top edge, in pixels (px).
     shared_ptr<int64_t> top_ {};
-    // Width
+    // The width in pixels (px).
     shared_ptr<int64_t> width_ {};
   };
 

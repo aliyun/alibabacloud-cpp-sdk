@@ -186,39 +186,39 @@ namespace Models
 
 
   protected:
-    // Bitrate
+    // The bitrate, in bits per second (bit/s).
     shared_ptr<int64_t> bitrate_ {};
-    // ChannelLayout
+    // The channel layout.
     shared_ptr<string> channelLayout_ {};
-    // Channels
+    // The number of channels.
     shared_ptr<int64_t> channels_ {};
-    // CodecLongName
+    // The full name of the codec.
     shared_ptr<string> codecLongName_ {};
-    // CodecName
+    // The codec name.
     shared_ptr<string> codecName_ {};
-    // CodecTag
+    // The codec tag.
     shared_ptr<string> codecTag_ {};
-    // CodecTagString
+    // The description of the codec tag.
     shared_ptr<string> codecTagString_ {};
-    // CodecTimeBase
+    // The codec time base.
     shared_ptr<string> codecTimeBase_ {};
-    // Duration
+    // The duration of the audio stream, in seconds (s).
     shared_ptr<double> duration_ {};
-    // FrameCount
+    // The number of frames.
     shared_ptr<int64_t> frameCount_ {};
-    // Index
+    // The index of the audio stream.
     shared_ptr<int64_t> index_ {};
-    // Language
+    // The language used in the audio stream, in BCP 47 format.
     shared_ptr<string> language_ {};
-    // Lyric
+    // The lyrics.
     shared_ptr<string> lyric_ {};
-    // SampleFormat
+    // The sample format.
     shared_ptr<string> sampleFormat_ {};
-    // SampleRate
+    // The sample rate, in hertz (Hz).
     shared_ptr<int64_t> sampleRate_ {};
-    // StartTime
+    // The start time of the audio stream, in seconds (s).
     shared_ptr<double> startTime_ {};
-    // TimeBase
+    // The time base.
     shared_ptr<string> timeBase_ {};
   };
 

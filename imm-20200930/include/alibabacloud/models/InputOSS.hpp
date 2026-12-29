@@ -64,9 +64,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bucket_ {};
-    // The match expressions.
+    // The filter expression.
     shared_ptr<vector<string>> matchExpressions_ {};
-    // The object key prefix.
+    // The prefix of the object key.
     shared_ptr<string> prefix_ {};
   };
 

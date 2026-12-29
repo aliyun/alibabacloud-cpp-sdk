@@ -60,7 +60,7 @@ namespace Models
 
 
   protected:
-    // The boundary information of the license plate.
+    // The license plate bounding box.
     shared_ptr<Boundary> boundary_ {};
     // The confidence level.
     shared_ptr<double> confidence_ {};

@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // The time range of the event clip
+    // The time range of the event snippet.
     shared_ptr<vector<int64_t>> timeRange_ {};
   };
 

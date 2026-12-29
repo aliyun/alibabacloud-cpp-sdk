@@ -208,41 +208,41 @@ namespace Models
 
 
   protected:
-    // The addresses.
+    // The list of address information.
     shared_ptr<vector<Address>> addresses_ {};
     // The story cover.
     shared_ptr<File> cover_ {};
-    // The time when the story was created.
+    // The creation time of the story.
     shared_ptr<string> createTime_ {};
     // The custom ID.
     shared_ptr<string> customId_ {};
     // The custom labels.
     Darabonba::Json customLabels_ {};
-    // The name of the dataset.
+    // The dataset name.
     shared_ptr<string> datasetName_ {};
-    // The fluster IDs.
+    // The list of figure cluster IDs.
     shared_ptr<vector<string>> figureClusterIds_ {};
-    // The story files.
+    // The list of files included in the story.
     shared_ptr<vector<File>> files_ {};
-    // The ID of the story object.
+    // The story object ID.
     shared_ptr<string> objectId_ {};
-    // The type of the object.
+    // The story object type.
     shared_ptr<string> objectType_ {};
-    // The ID of the owner to which the story belongs.
+    // The ID of the story owner.
     shared_ptr<string> ownerId_ {};
-    // The name of the project.
+    // The project name.
     shared_ptr<string> projectName_ {};
-    // The time when the story ends.
+    // The end time of the story.
     shared_ptr<string> storyEndTime_ {};
-    // The name of the story.
+    // The story name.
     shared_ptr<string> storyName_ {};
-    // The time when the story starts.
+    // The start time of the story.
     shared_ptr<string> storyStartTime_ {};
-    // The subtype of the story.
+    // The story subtype.
     shared_ptr<string> storySubType_ {};
     // The story type.
     shared_ptr<string> storyType_ {};
-    // The time when the story was updated.
+    // The update time of the story.
     shared_ptr<string> updateTime_ {};
   };
 

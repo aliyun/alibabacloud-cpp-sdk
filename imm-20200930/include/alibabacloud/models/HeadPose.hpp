@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The angel of elevation or depression of the head. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -30 to 30.
+    // The pitch angle of the face. Valid values range from -180 to 180 degrees. The recommended reliable range is -30 to 30 degrees.
     shared_ptr<float> pitch_ {};
-    // The angle of the tilt to the side. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -45 to 45.
+    // The roll angle. Valid values range from -180 to 180 degrees. The recommended reliable range is -45 to 45 degrees.
     shared_ptr<float> roll_ {};
-    // The angle of leftward or rightward rotation of the head. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -80 to 80.
+    // The yaw angle of the face. Valid values range from -180 to 180 degrees. The recommended reliable range is -80 to 80 degrees.
     shared_ptr<float> yaw_ {};
   };
 

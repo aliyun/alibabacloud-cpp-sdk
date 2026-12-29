@@ -274,56 +274,61 @@ namespace Models
 
 
   protected:
-    // Age
+    // The age.
     shared_ptr<int64_t> age_ {};
-    // AgeSD
+    // The standard deviation of the age.
     shared_ptr<float> ageSD_ {};
-    // Attractive
+    // The facial attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.
     shared_ptr<float> attractive_ {};
-    // Beard
+    // Indicates whether the person has a beard.
     shared_ptr<string> beard_ {};
-    // BeardConfidence
+    // The confidence level of the beard detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> beardConfidence_ {};
-    // Boundary
+    // The face boundary information.
     shared_ptr<Boundary> boundary_ {};
-    // Emotion
+    // The emotion.
     shared_ptr<string> emotion_ {};
-    // EmotionConfidence
+    // The confidence level of the emotion detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> emotionConfidence_ {};
-    // FaceQuality
+    // The face quality score. This score evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.
     shared_ptr<float> faceQuality_ {};
-    // FigureClusterConfidence
+    // The confidence level of the clustering. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> figureClusterConfidence_ {};
-    // FigureClusterId
+    // The figure cluster ID. This includes the following reserved special cluster ID names:
+    // 
+    // - figure-cluster-id-independent: The face does not have a suitable group yet. The face may be assigned to a group when face clustering is performed after new images are added to the dataset.
+    // 
+    // - figure-cluster-id-unavailable: The face has not been clustered yet. That is, face clustering has not been performed after new images are added to the dataset.
     shared_ptr<string> figureClusterId_ {};
-    // FigureConfidence
+    // The confidence level of the figure object. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> figureConfidence_ {};
-    // FigureId
+    // The figure object ID.
     shared_ptr<string> figureId_ {};
-    // FigureType
+    // The figure type.
     shared_ptr<string> figureType_ {};
-    // Gender
+    // The gender.
     shared_ptr<string> gender_ {};
-    // GenderConfidence
+    // The confidence level of the gender detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> genderConfidence_ {};
-    // Glasses
+    // Indicates whether the person wears glasses.
     shared_ptr<string> glasses_ {};
-    // GlassesConfidence
+    // The confidence level of the glasses detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> glassesConfidence_ {};
-    // Hat
+    // Indicates whether the person wears a hat.
     shared_ptr<string> hat_ {};
-    // HatConfidence
+    // The confidence level of the hat detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> hatConfidence_ {};
+    // The head pose information.
     shared_ptr<HeadPose> headPose_ {};
-    // Mask
+    // Indicates whether the person wears a mask.
     shared_ptr<string> mask_ {};
-    // MaskConfidence
+    // The confidence level of the mask detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> maskConfidence_ {};
-    // Mouth
+    // Indicates whether the mouth is open.
     shared_ptr<string> mouth_ {};
-    // MouthConfidence
+    // The confidence level of the mouth status detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
     shared_ptr<float> mouthConfidence_ {};
-    // Sharpness
+    // The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.
     shared_ptr<float> sharpness_ {};
   };
 

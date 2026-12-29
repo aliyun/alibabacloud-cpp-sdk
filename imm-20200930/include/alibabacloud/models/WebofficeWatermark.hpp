@@ -94,24 +94,24 @@ namespace Models
 
 
   protected:
-    // The color and transparency of the text watermark.
+    // The color and opacity of the text watermark.
     shared_ptr<string> fillStyle_ {};
-    // The font of the text watermark.
+    // The font information of the text watermark.
     shared_ptr<string> font_ {};
-    // The horizontal spacing of the text watermark. Unit: pixel.
+    // The horizontal spacing of the text watermark, in pixels (px).
     shared_ptr<int64_t> horizontal_ {};
-    // The rotation of the text watermark. Unit: radian.
+    // The rotation angle of the text watermark, in radians.
     shared_ptr<float> rotate_ {};
     // The watermark type. Valid values:
     // 
-    // *   0: no watermark.
-    // *   1: text watermark.
-    shared_ptr<int64_t> type_ {};
-    // The watermark text.
+    // - 0: no watermark
     // 
-    // >  This parameter takes effect only if you set the Type parameter to 1.
+    // - 1: text watermark
+    shared_ptr<int64_t> type_ {};
+    // The text of the text watermark.
+    // > You can specify this parameter only when Type is set to 1.
     shared_ptr<string> value_ {};
-    // The vertical spacing of the text watermark. Unit: pixel.
+    // The vertical spacing of the text watermark, in pixels (px).
     shared_ptr<int64_t> vertical_ {};
   };
 

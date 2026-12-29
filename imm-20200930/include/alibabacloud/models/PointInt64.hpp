@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The distance from the X-coordinate of the vertex to the left edge. Unit: pixel.
+    // The distance of the vertex X-coordinate from the left edge, in pixels (px).
     shared_ptr<int64_t> x_ {};
-    // The distance from the Y-coordinate of the vertex to the top. Unit: pixel.
+    // The distance of the vertex Y-coordinate from the top edge, in pixels (px).
     shared_ptr<int64_t> y_ {};
   };
 

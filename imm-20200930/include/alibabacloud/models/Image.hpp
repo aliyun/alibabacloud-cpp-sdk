@@ -94,17 +94,17 @@ namespace Models
 
 
   protected:
-    // The image cropping suggestions. This parameter is reserved and not available.
+    // The list of cropping suggestions for the image. This parameter is reserved and not currently provided.
     shared_ptr<vector<CroppingSuggestion>> croppingSuggestions_ {};
-    // The original EXIF information about the image. The EXIF information is stored in the serialized JSON format. For more information, see [Query image information](https://help.aliyun.com/document_detail/44975.html).
+    // The original EXIF information of the image, stored in the serialized format of a JSON object. Refer to [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
     shared_ptr<string> EXIF_ {};
-    // The height of the image. Unit: pixels.
+    // The height of the image, in pixels (px).
     shared_ptr<int64_t> imageHeight_ {};
     // The image scoring information.
     shared_ptr<ImageScore> imageScore_ {};
-    // The width of the image. Unit: pixels.
+    // The width of the image, in pixels (px).
     shared_ptr<int64_t> imageWidth_ {};
-    // The results of optical character recognition (OCR). This parameter is reserved and not available.
+    // The list of OCR recognition results. This parameter is reserved and not currently provided.
     shared_ptr<vector<OCRContents>> OCRContents_ {};
   };
 

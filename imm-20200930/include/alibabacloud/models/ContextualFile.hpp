@@ -116,23 +116,25 @@ namespace Models
 
 
   protected:
-    // ContentType
+    // The file content type (MIME type).
     shared_ptr<string> contentType_ {};
-    // DatasetName
+    // The dataset name.
     shared_ptr<string> datasetName_ {};
     // Elements
     shared_ptr<vector<Element>> elements_ {};
-    // MediaType
+    // The media type of the current file.
     shared_ptr<string> mediaType_ {};
-    // OSSURI
+    // The URI path of the OSS file. This field is used only when the URI is a PDS address.
     shared_ptr<string> OSSURI_ {};
-    // ObjectId
+    // The identifier of the corresponding file in the dataset.
     shared_ptr<string> objectId_ {};
-    // OwnerId
+    // The user ID.
     shared_ptr<string> ownerId_ {};
-    // ProjectName
+    // The project name.
     shared_ptr<string> projectName_ {};
-    // URI
+    // The file URI.
+    // The OSS address format is oss://${bucketname}/${objectname}, where ${bucketname} is the name of the OSS bucket that resides in the same region as the current project, and ${objectname} is the file path.
+    // The PDS address format is pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.
     shared_ptr<string> URI_ {};
   };
 

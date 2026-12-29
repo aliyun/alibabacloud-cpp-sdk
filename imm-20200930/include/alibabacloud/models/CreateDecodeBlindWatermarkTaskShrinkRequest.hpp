@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(SourceURI, sourceURI_);
       DARABONBA_PTR_TO_JSON(StrengthLevel, strengthLevel_);
       DARABONBA_PTR_TO_JSON(TargetURI, targetURI_);
+      DARABONBA_PTR_TO_JSON(UserData, userData_);
       DARABONBA_PTR_TO_JSON(WatermarkType, watermarkType_);
     };
     friend void from_json(const Darabonba::Json& j, CreateDecodeBlindWatermarkTaskShrinkRequest& obj) { 
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(SourceURI, sourceURI_);
       DARABONBA_PTR_FROM_JSON(StrengthLevel, strengthLevel_);
       DARABONBA_PTR_FROM_JSON(TargetURI, targetURI_);
+      DARABONBA_PTR_FROM_JSON(UserData, userData_);
       DARABONBA_PTR_FROM_JSON(WatermarkType, watermarkType_);
     };
     CreateDecodeBlindWatermarkTaskShrinkRequest() = default ;
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->imageQuality_ == nullptr
         && this->model_ == nullptr && this->notificationShrink_ == nullptr && this->originalImageURI_ == nullptr && this->projectName_ == nullptr && this->sourceURI_ == nullptr
-        && this->strengthLevel_ == nullptr && this->targetURI_ == nullptr && this->watermarkType_ == nullptr; };
+        && this->strengthLevel_ == nullptr && this->targetURI_ == nullptr && this->userData_ == nullptr && this->watermarkType_ == nullptr; };
     // imageQuality Field Functions 
     bool hasImageQuality() const { return this->imageQuality_ != nullptr;};
     void deleteImageQuality() { this->imageQuality_ = nullptr;};
@@ -104,6 +106,13 @@ namespace Models
     inline CreateDecodeBlindWatermarkTaskShrinkRequest& setTargetURI(string targetURI) { DARABONBA_PTR_SET_VALUE(targetURI_, targetURI) };
 
 
+    // userData Field Functions 
+    bool hasUserData() const { return this->userData_ != nullptr;};
+    void deleteUserData() { this->userData_ = nullptr;};
+    inline string getUserData() const { DARABONBA_PTR_GET_DEFAULT(userData_, "") };
+    inline CreateDecodeBlindWatermarkTaskShrinkRequest& setUserData(string userData) { DARABONBA_PTR_SET_VALUE(userData_, userData) };
+
+
     // watermarkType Field Functions 
     bool hasWatermarkType() const { return this->watermarkType_ != nullptr;};
     void deleteWatermarkType() { this->watermarkType_ = nullptr;};
@@ -112,48 +121,48 @@ namespace Models
 
 
   protected:
-    // A parameter from the earlier DecodeBlindWatermark API. It specifies the quality of the output image. The default value is 90. The value must be in the range of 70 to 100.
+    // A parameter from the legacy DecodeBlindWatermark operation. The quality of the output image. Valid values: 70 to 100. Default value: 90.
     // 
-    // A higher quality results in a larger image size and better watermark parsing quality.
+    // A higher quality value results in a larger image size and better watermark extraction quality.
     shared_ptr<int32_t> imageQuality_ {};
-    // A parameter from the earlier DecodeBlindWatermark API. It specifies the watermark algorithm model. Valid values include FFT, FFT_FULL, DWT, and DWT_IBG. The default value is FFT.
+    // A parameter from the legacy DecodeBlindWatermark operation. The watermark algorithm model. Valid values: FFT, FFT_FULL, DWT, and DWT_IBG. Default value: FFT.
     // 
-    // If this parameter is left empty, the new version of the blind watermarking feature is used. Otherwise, the earlier version is used.
+    // If this parameter is left empty, the new version is used. Otherwise, the legacy version is used.
     shared_ptr<string> model_ {};
-    // The notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+    // The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
     shared_ptr<string> notificationShrink_ {};
-    // A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI of the image before the blind watermark was added.
+    // A parameter from the legacy DecodeBlindWatermark operation. The OSS URI of the image before the blind watermark is added.
     // 
-    // This parameter is not required when Model is set to DWT or DWT_IBG.
+    // You do not need to set this parameter when the Model parameter is set to DWT or DWT_IBG.
     // 
-    // The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+    // The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
     shared_ptr<string> originalImageURI_ {};
-    // The project name. For information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
-    // >Notice: The project name must be the same as the one used to add the blind watermark with the [EncodeBlindWatermark](https://help.aliyun.com/document_detail/2743655.html) operation. Otherwise, the watermark cannot be extracted.
+    // The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+    // >Notice: The project name must be the same as the one used when adding the blind watermark ([EncodeBlindWatermark](https://help.aliyun.com/document_detail/2743655.html)). Otherwise, the extraction fails.
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The Object Storage Service (OSS) URI of the image.
+    // The OSS URL of the image.
     // 
-    // The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+    // The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
     // 
     // This parameter is required.
     shared_ptr<string> sourceURI_ {};
-    // The watermark extraction level, which controls the extraction precision. A higher level indicates a longer processing time and a better extraction effect. Valid values:
-    // 
+    // The extraction level of the watermark, which controls the extraction precision. A higher level increases the processing time but improves the extraction quality. Valid values:
     // - low
-    // 
     // - medium
-    // 
     // - high
     shared_ptr<string> strengthLevel_ {};
-    // A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI where the image is saved after the blind watermark is parsed.
+    // A parameter from the legacy DecodeBlindWatermark operation. The OSS URI where the image is saved after the blind watermark is extracted.
     // 
-    // The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+    // The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
     shared_ptr<string> targetURI_ {};
-    // The type of the embedded watermark. Valid value: text
+    // The user-defined data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.
+    shared_ptr<string> userData_ {};
+    // The type of the embedded watermark. Valid values:
+    // - text
     // 
-    // (Image watermarks are not supported. Therefore, this parameter can only be set to text.)
+    // Image watermarks are not supported. Therefore, you can only set this parameter to text.
     shared_ptr<string> watermarkType_ {};
   };
 
