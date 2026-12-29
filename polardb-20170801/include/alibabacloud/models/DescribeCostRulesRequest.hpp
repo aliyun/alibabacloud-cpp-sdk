@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(GwClusterId, gwClusterId_);
       DARABONBA_PTR_TO_JSON(InputTokenTier, inputTokenTier_);
       DARABONBA_PTR_TO_JSON(ModelName, modelName_);
+      DARABONBA_PTR_TO_JSON(ModelPrefix, modelPrefix_);
       DARABONBA_PTR_TO_JSON(ModelServiceId, modelServiceId_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(GwClusterId, gwClusterId_);
       DARABONBA_PTR_FROM_JSON(InputTokenTier, inputTokenTier_);
       DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
+      DARABONBA_PTR_FROM_JSON(ModelPrefix, modelPrefix_);
       DARABONBA_PTR_FROM_JSON(ModelServiceId, modelServiceId_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
@@ -49,7 +51,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->costRuleId_ == nullptr
         && this->effectiveTargetType_ == nullptr && this->effectiveTargetValue_ == nullptr && this->gwClusterId_ == nullptr && this->inputTokenTier_ == nullptr && this->modelName_ == nullptr
-        && this->modelServiceId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr; };
+        && this->modelPrefix_ == nullptr && this->modelServiceId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr; };
     // costRuleId Field Functions 
     bool hasCostRuleId() const { return this->costRuleId_ != nullptr;};
     void deleteCostRuleId() { this->costRuleId_ = nullptr;};
@@ -92,6 +94,13 @@ namespace Models
     inline DescribeCostRulesRequest& setModelName(string modelName) { DARABONBA_PTR_SET_VALUE(modelName_, modelName) };
 
 
+    // modelPrefix Field Functions 
+    bool hasModelPrefix() const { return this->modelPrefix_ != nullptr;};
+    void deleteModelPrefix() { this->modelPrefix_ = nullptr;};
+    inline string getModelPrefix() const { DARABONBA_PTR_GET_DEFAULT(modelPrefix_, "") };
+    inline DescribeCostRulesRequest& setModelPrefix(string modelPrefix) { DARABONBA_PTR_SET_VALUE(modelPrefix_, modelPrefix) };
+
+
     // modelServiceId Field Functions 
     bool hasModelServiceId() const { return this->modelServiceId_ != nullptr;};
     void deleteModelServiceId() { this->modelServiceId_ = nullptr;};
@@ -121,20 +130,32 @@ namespace Models
 
 
   protected:
-    // The cost rule ID.
+    // The ID of the cost rule.
     shared_ptr<string> costRuleId_ {};
-    // The effective target type. Valid values: global, consumerGroup, and consumer.
+    // The type of the effective target. Valid values:
+    // - global
+    // - consumerGroup
+    // - consumer
     shared_ptr<string> effectiveTargetType_ {};
-    // The effective target value.
+    // The value of the effective target.
     shared_ptr<string> effectiveTargetValue_ {};
     // The gateway instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> gwClusterId_ {};
-    // The input token tier used for filtering. Returns rules that include this tier. An empty string filters the default tier. Valid values: 0-32K, 32K-64K, 64K-128K, 128K-256K, 256K-512K, 512K-1M, and 1M+.
+    // The input token tier used for filtering. Rules that include this tier are returned. An empty string specifies the default tier. Valid values:
+    // - 0-32K
+    // - 32K-64K
+    // - 64K-128K
+    // - 128K-256K
+    // - 256K-512K
+    // - 512K-1M
+    // - 1M+
     shared_ptr<string> inputTokenTier_ {};
     // The name of the model, such as gpt-4 or qwen-turbo.
     shared_ptr<string> modelName_ {};
+    // The prefix of the model name. You do not need to add wildcards. The percent sign (%) and underscore (_) are matched as regular characters. If both ModelPrefix and ModelName are specified, the intersection of the two conditions is used.
+    shared_ptr<string> modelPrefix_ {};
     // The ID of the model service.
     shared_ptr<string> modelServiceId_ {};
     // The page number.

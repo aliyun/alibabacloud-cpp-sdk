@@ -98,13 +98,13 @@ namespace Models
   protected:
     // The application ID.
     shared_ptr<string> applicationId_ {};
-    // The response status code.
+    // The returned status code.
     shared_ptr<int32_t> code_ {};
     // The configuration.
     Darabonba::Json config_ {};
-    // The configuration hash, which is used as an optimistic lock for subsequent patch operations.
+    // The configuration hash.
     shared_ptr<string> hash_ {};
-    // The response message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The OpenClaw version.
     shared_ptr<string> openclawVersion_ {};

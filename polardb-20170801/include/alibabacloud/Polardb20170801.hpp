@@ -6257,8 +6257,8 @@ namespace Polardb20170801
        * @summary Lists all installed PolarClaw plugins and their status information.
        *
        * @description ## Request description
-       * - Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.
-       * - You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
+       * - This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.
+       * - You can use the `PluginList` parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
        *
        * @param request DescribePolarClawPluginsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6270,8 +6270,8 @@ namespace Polardb20170801
        * @summary Lists all installed PolarClaw plugins and their status information.
        *
        * @description ## Request description
-       * - Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.
-       * - You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
+       * - This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.
+       * - You can use the `PluginList` parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
        *
        * @param request DescribePolarClawPluginsRequest
        * @return DescribePolarClawPluginsResponse
@@ -6388,7 +6388,7 @@ namespace Polardb20170801
        * @summary Queries the status of a PolarClaw asynchronous task.
        *
        * @description ## Before you begin
-       * This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
+       * The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
        *
        * @param request DescribePolarClawTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6400,7 +6400,7 @@ namespace Polardb20170801
        * @summary Queries the status of a PolarClaw asynchronous task.
        *
        * @description ## Before you begin
-       * This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
+       * The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
        *
        * @param request DescribePolarClawTaskRequest
        * @return DescribePolarClawTaskResponse

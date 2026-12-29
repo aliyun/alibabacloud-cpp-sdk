@@ -137,7 +137,7 @@ namespace Models
 
 
       protected:
-        // The input cost points per million tokens for this tier.
+        // The input cost points per million tokens for the tier.
         shared_ptr<string> inputCostPointsPerMillion_ {};
         // The token tier. Valid values: "" (default tier), 0-32K, 32K-64K, 64K-128K, 128K-256K, 256K-512K, 512K-1M, and 1M+.
         shared_ptr<string> tier_ {};
@@ -291,15 +291,15 @@ namespace Models
 
 
     protected:
-      // The cache read cost points per million tokens. Default value: 0.
+      // The cache cost points per million tokens. Default value: 0.
       shared_ptr<string> cacheCostPointsPerMillion_ {};
       // The cache creation cost points per million tokens.
       shared_ptr<string> cacheCreationCostPointsPerMillion_ {};
-      // The ID of the cost rule.
+      // The cost rule ID.
       shared_ptr<string> costRuleId_ {};
-      // The effective end time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).
+      // The effective end time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> effectiveEndTime_ {};
-      // The effective start time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).
+      // The effective start time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> effectiveStartTime_ {};
       // The effective target type.
       shared_ptr<string> effectiveTargetType_ {};
@@ -309,7 +309,7 @@ namespace Models
       shared_ptr<string> explicitCacheCostPointsPerMillion_ {};
       // The creation time.
       shared_ptr<string> gmtCreated_ {};
-      // The last update time.
+      // The update time.
       shared_ptr<string> gmtModified_ {};
       // The gateway instance ID.
       shared_ptr<string> gwClusterId_ {};
@@ -319,11 +319,11 @@ namespace Models
       shared_ptr<string> inputCostPointsPerMillion_ {};
       // The input token tier. An empty value indicates a legacy or default rule.
       shared_ptr<string> inputTokenTier_ {};
-      // The non-cumulative tiered pricing for input tokens. Each element contains Tier and InputCostPointsPerMillion.
+      // The non-cumulative tiered pricing for input tokens. Each element includes Tier and InputCostPointsPerMillion.
       shared_ptr<vector<Items::InputTokenTiers>> inputTokenTiers_ {};
-      // The name of the model.
+      // The model name.
       shared_ptr<string> model_ {};
-      // The ID of the model service.
+      // The model service ID.
       shared_ptr<string> modelServiceId_ {};
       // The model service name.
       shared_ptr<string> modelServiceName_ {};
@@ -398,7 +398,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The total number of pages.
+    // The total number of pages calculated based on the total number of filtered logical cost rules and the number of entries per page.
     shared_ptr<int32_t> totalPages_ {};
     // The total number of records.
     shared_ptr<int32_t> totalRecordCount_ {};

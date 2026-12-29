@@ -164,25 +164,25 @@ namespace Models
 
 
     protected:
-      // The list of provided channel IDs. An empty array indicates that no channel IDs are available.
+      // The list of provided channel IDs. An empty array indicates no channel IDs.
       shared_ptr<vector<string>> channelIds_ {};
       // The description of the plugin.
       shared_ptr<string> description_ {};
-      // The error message. If this field is missing, no error occurred.
+      // The error message. A missing value indicates no error.
       shared_ptr<string> error_ {};
-      // The format of the plugin. This field can be an empty string.
+      // The format of the plugin. This can be an empty string.
       shared_ptr<string> format_ {};
       // The plugin ID.
       shared_ptr<string> id_ {};
       // The display name of the plugin.
       shared_ptr<string> name_ {};
-      // The origin of the plugin. Valid values: `bundled` (built-in), `global` (global), and `user-install` (user-installed).
+      // The origin. Valid values: `bundled` (built-in), `global` (global), and `user-install` (user-installed).
       shared_ptr<string> origin_ {};
-      // The list of provided provider IDs. An empty array indicates that no provider IDs are available.
+      // The list of provided provider IDs. An empty array indicates no provider IDs.
       shared_ptr<vector<string>> providerIds_ {};
       // The path to the plugin entry file.
       shared_ptr<string> source_ {};
-      // The status of the plugin. Valid values: `loaded` (loaded), `disabled` (disabled), and `error` (failed to load).
+      // The status of the plugin. Valid values: `loaded`, `disabled`, and `error`.
       shared_ptr<string> status_ {};
       // The version number.
       shared_ptr<string> version_ {};
@@ -244,9 +244,9 @@ namespace Models
 
 
     protected:
-      // The diagnostic level. Valid values: `error` and `warn`.
+      // The level of the diagnostic information. Valid values: `error` and `warn`.
       shared_ptr<string> level_ {};
-      // The details of the diagnostic message.
+      // The details of the diagnostic information.
       shared_ptr<string> message_ {};
       // The ID of the associated plugin.
       shared_ptr<string> pluginId_ {};
