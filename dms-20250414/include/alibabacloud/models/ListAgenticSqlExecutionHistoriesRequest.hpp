@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DatabaseUuid, databaseUuid_);
       DARABONBA_PTR_TO_JSON(EndTime, endTime_);
       DARABONBA_PTR_TO_JSON(Page, page_);
+      DARABONBA_PTR_TO_JSON(ProtectedObjectInvolved, protectedObjectInvolved_);
       DARABONBA_PTR_TO_JSON(Scenario, scenario_);
       DARABONBA_PTR_TO_JSON(Size, size_);
       DARABONBA_PTR_TO_JSON(SqlKeyword, sqlKeyword_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DatabaseUuid, databaseUuid_);
       DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
       DARABONBA_PTR_FROM_JSON(Page, page_);
+      DARABONBA_PTR_FROM_JSON(ProtectedObjectInvolved, protectedObjectInvolved_);
       DARABONBA_PTR_FROM_JSON(Scenario, scenario_);
       DARABONBA_PTR_FROM_JSON(Size, size_);
       DARABONBA_PTR_FROM_JSON(SqlKeyword, sqlKeyword_);
@@ -53,8 +55,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->actorId_ == nullptr
         && this->actorName_ == nullptr && this->actorType_ == nullptr && this->catalogUuid_ == nullptr && this->databaseUuid_ == nullptr && this->endTime_ == nullptr
-        && this->page_ == nullptr && this->scenario_ == nullptr && this->size_ == nullptr && this->sqlKeyword_ == nullptr && this->sqlType_ == nullptr
-        && this->startTime_ == nullptr; };
+        && this->page_ == nullptr && this->protectedObjectInvolved_ == nullptr && this->scenario_ == nullptr && this->size_ == nullptr && this->sqlKeyword_ == nullptr
+        && this->sqlType_ == nullptr && this->startTime_ == nullptr; };
     // actorId Field Functions 
     bool hasActorId() const { return this->actorId_ != nullptr;};
     void deleteActorId() { this->actorId_ = nullptr;};
@@ -104,6 +106,13 @@ namespace Models
     inline ListAgenticSqlExecutionHistoriesRequest& setPage(int32_t page) { DARABONBA_PTR_SET_VALUE(page_, page) };
 
 
+    // protectedObjectInvolved Field Functions 
+    bool hasProtectedObjectInvolved() const { return this->protectedObjectInvolved_ != nullptr;};
+    void deleteProtectedObjectInvolved() { this->protectedObjectInvolved_ = nullptr;};
+    inline bool getProtectedObjectInvolved() const { DARABONBA_PTR_GET_DEFAULT(protectedObjectInvolved_, false) };
+    inline ListAgenticSqlExecutionHistoriesRequest& setProtectedObjectInvolved(bool protectedObjectInvolved) { DARABONBA_PTR_SET_VALUE(protectedObjectInvolved_, protectedObjectInvolved) };
+
+
     // scenario Field Functions 
     bool hasScenario() const { return this->scenario_ != nullptr;};
     void deleteScenario() { this->scenario_ = nullptr;};
@@ -140,7 +149,7 @@ namespace Models
 
 
   protected:
-    // The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
+    // The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own history and the history of their agents, while an agent queries only its own history. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
     shared_ptr<string> actorId_ {};
     // The name of the executor for exact matching.
     shared_ptr<string> actorName_ {};
@@ -150,15 +159,23 @@ namespace Models
     shared_ptr<string> catalogUuid_ {};
     // The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.
     shared_ptr<string> databaseUuid_ {};
-    // The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
+    // The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
     shared_ptr<string> endTime_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> page_ {};
-    // The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.
+    // Specifies whether to return only the execution history that involves protected objects. Valid values:
+    // - true: Returns only records that involve sensitive data.
+    // - false: Returns only records that explicitly do not involve sensitive data.
+    // If you do not specify this parameter, no filtering is applied. Standard row-level authorization is not considered as involving sensitive data.
+    shared_ptr<bool> protectedObjectInvolved_ {};
+    // The execution scenario for exact matching. Valid values:
+    // - AGENT_QUERY: The agent directly executes the SQL statement.
+    // - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+    // If you do not specify this parameter, both scenarios are queried.
     shared_ptr<string> scenario_ {};
     // The number of entries per page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> size_ {};
-    // The keyword for fuzzy matching based on the original SQL statement.
+    // The keyword for fuzzy matching against the original SQL statement.
     shared_ptr<string> sqlKeyword_ {};
     // The SQL type for exact matching.
     shared_ptr<string> sqlType_ {};

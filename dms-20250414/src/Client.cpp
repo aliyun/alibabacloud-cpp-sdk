@@ -4531,7 +4531,7 @@ ListAgenticDatabaseResponse Client::listAgenticDatabase(const ListAgenticDatabas
 }
 
 /**
- * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
+ * @summary Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
  *
  * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4566,6 +4566,10 @@ ListAgenticGlobalSqlExecutionHistoriesResponse Client::listAgenticGlobalSqlExecu
 
   if (!!request.hasPage()) {
     query["Page"] = request.getPage();
+  }
+
+  if (!!request.hasProtectedObjectInvolved()) {
+    query["ProtectedObjectInvolved"] = request.getProtectedObjectInvolved();
   }
 
   if (!!request.hasScenario()) {
@@ -4606,7 +4610,7 @@ ListAgenticGlobalSqlExecutionHistoriesResponse Client::listAgenticGlobalSqlExecu
 }
 
 /**
- * @summary Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
+ * @summary Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
  *
  * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
  * @return ListAgenticGlobalSqlExecutionHistoriesResponse
@@ -4718,6 +4722,10 @@ ListAgenticSqlExecutionHistoriesResponse Client::listAgenticSqlExecutionHistorie
 
   if (!!request.hasPage()) {
     query["Page"] = request.getPage();
+  }
+
+  if (!!request.hasProtectedObjectInvolved()) {
+    query["ProtectedObjectInvolved"] = request.getProtectedObjectInvolved();
   }
 
   if (!!request.hasScenario()) {
