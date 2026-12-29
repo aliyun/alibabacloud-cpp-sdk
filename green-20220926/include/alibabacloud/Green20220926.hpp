@@ -1617,7 +1617,7 @@ namespace Green20220926
       Models::ListImagesFromLibResponse listImagesFromLib(const Models::ListImagesFromLibRequest &request);
 
       /**
-       * @summary Queries a list of keyword libraries.
+       * @summary Lists keyword libraries.
        *
        * @param request ListKeywordLibsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1626,7 +1626,7 @@ namespace Green20220926
       Models::ListKeywordLibsResponse listKeywordLibsWithOptions(const Models::ListKeywordLibsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of keyword libraries.
+       * @summary Lists keyword libraries.
        *
        * @param request ListKeywordLibsRequest
        * @return ListKeywordLibsResponse
@@ -2059,7 +2059,7 @@ namespace Green20220926
       Models::UpdateImageLibFreeInspectionResponse updateImageLibFreeInspection(const Models::UpdateImageLibFreeInspectionRequest &request);
 
       /**
-       * @summary Edits a keyword library.
+       * @summary Updates a keyword library.
        *
        * @param request UpdateKeywordLibRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2068,7 +2068,7 @@ namespace Green20220926
       Models::UpdateKeywordLibResponse updateKeywordLibWithOptions(const Models::UpdateKeywordLibRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Edits a keyword library.
+       * @summary Updates a keyword library.
        *
        * @param request UpdateKeywordLibRequest
        * @return UpdateKeywordLibResponse

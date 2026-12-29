@@ -62,7 +62,8 @@ namespace Models
     // The service code. If specified, the PreprocessList for each library under this service dimension is returned.
     shared_ptr<string> serviceCode_ {};
     // The library code.
-    // - desensitize: Desensitization library
+    // 
+    // - desensitize: desensitization keyword library.
     shared_ptr<string> tenantCode_ {};
   };
 

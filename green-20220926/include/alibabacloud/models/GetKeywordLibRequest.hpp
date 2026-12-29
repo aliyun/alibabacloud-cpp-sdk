@@ -70,11 +70,11 @@ namespace Models
     shared_ptr<string> libId_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The service code. This parameter is required when you query the preprocessing configurations (PreprocessList) of the library.
+    // The service code. This parameter is required when querying the preprocessing configurations (PreprocessList) of the library.
     shared_ptr<string> serviceCode_ {};
-    // The code of the keyword library.
+    // The library code.
     // 
-    // - desensitize: Desensitization keyword library.
+    // - desensitize: desensitization library
     shared_ptr<string> tenantCode_ {};
   };
 

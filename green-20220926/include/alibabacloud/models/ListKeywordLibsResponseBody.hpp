@@ -41,19 +41,25 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(DistanceEnabled, distanceEnabled_);
+        DARABONBA_PTR_TO_JSON(DistanceValue, distanceValue_);
         DARABONBA_PTR_TO_JSON(GmtModified, gmtModified_);
         DARABONBA_PTR_TO_JSON(KeywordCount, keywordCount_);
         DARABONBA_PTR_TO_JSON(LibId, libId_);
         DARABONBA_PTR_TO_JSON(LibName, libName_);
+        DARABONBA_PTR_TO_JSON(MatchMode, matchMode_);
         DARABONBA_PTR_TO_JSON(PreprocessList, preprocessList_);
         DARABONBA_PTR_TO_JSON(ServiceCodes, serviceCodes_);
         DARABONBA_PTR_TO_JSON(Uid, uid_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(DistanceEnabled, distanceEnabled_);
+        DARABONBA_PTR_FROM_JSON(DistanceValue, distanceValue_);
         DARABONBA_PTR_FROM_JSON(GmtModified, gmtModified_);
         DARABONBA_PTR_FROM_JSON(KeywordCount, keywordCount_);
         DARABONBA_PTR_FROM_JSON(LibId, libId_);
         DARABONBA_PTR_FROM_JSON(LibName, libName_);
+        DARABONBA_PTR_FROM_JSON(MatchMode, matchMode_);
         DARABONBA_PTR_FROM_JSON(PreprocessList, preprocessList_);
         DARABONBA_PTR_FROM_JSON(ServiceCodes, serviceCodes_);
         DARABONBA_PTR_FROM_JSON(Uid, uid_);
@@ -69,9 +75,23 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->gmtModified_ == nullptr
-        && this->keywordCount_ == nullptr && this->libId_ == nullptr && this->libName_ == nullptr && this->preprocessList_ == nullptr && this->serviceCodes_ == nullptr
-        && this->uid_ == nullptr; };
+      virtual bool empty() const override { return this->distanceEnabled_ == nullptr
+        && this->distanceValue_ == nullptr && this->gmtModified_ == nullptr && this->keywordCount_ == nullptr && this->libId_ == nullptr && this->libName_ == nullptr
+        && this->matchMode_ == nullptr && this->preprocessList_ == nullptr && this->serviceCodes_ == nullptr && this->uid_ == nullptr; };
+      // distanceEnabled Field Functions 
+      bool hasDistanceEnabled() const { return this->distanceEnabled_ != nullptr;};
+      void deleteDistanceEnabled() { this->distanceEnabled_ = nullptr;};
+      inline bool getDistanceEnabled() const { DARABONBA_PTR_GET_DEFAULT(distanceEnabled_, false) };
+      inline Data& setDistanceEnabled(bool distanceEnabled) { DARABONBA_PTR_SET_VALUE(distanceEnabled_, distanceEnabled) };
+
+
+      // distanceValue Field Functions 
+      bool hasDistanceValue() const { return this->distanceValue_ != nullptr;};
+      void deleteDistanceValue() { this->distanceValue_ = nullptr;};
+      inline int32_t getDistanceValue() const { DARABONBA_PTR_GET_DEFAULT(distanceValue_, 0) };
+      inline Data& setDistanceValue(int32_t distanceValue) { DARABONBA_PTR_SET_VALUE(distanceValue_, distanceValue) };
+
+
       // gmtModified Field Functions 
       bool hasGmtModified() const { return this->gmtModified_ != nullptr;};
       void deleteGmtModified() { this->gmtModified_ = nullptr;};
@@ -100,6 +120,13 @@ namespace Models
       inline Data& setLibName(string libName) { DARABONBA_PTR_SET_VALUE(libName_, libName) };
 
 
+      // matchMode Field Functions 
+      bool hasMatchMode() const { return this->matchMode_ != nullptr;};
+      void deleteMatchMode() { this->matchMode_ = nullptr;};
+      inline string getMatchMode() const { DARABONBA_PTR_GET_DEFAULT(matchMode_, "") };
+      inline Data& setMatchMode(string matchMode) { DARABONBA_PTR_SET_VALUE(matchMode_, matchMode) };
+
+
       // preprocessList Field Functions 
       bool hasPreprocessList() const { return this->preprocessList_ != nullptr;};
       void deletePreprocessList() { this->preprocessList_ = nullptr;};
@@ -124,19 +151,25 @@ namespace Models
 
 
     protected:
-      // The modification time.
+      // Specifies whether to enable the distance limit for combined words.
+      shared_ptr<bool> distanceEnabled_ {};
+      // The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&). Valid values: 1 to 20000. If the distance limit is enabled but not explicitly set, the default value is 20. If the distance limit is disabled, the value is null.
+      shared_ptr<int32_t> distanceValue_ {};
+      // The update time.
       shared_ptr<string> gmtModified_ {};
       // The number of keywords.
       shared_ptr<string> keywordCount_ {};
-      // The ID of the library.
+      // The library ID.
       shared_ptr<string> libId_ {};
-      // The name of the library.
+      // The library name.
       shared_ptr<string> libName_ {};
-      // The preprocessing list of the library. If ServiceCode is not specified or not configured, an empty array is returned.
+      // The match mode. A value of sentence indicates an exact match, where a hit occurs only when the text exactly matches the keyword. A value of contain indicates a partial match, where a hit occurs when the text contains the keyword. Default value: contain.
+      shared_ptr<string> matchMode_ {};
+      // The library preprocessing list. If ServiceCode is not specified or not configured, an empty array is returned.
       shared_ptr<vector<string>> preprocessList_ {};
       // The associated services.
       shared_ptr<string> serviceCodes_ {};
-      // The UID.
+      // The Alibaba Cloud account UID.
       shared_ptr<string> uid_ {};
     };
 

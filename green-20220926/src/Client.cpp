@@ -5359,7 +5359,7 @@ ListImagesFromLibResponse Client::listImagesFromLib(const ListImagesFromLibReque
 }
 
 /**
- * @summary Queries a list of keyword libraries.
+ * @summary Lists keyword libraries.
  *
  * @param request ListKeywordLibsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5398,7 +5398,7 @@ ListKeywordLibsResponse Client::listKeywordLibsWithOptions(const ListKeywordLibs
 }
 
 /**
- * @summary Queries a list of keyword libraries.
+ * @summary Lists keyword libraries.
  *
  * @param request ListKeywordLibsRequest
  * @return ListKeywordLibsResponse
@@ -6948,7 +6948,7 @@ UpdateImageLibFreeInspectionResponse Client::updateImageLibFreeInspection(const 
 }
 
 /**
- * @summary Edits a keyword library.
+ * @summary Updates a keyword library.
  *
  * @param request UpdateKeywordLibRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6957,6 +6957,18 @@ UpdateImageLibFreeInspectionResponse Client::updateImageLibFreeInspection(const 
 UpdateKeywordLibResponse Client::updateKeywordLibWithOptions(const UpdateKeywordLibRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasDistanceEnabled()) {
+    query["DistanceEnabled"] = request.getDistanceEnabled();
+  }
+
+  if (!!request.hasDistanceValue()) {
+    query["DistanceValue"] = request.getDistanceValue();
+  }
+
+  if (!!request.hasMatchMode()) {
+    query["MatchMode"] = request.getMatchMode();
+  }
+
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
   }
@@ -6993,7 +7005,7 @@ UpdateKeywordLibResponse Client::updateKeywordLibWithOptions(const UpdateKeyword
 }
 
 /**
- * @summary Edits a keyword library.
+ * @summary Updates a keyword library.
  *
  * @param request UpdateKeywordLibRequest
  * @return UpdateKeywordLibResponse
