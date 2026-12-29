@@ -1787,7 +1787,7 @@ namespace Csas20230120
       Models::GetSaseUserTagResponse getSaseUserTag(const Models::GetSaseUserTagRequest &request);
 
       /**
-       * @summary Queries the details of user terminal devices under the current Alibaba Cloud account.
+       * @summary Queries the details of user terminal devices in the current Alibaba Cloud account.
        *
        * @param request GetUserDeviceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1796,7 +1796,7 @@ namespace Csas20230120
       Models::GetUserDeviceResponse getUserDeviceWithOptions(const Models::GetUserDeviceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of user terminal devices under the current Alibaba Cloud account.
+       * @summary Queries the details of user terminal devices in the current Alibaba Cloud account.
        *
        * @param request GetUserDeviceRequest
        * @return GetUserDeviceResponse
@@ -2946,7 +2946,7 @@ namespace Csas20230120
       Models::ListUserApplicationsResponse listUserApplications(const Models::ListUserApplicationsRequest &request);
 
       /**
-       * @summary Queries the list of user endpoint devices under the current Alibaba Cloud account.
+       * @summary Queries the user terminal devices within the current Alibaba Cloud account.
        *
        * @param request ListUserDevicesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2955,7 +2955,7 @@ namespace Csas20230120
       Models::ListUserDevicesResponse listUserDevicesWithOptions(const Models::ListUserDevicesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of user endpoint devices under the current Alibaba Cloud account.
+       * @summary Queries the user terminal devices within the current Alibaba Cloud account.
        *
        * @param request ListUserDevicesRequest
        * @return ListUserDevicesResponse

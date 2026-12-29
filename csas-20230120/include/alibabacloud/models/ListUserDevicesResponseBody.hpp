@@ -64,6 +64,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(DlpStatus, dlpStatus_);
         DARABONBA_PTR_TO_JSON(EdrStatus, edrStatus_);
         DARABONBA_PTR_TO_JSON(FullDepartment, fullDepartment_);
+        DARABONBA_PTR_TO_JSON(GraphicsAdapterInfo, graphicsAdapterInfo_);
         DARABONBA_PTR_TO_JSON(Hostname, hostname_);
         DARABONBA_PTR_TO_JSON(IaStatus, iaStatus_);
         DARABONBA_PTR_TO_JSON(InnerIP, innerIP_);
@@ -85,6 +86,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(SnProcessor, snProcessor_);
         DARABONBA_PTR_TO_JSON(SnSystem, snSystem_);
         DARABONBA_PTR_TO_JSON(SrcIP, srcIP_);
+        DARABONBA_PTR_TO_JSON(TunnelDisabledUntil, tunnelDisabledUntil_);
+        DARABONBA_PTR_TO_JSON(TunnelStatus, tunnelStatus_);
         DARABONBA_PTR_TO_JSON(UpdateTime, updateTime_);
         DARABONBA_PTR_TO_JSON(Username, username_);
         DARABONBA_PTR_TO_JSON(Workshop, workshop_);
@@ -117,6 +120,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(DlpStatus, dlpStatus_);
         DARABONBA_PTR_FROM_JSON(EdrStatus, edrStatus_);
         DARABONBA_PTR_FROM_JSON(FullDepartment, fullDepartment_);
+        DARABONBA_PTR_FROM_JSON(GraphicsAdapterInfo, graphicsAdapterInfo_);
         DARABONBA_PTR_FROM_JSON(Hostname, hostname_);
         DARABONBA_PTR_FROM_JSON(IaStatus, iaStatus_);
         DARABONBA_PTR_FROM_JSON(InnerIP, innerIP_);
@@ -138,6 +142,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(SnProcessor, snProcessor_);
         DARABONBA_PTR_FROM_JSON(SnSystem, snSystem_);
         DARABONBA_PTR_FROM_JSON(SrcIP, srcIP_);
+        DARABONBA_PTR_FROM_JSON(TunnelDisabledUntil, tunnelDisabledUntil_);
+        DARABONBA_PTR_FROM_JSON(TunnelStatus, tunnelStatus_);
         DARABONBA_PTR_FROM_JSON(UpdateTime, updateTime_);
         DARABONBA_PTR_FROM_JSON(Username, username_);
         DARABONBA_PTR_FROM_JSON(Workshop, workshop_);
@@ -156,12 +162,24 @@ namespace Models
       class NetInterfaceInfo : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const NetInterfaceInfo& obj) { 
+          DARABONBA_PTR_TO_JSON(IP, IP_);
+          DARABONBA_PTR_TO_JSON(InterfaceName, interfaceName_);
+          DARABONBA_PTR_TO_JSON(IsPrimary, isPrimary_);
           DARABONBA_PTR_TO_JSON(Mac, mac_);
+          DARABONBA_PTR_TO_JSON(Model, model_);
           DARABONBA_PTR_TO_JSON(Name, name_);
+          DARABONBA_PTR_TO_JSON(Status, status_);
+          DARABONBA_PTR_TO_JSON(Type, type_);
         };
         friend void from_json(const Darabonba::Json& j, NetInterfaceInfo& obj) { 
+          DARABONBA_PTR_FROM_JSON(IP, IP_);
+          DARABONBA_PTR_FROM_JSON(InterfaceName, interfaceName_);
+          DARABONBA_PTR_FROM_JSON(IsPrimary, isPrimary_);
           DARABONBA_PTR_FROM_JSON(Mac, mac_);
+          DARABONBA_PTR_FROM_JSON(Model, model_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
+          DARABONBA_PTR_FROM_JSON(Status, status_);
+          DARABONBA_PTR_FROM_JSON(Type, type_);
         };
         NetInterfaceInfo() = default ;
         NetInterfaceInfo(const NetInterfaceInfo &) = default ;
@@ -174,13 +192,42 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->mac_ == nullptr
-        && this->name_ == nullptr; };
+        virtual bool empty() const override { return this->IP_ == nullptr
+        && this->interfaceName_ == nullptr && this->isPrimary_ == nullptr && this->mac_ == nullptr && this->model_ == nullptr && this->name_ == nullptr
+        && this->status_ == nullptr && this->type_ == nullptr; };
+        // IP Field Functions 
+        bool hasIP() const { return this->IP_ != nullptr;};
+        void deleteIP() { this->IP_ = nullptr;};
+        inline string getIP() const { DARABONBA_PTR_GET_DEFAULT(IP_, "") };
+        inline NetInterfaceInfo& setIP(string IP) { DARABONBA_PTR_SET_VALUE(IP_, IP) };
+
+
+        // interfaceName Field Functions 
+        bool hasInterfaceName() const { return this->interfaceName_ != nullptr;};
+        void deleteInterfaceName() { this->interfaceName_ = nullptr;};
+        inline string getInterfaceName() const { DARABONBA_PTR_GET_DEFAULT(interfaceName_, "") };
+        inline NetInterfaceInfo& setInterfaceName(string interfaceName) { DARABONBA_PTR_SET_VALUE(interfaceName_, interfaceName) };
+
+
+        // isPrimary Field Functions 
+        bool hasIsPrimary() const { return this->isPrimary_ != nullptr;};
+        void deleteIsPrimary() { this->isPrimary_ = nullptr;};
+        inline bool getIsPrimary() const { DARABONBA_PTR_GET_DEFAULT(isPrimary_, false) };
+        inline NetInterfaceInfo& setIsPrimary(bool isPrimary) { DARABONBA_PTR_SET_VALUE(isPrimary_, isPrimary) };
+
+
         // mac Field Functions 
         bool hasMac() const { return this->mac_ != nullptr;};
         void deleteMac() { this->mac_ = nullptr;};
         inline string getMac() const { DARABONBA_PTR_GET_DEFAULT(mac_, "") };
         inline NetInterfaceInfo& setMac(string mac) { DARABONBA_PTR_SET_VALUE(mac_, mac) };
+
+
+        // model Field Functions 
+        bool hasModel() const { return this->model_ != nullptr;};
+        void deleteModel() { this->model_ = nullptr;};
+        inline string getModel() const { DARABONBA_PTR_GET_DEFAULT(model_, "") };
+        inline NetInterfaceInfo& setModel(string model) { DARABONBA_PTR_SET_VALUE(model_, model) };
 
 
         // name Field Functions 
@@ -190,11 +237,110 @@ namespace Models
         inline NetInterfaceInfo& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+        // status Field Functions 
+        bool hasStatus() const { return this->status_ != nullptr;};
+        void deleteStatus() { this->status_ = nullptr;};
+        inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+        inline NetInterfaceInfo& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+        // type Field Functions 
+        bool hasType() const { return this->type_ != nullptr;};
+        void deleteType() { this->type_ = nullptr;};
+        inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+        inline NetInterfaceInfo& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
       protected:
+        // The IPv4 address of the NIC.
+        shared_ptr<string> IP_ {};
+        // The alias of the network interface in Windows.
+        shared_ptr<string> interfaceName_ {};
+        // Indicates whether the NIC is the primary NIC. A value of true indicates yes, and a value of false indicates no. If this field is not returned, it cannot be determined whether the NIC is the primary NIC.
+        shared_ptr<bool> isPrimary_ {};
         // The MAC address of the NIC.
         shared_ptr<string> mac_ {};
+        // The model of the NIC in macOS or Linux.
+        shared_ptr<string> model_ {};
         // The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
         shared_ptr<string> name_ {};
+        // The connection status of the NIC. Valid values:
+        // - **connected**: connected
+        // - **disconnected**: disconnected
+        shared_ptr<string> status_ {};
+        // The type of the NIC. Valid values:
+        // - **wired**: wired NIC
+        // - **wifi**: wireless NIC
+        // - **virtual**: virtual NIC
+        shared_ptr<string> type_ {};
+      };
+
+      class GraphicsAdapterInfo : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const GraphicsAdapterInfo& obj) { 
+          DARABONBA_PTR_TO_JSON(DriverVersion, driverVersion_);
+          DARABONBA_PTR_TO_JSON(Memory, memory_);
+          DARABONBA_PTR_TO_JSON(Name, name_);
+          DARABONBA_PTR_TO_JSON(Type, type_);
+        };
+        friend void from_json(const Darabonba::Json& j, GraphicsAdapterInfo& obj) { 
+          DARABONBA_PTR_FROM_JSON(DriverVersion, driverVersion_);
+          DARABONBA_PTR_FROM_JSON(Memory, memory_);
+          DARABONBA_PTR_FROM_JSON(Name, name_);
+          DARABONBA_PTR_FROM_JSON(Type, type_);
+        };
+        GraphicsAdapterInfo() = default ;
+        GraphicsAdapterInfo(const GraphicsAdapterInfo &) = default ;
+        GraphicsAdapterInfo(GraphicsAdapterInfo &&) = default ;
+        GraphicsAdapterInfo(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~GraphicsAdapterInfo() = default ;
+        GraphicsAdapterInfo& operator=(const GraphicsAdapterInfo &) = default ;
+        GraphicsAdapterInfo& operator=(GraphicsAdapterInfo &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->driverVersion_ == nullptr
+        && this->memory_ == nullptr && this->name_ == nullptr && this->type_ == nullptr; };
+        // driverVersion Field Functions 
+        bool hasDriverVersion() const { return this->driverVersion_ != nullptr;};
+        void deleteDriverVersion() { this->driverVersion_ = nullptr;};
+        inline string getDriverVersion() const { DARABONBA_PTR_GET_DEFAULT(driverVersion_, "") };
+        inline GraphicsAdapterInfo& setDriverVersion(string driverVersion) { DARABONBA_PTR_SET_VALUE(driverVersion_, driverVersion) };
+
+
+        // memory Field Functions 
+        bool hasMemory() const { return this->memory_ != nullptr;};
+        void deleteMemory() { this->memory_ = nullptr;};
+        inline string getMemory() const { DARABONBA_PTR_GET_DEFAULT(memory_, "") };
+        inline GraphicsAdapterInfo& setMemory(string memory) { DARABONBA_PTR_SET_VALUE(memory_, memory) };
+
+
+        // name Field Functions 
+        bool hasName() const { return this->name_ != nullptr;};
+        void deleteName() { this->name_ = nullptr;};
+        inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+        inline GraphicsAdapterInfo& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+        // type Field Functions 
+        bool hasType() const { return this->type_ != nullptr;};
+        void deleteType() { this->type_ = nullptr;};
+        inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+        inline GraphicsAdapterInfo& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+      protected:
+        // The version number of the graphics adapter driver.
+        shared_ptr<string> driverVersion_ {};
+        // The GPU memory capacity or memory sharing mode of the graphics adapter. For example, 8 GB indicates a GPU memory capacity of 8 GB, shared indicates shared memory, and unified indicates unified memory.
+        shared_ptr<string> memory_ {};
+        // The model of the graphics adapter.
+        shared_ptr<string> name_ {};
+        // The type of the graphics adapter. Valid values:
+        // - **integrated**: Integrated graphics.
+        // - **discrete**: Discrete graphics.
+        shared_ptr<string> type_ {};
       };
 
       virtual bool empty() const override { return this->appStatus_ == nullptr
@@ -203,11 +349,12 @@ namespace Models
         && this->countryEn_ == nullptr && this->countryZh_ == nullptr && this->createTime_ == nullptr && this->department_ == nullptr && this->deviceBelong_ == nullptr
         && this->deviceModel_ == nullptr && this->deviceStatus_ == nullptr && this->deviceTag_ == nullptr && this->deviceType_ == nullptr && this->deviceVersion_ == nullptr
         && this->disk_ == nullptr && this->diskEncryptStatus_ == nullptr && this->diskEncryptStatusReason_ == nullptr && this->dlpStatus_ == nullptr && this->edrStatus_ == nullptr
-        && this->fullDepartment_ == nullptr && this->hostname_ == nullptr && this->iaStatus_ == nullptr && this->innerIP_ == nullptr && this->joinAdDomain_ == nullptr
-        && this->mac_ == nullptr && this->matchDeviceGroupIds_ == nullptr && this->memory_ == nullptr && this->nacStatus_ == nullptr && this->netInterfaceInfo_ == nullptr
-        && this->paStatus_ == nullptr && this->province_ == nullptr && this->provinceEn_ == nullptr && this->provinceZh_ == nullptr && this->saseUserId_ == nullptr
-        && this->sharingStatus_ == nullptr && this->snBaseBoard_ == nullptr && this->snBios_ == nullptr && this->snDiskDrive_ == nullptr && this->snProcessor_ == nullptr
-        && this->snSystem_ == nullptr && this->srcIP_ == nullptr && this->updateTime_ == nullptr && this->username_ == nullptr && this->workshop_ == nullptr; };
+        && this->fullDepartment_ == nullptr && this->graphicsAdapterInfo_ == nullptr && this->hostname_ == nullptr && this->iaStatus_ == nullptr && this->innerIP_ == nullptr
+        && this->joinAdDomain_ == nullptr && this->mac_ == nullptr && this->matchDeviceGroupIds_ == nullptr && this->memory_ == nullptr && this->nacStatus_ == nullptr
+        && this->netInterfaceInfo_ == nullptr && this->paStatus_ == nullptr && this->province_ == nullptr && this->provinceEn_ == nullptr && this->provinceZh_ == nullptr
+        && this->saseUserId_ == nullptr && this->sharingStatus_ == nullptr && this->snBaseBoard_ == nullptr && this->snBios_ == nullptr && this->snDiskDrive_ == nullptr
+        && this->snProcessor_ == nullptr && this->snSystem_ == nullptr && this->srcIP_ == nullptr && this->tunnelDisabledUntil_ == nullptr && this->tunnelStatus_ == nullptr
+        && this->updateTime_ == nullptr && this->username_ == nullptr && this->workshop_ == nullptr; };
       // appStatus Field Functions 
       bool hasAppStatus() const { return this->appStatus_ != nullptr;};
       void deleteAppStatus() { this->appStatus_ = nullptr;};
@@ -399,6 +546,15 @@ namespace Models
       inline Devices& setFullDepartment(vector<string> && fullDepartment) { DARABONBA_PTR_SET_RVALUE(fullDepartment_, fullDepartment) };
 
 
+      // graphicsAdapterInfo Field Functions 
+      bool hasGraphicsAdapterInfo() const { return this->graphicsAdapterInfo_ != nullptr;};
+      void deleteGraphicsAdapterInfo() { this->graphicsAdapterInfo_ = nullptr;};
+      inline const vector<Devices::GraphicsAdapterInfo> & getGraphicsAdapterInfo() const { DARABONBA_PTR_GET_CONST(graphicsAdapterInfo_, vector<Devices::GraphicsAdapterInfo>) };
+      inline vector<Devices::GraphicsAdapterInfo> getGraphicsAdapterInfo() { DARABONBA_PTR_GET(graphicsAdapterInfo_, vector<Devices::GraphicsAdapterInfo>) };
+      inline Devices& setGraphicsAdapterInfo(const vector<Devices::GraphicsAdapterInfo> & graphicsAdapterInfo) { DARABONBA_PTR_SET_VALUE(graphicsAdapterInfo_, graphicsAdapterInfo) };
+      inline Devices& setGraphicsAdapterInfo(vector<Devices::GraphicsAdapterInfo> && graphicsAdapterInfo) { DARABONBA_PTR_SET_RVALUE(graphicsAdapterInfo_, graphicsAdapterInfo) };
+
+
       // hostname Field Functions 
       bool hasHostname() const { return this->hostname_ != nullptr;};
       void deleteHostname() { this->hostname_ = nullptr;};
@@ -550,6 +706,20 @@ namespace Models
       inline Devices& setSrcIP(string srcIP) { DARABONBA_PTR_SET_VALUE(srcIP_, srcIP) };
 
 
+      // tunnelDisabledUntil Field Functions 
+      bool hasTunnelDisabledUntil() const { return this->tunnelDisabledUntil_ != nullptr;};
+      void deleteTunnelDisabledUntil() { this->tunnelDisabledUntil_ = nullptr;};
+      inline int64_t getTunnelDisabledUntil() const { DARABONBA_PTR_GET_DEFAULT(tunnelDisabledUntil_, 0L) };
+      inline Devices& setTunnelDisabledUntil(int64_t tunnelDisabledUntil) { DARABONBA_PTR_SET_VALUE(tunnelDisabledUntil_, tunnelDisabledUntil) };
+
+
+      // tunnelStatus Field Functions 
+      bool hasTunnelStatus() const { return this->tunnelStatus_ != nullptr;};
+      void deleteTunnelStatus() { this->tunnelStatus_ = nullptr;};
+      inline string getTunnelStatus() const { DARABONBA_PTR_GET_DEFAULT(tunnelStatus_, "") };
+      inline Devices& setTunnelStatus(string tunnelStatus) { DARABONBA_PTR_SET_VALUE(tunnelStatus_, tunnelStatus) };
+
+
       // updateTime Field Functions 
       bool hasUpdateTime() const { return this->updateTime_ != nullptr;};
       void deleteUpdateTime() { this->updateTime_ = nullptr;};
@@ -578,7 +748,7 @@ namespace Models
       shared_ptr<string> appStatus_ {};
       // The client version.
       shared_ptr<string> appVersion_ {};
-      // The auto-login status of the client.
+      // The automatic logon status of the client.
       shared_ptr<string> autoLoginStatus_ {};
       // The CPU model of the endpoint device.
       shared_ptr<string> CPU_ {};
@@ -604,23 +774,23 @@ namespace Models
       shared_ptr<string> createTime_ {};
       // The department to which the user belongs.
       shared_ptr<string> department_ {};
-      // The ownership of the endpoint device. Valid values:
+      // The ownership of the terminal device. Valid values:
       // - **Personal**: Personal device.
-      // - **Company**: Corporate device.
+      // - **Company**: Company device.
       shared_ptr<string> deviceBelong_ {};
       // The model of the endpoint device.
       shared_ptr<string> deviceModel_ {};
       // The status of the endpoint device. Valid values:
-      // - **Online**: Online.
-      // - **Offline**: Offline.
-      // - **LongTermOffline**: Long-term offline.
-      // - **Locked**: Locked.
-      // - **Lost**: Reported as lost.
-      // - **Unbound**: Unbound.
+      // - **Online**: online
+      // - **Offline**: offline
+      // - **LongTermOffline**: long-term offline
+      // - **Locked**: locked
+      // - **Lost**: lost
+      // - **Unbound**: unbound
       shared_ptr<string> deviceStatus_ {};
       // The ID of the endpoint device.
       shared_ptr<string> deviceTag_ {};
-      // The operating system type of the endpoint device. Valid values:
+      // The operating system type of the terminal device. Valid values:
       // - **Windows**: Windows.
       // - **macOS**: macOS.
       // - **Linux**: Linux.
@@ -632,9 +802,9 @@ namespace Models
       shared_ptr<string> deviceVersion_ {};
       // The disk model of the endpoint device.
       shared_ptr<string> disk_ {};
-      // The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
+      // The disk encryption status of the user terminal device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
       shared_ptr<string> diskEncryptStatus_ {};
-      // The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+      // The reason why disk encryption failed or is not supported on the user terminal device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
       shared_ptr<string> diskEncryptStatusReason_ {};
       // The office data protection status. Valid values:
       // - **Enabled**: Enabled.
@@ -643,11 +813,13 @@ namespace Models
       // - **Unauthorized**: Unauthorized.
       shared_ptr<string> dlpStatus_ {};
       // The anti-intrusion status. Valid values:
-      // - **Enabled**: Enabled.
-      // - **Disabled**: Disabled.
+      // - **Enabled**: enabled
+      // - **Disabled**: disabled
       shared_ptr<string> edrStatus_ {};
       // The list of full department paths.
       shared_ptr<vector<string>> fullDepartment_ {};
+      // The list of graphics adapters on the endpoint device. Each element represents a graphics adapter. This field may not be returned if graphics adapter information is not reported.
+      shared_ptr<vector<Devices::GraphicsAdapterInfo>> graphicsAdapterInfo_ {};
       // The name of the endpoint device.
       shared_ptr<string> hostname_ {};
       // The Internet access status. Valid values:
@@ -655,11 +827,11 @@ namespace Models
       // - **Disabled**: Disabled.
       // - **Unprovisioned**: Unprovisioned.
       shared_ptr<string> iaStatus_ {};
-      // The internal IP address of the endpoint device.
+      // The internal IP address of the terminal device.
       shared_ptr<string> innerIP_ {};
-      // Indicates whether the device is added to an Active Directory (AD) domain.
+      // Specifies whether the device is joined to an Active Directory (AD) domain.
       shared_ptr<bool> joinAdDomain_ {};
-      // The MAC address of the endpoint device.
+      // The MAC address of the terminal device.
       shared_ptr<string> mac_ {};
       // The IDs of the matched device groups.
       shared_ptr<vector<string>> matchDeviceGroupIds_ {};
@@ -670,7 +842,7 @@ namespace Models
       // - **Disabled**: Disabled.
       // - **Unprovisioned**: Unprovisioned.
       shared_ptr<string> nacStatus_ {};
-      // The list of network interface cards (NICs) on the endpoint.
+      // The list of NICs on the endpoint device.
       shared_ptr<vector<Devices::NetInterfaceInfo>> netInterfaceInfo_ {};
       // The internal network access status. Valid values:
       // - **Enabled**: Enabled.
@@ -686,26 +858,32 @@ namespace Models
       // The user ID.
       shared_ptr<string> saseUserId_ {};
       // Specifies whether sharing is enabled for the device. Valid values:
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // - **true**: Sharing is enabled.
+      // - **false**: Sharing is disabled.
       shared_ptr<bool> sharingStatus_ {};
       // The serial number of the baseboard.
       shared_ptr<string> snBaseBoard_ {};
       // The serial number of the BIOS.
       shared_ptr<string> snBios_ {};
-      // The serial number of the disk drive.
+      // The serial number of the hard disk.
       shared_ptr<string> snDiskDrive_ {};
       // The serial number of the processor.
       shared_ptr<string> snProcessor_ {};
       // The system serial number.
       shared_ptr<string> snSystem_ {};
-      // The logon IP address of the endpoint.
+      // The logon IP address of the endpoint device.
       shared_ptr<string> srcIP_ {};
-      // The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.
+      // The expiration time for temporarily disabling network access control, in UNIX timestamp format and measured in seconds. If temporary disablement is not configured, is enabled in advance, or has expired, 0 is returned.
+      shared_ptr<int64_t> tunnelDisabledUntil_ {};
+      // The network access control configuration status of the user terminal device. This field only reflects the configuration and cannot be used to determine the actual connection status of the client. Network access control applies only to Windows, macOS, and Linux clients, and does not affect mobile devices. Valid values:
+      // - **Enabled**: Enabled. The terminal connects according to the original policy.
+      // - **Disabled**: Temporarily disabled. It will be automatically enabled upon expiration.
+      shared_ptr<string> tunnelStatus_ {};
+      // The last online time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> updateTime_ {};
       // The username.
       shared_ptr<string> username_ {};
-      // The name of the office zone.
+      // The name of the workspace.
       shared_ptr<string> workshop_ {};
     };
 
@@ -739,7 +917,7 @@ namespace Models
     shared_ptr<vector<ListUserDevicesResponseBody::Devices>> devices_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of endpoints.
+    // The total number of endpoint devices.
     shared_ptr<int64_t> totalNum_ {};
   };
 

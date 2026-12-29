@@ -5547,7 +5547,7 @@ GetSaseUserTagResponse Client::getSaseUserTag(const GetSaseUserTagRequest &reque
 }
 
 /**
- * @summary Queries the details of user terminal devices under the current Alibaba Cloud account.
+ * @summary Queries the details of user terminal devices in the current Alibaba Cloud account.
  *
  * @param request GetUserDeviceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5574,7 +5574,7 @@ GetUserDeviceResponse Client::getUserDeviceWithOptions(const GetUserDeviceReques
 }
 
 /**
- * @summary Queries the details of user terminal devices under the current Alibaba Cloud account.
+ * @summary Queries the details of user terminal devices in the current Alibaba Cloud account.
  *
  * @param request GetUserDeviceRequest
  * @return GetUserDeviceResponse
@@ -8477,7 +8477,7 @@ ListUserApplicationsResponse Client::listUserApplications(const ListUserApplicat
 }
 
 /**
- * @summary Queries the list of user endpoint devices under the current Alibaba Cloud account.
+ * @summary Queries the user terminal devices within the current Alibaba Cloud account.
  *
  * @param request ListUserDevicesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8582,6 +8582,10 @@ ListUserDevicesResponse Client::listUserDevicesWithOptions(const ListUserDevices
     query["SortBy"] = request.getSortBy();
   }
 
+  if (!!request.hasTunnelStatuses()) {
+    query["TunnelStatuses"] = request.getTunnelStatuses();
+  }
+
   if (!!request.hasUsername()) {
     query["Username"] = request.getUsername();
   }
@@ -8608,7 +8612,7 @@ ListUserDevicesResponse Client::listUserDevicesWithOptions(const ListUserDevices
 }
 
 /**
- * @summary Queries the list of user endpoint devices under the current Alibaba Cloud account.
+ * @summary Queries the user terminal devices within the current Alibaba Cloud account.
  *
  * @param request ListUserDevicesRequest
  * @return ListUserDevicesResponse
