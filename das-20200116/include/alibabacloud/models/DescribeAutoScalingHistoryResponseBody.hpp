@@ -181,29 +181,29 @@ namespace Models
         // The error code returned by the internal scaling task. Valid values:
         // 
         // - **Insufficient_Balance**: The account balance is insufficient or unpaid orders exist.
-        // - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specifications is reached.
+        // - **REACH_SPEC_UPPERBOUND**: The upper limit of instance specifications is reached.
         // - **Control_Error_Timeout_Msg**: The management and control task timed out.
-        // - **Invoke_Rds_Api_Error_Msg**: Failed to call the ApsaraDB RDS API.
+        // - **Invoke_Rds_Api_Error_Msg**: The call to the ApsaraDB RDS API failed.
         shared_ptr<string> errorCode_ {};
         // The number of CPU cores of the original instance.
         shared_ptr<int32_t> originCore_ {};
-        // The original instance type code.
+        // The original instance type.
         shared_ptr<string> originInstanceClass_ {};
         // The memory size of the original instance. Unit: GB.
         shared_ptr<double> originMemory_ {};
-        // The task type for automatic scaling for performance optimization. Valid values:
-        // - **SCALE_UP**: Automatic scale-up.
-        // - **SCALE_DOWN**: Automatic scale-down.
+        // The node type for automatic performance extension. Valid values:
+        // - **SCALE_UP**: Automatic scale-up of instance specifications.
+        // - **SCALE_DOWN**: Automatic scale-down of instance specifications.
         shared_ptr<string> scaleType_ {};
         // The number of CPU cores of the target instance.
         shared_ptr<int32_t> targetCore_ {};
-        // The target instance type code.
+        // The target instance type.
         shared_ptr<string> targetInstanceClass_ {};
         // The memory size of the target instance. Unit: GB.
         shared_ptr<double> targetMemory_ {};
-        // The execution status of the task. Valid values:
-        // - **true**: The execution was successful.
-        // - **false**: The execution failed.
+        // The task execution status. Valid values:
+        // - **true**: The task was executed successfully.
+        // - **false**: The task failed.
         shared_ptr<bool> taskExcuteStatus_ {};
         // The task execution time. The time is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> taskTime_ {};
@@ -264,15 +264,15 @@ namespace Models
 
 
     protected:
-      // The Redis bandwidth elastic scaling history. This feature is not supported.
+      // The bandwidth elastic scaling history records of ApsaraDB for Redis. This feature is not supported.
       shared_ptr<vector<Darabonba::Json>> bandwidth_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The Redis resource scaling history. This feature is not supported.
+      // The resource expansion history of ApsaraDB for Redis. This feature is not supported.
       shared_ptr<vector<Darabonba::Json>> resource_ {};
-      // The Redis automatic shard scaling history. This feature is not supported.
+      // The automatic shard expansion history of ApsaraDB for Redis. This feature is not supported.
       shared_ptr<vector<Darabonba::Json>> shard_ {};
-      // The history of automatic scaling for performance optimization.
+      // The automatic performance extension history records.
       shared_ptr<vector<Data::SpecHistory>> specHistory_ {};
       // The storage expansion history. This feature is not supported.
       shared_ptr<vector<Darabonba::Json>> storage_ {};
@@ -318,11 +318,11 @@ namespace Models
 
 
   protected:
-    // The status code. A value of 200 indicates success.
+    // The HTTP status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The elastic scaling history.
+    // The elastic scaling history records.
     shared_ptr<DescribeAutoScalingHistoryResponseBody::Data> data_ {};
-    // The message returned by the request.
+    // The message returned for the request.
     // > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
     // The request ID.

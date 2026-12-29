@@ -279,13 +279,13 @@ namespace Models
 
 
     protected:
-      // The arguments for the tool call.
+      // The arguments of the called tool.
       shared_ptr<string> arguments_ {};
       // The tool ID.
       shared_ptr<string> id_ {};
       // The name of the called tool.
       shared_ptr<string> name_ {};
-      // The status of the tool invoke.
+      // The tool invoke status.
       shared_ptr<string> status_ {};
     };
 
@@ -709,11 +709,11 @@ namespace Models
     shared_ptr<string> parentSubagentRunId_ {};
     // The tool invoke ID that initiated the current subtask.
     shared_ptr<string> parentToolCallId_ {};
-    // The array of JSON Patch operations used to update the activity card content in sequence.
+    // The array of JSON Patch operations that sequentially update the content of the activity card.
     Darabonba::Json patch_ {};
     // The cloud service type.
     shared_ptr<string> product_ {};
-    // The query ID. This is the same as the QueryId request parameter.
+    // The query ID. This value is the same as the QueryId request parameter.
     shared_ptr<string> queryId_ {};
     // The supplementary information attached to the event, which may include the tool execution status.
     Darabonba::Json rawEvent_ {};
@@ -725,13 +725,13 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The result data carried by the run or subtask end event.
     Darabonba::Json result_ {};
-    // The role of the sender of the current message.
+    // The sender role of the current message.
     shared_ptr<string> role_ {};
     // The run ID of the current conversation turn, which corresponds to the QueryId.
     shared_ptr<string> runId_ {};
-    // The sequence number of the event within the current turn, which is used for sorting and resuming interrupted streams.
+    // The sequence number of the event within the current turn. This number is used for sorting and resuming interrupted connections.
     shared_ptr<int64_t> sequence_ {};
-    // The session ID. This is the same as the SessionId request parameter.
+    // The session ID. This value is the same as the SessionId request parameter.
     shared_ptr<string> sessionId_ {};
     // The complete snapshot of the current state.
     Darabonba::Json snapshot_ {};
@@ -739,7 +739,7 @@ namespace Models
     shared_ptr<string> source_ {};
     // The name of the current execution step.
     shared_ptr<string> stepName_ {};
-    // The list of sub-agent calls.
+    // The list of sub-agent call information.
     shared_ptr<vector<GetYaoChiAgentResponseBody::SubAgentCall>> subAgentCall_ {};
     // The run ID of the current sub-agent.
     shared_ptr<string> subagentRunId_ {};
@@ -755,7 +755,7 @@ namespace Models
     shared_ptr<string> toolCallId_ {};
     // The name of the called tool.
     shared_ptr<string> toolCallName_ {};
-    // The AG-UI event type, which is used to determine which fields are included in the current event.
+    // The AG-UI event type. This type is used to determine which fields are included in the current event.
     shared_ptr<string> type_ {};
     // The card tool invoke list.
     shared_ptr<vector<GetYaoChiAgentResponseBody::UiFunctionCall>> uiFunctionCall_ {};

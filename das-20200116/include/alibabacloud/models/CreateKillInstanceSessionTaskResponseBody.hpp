@@ -77,19 +77,19 @@ namespace Models
   protected:
     // The returned status code.
     shared_ptr<int64_t> code_ {};
-    // The task ID for terminating sessions.
+    // The ID of the task to terminate sessions.
     // 
-    // > When you invoke this API operation for a PolarDB for MySQL instance with the **NodeId** request parameter left empty (no node ID specified) and the **KillAllSessions** request parameter set to **true** (terminate all sessions), a list of task IDs is returned based on the number of nodes, such as ["f77d535b45405bd462b21caa3ee8\*\*\*\*", "e93ab549abb081eb5dcd5396a29b\*\*\*\*"\].
+    // > If you invoke this API operation for a PolarDB for MySQL instance, leave the **NodeId** request parameter empty (which means no node ID is specified), and set the **KillAllSessions** request parameter to **true** (which means terminating all sessions), a list of task IDs is returned based on the number of nodes. Example: ["f77d535b45405bd462b21caa3ee8\*\*\*\*", "e93ab549abb081eb5dcd5396a29b\*\*\*\*"\].
     shared_ptr<string> data_ {};
     // The returned message.
-    // >If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
+    // > If the request is successful, Successful is returned. If the request fails, an error message such as an error code is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful. Valid values:
     // 
-    // - **true**: The request is successful.
-    // - **false**: The request fails.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

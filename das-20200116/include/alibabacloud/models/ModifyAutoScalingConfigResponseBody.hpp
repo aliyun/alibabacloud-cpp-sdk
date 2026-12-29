@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The returned status code.
+    // The returned HTTP status code.
     shared_ptr<string> code_ {};
     // The returned message.
     // > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.

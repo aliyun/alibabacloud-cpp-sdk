@@ -114,21 +114,21 @@ namespace Models
   protected:
     // Optional. The additional information in JSON string format.
     shared_ptr<string> extraInfo_ {};
-    // Optional. Required for multimodal interaction. The OSS paths of multimodal resources. Separate multiple paths with commas.
+    // Optional. Required for multimodal interaction. The resource paths for multimodal resources, such as OSS paths. Separate multiple paths with commas (,).
     shared_ptr<string> imageKeys_ {};
     // The sequence number of the last event received by the client during a reconnection. The value must be a non-negative integer. You must include the original SessionId and QueryId, and keep the original request content unchanged.
     shared_ptr<int64_t> lastEventId_ {};
     // The JSON string of the AG-UI message array. Each message contains an id and a role, and the array must contain at least one valid user message. This parameter is used only when Protocol is set to agui and is mutually exclusive with Query and Resume.
     shared_ptr<string> messages_ {};
-    // The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui in every request.
+    // The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui for every request.
     shared_ptr<string> protocol_ {};
     // The natural language description of the query.
     shared_ptr<string> query_ {};
     // The JSON string of the AG-UI array for resuming an interaction. Pass the original SessionId, use the interruptId returned by the interrupt event, and specify the payload based on the interaction type. This parameter is mutually exclusive with Query and Messages.
     shared_ptr<string> resume_ {};
-    // Optional. The session ID in UUID format. If not specified, a new session is created. To maintain context in a conversation, use the same session ID.
+    // Optional. The session ID in UUID format. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.
     shared_ptr<string> sessionId_ {};
-    // Optional. The source cloud service. Specifies the cloud service to which the Q&A belongs. Default value: yaochi.
+    // Optional. The source cloud service. Specifies the cloud service to which the query belongs. Default value: yaochi.
     shared_ptr<string> source_ {};
   };
 

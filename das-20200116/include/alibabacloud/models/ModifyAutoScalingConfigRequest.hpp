@@ -95,12 +95,12 @@ namespace Models
 
 
     protected:
-      // Specifies whether to apply the configurations under the **Storage** configuration item for the automatic storage expansion feature:
+      // Specifies whether the configuration under the **Storage** configuration item for the automatic storage scaling feature is applied:
       // 
       // - **true**: Yes.
       // - **false**: No.
       shared_ptr<bool> apply_ {};
-      // The threshold of average storage space utilization that triggers automatic storage expansion. Unit: %. Valid values:
+      // The threshold of the average storage space utilization that triggers automatic storage scaling. Unit: %. Valid values:
       // - **50**
       // - **60**
       // - **70**
@@ -109,12 +109,12 @@ namespace Models
       shared_ptr<int32_t> diskUsageUpperThreshold_ {};
       // The upper limit of the storage space. The value must be greater than or equal to the current total storage space of the instance. Valid values:
       // 
-      // - ESSD cloud disk upper limit: 32,000 GB.
-      // - Standard SSD upper limit: 6,000 GB.
+      // - Upper limit for ESSDs: 32,000 GB.
+      // - Upper limit for standard SSDs: 6,000 GB.
       // 
-      // > Standard SSDs are retired. [Upgrade to ESSD cloud disks](https://help.aliyun.com/document_detail/314678.html).
+      // > Standard SSDs have been retired. [Upgrade to ESSDs](https://help.aliyun.com/document_detail/314678.html).
       shared_ptr<int32_t> maxStorage_ {};
-      // Specifies whether to enable automatic storage expansion:
+      // Specifies whether automatic storage scaling is enabled:
       // 
       // - **true**: Yes.
       // - **false**: No.
@@ -223,7 +223,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether to apply the configurations under the **Spec** configuration item for the specification elastic scaling feature:
+      // Specifies whether the configuration under the **Spec** configuration item for the specification elastic scaling feature is applied:
       // 
       // - **true**: Yes.
       // - **false**: No.
@@ -233,7 +233,7 @@ namespace Models
       // - PolarDB for MySQL Cluster Edition: **5m**, **10m**, **30m**, **1h**, **2h**, **3h**, **1d**, and **7d**.
       // - ApsaraDB RDS for MySQL high availability series cloud disk edition: **5m**, **10m**, **30m**, **1h**, **2h**, **3h**, **1d**, and **7d**.
       shared_ptr<string> coolDownTime_ {};
-      // The threshold of average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:
+      // The threshold of the average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:
       // 
       // - **50**
       // - **60**
@@ -241,24 +241,24 @@ namespace Models
       // - **80**
       // - **90**
       // 
-      // >Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
+      // >Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
       shared_ptr<int32_t> cpuUsageUpperThreshold_ {};
       // Specifies whether automatic specification scale-down is enabled:
       // - **true**: Yes.
       // - **false**: No.
       // 
-      // >Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
+      // >Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
       shared_ptr<bool> downgrade_ {};
       // The maximum number of read-only nodes for the instance.
       // 
       // >Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition.
       shared_ptr<int32_t> maxReadOnlyNodes_ {};
-      // The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same series of the database instance. For more details, see the specification documentation for each database instance:
+      // The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same instance family. For more details, see the specification documentation for each database instance:
       // <props="china">
       // 
       // - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
       // - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
-      // - For Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
+      // - For Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition), see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
       // 
       // 
       // 
@@ -267,20 +267,20 @@ namespace Models
       // - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
       // - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
       shared_ptr<string> maxSpec_ {};
-      // The threshold of average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:
+      // The threshold of the average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:
       // - **50**
       // - **60**
       // - **70**
       // - **80**
       // - **90**
       // 
-      // >Notice: You must set this parameter when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition on the China site.
+      // >Notice: You must set this parameter when the target database instance is Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition) on the China site.
       shared_ptr<int32_t> memUsageUpperThreshold_ {};
       // The observation window. The parameter value consists of a number and a time unit suffix. The supported database instances and valid values are as follows. The time suffix **m** indicates minutes, and **h** indicates hours:
       // 
       // - PolarDB for MySQL Cluster Edition: **5m**, **10m**, **15m**, and **30m**.
       // - ApsaraDB RDS for MySQL high availability series cloud disk edition: **5m**, **20m**, **30m**, **40m**, and **1h**.
-      // - Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition: **5m**, **10m**, **15m**, and **30m**.
+      // - Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition): **5m**, **10m**, **15m**, and **30m**.
       shared_ptr<string> observationWindowSize_ {};
       // Specifies whether to enable automatic specification scale-up:
       // 
@@ -391,12 +391,12 @@ namespace Models
 
 
     protected:
-      // Specifies whether to apply the configurations under the **Shard** configuration item for the shard elastic scaling feature:
+      // Specifies whether the configuration under the **Shard** configuration item for the shard elastic scaling feature is applied:
       // 
       // - **true**: Yes.
       // - **false**: No.
       // 
-      // >Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) edition in cluster architecture on the China site.
+      // >Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis OSS-compatible) Cloud-native Edition (formerly cloud disk edition) in the cluster architecture on the China site.
       shared_ptr<bool> apply_ {};
       // Specifies whether to enable automatic shard reduction:
       // 
@@ -415,13 +415,13 @@ namespace Models
       shared_ptr<string> downgradeObservationWindowSize_ {};
       // The maximum total number of shards for the instance. The value must be a positive integer. Valid values: 4 to 32.
       shared_ptr<int32_t> maxShards_ {};
-      // The threshold of average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:
+      // The threshold of the average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:
       // 
       // - **10**
       // - **20**
       // - **30**
       shared_ptr<int32_t> memUsageLowerThreshold_ {};
-      // The threshold of average memory utilization that triggers automatic shard addition. Unit: %. Valid values:
+      // The threshold of the average memory utilization that triggers automatic shard addition. Unit: %. Valid values:
       // 
       // - **50**
       // - **60**
@@ -510,12 +510,12 @@ namespace Models
 
 
     protected:
-      // Specifies whether to apply the configurations under the **Resource** configuration item for the resource elastic scaling feature:
+      // Specifies whether the configuration under the **Resource** configuration item for the resource elastic scaling feature is applied:
       // 
       // - **true**: Yes.
       // - **false**: No.
       shared_ptr<bool> apply_ {};
-      // The threshold of average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:
+      // The threshold of the average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:
       // 
       // - **70**
       // - **80**
@@ -530,7 +530,7 @@ namespace Models
       // - **20m**
       // - **30m**
       shared_ptr<string> downgradeObservationWindowSize_ {};
-      // Specifies whether to enable resource elastic scaling:
+      // Specifies whether resource elastic scaling is enabled:
       // 
       // - **true**: Yes.
       // - **false**: No.
@@ -620,18 +620,18 @@ namespace Models
 
 
     protected:
-      // Specifies whether to apply the configurations under the **Bandwidth** configuration item for the bandwidth elastic scaling feature:
+      // Specifies whether the configuration under the **Bandwidth** configuration item for the bandwidth elastic scaling feature is applied:
       // 
       // - **true**: Yes.
       // - **false**: No.
       shared_ptr<bool> apply_ {};
-      // The threshold of average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:
+      // The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:
       // 
       // - **10**
       // - **20**
       // - **30**
       shared_ptr<int32_t> bandwidthUsageLowerThreshold_ {};
-      // The threshold of average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:
+      // The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:
       // 
       // - **50**
       // - **60**
@@ -727,7 +727,7 @@ namespace Models
     shared_ptr<ModifyAutoScalingConfigRequest::Shard> shard_ {};
     // The configuration items for the specification elastic scaling feature.
     shared_ptr<ModifyAutoScalingConfigRequest::Spec> spec_ {};
-    // The configuration items for the automatic storage expansion feature.
+    // The configuration items for the automatic storage scaling feature.
     shared_ptr<ModifyAutoScalingConfigRequest::Storage> storage_ {};
   };
 

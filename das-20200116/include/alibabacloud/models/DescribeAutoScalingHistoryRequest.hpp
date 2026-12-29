@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The elastic scaling business type to query. Only **SPEC** is supported, which indicates that only the history of automatic scaling for performance optimization is queried.
+    // The elastic scaling task type to query. Currently, only **SPEC** is supported, which indicates that only the automatic performance extension history can be queried.
     // 
     // This parameter is required.
     shared_ptr<string> autoScalingTaskType_ {};
@@ -77,7 +77,7 @@ namespace Models
     shared_ptr<int64_t> endTime_ {};
     // The instance ID.
     // 
-    // > Only ApsaraDB RDS for MySQL instances are supported.
+    // > Currently, only ApsaraDB RDS for MySQL instances are supported.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

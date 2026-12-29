@@ -111,14 +111,14 @@ namespace Models
 
 
       protected:
-        // The average storage utilization threshold that triggers automatic storage scaling. Unit: %.
+        // The threshold of the average storage utilization that triggers automatic storage scaling. Unit: %.
         shared_ptr<int32_t> diskUsageUpperThreshold_ {};
-        // The maximum storage capacity. Unit: GB.
+        // The upper limit of the storage capacity. Unit: GB.
         shared_ptr<int32_t> maxStorage_ {};
         // Indicates whether automatic storage scaling is enabled. Valid values:
         // 
-        // - **true**: Enabled.
-        // - **false**: Disabled.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> upgrade_ {};
       };
 
@@ -215,7 +215,7 @@ namespace Models
 
 
       protected:
-        // The cool-down period. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        // The cool-down period. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         // 
         // - **s**: seconds.
         // - **m**: minutes.
@@ -224,32 +224,32 @@ namespace Models
         // 
         // > For example, **5m** indicates 5 minutes.
         shared_ptr<string> coolDownTime_ {};
-        // The average CPU utilization threshold that triggers automatic specification scale-up. Unit: %.
+        // The threshold of the average CPU utilization that triggers automatic scale-up for instance specifications. Unit: %.
         shared_ptr<int32_t> cpuUsageUpperThreshold_ {};
-        // Indicates whether automatic specification scale-down is enabled. Valid values:
+        // Indicates whether automatic scale-down for instance specifications is enabled. Valid values:
         // 
-        // - **true**: Enabled.
-        // - **false**: Disabled.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> downgrade_ {};
         // The maximum number of read-only nodes for the instance.
         shared_ptr<int32_t> maxReadOnlyNodes_ {};
-        // The maximum specification for automatic scale-up. For details, refer to the product specification documentation for each database instance:
+        // The upper limit of the specification for automatic scale-up. For details, see the product specification documents for each database instance:
         // <props="china">
         // 
         // - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
-        // - For ApsaraDB RDS for MySQL high-availability series with cloud disks, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
-        // - For Redis community cloud disk edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
+        // - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
+        // - For ApsaraDB for Redis community cloud disk edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
         // 
         // 
         // 
         // <props="intl">
         // 
         // - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
-        // - For ApsaraDB RDS for MySQL high-availability series with cloud disks, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
+        // - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
         shared_ptr<string> maxSpec_ {};
-        // The average memory utilization threshold that triggers automatic specification scale-up. Unit: %.
+        // The threshold of the average memory utilization that triggers automatic scale-up for instance specifications. Unit: %.
         shared_ptr<int32_t> memUsageUpperThreshold_ {};
-        // The observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        // The observation window. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         // 
         // - **s**: seconds.
         // - **m**: minutes.
@@ -258,10 +258,10 @@ namespace Models
         // 
         // > For example, **5m** indicates 5 minutes.
         shared_ptr<string> observationWindowSize_ {};
-        // Indicates whether automatic specification scale-up is enabled. Valid values:
+        // Indicates whether automatic scale-up for instance specifications is enabled. Valid values:
         // 
-        // - **true**: Enabled.
-        // - **false**: Disabled.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> upgrade_ {};
       };
 
@@ -360,10 +360,10 @@ namespace Models
       protected:
         // Indicates whether automatic shard removal is enabled. Valid values:
         // 
-        // - **true**: Enabled.
-        // - **false**: Disabled.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> downgrade_ {};
-        // The observation window for automatic shard removal. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        // The observation window for automatic shard removal. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         // - **s**: seconds.
         // - **m**: minutes.
         // - **h**: hours.
@@ -373,18 +373,18 @@ namespace Models
         shared_ptr<string> downgradeObservationWindowSize_ {};
         // The maximum total number of shards for the instance.
         shared_ptr<int32_t> maxShards_ {};
-        // The average memory utilization threshold that triggers automatic shard removal. Unit: %.
+        // The threshold of the average memory utilization that triggers automatic shard removal. Unit: %.
         shared_ptr<int32_t> memUsageLowerThreshold_ {};
-        // The average memory utilization threshold that triggers automatic shard addition. Unit: %.
+        // The threshold of the average memory utilization that triggers automatic shard addition. Unit: %.
         shared_ptr<int32_t> memUsageUpperThreshold_ {};
         // The minimum total number of shards for the instance.
         shared_ptr<int32_t> minShards_ {};
         // Indicates whether automatic shard addition is enabled. Valid values:
         // 
-        // - **true**: Enabled.
-        // - **false**: Disabled.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> upgrade_ {};
-        // The observation window for automatic shard addition. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        // The observation window for automatic shard addition. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         // 
         // - **s**: seconds.
         // - **m**: minutes.
@@ -460,11 +460,11 @@ namespace Models
 
 
       protected:
-        // The CPU scale-up increment.
+        // The CPU scaling increment.
         shared_ptr<int32_t> cpuStep_ {};
-        // The average CPU utilization threshold that triggers automatic local resource scale-up. Unit: %.
+        // The threshold of the average CPU utilization that triggers automatic scale-up for local resources. Unit: %.
         shared_ptr<int32_t> cpuUsageUpperThreshold_ {};
-        // The scale-down observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        // The observation window for scale-down. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         // 
         // - **s**: seconds.
         // - **m**: minutes.
@@ -473,12 +473,12 @@ namespace Models
         // 
         // > For example, **5m** indicates 5 minutes.
         shared_ptr<string> downgradeObservationWindowSize_ {};
-        // Indicates whether local resource elastic scaling is enabled. Valid values:
+        // Indicates whether elastic scaling for local resources is enabled. Valid values:
         // 
-        // - **true**: Enabled.
-        // - **false**: Disabled.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> enable_ {};
-        // The scale-up observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        // The observation window for scale-up. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         // 
         // - **s**: seconds.
         // - **m**: minutes.
@@ -554,16 +554,16 @@ namespace Models
 
 
       protected:
-        // The average bandwidth usage threshold that triggers automatic bandwidth downgrade. Unit: %.
+        // The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %.
         shared_ptr<int32_t> bandwidthUsageLowerThreshold_ {};
-        // The average bandwidth usage threshold that triggers automatic bandwidth upgrade. Unit: %.
+        // The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %.
         shared_ptr<int32_t> bandwidthUsageUpperThreshold_ {};
         // Indicates whether automatic bandwidth downgrade is enabled. Valid values:
         // 
-        // - **true**: Enabled.
-        // - **false**: Disabled.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> downgrade_ {};
-        // The observation window for automatic bandwidth upgrade. The value consists of a number and a time unit suffix. The time unit suffixes are:
+        // The observation window for automatic bandwidth upgrade. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
         // 
         // - **s**: seconds.
         // - **m**: minutes.
@@ -573,8 +573,8 @@ namespace Models
         // > For example, **5m** indicates 5 minutes.
         shared_ptr<string> observationWindowSize_ {};
         // Indicates whether automatic bandwidth upgrade is enabled. Valid values:
-        // - **true**: Enabled.
-        // - **false**: Disabled.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> upgrade_ {};
       };
 
@@ -626,15 +626,15 @@ namespace Models
 
 
     protected:
-      // The bandwidth elastic scaling feature configuration of the instance.
+      // The elastic scaling feature configuration for instance bandwidth.
       shared_ptr<Data::Bandwidth> bandwidth_ {};
-      // The local resource elastic scaling feature configuration of the instance.
+      // The elastic scaling feature configuration for local resources of the instance.
       shared_ptr<Data::Resource> resource_ {};
-      // The shard elastic scaling feature configuration of the instance.
+      // The elastic scaling feature configuration for instance shards.
       shared_ptr<Data::Shard> shard_ {};
-      // The specification elastic scaling feature configuration.
+      // The elastic scaling feature configuration for instance specifications.
       shared_ptr<Data::Spec> spec_ {};
-      // The Automatic storage scaling feature configuration of the instance.
+      // The automatic storage scaling feature configuration for instance storage.
       shared_ptr<Data::Storage> storage_ {};
     };
 
@@ -688,10 +688,10 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
+    // Indicates whether the request was successful. Valid values:
     // 
-    // - **true**: The request is successful.
-    // - **false**: The request fails.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };
 
