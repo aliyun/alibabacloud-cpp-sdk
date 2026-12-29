@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The response code. Ok is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // The response message.
+    // The response message, which describes the request processing result.
     shared_ptr<string> message_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

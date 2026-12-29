@@ -67,6 +67,7 @@
 #include <alibabacloud/models/HttpRouteSystemParameterMapping.hpp>
 #include <alibabacloud/models/HttpRouteSystemParameters.hpp>
 #include <alibabacloud/models/HttpApiPolicyConfigs.hpp>
+#include <alibabacloud/models/TaskDifficultyRouting.hpp>
 #include <alibabacloud/models/HttpApiDeployConfig.hpp>
 #include <alibabacloud/models/HttpApiVersionInfo.hpp>
 #include <alibabacloud/models/HttpApiApiInfo.hpp>
@@ -630,6 +631,9 @@
 #include <alibabacloud/models/ListGatewayLoadBalancersRequest.hpp>
 #include <alibabacloud/models/ListGatewayLoadBalancersResponseBody.hpp>
 #include <alibabacloud/models/ListGatewayLoadBalancersResponse.hpp>
+#include <alibabacloud/models/ListGatewayQuotaRuleSubjectPackageOperationsRequest.hpp>
+#include <alibabacloud/models/ListGatewayQuotaRuleSubjectPackageOperationsResponseBody.hpp>
+#include <alibabacloud/models/ListGatewayQuotaRuleSubjectPackageOperationsResponse.hpp>
 #include <alibabacloud/models/ListGatewayQuotaRulesRequest.hpp>
 #include <alibabacloud/models/ListGatewayQuotaRulesResponseBody.hpp>
 #include <alibabacloud/models/ListGatewayQuotaRulesResponse.hpp>
@@ -779,6 +783,9 @@
 #include <alibabacloud/models/QueryConsumerAuthorizationRulesRequest.hpp>
 #include <alibabacloud/models/QueryConsumerAuthorizationRulesResponseBody.hpp>
 #include <alibabacloud/models/QueryConsumerAuthorizationRulesResponse.hpp>
+#include <alibabacloud/models/RechargeGatewayQuotaRuleSubjectPackageRequest.hpp>
+#include <alibabacloud/models/RechargeGatewayQuotaRuleSubjectPackageResponseBody.hpp>
+#include <alibabacloud/models/RechargeGatewayQuotaRuleSubjectPackageResponse.hpp>
 #include <alibabacloud/models/RefreshPluginOAuthCodeRequest.hpp>
 #include <alibabacloud/models/RefreshPluginOAuthCodeResponseBody.hpp>
 #include <alibabacloud/models/RefreshPluginOAuthCodeResponse.hpp>

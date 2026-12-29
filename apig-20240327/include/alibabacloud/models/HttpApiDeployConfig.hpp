@@ -8,6 +8,7 @@
 #include <alibabacloud/models/HttpApiMockContract.hpp>
 #include <alibabacloud/models/HttpApiPolicyConfigs.hpp>
 #include <alibabacloud/models/Backend.hpp>
+#include <alibabacloud/models/TaskDifficultyRouting.hpp>
 #include <alibabacloud/models/TaskScenarioRouting.hpp>
 using namespace std;
 using json = nlohmann::json;
@@ -41,6 +42,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(serviceConfigs, serviceConfigs_);
       DARABONBA_PTR_TO_JSON(subDomains, subDomains_);
       DARABONBA_PTR_TO_JSON(systemModelTiers, systemModelTiers_);
+      DARABONBA_PTR_TO_JSON(taskDifficultyRouting, taskDifficultyRouting_);
       DARABONBA_PTR_TO_JSON(taskScenarioRouting, taskScenarioRouting_);
     };
     friend void from_json(const Darabonba::Json& j, HttpApiDeployConfig& obj) { 
@@ -65,6 +67,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(serviceConfigs, serviceConfigs_);
       DARABONBA_PTR_FROM_JSON(subDomains, subDomains_);
       DARABONBA_PTR_FROM_JSON(systemModelTiers, systemModelTiers_);
+      DARABONBA_PTR_FROM_JSON(taskDifficultyRouting, taskDifficultyRouting_);
       DARABONBA_PTR_FROM_JSON(taskScenarioRouting, taskScenarioRouting_);
     };
     HttpApiDeployConfig() = default ;
@@ -351,7 +354,7 @@ namespace Models
 
 
     protected:
-      // The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
+      // The capability tier for intelligent routing candidates. Specify this only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
       shared_ptr<string> capabilityTier_ {};
       // The gateway service ID.
       shared_ptr<string> gatewayServiceId_ {};
@@ -464,7 +467,7 @@ namespace Models
 
 
     protected:
-      // The imported ExtProc gRPC service ID. Required when creating a REST operation or ModelAPI. Must match the service currently bound to the resource during updates.
+      // The imported ExtProc gRPC service ID. This is required when creating a REST operation or ModelAPI. During an update, it must match the service currently bound to the resource.
       shared_ptr<string> serviceId_ {};
     };
 
@@ -528,7 +531,7 @@ namespace Models
         && this->dfpConfig_ == nullptr && this->enableSystemModels_ == nullptr && this->envDomainIds_ == nullptr && this->envDomainInfos_ == nullptr && this->environmentId_ == nullptr
         && this->gatewayId_ == nullptr && this->gatewayInfo_ == nullptr && this->gatewayType_ == nullptr && this->mock_ == nullptr && this->policyConfigs_ == nullptr
         && this->restApiRouteMode_ == nullptr && this->routeBackend_ == nullptr && this->serviceConfigs_ == nullptr && this->subDomains_ == nullptr && this->systemModelTiers_ == nullptr
-        && this->taskScenarioRouting_ == nullptr; };
+        && this->taskDifficultyRouting_ == nullptr && this->taskScenarioRouting_ == nullptr; };
     // aiAutoRouterSubtype Field Functions 
     bool hasAiAutoRouterSubtype() const { return this->aiAutoRouterSubtype_ != nullptr;};
     void deleteAiAutoRouterSubtype() { this->aiAutoRouterSubtype_ = nullptr;};
@@ -702,6 +705,15 @@ namespace Models
     inline HttpApiDeployConfig& setSystemModelTiers(vector<string> && systemModelTiers) { DARABONBA_PTR_SET_RVALUE(systemModelTiers_, systemModelTiers) };
 
 
+    // taskDifficultyRouting Field Functions 
+    bool hasTaskDifficultyRouting() const { return this->taskDifficultyRouting_ != nullptr;};
+    void deleteTaskDifficultyRouting() { this->taskDifficultyRouting_ = nullptr;};
+    inline const TaskDifficultyRouting & getTaskDifficultyRouting() const { DARABONBA_PTR_GET_CONST(taskDifficultyRouting_, TaskDifficultyRouting) };
+    inline TaskDifficultyRouting getTaskDifficultyRouting() { DARABONBA_PTR_GET(taskDifficultyRouting_, TaskDifficultyRouting) };
+    inline HttpApiDeployConfig& setTaskDifficultyRouting(const TaskDifficultyRouting & taskDifficultyRouting) { DARABONBA_PTR_SET_VALUE(taskDifficultyRouting_, taskDifficultyRouting) };
+    inline HttpApiDeployConfig& setTaskDifficultyRouting(TaskDifficultyRouting && taskDifficultyRouting) { DARABONBA_PTR_SET_RVALUE(taskDifficultyRouting_, taskDifficultyRouting) };
+
+
     // taskScenarioRouting Field Functions 
     bool hasTaskScenarioRouting() const { return this->taskScenarioRouting_ != nullptr;};
     void deleteTaskScenarioRouting() { this->taskScenarioRouting_ = nullptr;};
@@ -714,7 +726,7 @@ namespace Models
   protected:
     // The intelligent routing subtype. TaskDifficulty routes by task difficulty, and TaskScenario routes by task scenario. If this field is omitted during creation, task difficulty is used. If omitted during an update to an existing API, the saved value is retained.
     shared_ptr<string> aiAutoRouterSubtype_ {};
-    // Specifies whether to automatically deploy.
+    // Specifies whether to deploy automatically.
     shared_ptr<bool> autoDeploy_ {};
     // The publish scenario.
     shared_ptr<string> backendScene_ {};
@@ -722,9 +734,9 @@ namespace Models
     shared_ptr<vector<string>> builtinRouteNames_ {};
     // The list of custom domain IDs.
     shared_ptr<vector<string>> customDomainIds_ {};
-    // The list of custom domain information.
+    // The list of custom domain content.
     shared_ptr<vector<HttpApiDeployConfig::CustomDomainInfos>> customDomainInfos_ {};
-    // The fixed dynamic forwarding and ExtProc combination. For REST APIs, submit in the deployConfigs of the operation. For ModelAPIs, submit in the deployConfigs of the API. When creating either, you must submit both gatewayId and dfpConfig.serviceId in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the current gateway-bound plugin. This field is not supported for API-level configurations of standard HTTP APIs.
+    // The combination of fixed dynamic forwarding and ExtProc. For REST APIs, this is submitted in the deployConfigs of the operation. For ModelAPIs, this is submitted in the deployConfigs of the API. When creating either, both gatewayId and dfpConfig.serviceId must be submitted in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the plugin bound to the current gateway. API-level configurations for standard HTTP APIs do not support this field.
     shared_ptr<HttpApiDeployConfig::DfpConfig> dfpConfig_ {};
     // Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
     shared_ptr<bool> enableSystemModels_ {};
@@ -744,7 +756,7 @@ namespace Models
     shared_ptr<HttpApiMockContract> mock_ {};
     // The list of policy configurations.
     shared_ptr<vector<HttpApiPolicyConfigs>> policyConfigs_ {};
-    // The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.
+    // The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.
     shared_ptr<string> restApiRouteMode_ {};
     // The backend service information.
     shared_ptr<Backend> routeBackend_ {};
@@ -752,9 +764,11 @@ namespace Models
     shared_ptr<vector<HttpApiDeployConfig::ServiceConfigs>> serviceConfigs_ {};
     // The list of subdomains.
     shared_ptr<vector<HttpApiDeployConfig::SubDomains>> subDomains_ {};
-    // The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
+    // The collection of explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
     shared_ptr<vector<string>> systemModelTiers_ {};
-    // The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.
+    // The three-tier target configuration by task difficulty. This applies only to dedicated instances that support this capability and have only Chat enabled. If the entire item is omitted during an update, the original configuration is retained.
+    shared_ptr<TaskDifficultyRouting> taskDifficultyRouting_ {};
+    // The routing configuration by task scenario. This includes up to 10 customer categories and one required fallback model.
     shared_ptr<TaskScenarioRouting> taskScenarioRouting_ {};
   };
 

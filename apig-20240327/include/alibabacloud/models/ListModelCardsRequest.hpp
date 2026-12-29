@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The target gateway ID.
+    // The ID of the target gateway. Specifies the gateway for which to query model cards.
     shared_ptr<string> gatewayId_ {};
-    // The model provider identifier, used to filter model cards by model provider.
+    // The model provider identifier used to filter model cards by provider.
     shared_ptr<string> provider_ {};
   };
 

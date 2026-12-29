@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. Ok is returned if the request succeeds.
     shared_ptr<string> code_ {};
-    // The response message.
+    // The response message that indicates the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request ID used to track the call.
     shared_ptr<string> requestId_ {};
   };
 

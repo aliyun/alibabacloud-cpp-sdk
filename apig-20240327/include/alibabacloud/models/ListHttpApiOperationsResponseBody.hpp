@@ -101,7 +101,7 @@ namespace Models
       shared_ptr<int32_t> pageNumber_ {};
       // The number of API operations returned per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of API operations that meet the conditions.
+      // The total number of API operations that meet the filter conditions.
       shared_ptr<int32_t> totalSize_ {};
     };
 
@@ -138,13 +138,13 @@ namespace Models
 
 
   protected:
-    // The response status code. Ok indicates a successful request.
+    // The response status code. A value of Ok indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The API operation list data, including pagination information and API operation entries.
+    // The list of API operations, including pagination information and API operation entries.
     shared_ptr<ListHttpApiOperationsResponseBody::Data> data_ {};
-    // The response message that describes the request processing result.
+    // The response message that describes the result of the request.
     shared_ptr<string> message_ {};
-    // The request ID used to track the call.
+    // The request ID used to track the API call.
     shared_ptr<string> requestId_ {};
   };
 

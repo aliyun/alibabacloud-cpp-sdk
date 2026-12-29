@@ -269,7 +269,9 @@ namespace APIG20240327
       Models::BatchUpdateHttpApiOperationResponse batchUpdateHttpApiOperation(const string &httpApiId, const Models::BatchUpdateHttpApiOperationRequest &request);
 
       /**
-       * @summary Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+       * @summary Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription is fixed for one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order has been accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance lock is retained until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+       *
+       * @description Converts a specified pay-as-you-go gateway to a subscription gateway in place. The conversion is fixed for one month and auto-renewal is disabled. A successful response only indicates that the order has been accepted. Payment and fulfillment are completed asynchronously.
        *
        * @param request ChangeGatewayChargeTypeRequest
        * @param headers map
@@ -279,7 +281,9 @@ namespace APIG20240327
       Models::ChangeGatewayChargeTypeResponse changeGatewayChargeTypeWithOptions(const string &gatewayId, const Models::ChangeGatewayChargeTypeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+       * @summary Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription is fixed for one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order has been accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance lock is retained until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+       *
+       * @description Converts a specified pay-as-you-go gateway to a subscription gateway in place. The conversion is fixed for one month and auto-renewal is disabled. A successful response only indicates that the order has been accepted. Payment and fulfillment are completed asynchronously.
        *
        * @param request ChangeGatewayChargeTypeRequest
        * @return ChangeGatewayChargeTypeResponse
@@ -2281,8 +2285,7 @@ namespace APIG20240327
       /**
        * @summary Queries the usage details of a subject under a gateway quota throttling rule, including the used quota, total quota, whether the limit is exceeded, usage details, and consumption records.
        *
-       * @description This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19.
-       * Before you begin: Make sure that the target gateway has enabled the Simple Log Service (SLS) log delivery feature by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+       * @description This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
        *
        * @param request GetGatewayQuotaRuleSubjectUsageRequest
        * @param headers map
@@ -2294,8 +2297,7 @@ namespace APIG20240327
       /**
        * @summary Queries the usage details of a subject under a gateway quota throttling rule, including the used quota, total quota, whether the limit is exceeded, usage details, and consumption records.
        *
-       * @description This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19.
-       * Before you begin: Make sure that the target gateway has enabled the Simple Log Service (SLS) log delivery feature by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+       * @description This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
        *
        * @param request GetGatewayQuotaRuleSubjectUsageRequest
        * @return GetGatewayQuotaRuleSubjectUsageResponse
@@ -2425,7 +2427,7 @@ namespace APIG20240327
       Models::GetHiMarketConsumerCredentialResponse getHiMarketConsumerCredential(const string &consumerId, const Models::GetHiMarketConsumerCredentialRequest &request);
 
       /**
-       * @summary Retrieves HTTP API information.
+       * @summary Retrieves the HTTP API information.
        *
        * @description Retrieves the details of a specified HTTP API, including basic information and configurations.
        *
@@ -2437,7 +2439,7 @@ namespace APIG20240327
       Models::GetHttpApiResponse getHttpApiWithOptions(const string &httpApiId, const Models::GetHttpApiRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves HTTP API information.
+       * @summary Retrieves the HTTP API information.
        *
        * @description Retrieves the details of a specified HTTP API, including basic information and configurations.
        *
@@ -3519,6 +3521,28 @@ namespace APIG20240327
       Models::ListGatewayLoadBalancersResponse listGatewayLoadBalancers(const string &gatewayId, const Models::ListGatewayLoadBalancersRequest &request);
 
       /**
+       * @summary Queries all operation records of the current add-on package under a gateway quota rule.
+       *
+       * @description Paginates results in descending order of operation time and record ID. The current add-on package retains all original operations when the cycle is reset. Original package records are not returned after a natural cycle transition or rebinding. An empty page is returned if no package currently exists.
+       *
+       * @param request ListGatewayQuotaRuleSubjectPackageOperationsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListGatewayQuotaRuleSubjectPackageOperationsResponse
+       */
+      Models::ListGatewayQuotaRuleSubjectPackageOperationsResponse listGatewayQuotaRuleSubjectPackageOperationsWithOptions(const string &gatewayId, const string &ruleId, const string &subjectId, const Models::ListGatewayQuotaRuleSubjectPackageOperationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries all operation records of the current add-on package under a gateway quota rule.
+       *
+       * @description Paginates results in descending order of operation time and record ID. The current add-on package retains all original operations when the cycle is reset. Original package records are not returned after a natural cycle transition or rebinding. An empty page is returned if no package currently exists.
+       *
+       * @param request ListGatewayQuotaRuleSubjectPackageOperationsRequest
+       * @return ListGatewayQuotaRuleSubjectPackageOperationsResponse
+       */
+      Models::ListGatewayQuotaRuleSubjectPackageOperationsResponse listGatewayQuotaRuleSubjectPackageOperations(const string &gatewayId, const string &ruleId, const string &subjectId, const Models::ListGatewayQuotaRuleSubjectPackageOperationsRequest &request);
+
+      /**
        * @summary Queries the FinOps quota rules associated with a gateway.
        *
        * @description Queries the FinOps quota rules associated with a gateway.
@@ -3637,7 +3661,7 @@ namespace APIG20240327
       /**
        * @summary Retrieves a list of API operations.
        *
-       * @description Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+       * @description Queries the API operations of a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
        *
        * @param request ListHttpApiOperationsRequest
        * @param headers map
@@ -3649,7 +3673,7 @@ namespace APIG20240327
       /**
        * @summary Retrieves a list of API operations.
        *
-       * @description Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+       * @description Queries the API operations of a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
        *
        * @param request ListHttpApiOperationsRequest
        * @return ListHttpApiOperationsResponse
@@ -3675,7 +3699,7 @@ namespace APIG20240327
       Models::ListHttpApiRoutesResponse listHttpApiRoutes(const string &httpApiId, const Models::ListHttpApiRoutesRequest &request);
 
       /**
-       * @summary Retrieves a list of HTTP APIs.
+       * @summary Retrieves the list of HTTP APIs.
        *
        * @param request ListHttpApisRequest
        * @param headers map
@@ -3685,7 +3709,7 @@ namespace APIG20240327
       Models::ListHttpApisResponse listHttpApisWithOptions(const Models::ListHttpApisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of HTTP APIs.
+       * @summary Retrieves the list of HTTP APIs.
        *
        * @param request ListHttpApisRequest
        * @return ListHttpApisResponse
@@ -3823,7 +3847,9 @@ namespace APIG20240327
       Models::ListModelApisResponse listModelApis(const Models::ListModelApisRequest &request);
 
       /**
-       * @summary Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
+       * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+       *
+       * @description Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
        *
        * @param request ListModelCardsRequest
        * @param headers map
@@ -3833,7 +3859,9 @@ namespace APIG20240327
       Models::ListModelCardsResponse listModelCardsWithOptions(const Models::ListModelCardsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
+       * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+       *
+       * @description Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
        *
        * @param request ListModelCardsRequest
        * @return ListModelCardsResponse
@@ -4445,6 +4473,28 @@ namespace APIG20240327
       Models::QueryConsumerAuthorizationRulesResponse queryConsumerAuthorizationRules(const Models::QueryConsumerAuthorizationRulesRequest &request);
 
       /**
+       * @summary Recharges a supplemental package for a consumer or consumer group under a gateway quota rule.
+       *
+       * @description Adds quota only to the currently valid credit binding. Direct recharge example: {"amount":"20","clientToken":"recharge-uuid-001"}. Example for binding and period restriction during query: {"amount":"20","clientToken":"recharge-uuid-002","rechargeContext":"opaque-window-context"}. Replace the example validation values with actual query values. If no validation value is provided and the period has expired or the binding has changed upon initial acceptance, the quota is added to the valid target at the time of acceptance. If a timeout occurs, retry with the original parameters and the original clientToken. A single accepted recharge increases the quota only once.
+       *
+       * @param request RechargeGatewayQuotaRuleSubjectPackageRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RechargeGatewayQuotaRuleSubjectPackageResponse
+       */
+      Models::RechargeGatewayQuotaRuleSubjectPackageResponse rechargeGatewayQuotaRuleSubjectPackageWithOptions(const string &gatewayId, const string &ruleId, const string &subjectId, const Models::RechargeGatewayQuotaRuleSubjectPackageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Recharges a supplemental package for a consumer or consumer group under a gateway quota rule.
+       *
+       * @description Adds quota only to the currently valid credit binding. Direct recharge example: {"amount":"20","clientToken":"recharge-uuid-001"}. Example for binding and period restriction during query: {"amount":"20","clientToken":"recharge-uuid-002","rechargeContext":"opaque-window-context"}. Replace the example validation values with actual query values. If no validation value is provided and the period has expired or the binding has changed upon initial acceptance, the quota is added to the valid target at the time of acceptance. If a timeout occurs, retry with the original parameters and the original clientToken. A single accepted recharge increases the quota only once.
+       *
+       * @param request RechargeGatewayQuotaRuleSubjectPackageRequest
+       * @return RechargeGatewayQuotaRuleSubjectPackageResponse
+       */
+      Models::RechargeGatewayQuotaRuleSubjectPackageResponse rechargeGatewayQuotaRuleSubjectPackage(const string &gatewayId, const string &ruleId, const string &subjectId, const Models::RechargeGatewayQuotaRuleSubjectPackageRequest &request);
+
+      /**
        * @summary Refreshes the OAuth code for the plugin hosted repository.
        *
        * @param request RefreshPluginOAuthCodeRequest
@@ -5037,6 +5087,8 @@ namespace APIG20240327
       /**
        * @summary Updates the feature parameters of a gateway.
        *
+       * @description Updates the feature parameters of a specified gateway. You can specify the feature parameter to modify by its name and set its value.
+       *
        * @param request UpdateGatewayFeatureRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -5046,6 +5098,8 @@ namespace APIG20240327
 
       /**
        * @summary Updates the feature parameters of a gateway.
+       *
+       * @description Updates the feature parameters of a specified gateway. You can specify the feature parameter to modify by its name and set its value.
        *
        * @param request UpdateGatewayFeatureRequest
        * @return UpdateGatewayFeatureResponse

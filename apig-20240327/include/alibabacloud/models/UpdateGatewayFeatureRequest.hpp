@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The parameter value.
+    // The configuration value. The model-card-default-currency parameter supports CNY or USD. After it is set, it only affects subsequently created model cards.
     shared_ptr<string> value_ {};
   };
 

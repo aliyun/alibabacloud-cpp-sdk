@@ -154,11 +154,11 @@ namespace Models
 
 
       protected:
-        // Specifies /v1/chat/completions only when converting new Messages.
+        // Specify /v1/chat/completions only when converting to the new Messages format.
         shared_ptr<string> convertTo_ {};
         // The request path of the API.
         shared_ptr<string> path_ {};
-        // The type identifier of the available paths record. The set of valid values is not declared in the API definition.
+        // The type identifier of the available path record. The set of valid values is not declared in the API definition.
         shared_ptr<string> type_ {};
       };
 
@@ -248,15 +248,15 @@ namespace Models
 
 
     protected:
-      // The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
+      // The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for determining availability.
       shared_ptr<vector<Data::AvailablePaths>> availablePaths_ {};
-      // The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+      // The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
       shared_ptr<int32_t> endpointSchemaVersion_ {};
       // The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
       Darabonba::Json features_ {};
       // The metadata container of the model card. The API definition in this document declares only the description member.
       shared_ptr<Data::Meta> meta_ {};
-      // The model name.
+      // The model name, such as qwen-plus.
       shared_ptr<string> modelName_ {};
       // The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
       Darabonba::Json pricing_ {};
@@ -264,7 +264,7 @@ namespace Models
       shared_ptr<map<string, DataPricingPerMillionTokensValue>> pricingPerMillionTokens_ {};
       // The model provider identifier corresponding to the model card.
       shared_ptr<string> provider_ {};
-      // The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
+      // The list of snapshots for the model card. Array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
       shared_ptr<vector<Darabonba::Json>> snapshots_ {};
       // The source identifier of the model card. The set of valid values is not declared in the API definition.
       shared_ptr<string> source_ {};
@@ -303,13 +303,13 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. Returns OK when the request is successful.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The response data, which contains the list of model cards.
     shared_ptr<vector<ListModelCardsResponseBody::Data>> data_ {};
-    // The response message.
+    // The response message that describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request ID used to track the call.
     shared_ptr<string> requestId_ {};
   };
 

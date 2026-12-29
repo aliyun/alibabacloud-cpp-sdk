@@ -149,31 +149,31 @@ namespace Models
 
 
   protected:
-    // Filters the API operations by a specific consumer authorization rule ID. The API operations in the response include only authorized API operations.
+    // The ID of the consumer authorization rule used to filter API operations. The response only includes authorized API operations.
     shared_ptr<string> consumerAuthorizationRuleId_ {};
     // Specifies whether to enable the authentication filter.
     shared_ptr<bool> enableAuth_ {};
     // Specifies whether the request is for a deployment scenario.
     shared_ptr<bool> forDeploy_ {};
-    // The gateway ID used for filtering.
+    // The ID of the gateway used to filter API operations.
     shared_ptr<string> gatewayId_ {};
-    // The request method used to filter API operations.
+    // The HTTP method used to filter API operations.
     shared_ptr<string> method_ {};
     // The exact name of the API operation.
     shared_ptr<string> name_ {};
-    // The name prefix used to search for API operations.
+    // The name prefix used to filter API operations.
     shared_ptr<string> nameLike_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The path prefix used to search for API operations.
+    // The path prefix used to filter API operations.
     shared_ptr<string> pathLike_ {};
-    // Includes the authorization rules of a specified consumer in a specified environment in the response for each API operation. You must also specify the withConsumerInfoById field.
+    // The environment ID. The response includes the authorization rules of the specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.
     shared_ptr<string> withConsumerInEnvironmentId_ {};
-    // Includes the authorization rules of a specified consumer in a specified environment in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.
+    // The consumer ID. The response includes the authorization rules of this consumer in the specified environment for each API operation. You must also specify the withConsumerInEnvironmentId parameter.
     shared_ptr<string> withConsumerInfoById_ {};
-    // The plug-in ID used to retrieve the plug-in release information.
+    // The ID of the plugin used to retrieve plugin publication information.
     shared_ptr<string> withPluginAttachmentByPluginId_ {};
   };
 
