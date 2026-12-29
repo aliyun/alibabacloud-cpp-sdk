@@ -270,9 +270,9 @@ namespace Models
         shared_ptr<string> arrivalCity_ {};
         // The arrival terminal of the flight.
         shared_ptr<string> arriveTerminal_ {};
-        // (Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.
+        // (This attribute is deprecated) The arrival date and time of the flight, in UTC timestamp.
         shared_ptr<int64_t> arriveTime_ {};
-        // (Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
+        // (Required) The arrival date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> arriveTimeStr_ {};
         // Indicates whether the flight is a codeshare flight.
         shared_ptr<bool> codeShare_ {};
@@ -283,18 +283,14 @@ namespace Models
         // This parameter is required.
         shared_ptr<string> departureCity_ {};
         // The departure date (for example, yyyyMMdd).
-        // [_single.params.changed_journeys.items.segment_list.items.departure_time.desc](Deprecated) The departure date and time of the flight, in UTC timestamp.
-        // [_single.params.changed_journeys.items.segment_list.items.departure_time_str.desc](Required) The departure date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
-        // [_single.params.changed_journeys.items.segment_list.items.arrive_time.desc](Deprecated) The arrival date and time of the flight, in UTC timestamp.
-        // [_single.params.changed_journeys.items.segment_list.items.arrive_time_str.desc](Required) The arrival date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
         // 
         // This parameter is required.
         shared_ptr<string> departureDate_ {};
         // The departure terminal of the flight.
         shared_ptr<string> departureTerminal_ {};
-        // (Deprecated) The departure date of the flight. The value is a UTC timestamp.
+        // (This attribute is deprecated) The departure date of the flight, in UTC timestamp.
         shared_ptr<int64_t> departureTime_ {};
-        // (Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
+        // (Required) The departure date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> departureTimeStr_ {};
         // The marketing flight number (such as KA5809).
         // 

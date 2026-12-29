@@ -110,17 +110,17 @@ namespace Models
 
 
     protected:
-      // The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
+      // The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip
       shared_ptr<int32_t> type_ {};
-      // The unit of time: day/hour.
+      // The time unit: day/hour
       shared_ptr<string> timeUnit_ {};
-      // The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+      // The start of the refund time range to which the refund rule applies. Unit: days or hours
       shared_ptr<int32_t> ruleStartTime_ {};
-      // The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+      // The end of the refund time range to which the refund rule applies. Unit: days or hours
       shared_ptr<int32_t> ruleEndTime_ {};
-      // Indicates whether the ticket can be changed within X-Y hours (days) before departure.
+      // Indicates whether the ticket can be changed X to Y hours (days) before departure
       shared_ptr<bool> canChange_ {};
-      // The change fee within X-Y hours (days) before departure.
+      // The change fee X to Y hours (days) before departure
       shared_ptr<double> changeFee_ {};
     };
 
@@ -198,17 +198,17 @@ namespace Models
 
 
     protected:
-      // The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
+      // The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip
       shared_ptr<int32_t> type_ {};
-      // The unit of time: day/hour.
+      // The time unit: day/hour
       shared_ptr<string> timeUnit_ {};
-      // The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+      // The start of the refund time range to which the refund rule applies. Unit: days or hours
       shared_ptr<int32_t> ruleStartTime_ {};
-      // The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+      // The end of the refund time range to which the refund rule applies. Unit: days or hours
       shared_ptr<int32_t> ruleEndTime_ {};
-      // Indicates whether the ticket can be changed within X-Y hours (days) before departure.
+      // Indicates whether the ticket can be changed X to Y hours (days) before departure
       shared_ptr<bool> canChange_ {};
-      // The change fee within X-Y hours (days) before departure.
+      // The change fee X to Y hours (days) before departure
       shared_ptr<double> changeFee_ {};
     };
 
@@ -305,21 +305,21 @@ namespace Models
 
 
     protected:
-      // The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
+      // The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used
       shared_ptr<int32_t> type_ {};
-      // The unit of time: day/hour.
+      // The time unit: day/hour
       shared_ptr<string> timeUnit_ {};
-      // The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+      // The start of the refund time range to which the refund rule applies. Unit: days or hours
       shared_ptr<int32_t> ruleStartTime_ {};
-      // The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+      // The end of the refund time range to which the refund rule applies. Unit: days or hours
       shared_ptr<int32_t> ruleEndTime_ {};
-      // Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
+      // Indicates whether the ticket can be refunded X to Y hours (days) before departure
       shared_ptr<bool> canRefund_ {};
-      // The refund handling fee within X-Y hours (days) before departure.
+      // The refund handling fee X to Y hours (days) before departure
       shared_ptr<double> refundFee_ {};
-      // Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
+      // Indicates whether the tax is fully refundable X to Y hours (days) before departure
       shared_ptr<bool> canReturnAllTax_ {};
-      // The partially refundable tax amount within X-Y hours (days) before departure.
+      // The partially refundable tax amount X to Y hours (days) before departure
       shared_ptr<double> returnPartTaxFee_ {};
     };
 
@@ -416,21 +416,21 @@ namespace Models
 
 
     protected:
-      // The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
+      // The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used
       shared_ptr<int32_t> type_ {};
-      // The unit of time: day/hour.
+      // The time unit: day/hour
       shared_ptr<string> timeUnit_ {};
-      // The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+      // The start of the refund time range to which the refund rule applies. Unit: days or hours
       shared_ptr<int32_t> ruleStartTime_ {};
-      // The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+      // The end of the refund time range to which the refund rule applies. Unit: days or hours
       shared_ptr<int32_t> ruleEndTime_ {};
-      // Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
+      // Indicates whether the ticket can be refunded X to Y hours (days) before departure
       shared_ptr<bool> canRefund_ {};
-      // The refund handling fee within X-Y hours (days) before departure.
+      // The refund handling fee X to Y hours (days) before departure
       shared_ptr<double> refundFee_ {};
-      // Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
+      // Indicates whether the tax is fully refundable X to Y hours (days) before departure
       shared_ptr<bool> canReturnAllTax_ {};
-      // The partially refundable tax amount within X-Y hours (days) before departure.
+      // The partially refundable tax amount X to Y hours (days) before departure
       shared_ptr<double> returnPartTaxFee_ {};
     };
 
@@ -473,13 +473,13 @@ namespace Models
 
 
   protected:
-    // The refund rules for the entirely unused trip.
+    // The refund rules for a fully unused journey
     shared_ptr<vector<DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue::RefundRuleAllUnusedList>> refundRuleAllUnusedList_ {};
-    // The refund rules for the partially unused trip.
+    // The refund rules for a partially used journey
     shared_ptr<vector<DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue::RefundRulePartUnusedList>> refundRulePartUnusedList_ {};
-    // The change rules for the unused return trip.
+    // The change rules for an unused return trip
     shared_ptr<vector<DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue::ChangeRuleInUnusedList>> changeRuleInUnusedList_ {};
-    // The change rules for the unused outbound trip.
+    // The change rules for an unused outbound trip
     shared_ptr<vector<DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue::ChangeRuleOutUnusedList>> changeRuleOutUnusedList_ {};
   };
 

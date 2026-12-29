@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The account number of the distributor.
+    // The distributor account.
     // 
     // This parameter is required.
     shared_ptr<int64_t> accountNo_ {};
     // The page number.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the scenic spot.
+    // The scenic spot ID.
     shared_ptr<int64_t> scenicId_ {};
   };
 

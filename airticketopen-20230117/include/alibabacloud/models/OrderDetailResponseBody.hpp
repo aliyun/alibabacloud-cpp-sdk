@@ -200,7 +200,9 @@ namespace Models
 
 
           protected:
+            // The ticketing type. Valid values: 1: After payment. 2: Before departure. -1: Unknown.
             shared_ptr<int32_t> issueTicketType_ {};
+            // The estimated ticketing time in minutes.
             shared_ptr<int32_t> issueTimeLimit_ {};
           };
 
@@ -223,7 +225,9 @@ namespace Models
 
 
         protected:
+          // The ticketing time information.
           shared_ptr<SolutionAttribute::IssueTimeInfo> issueTimeInfo_ {};
+          // The type of the supply source. Valid values: 1: Self-operated. 2: Agent. 3: Flagship store.
           shared_ptr<string> supplySourceType_ {};
         };
 
@@ -624,7 +628,7 @@ namespace Models
             shared_ptr<string> arrivalTerminal_ {};
             // The arrival date and time in string format (yyyy-MM-dd HH:mm:ss).
             shared_ptr<string> arrivalTime_ {};
-            // The number of remaining seats.
+            // The number of available seats. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, and A. A indicates that more than 9 seats are available.
             shared_ptr<string> availability_ {};
             // The cabin.
             shared_ptr<string> cabin_ {};
@@ -806,6 +810,7 @@ namespace Models
         shared_ptr<vector<Solution::SegmentBaggageMappingList>> segmentBaggageMappingList_ {};
         // The refund and change rules.
         shared_ptr<vector<Solution::SegmentRefundChangeRuleMappingList>> segmentRefundChangeRuleMappingList_ {};
+        // The quote attributes.
         shared_ptr<Solution::SolutionAttribute> solutionAttribute_ {};
         // solution_id
         shared_ptr<string> solutionId_ {};
@@ -906,14 +911,7 @@ namespace Models
           shared_ptr<string> certIssuePlace_ {};
           // The credential number.
           shared_ptr<string> credentialNum_ {};
-          // The credential type. Valid values:
-          // - 0: ID card.
-          // - 1: passport.
-          // - 4: Home Return Permit.
-          // - 5: Mainland Travel Permit for Taiwan Residents.
-          // - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-          // - 12: Taiwan Travel Permit.
-          // - 19: no credential.
+          // The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
           shared_ptr<int32_t> credentialType_ {};
           // The credential expiration date.
           shared_ptr<string> expireDate_ {};
@@ -1139,14 +1137,7 @@ namespace Models
             shared_ptr<string> certIssuePlace_ {};
             // The credential number.
             shared_ptr<string> credentialNum_ {};
-            // The credential type. Valid values:
-            // - 0: ID card.
-            // - 1: passport.
-            // - 4: Home Return Permit.
-            // - 5: Mainland Travel Permit for Taiwan Residents.
-            // - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-            // - 12: Taiwan Travel Permit.
-            // - 19: no credential.
+            // The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
             shared_ptr<int32_t> credentialType_ {};
             // The credential expiration date.
             shared_ptr<string> expireDate_ {};
@@ -1566,14 +1557,7 @@ namespace Models
             shared_ptr<string> certIssuePlace_ {};
             // The credential number.
             shared_ptr<string> credentialNum_ {};
-            // The credential type. Valid values:
-            // - 0: ID card.
-            // - 1: passport.
-            // - 4: Home Return Permit.
-            // - 5: Mainland Travel Permit for Taiwan Residents.
-            // - 6: Exit-Entry Permit for Hong Kong and Macao Residents.
-            // - 12: Taiwan Travel Permit.
-            // - 19: no credential.
+            // The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.
             shared_ptr<int32_t> credentialType_ {};
             // The credential expiration date.
             shared_ptr<string> expireDate_ {};
@@ -1999,22 +1983,13 @@ namespace Models
       shared_ptr<vector<Data::FlightItemDetailList>> flightItemDetailList_ {};
       // The order number.
       shared_ptr<int64_t> orderNum_ {};
-      // The order status. Valid values:
-      // - 1: Booking in progress.
-      // - 2: Booking succeeded.
-      // - 3: Order paid.
-      // - 4: Order succeeded.
-      // - 5: Order closed.
+      // The order status. Valid values: 1: Booking in progress. 2: Booking successful. 3: Order paid. 4: Order successful. 5: Order closed.
       shared_ptr<int32_t> orderStatus_ {};
       // The external order number.
       shared_ptr<string> outOrderNum_ {};
       // The passenger list.
       shared_ptr<vector<Data::PassengerList>> passengerList_ {};
-      // The payment status. Valid values:
-      // - 0: Initialized.
-      // - 1: Created.
-      // - 2: Payment succeeded.
-      // - 4: Transaction closed.
+      // The payment status. Valid values: 0: Initialized. 1: Created. 2: Payment successful. 4: Transaction closed.
       shared_ptr<int32_t> payStatus_ {};
       // The payment time. The value is a 13-digit timestamp.
       shared_ptr<int64_t> payTime_ {};

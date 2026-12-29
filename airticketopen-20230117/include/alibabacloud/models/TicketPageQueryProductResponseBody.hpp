@@ -243,20 +243,13 @@ namespace Models
 
 
             protected:
-              // The anchor type. Valid values:
-              // - 1: fixed time
-              // - 2: selected travel date
-              // - 3: ticket issuance time
-              // - 4: expiration date
+              // The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.
               shared_ptr<int32_t> anchor_ {};
-              // The fixed time. Required when anchor=1. Format: yyyy-MM-dd.
+              // The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
               shared_ptr<string> fixedTime_ {};
-              // The time of day corresponding to the offset day, in HH:MM format.
+              // The time of the day for the offset. Format: HH:MM.
               shared_ptr<string> offsetDayOfTime_ {};
-              // The offset unit. An empty value indicates no offset. Valid values:
-              // - 1: days
-              // - 2: hours
-              // - 3: minutes
+              // The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.
               shared_ptr<int32_t> offsetUnit_ {};
               // The offset value.
               shared_ptr<int32_t> offsetValue_ {};
@@ -327,20 +320,13 @@ namespace Models
 
 
             protected:
-              // The anchor type. Valid values:
-              // - 1: fixed time
-              // - 2: selected travel date
-              // - 3: ticket issuance time
-              // - 4: expiration date
+              // The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.
               shared_ptr<int32_t> anchor_ {};
-              // The fixed time. Required when anchor=1. Format: yyyy-MM-dd.
+              // The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
               shared_ptr<string> fixedTime_ {};
-              // The time of day corresponding to the offset day, in HH:MM format.
+              // The time of the day for the offset. Format: HH:MM.
               shared_ptr<string> offsetDayOfTime_ {};
-              // The offset unit. An empty value indicates no offset. Valid values:
-              // - 1: days
-              // - 2: hours
-              // - 3: minutes
+              // The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.
               shared_ptr<int32_t> offsetUnit_ {};
               // The offset value.
               shared_ptr<int32_t> offsetValue_ {};
@@ -385,13 +371,13 @@ namespace Models
 
 
           protected:
-            // The available days per week. Valid values: 1 (Monday) through 7 (Sunday).
+            // The available days of the week. Valid values: 1 to 7, where 1 represents Monday and 7 represents Sunday.
             shared_ptr<vector<int32_t>> availableWeeks_ {};
             // The start of the validity period. An empty value indicates negative infinity.
             shared_ptr<ValidityPeriodRule::From> from_ {};
             // The end of the validity period. An empty value indicates positive infinity.
             shared_ptr<ValidityPeriodRule::To> to_ {};
-            // The unavailable dates in yyyy-MM-dd format.
+            // The unavailable dates in the yyyy-MM-dd format.
             shared_ptr<vector<string>> unavailableDates_ {};
           };
 
@@ -607,20 +593,13 @@ namespace Models
 
 
           protected:
-            // The anchor type. Valid values:
-            // - 1: fixed time
-            // - 2: selected travel date
-            // - 3: ticket issuance time
-            // - 4: expiration date
+            // The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.
             shared_ptr<int32_t> anchor_ {};
-            // The fixed time. Required when anchor=1. Format: yyyy-MM-dd.
+            // The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
             shared_ptr<string> fixedTime_ {};
-            // The time of day corresponding to the offset day, in HH:MM format.
+            // The time of the day for the offset. Format: HH:MM.
             shared_ptr<string> offsetDayOfTime_ {};
-            // The offset unit. An empty value indicates no offset. Valid values:
-            // - 1: days
-            // - 2: hours
-            // - 3: minutes
+            // The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.
             shared_ptr<int32_t> offsetUnit_ {};
             // The offset value.
             shared_ptr<int32_t> offsetValue_ {};
@@ -717,21 +696,21 @@ namespace Models
 
 
         protected:
-          // The effective period rule.
+          // The effective period point rule.
           shared_ptr<UseRule::EffectTimePointRule> effectTimePointRule_ {};
           // The entry address.
           shared_ptr<string> entryAddress_ {};
-          // The park entry instructions.
+          // The entry instructions.
           shared_ptr<string> entryRemark_ {};
           // The entry time periods.
           shared_ptr<vector<UseRule::EntryTimePeriods>> entryTimePeriods_ {};
-          // The entry type. Valid values: 1: ticket collection entry. 2: voucher entry.
+          // The entry method. Valid values: 1: Ticket collection. 2: Voucher entry.
           shared_ptr<int32_t> entryType_ {};
           // The voucher entry rules.
           shared_ptr<UseRule::EntryWithVoucherRule> entryWithVoucherRule_ {};
-          // Specifies whether group assembly is required for park entry.
+          // Specifies whether group assembly is required for entry.
           shared_ptr<bool> needAssemble_ {};
-          // Specifies whether advance reservation is required for park entry.
+          // Specifies whether advance booking is required for entry.
           shared_ptr<bool> needPrebook_ {};
           // Other precautions.
           shared_ptr<string> otherNote_ {};
@@ -878,9 +857,9 @@ namespace Models
           shared_ptr<string> reserveTitle_ {};
           // The secondary type name.
           shared_ptr<string> secondaryTypeName_ {};
-          // The chargeable item ID.
+          // The charge item ID.
           shared_ptr<int64_t> spuId_ {};
-          // The chargeable item name.
+          // The charge item name.
           shared_ptr<string> spuName_ {};
         };
 
@@ -979,7 +958,7 @@ namespace Models
         protected:
           // The store name.
           shared_ptr<string> agentName_ {};
-          // The store type. Valid values: 1 (self-operated), 2 (official flagship), 3 (third-party). A null value means the type is not specified.
+          // The store type. Valid values: 1 for self-operated, 2 for official flagship, and 3 for third-party. A value of null indicates empty.
           shared_ptr<int32_t> agentType_ {};
         };
 
@@ -1011,7 +990,7 @@ namespace Models
 
 
         protected:
-          // The region name.
+          // The area name.
           shared_ptr<string> name_ {};
         };
 
@@ -1128,20 +1107,13 @@ namespace Models
 
 
             protected:
-              // The anchor type. Valid values:
-              // - 1: fixed time
-              // - 2: selected travel date
-              // - 3: ticket issuance time
-              // - 4: expiration date
+              // The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.
               shared_ptr<int32_t> anchor_ {};
-              // The fixed time. Required when anchor=1. Format: yyyy-MM-dd.
+              // The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
               shared_ptr<string> fixedTime_ {};
-              // The time of day corresponding to the offset day, in HH:MM format.
+              // The time of the day for the offset. Format: HH:MM.
               shared_ptr<string> offsetDayOfTime_ {};
-              // The offset unit. An empty value indicates no offset. Valid values:
-              // - 1: days
-              // - 2: hours
-              // - 3: minutes
+              // The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.
               shared_ptr<int32_t> offsetUnit_ {};
               // The offset value.
               shared_ptr<int32_t> offsetValue_ {};
@@ -1212,20 +1184,13 @@ namespace Models
 
 
             protected:
-              // The anchor type. Valid values:
-              // - 1: fixed time
-              // - 2: selected travel date
-              // - 3: ticket issuance time
-              // - 4: expiration date
+              // The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.
               shared_ptr<int32_t> anchor_ {};
-              // The fixed time. Required when anchor=1. Format: yyyy-MM-dd.
+              // The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
               shared_ptr<string> fixedTime_ {};
-              // The time of day corresponding to the offset day, in HH:MM format.
+              // The time of the day for the offset. Format: HH:MM.
               shared_ptr<string> offsetDayOfTime_ {};
-              // The offset unit. An empty value indicates no offset. Valid values:
-              // - 1: days
-              // - 2: hours
-              // - 3: minutes
+              // The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.
               shared_ptr<int32_t> offsetUnit_ {};
               // The offset value.
               shared_ptr<int32_t> offsetValue_ {};
@@ -1273,15 +1238,15 @@ namespace Models
 
 
           protected:
-            // The service fee value. The meaning is determined by feeType:
+            // The fee value. The semantics are determined by the feeType parameter.
             shared_ptr<double> fee_ {};
-            // The billing basis. Valid values: 1 (per ticket), 2 (per order).
+            // The fee base. Valid values: 1 for single ticket and 2 for order.
             shared_ptr<int32_t> feeBase_ {};
-            // The refund service fee type. Valid values: 1 (percentage), 2 (fixed amount).
+            // The refund fee type. Valid values: 1 for percentage and 2 for fixed amount.
             shared_ptr<int32_t> feeType_ {};
-            // The tier start time. A null value means no restriction.
+            // The tier start time. A value of null indicates no limit.
             shared_ptr<RefundStageRules::From> from_ {};
-            // The tier end time. A null value means no restriction.
+            // The tier end time. A value of null indicates no limit.
             shared_ptr<RefundStageRules::To> to_ {};
           };
 
@@ -1304,9 +1269,9 @@ namespace Models
 
 
         protected:
-          // The tiered refund rules.
+          // The refund rules.
           shared_ptr<vector<RefundRule::RefundStageRules>> refundStageRules_ {};
-          // The refund type. Valid values: 1 (anytime refund), 2 (conditional refund), 3 (non-refundable).
+          // The refund type. Valid values: 1 for anytime refund, 2 for conditional refund, and 3 for non-refundable.
           shared_ptr<int32_t> refundType_ {};
         };
 
@@ -1488,44 +1453,25 @@ namespace Models
 
 
             protected:
-              // Specifies whether the traveler\"s date of birth is required.
+              // Specifies whether the date of birth is required.
               shared_ptr<bool> birthday_ {};
-              // Specifies whether a certificate is required.
+              // Specifies whether an identity document is required.
               shared_ptr<bool> certificate_ {};
-              // The supported certificate types. Valid values:
-              // - 1: national ID card
-              // - 2: passport
-              // - 3: student ID card
-              // - 4: military ID card
-              // - 5: home return permit
-              // - 6: Taiwan compatriot permit
-              // - 7: Hong Kong and Macao travel permit
-              // - 8: international seafarer\"s certificate
-              // - 9: permanent residence permit for foreigners
-              // - 10: police officer ID card
-              // - 11: soldier ID card
-              // - 12: Taiwan travel permit
-              // - 13: Taiwan entry permit
-              // - 14: household register
-              // - 15: birth certificate
-              // - 16: driver\"s license
-              // - 17: Hong Kong and Macao resident permit
-              // - 18: Taiwan resident permit
-              // - 1000: other
+              // The supported identity document types. Valid values: 1: ID card. 2: Passport. 3: Student ID card. 4: Military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: International Seafarer Certificate. 9: Foreign Permanent Resident ID Card. 10: Police Officer Certificate. 11: Soldier Certificate. 12: Exit-Entry Permit for Travelling to and from Taiwan. 13: Entry Permit for Taiwan. 14: Household Register. 15: Birth Certificate. 16: Driver\"s License. 17: Residence Permit for Hong Kong and Macao Residents. 18: Residence Permit for Taiwan Residents. 1000: Other.
               shared_ptr<vector<int32_t>> certificateTypes_ {};
               // Specifies whether the international dialing code is required.
               shared_ptr<bool> dialingCode_ {};
-              // Specifies whether the traveler\"s email address is required.
+              // Specifies whether the traveler email address is required.
               shared_ptr<bool> email_ {};
-              // Specifies whether the traveler\"s last name (English) is required.
+              // Specifies whether the traveler last name in English is required.
               shared_ptr<bool> firstName_ {};
               // Specifies whether gender is required.
               shared_ptr<bool> gender_ {};
-              // Specifies whether the traveler\"s first name (English) is required.
+              // Specifies whether the traveler first name in English is required.
               shared_ptr<bool> lastName_ {};
-              // Specifies whether the traveler\"s mobile number is required.
+              // Specifies whether the traveler mobile phone number is required.
               shared_ptr<bool> mobile_ {};
-              // Specifies whether the traveler\"s name is required.
+              // Specifies whether the traveler name is required.
               shared_ptr<bool> name_ {};
               // Specifies whether nationality is required.
               shared_ptr<bool> nationality_ {};
@@ -1569,9 +1515,9 @@ namespace Models
 
 
             protected:
-              // The crowd name.
+              // The name of the passenger group.
               shared_ptr<string> name_ {};
-              // The crowd quantity limits.
+              // The quantity limits for passenger groups.
               shared_ptr<int32_t> quantity_ {};
             };
 
@@ -1640,19 +1586,15 @@ namespace Models
 
 
             protected:
-              // The age reference time type. Valid values:
-              // - 1: order date
-              // - 2: travel date
+              // The base time type for age calculation. Valid values: 1: Order placement date. 2: Travel date.
               shared_ptr<int32_t> ageBaseTimeType_ {};
-              // The age calculation method. Valid values:
-              // - 1: by birthday
-              // - 2: by year
+              // The age calculation method. Valid values: 1: By birthday. 2: By year.
               shared_ptr<int32_t> ageCalculateType_ {};
-              // The maximum age of the restriction range. A null value indicates no limit.
+              // The maximum age for the restriction range. A null value indicates no limit.
               shared_ptr<int32_t> ageMax_ {};
-              // The minimum age of the restriction range. A null value indicates no limit.
+              // The minimum age for the restriction range. A null value indicates no limit.
               shared_ptr<int32_t> ageMin_ {};
-              // The crowd name.
+              // The name of the passenger group.
               shared_ptr<string> name_ {};
             };
 
@@ -1707,17 +1649,15 @@ namespace Models
 
 
           protected:
-            // The crowd limit rules.
+            // The passenger group restriction rules.
             shared_ptr<vector<TravelerRule::CrowdLimitRules>> crowdLimitRules_ {};
-            // The crowd quantity limits.
+            // The quantity limits for passenger groups.
             shared_ptr<vector<TravelerRule::CrowdQuantityLimits>> crowdQuantityLimits_ {};
             // Specifies whether traveler information is required.
             shared_ptr<bool> needFillTraveler_ {};
-            // The traveler field rule.
+            // The traveler field rules.
             shared_ptr<TravelerRule::TravelerFieldRule> travelerFieldRule_ {};
-            // The dimension for filling in traveler information. Valid values:
-            // - 1: order level
-            // - 2: unit level
+            // The dimension for filling in traveler information. Valid values: 1: Order dimension. 2: Copy dimension.
             shared_ptr<int32_t> travelerFillDimension_ {};
             // The number of travelers.
             shared_ptr<int32_t> travelerQuantity_ {};
@@ -1841,15 +1781,15 @@ namespace Models
 
 
           protected:
-            // The limit day type. Valid values: 1: order date. 2: travel date.
+            // The limit day type. Valid values: 1: Order date. 2: Travel date.
             shared_ptr<int32_t> limitDayType_ {};
-            // The number of days for the purchase limit. This field is required when the limit period is set to custom number of days.
+            // The number of limit days, specified when the limit period is set to custom days.
             shared_ptr<int32_t> limitDays_ {};
-            // The purchase limit period. Valid values: 1: current day. 2: current week. 3: current month. 4: current quarter. 5: current year. 6: custom number of days.
+            // The limit period. Valid values: 1: Current day. 2: Current week. 3: Current month. 4: Current quarter. 5: Current year. 6: Custom days.
             shared_ptr<int32_t> limitPeriod_ {};
-            // The limit quantity type. Valid values: 1: number of orders. 2: number of units.
+            // The limit quantity type. Valid values: 1: Number of orders. 2: Number of copies.
             shared_ptr<int32_t> limitQuantityType_ {};
-            // The limit type. Valid values: 1: ID card. 2: phone number.
+            // The limit type. Valid values: 1: ID card. 2: Mobile phone number.
             shared_ptr<int32_t> limitType_ {};
             // The maximum purchase quantity.
             shared_ptr<int32_t> maxBuyQuantity_ {};
@@ -1969,38 +1909,19 @@ namespace Models
 
 
             protected:
-              // Specifies whether a certificate is required.
+              // Specifies whether an identity document is required.
               shared_ptr<bool> certificate_ {};
-              // The supported certificate types. Valid values:
-              // - 1: national ID card
-              // - 2: passport
-              // - 3: student ID card
-              // - 4: military ID card
-              // - 5: home return permit
-              // - 6: Taiwan compatriot permit
-              // - 7: Hong Kong and Macao travel permit
-              // - 8: international seafarer\"s certificate
-              // - 9: permanent residence permit for foreigners
-              // - 10: police officer ID card
-              // - 11: soldier ID card
-              // - 12: Taiwan travel permit
-              // - 13: Taiwan entry permit
-              // - 14: household register
-              // - 15: birth certificate
-              // - 16: driver\"s license
-              // - 17: Hong Kong and Macao resident permit
-              // - 18: Taiwan resident permit
-              // - 1000: other
+              // The supported identity document types. Valid values: 1: ID card. 2: Passport. 3: Student ID card. 4: Military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: International Seafarer Certificate. 9: Foreign Permanent Resident ID Card. 10: Police Officer Certificate. 11: Soldier Certificate. 12: Exit-Entry Permit for Travelling to and from Taiwan. 13: Entry Permit for Taiwan. 14: Household Register. 15: Birth Certificate. 16: Driver\"s License. 17: Residence Permit for Hong Kong and Macao Residents. 18: Residence Permit for Taiwan Residents. 1000: Other.
               shared_ptr<vector<int32_t>> certificateTypes_ {};
               // Specifies whether the international dialing code is required.
               shared_ptr<bool> dialingCode_ {};
               // Specifies whether the email address is required.
               shared_ptr<bool> email_ {};
-              // Specifies whether the last name (English) is required.
+              // Specifies whether the last name in English is required.
               shared_ptr<bool> firstName_ {};
-              // Specifies whether the first name (English) is required.
+              // Specifies whether the first name in English is required.
               shared_ptr<bool> lastName_ {};
-              // Specifies whether the mobile number is required.
+              // Specifies whether the mobile phone number is required.
               shared_ptr<bool> mobile_ {};
               // Specifies whether the name is required.
               shared_ptr<bool> name_ {};
@@ -2017,7 +1938,7 @@ namespace Models
 
 
           protected:
-            // The contact field rule.
+            // The contact field rules.
             shared_ptr<ContactRule::ContactFieldRule> contactFieldRule_ {};
           };
 
@@ -2086,20 +2007,13 @@ namespace Models
 
 
           protected:
-            // The anchor type. Valid values:
-            // - 1: fixed time
-            // - 2: selected travel date
-            // - 3: ticket issuance time
-            // - 4: expiration date
+            // The anchor type. Valid values: 1: Fixed time. 2: Selected travel date. 3: Ticketing time. 4: Expiration date.
             shared_ptr<int32_t> anchor_ {};
-            // The fixed time. Required when anchor=1. Format: yyyy-MM-dd.
+            // The fixed time. This parameter is required when Anchor is set to 1. Format: yyyy-MM-dd.
             shared_ptr<string> fixedTime_ {};
-            // The time of day corresponding to the offset day, in HH:MM format.
+            // The time of the day for the offset. Format: HH:MM.
             shared_ptr<string> offsetDayOfTime_ {};
-            // The offset unit. An empty value indicates no offset. Valid values:
-            // - 1: days
-            // - 2: hours
-            // - 3: minutes
+            // The offset unit. An empty value indicates no offset. Valid values: 1: Days. 2: Hours. 3: Minutes.
             shared_ptr<int32_t> offsetUnit_ {};
             // The offset value.
             shared_ptr<int32_t> offsetValue_ {};
@@ -2153,15 +2067,15 @@ namespace Models
 
 
         protected:
-          // The advance purchase time point rule.
+          // The advance purchase time rule.
           shared_ptr<BuyRule::AheadBuyTimePointRule> aheadBuyTimePointRule_ {};
-          // The contact rule.
+          // The contact rules.
           shared_ptr<BuyRule::ContactRule> contactRule_ {};
           // The cross-order purchase quantity limit rules.
           shared_ptr<vector<BuyRule::CrossOrderBuyQuantityLimitRules>> crossOrderBuyQuantityLimitRules_ {};
           // The per-order purchase quantity limit rule.
           shared_ptr<BuyRule::PerOrderBuyQuantityLimitRule> perOrderBuyQuantityLimitRule_ {};
-          // The traveler rule.
+          // The traveler rules.
           shared_ptr<BuyRule::TravelerRule> travelerRule_ {};
         };
 
@@ -2322,20 +2236,21 @@ namespace Models
 
 
       protected:
-        // The booking type. Valid values: 1: validity period type. 2: reservation type.
+        // The booking type. Valid values: 1: Validity period type. 2: Reservation type.
         shared_ptr<int32_t> bookingType_ {};
         // The product purchase rules.
         shared_ptr<Products::BuyRule> buyRule_ {};
-        // The supplementary remarks on what is included in the cost.
+        // The cost inclusion remark.
         shared_ptr<string> costIncludeRemark_ {};
-        // The ticket delivery guarantee period, in minutes.
+        // The ticket issuance guarantee duration in minutes.
         shared_ptr<int32_t> deliverGuaranteeMinutes_ {};
+        // The product description.
         shared_ptr<string> description_ {};
         // The product images.
         shared_ptr<vector<string>> images_ {};
-        // The invoice issuer type. Valid values: 1: Alibaba Travel. 2: merchant.
+        // The invoice issuer type. Valid values: 1: Alitrip. 2: Merchant.
         shared_ptr<int32_t> invoiceIssuerType_ {};
-        // The payment time limit, in minutes.
+        // The payment time limit in minutes.
         shared_ptr<int32_t> paymentLimitMinutes_ {};
         // The product ID.
         shared_ptr<string> productId_ {};
@@ -2343,21 +2258,21 @@ namespace Models
         shared_ptr<string> productName_ {};
         // The product refund rule.
         shared_ptr<Products::RefundRule> refundRule_ {};
-        // The region.
+        // The area.
         shared_ptr<Products::Region> region_ {};
-        // The ID of the scenic spot.
+        // The scenic spot ID.
         shared_ptr<int64_t> scenicId_ {};
         // The store information.
         shared_ptr<Products::SellerAgent> sellerAgent_ {};
-        // The session information.
+        // The session.
         shared_ptr<Products::Session> session_ {};
-        // The settlement price calculation method. Valid values: 1: suggested retail price. 2: distribution price.
+        // The settlement price calculation method. Valid values: 1: Suggested retail price. 2: Distribution price.
         shared_ptr<int32_t> settlePriceCalculateType_ {};
-        // The chargeable item.
+        // The charge item.
         shared_ptr<Products::Spu> spu_ {};
         // The ticket type.
         shared_ptr<Products::TicketKind> ticketKind_ {};
-        // The product use rules.
+        // The product usage rules.
         shared_ptr<Products::UseRule> useRule_ {};
       };
 
@@ -2380,9 +2295,9 @@ namespace Models
 
 
     protected:
-      // The list of products.
+      // The product list.
       shared_ptr<vector<Data::Products>> products_ {};
-      // The total number of records.
+      // The total count.
       shared_ptr<int64_t> totalSize_ {};
     };
 
@@ -2426,7 +2341,7 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The data.
     shared_ptr<TicketPageQueryProductResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
@@ -2434,7 +2349,7 @@ namespace Models
     shared_ptr<string> errorMsg_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

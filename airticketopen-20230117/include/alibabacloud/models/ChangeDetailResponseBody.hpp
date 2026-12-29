@@ -1281,6 +1281,7 @@ namespace Models
         protected:
           // The service fee.
           shared_ptr<double> serviceFee_ {};
+          // The Suez rescheduling service fee.
           shared_ptr<double> suezServiceFee_ {};
           // The change tax fee.
           shared_ptr<double> taxFee_ {};

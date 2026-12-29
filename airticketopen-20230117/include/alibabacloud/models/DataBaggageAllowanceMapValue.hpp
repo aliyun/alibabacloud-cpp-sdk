@@ -176,29 +176,37 @@ namespace Models
 
 
   protected:
-    // The number of checked baggage pieces.
+    // The number of pieces of checked baggage
     shared_ptr<int32_t> baggageAmount_ {};
-    // The weight of checked baggage.
+    // The weight of checked baggage
     shared_ptr<int32_t> baggageWeight_ {};
-    // The unit of the weight of checked baggage.
+    // The unit of weight for checked baggage.
     shared_ptr<string> baggageWeightUnit_ {};
-    // Indicates whether the weight applies to all checked baggage.
+    // Indicates whether this is the weight of all checked baggage
     shared_ptr<bool> isAllWeight_ {};
-    // The number of carry-on baggage pieces.
+    // The number of pieces of carry-on baggage
     shared_ptr<int32_t> carryOnAmount_ {};
-    // The weight of carry-on baggage.
+    // The weight of carry-on baggage
     shared_ptr<int32_t> carryOnWeight_ {};
-    // The unit of the weight of carry-on baggage.
+    // The unit of weight for carry-on baggage.
     shared_ptr<string> carryOnWeightUnit_ {};
-    // Indicates whether the weight applies to all carry-on baggage.
+    // Indicates whether this is the weight of all carry-on baggage
     shared_ptr<bool> isAllCarryOnWeight_ {};
+    // The length limit for carry-on baggage in centimeters.
     shared_ptr<int32_t> carryLength_ {};
+    // The width limit for carry-on baggage in centimeters.
     shared_ptr<int32_t> carryWidth_ {};
+    // The height limit for carry-on baggage in centimeters.
     shared_ptr<int32_t> carryHeight_ {};
+    // The sum of the length, width, and height limits for carry-on baggage in centimeters.
     shared_ptr<int32_t> carrySumOfLengthWidthHeight_ {};
+    // The length limit for checked baggage in centimeters.
     shared_ptr<int32_t> length_ {};
+    // The width limit for checked baggage in centimeters.
     shared_ptr<int32_t> width_ {};
+    // The height limit for checked baggage in centimeters.
     shared_ptr<int32_t> height_ {};
+    // The sum of the length, width, and height limits for checked baggage in centimeters.
     shared_ptr<int32_t> sumOfLengthWidthHeight_ {};
   };
 

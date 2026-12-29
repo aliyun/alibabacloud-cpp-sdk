@@ -1368,6 +1368,7 @@ namespace Models
           protected:
             // The service fee.
             shared_ptr<double> serviceFee_ {};
+            // The Suez change service fee.
             shared_ptr<double> suezServiceFee_ {};
             // The change tax fee.
             shared_ptr<double> taxFee_ {};
@@ -1682,6 +1683,7 @@ namespace Models
 
 
   protected:
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The data returned for a successful request.
     shared_ptr<ChangeDetailListOfOrderNumResponseBody::Data> data_ {};

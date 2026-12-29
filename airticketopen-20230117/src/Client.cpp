@@ -720,7 +720,7 @@ ChangeDetailListOfOrderNumResponse Client::changeDetailListOfOrderNum(const Chan
 /**
  * @summary Collects lowest-price flight information.
  *
- * @description Collects lowest-price flight information.
+ * @description The data collection for low-cost flight information.
  *
  * @param tmpReq CollectFlightLowestPriceRequest
  * @param headers CollectFlightLowestPriceHeaders
@@ -774,7 +774,7 @@ CollectFlightLowestPriceResponse Client::collectFlightLowestPriceWithOptions(con
 /**
  * @summary Collects lowest-price flight information.
  *
- * @description Collects lowest-price flight information.
+ * @description The data collection for low-cost flight information.
  *
  * @param request CollectFlightLowestPriceRequest
  * @return CollectFlightLowestPriceResponse
@@ -1045,7 +1045,7 @@ GetTokenResponse Client::getToken(const GetTokenRequest &request) {
 /**
  * @summary Queries luggage through-check information for an itinerary.
  *
- * @description Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+ * @description Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
  *
  * @param tmpReq LuggageDirectRequest
  * @param headers LuggageDirectHeaders
@@ -1099,7 +1099,7 @@ LuggageDirectResponse Client::luggageDirectWithOptions(const LuggageDirectReques
 /**
  * @summary Queries luggage through-check information for an itinerary.
  *
- * @description Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+ * @description Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
  *
  * @param request LuggageDirectRequest
  * @return LuggageDirectResponse
@@ -1947,7 +1947,7 @@ TicketCreateOrderResponse Client::ticketCreateOrder(const TicketCreateOrderReque
 }
 
 /**
- * @summary Queries ticket products by paging.
+ * @summary Performs a paging query of ticket products.
  *
  * @param request TicketPageQueryProductRequest
  * @param headers map
@@ -1992,7 +1992,7 @@ TicketPageQueryProductResponse Client::ticketPageQueryProductWithOptions(const T
 }
 
 /**
- * @summary Queries ticket products by paging.
+ * @summary Performs a paging query of ticket products.
  *
  * @param request TicketPageQueryProductRequest
  * @return TicketPageQueryProductResponse
@@ -4248,6 +4248,725 @@ SearchHotelListResponse Client::searchHotelList(const SearchHotelListRequest &re
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return searchHotelListWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 创建预订·验价预占
+ *
+ * @param tmpReq TravelokaBookRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaBookResponse
+ */
+TravelokaBookResponse Client::travelokaBookWithOptions(const TravelokaBookRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  TravelokaBookShrinkRequest request = TravelokaBookShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasChildrenAges()) {
+    request.setChildrenAgesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getChildrenAges(), "childrenAges", "json"));
+  }
+
+  if (!!tmpReq.hasContact()) {
+    request.setContactShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getContact(), "contact", "json"));
+  }
+
+  if (!!tmpReq.hasGuests()) {
+    request.setGuestsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getGuests(), "guests", "json"));
+  }
+
+  if (!!tmpReq.hasRoomSpecs()) {
+    request.setRoomSpecsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRoomSpecs(), "roomSpecs", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasCheckInDate()) {
+    body["checkInDate"] = request.getCheckInDate();
+  }
+
+  if (!!request.hasCheckOutDate()) {
+    body["checkOutDate"] = request.getCheckOutDate();
+  }
+
+  if (!!request.hasChildrenAgesShrink()) {
+    body["childrenAges"] = request.getChildrenAgesShrink();
+  }
+
+  if (!!request.hasContactShrink()) {
+    body["contact"] = request.getContactShrink();
+  }
+
+  if (!!request.hasGuestsShrink()) {
+    body["guests"] = request.getGuestsShrink();
+  }
+
+  if (!!request.hasNumAdults()) {
+    body["numAdults"] = request.getNumAdults();
+  }
+
+  if (!!request.hasNumChildren()) {
+    body["numChildren"] = request.getNumChildren();
+  }
+
+  if (!!request.hasNumRooms()) {
+    body["numRooms"] = request.getNumRooms();
+  }
+
+  if (!!request.hasProviderHotelId()) {
+    body["providerHotelId"] = request.getProviderHotelId();
+  }
+
+  if (!!request.hasRoomSpecsShrink()) {
+    body["roomSpecs"] = request.getRoomSpecsShrink();
+  }
+
+  if (!!request.hasSpecialRequest()) {
+    body["specialRequest"] = request.getSpecialRequest();
+  }
+
+  if (!!request.hasUniqueId()) {
+    body["uniqueId"] = request.getUniqueId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaBook"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/book")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaBookResponse>();
+}
+
+/**
+ * @summary 创建预订·验价预占
+ *
+ * @param request TravelokaBookRequest
+ * @return TravelokaBookResponse
+ */
+TravelokaBookResponse Client::travelokaBook(const TravelokaBookRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaBookWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 预订摘要
+ *
+ * @param request TravelokaBookingSummaryRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaBookingSummaryResponse
+ */
+TravelokaBookingSummaryResponse Client::travelokaBookingSummaryWithOptions(const TravelokaBookingSummaryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAvailabilityToken()) {
+    body["availabilityToken"] = request.getAvailabilityToken();
+  }
+
+  if (!!request.hasBookingToken()) {
+    body["bookingToken"] = request.getBookingToken();
+  }
+
+  if (!!request.hasIssuanceId()) {
+    body["issuanceId"] = request.getIssuanceId();
+  }
+
+  if (!!request.hasUniqueId()) {
+    body["uniqueId"] = request.getUniqueId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaBookingSummary"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/booking-summary")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaBookingSummaryResponse>();
+}
+
+/**
+ * @summary 预订摘要
+ *
+ * @param request TravelokaBookingSummaryRequest
+ * @return TravelokaBookingSummaryResponse
+ */
+TravelokaBookingSummaryResponse Client::travelokaBookingSummary(const TravelokaBookingSummaryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaBookingSummaryWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 批量房型搜索
+ *
+ * @param tmpReq TravelokaBulkRoomListRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaBulkRoomListResponse
+ */
+TravelokaBulkRoomListResponse Client::travelokaBulkRoomListWithOptions(const TravelokaBulkRoomListRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  TravelokaBulkRoomListShrinkRequest request = TravelokaBulkRoomListShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasChildrenAges()) {
+    request.setChildrenAgesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getChildrenAges(), "childrenAges", "json"));
+  }
+
+  if (!!tmpReq.hasProviderHotelIds()) {
+    request.setProviderHotelIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getProviderHotelIds(), "providerHotelIds", "json"));
+  }
+
+  if (!!tmpReq.hasRateTypes()) {
+    request.setRateTypesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRateTypes(), "rateTypes", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasCache()) {
+    body["cache"] = request.getCache();
+  }
+
+  if (!!request.hasCheapestOnly()) {
+    body["cheapestOnly"] = request.getCheapestOnly();
+  }
+
+  if (!!request.hasCheckInDate()) {
+    body["checkInDate"] = request.getCheckInDate();
+  }
+
+  if (!!request.hasCheckOutDate()) {
+    body["checkOutDate"] = request.getCheckOutDate();
+  }
+
+  if (!!request.hasChildrenAgesShrink()) {
+    body["childrenAges"] = request.getChildrenAgesShrink();
+  }
+
+  if (!!request.hasCurrency()) {
+    body["currency"] = request.getCurrency();
+  }
+
+  if (!!request.hasHotelRatePlanType()) {
+    body["hotelRatePlanType"] = request.getHotelRatePlanType();
+  }
+
+  if (!!request.hasLocale()) {
+    body["locale"] = request.getLocale();
+  }
+
+  if (!!request.hasNumAdults()) {
+    body["numAdults"] = request.getNumAdults();
+  }
+
+  if (!!request.hasNumChildren()) {
+    body["numChildren"] = request.getNumChildren();
+  }
+
+  if (!!request.hasNumRooms()) {
+    body["numRooms"] = request.getNumRooms();
+  }
+
+  if (!!request.hasProviderHotelIdsShrink()) {
+    body["providerHotelIds"] = request.getProviderHotelIdsShrink();
+  }
+
+  if (!!request.hasRateTypesShrink()) {
+    body["rateTypes"] = request.getRateTypesShrink();
+  }
+
+  if (!!request.hasSourceMarket()) {
+    body["sourceMarket"] = request.getSourceMarket();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaBulkRoomList"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/bulk-room-list")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaBulkRoomListResponse>();
+}
+
+/**
+ * @summary 批量房型搜索
+ *
+ * @param request TravelokaBulkRoomListRequest
+ * @return TravelokaBulkRoomListResponse
+ */
+TravelokaBulkRoomListResponse Client::travelokaBulkRoomList(const TravelokaBulkRoomListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaBulkRoomListWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 取消预订
+ *
+ * @param tmpReq TravelokaCancelRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaCancelResponse
+ */
+TravelokaCancelResponse Client::travelokaCancelWithOptions(const TravelokaCancelRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  TravelokaCancelShrinkRequest request = TravelokaCancelShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasHotelBooking()) {
+    request.setHotelBookingShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getHotelBooking(), "hotelBooking", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasHotelBookingShrink()) {
+    body["hotelBooking"] = request.getHotelBookingShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaCancel"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/cancel")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaCancelResponse>();
+}
+
+/**
+ * @summary 取消预订
+ *
+ * @param request TravelokaCancelRequest
+ * @return TravelokaCancelResponse
+ */
+TravelokaCancelResponse Client::travelokaCancel(const TravelokaCancelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaCancelWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 酒店列表搜索
+ *
+ * @param tmpReq TravelokaHotelListRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaHotelListResponse
+ */
+TravelokaHotelListResponse Client::travelokaHotelListWithOptions(const TravelokaHotelListRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  TravelokaHotelListShrinkRequest request = TravelokaHotelListShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasChildrenAges()) {
+    request.setChildrenAgesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getChildrenAges(), "childrenAges", "json"));
+  }
+
+  if (!!tmpReq.hasProviderHotelIds()) {
+    request.setProviderHotelIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getProviderHotelIds(), "providerHotelIds", "json"));
+  }
+
+  if (!!tmpReq.hasRateTypes()) {
+    request.setRateTypesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRateTypes(), "rateTypes", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasCache()) {
+    body["cache"] = request.getCache();
+  }
+
+  if (!!request.hasCheckInDate()) {
+    body["checkInDate"] = request.getCheckInDate();
+  }
+
+  if (!!request.hasCheckOutDate()) {
+    body["checkOutDate"] = request.getCheckOutDate();
+  }
+
+  if (!!request.hasChildrenAgesShrink()) {
+    body["childrenAges"] = request.getChildrenAgesShrink();
+  }
+
+  if (!!request.hasCurrency()) {
+    body["currency"] = request.getCurrency();
+  }
+
+  if (!!request.hasHotelRatePlanType()) {
+    body["hotelRatePlanType"] = request.getHotelRatePlanType();
+  }
+
+  if (!!request.hasLocale()) {
+    body["locale"] = request.getLocale();
+  }
+
+  if (!!request.hasNumAdults()) {
+    body["numAdults"] = request.getNumAdults();
+  }
+
+  if (!!request.hasNumChildren()) {
+    body["numChildren"] = request.getNumChildren();
+  }
+
+  if (!!request.hasNumRooms()) {
+    body["numRooms"] = request.getNumRooms();
+  }
+
+  if (!!request.hasProviderHotelIdsShrink()) {
+    body["providerHotelIds"] = request.getProviderHotelIdsShrink();
+  }
+
+  if (!!request.hasRateTypesShrink()) {
+    body["rateTypes"] = request.getRateTypesShrink();
+  }
+
+  if (!!request.hasSourceMarket()) {
+    body["sourceMarket"] = request.getSourceMarket();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaHotelList"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/hotel-list")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaHotelListResponse>();
+}
+
+/**
+ * @summary 酒店列表搜索
+ *
+ * @param request TravelokaHotelListRequest
+ * @return TravelokaHotelListResponse
+ */
+TravelokaHotelListResponse Client::travelokaHotelList(const TravelokaHotelListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaHotelListWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 静态数据导入V2
+ *
+ * @param tmpReq TravelokaHotelOperationV2Request
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaHotelOperationV2Response
+ */
+TravelokaHotelOperationV2Response Client::travelokaHotelOperationV2WithOptions(const TravelokaHotelOperationV2Request &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  TravelokaHotelOperationV2ShrinkRequest request = TravelokaHotelOperationV2ShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCountryISOs()) {
+    request.setCountryISOsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCountryISOs(), "countryISOs", "json"));
+  }
+
+  if (!!tmpReq.hasFields()) {
+    request.setFieldsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFields(), "fields", "json"));
+  }
+
+  if (!!tmpReq.hasProviderHotelIds()) {
+    request.setProviderHotelIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getProviderHotelIds(), "providerHotelIds", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasCountryISOsShrink()) {
+    body["countryISOs"] = request.getCountryISOsShrink();
+  }
+
+  if (!!request.hasFieldsShrink()) {
+    body["fields"] = request.getFieldsShrink();
+  }
+
+  if (!!request.hasFrom()) {
+    body["from"] = request.getFrom();
+  }
+
+  if (!!request.hasLastUpdateTime()) {
+    body["lastUpdateTime"] = request.getLastUpdateTime();
+  }
+
+  if (!!request.hasLocale()) {
+    body["locale"] = request.getLocale();
+  }
+
+  if (!!request.hasProviderHotelIdsShrink()) {
+    body["providerHotelIds"] = request.getProviderHotelIdsShrink();
+  }
+
+  if (!!request.hasTo()) {
+    body["to"] = request.getTo();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaHotelOperationV2"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/hotel-operation-v2")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaHotelOperationV2Response>();
+}
+
+/**
+ * @summary 静态数据导入V2
+ *
+ * @param request TravelokaHotelOperationV2Request
+ * @return TravelokaHotelOperationV2Response
+ */
+TravelokaHotelOperationV2Response Client::travelokaHotelOperationV2(const TravelokaHotelOperationV2Request &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaHotelOperationV2WithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 出票确认·正式创单
+ *
+ * @param tmpReq TravelokaIssueRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaIssueResponse
+ */
+TravelokaIssueResponse Client::travelokaIssueWithOptions(const TravelokaIssueRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  TravelokaIssueShrinkRequest request = TravelokaIssueShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasHotelBooking()) {
+    request.setHotelBookingShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getHotelBooking(), "hotelBooking", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasHotelBookingShrink()) {
+    body["hotelBooking"] = request.getHotelBookingShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaIssue"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/issue")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaIssueResponse>();
+}
+
+/**
+ * @summary 出票确认·正式创单
+ *
+ * @param request TravelokaIssueRequest
+ * @return TravelokaIssueResponse
+ */
+TravelokaIssueResponse Client::travelokaIssue(const TravelokaIssueRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaIssueWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 出票状态检查
+ *
+ * @param request TravelokaIssueCheckRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaIssueCheckResponse
+ */
+TravelokaIssueCheckResponse Client::travelokaIssueCheckWithOptions(const TravelokaIssueCheckRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasUniqueId()) {
+    body["uniqueId"] = request.getUniqueId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaIssueCheck"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/issue-check")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaIssueCheckResponse>();
+}
+
+/**
+ * @summary 出票状态检查
+ *
+ * @param request TravelokaIssueCheckRequest
+ * @return TravelokaIssueCheckResponse
+ */
+TravelokaIssueCheckResponse Client::travelokaIssueCheck(const TravelokaIssueCheckRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaIssueCheckWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 房型列表搜索
+ *
+ * @param tmpReq TravelokaRoomListRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TravelokaRoomListResponse
+ */
+TravelokaRoomListResponse Client::travelokaRoomListWithOptions(const TravelokaRoomListRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  TravelokaRoomListShrinkRequest request = TravelokaRoomListShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasChildrenAges()) {
+    request.setChildrenAgesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getChildrenAges(), "childrenAges", "json"));
+  }
+
+  if (!!tmpReq.hasRateTypes()) {
+    request.setRateTypesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRateTypes(), "rateTypes", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasAccountNo()) {
+    body["AccountNo"] = request.getAccountNo();
+  }
+
+  if (!!request.hasAvailabilityToken()) {
+    body["availabilityToken"] = request.getAvailabilityToken();
+  }
+
+  if (!!request.hasCache()) {
+    body["cache"] = request.getCache();
+  }
+
+  if (!!request.hasCheckInDate()) {
+    body["checkInDate"] = request.getCheckInDate();
+  }
+
+  if (!!request.hasCheckOutDate()) {
+    body["checkOutDate"] = request.getCheckOutDate();
+  }
+
+  if (!!request.hasChildrenAgesShrink()) {
+    body["childrenAges"] = request.getChildrenAgesShrink();
+  }
+
+  if (!!request.hasCurrency()) {
+    body["currency"] = request.getCurrency();
+  }
+
+  if (!!request.hasLocale()) {
+    body["locale"] = request.getLocale();
+  }
+
+  if (!!request.hasNumAdults()) {
+    body["numAdults"] = request.getNumAdults();
+  }
+
+  if (!!request.hasNumChildren()) {
+    body["numChildren"] = request.getNumChildren();
+  }
+
+  if (!!request.hasNumRooms()) {
+    body["numRooms"] = request.getNumRooms();
+  }
+
+  if (!!request.hasProviderHotelId()) {
+    body["providerHotelId"] = request.getProviderHotelId();
+  }
+
+  if (!!request.hasProviderHotelRoomId()) {
+    body["providerHotelRoomId"] = request.getProviderHotelRoomId();
+  }
+
+  if (!!request.hasRateTypesShrink()) {
+    body["rateTypes"] = request.getRateTypesShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "travelokaRoomList"},
+    {"version" , "2023-01-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/traveloka/room-list")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TravelokaRoomListResponse>();
+}
+
+/**
+ * @summary 房型列表搜索
+ *
+ * @param request TravelokaRoomListRequest
+ * @return TravelokaRoomListResponse
+ */
+TravelokaRoomListResponse Client::travelokaRoomList(const TravelokaRoomListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return travelokaRoomListWithOptions(request, headers, runtime);
 }
 
 /**

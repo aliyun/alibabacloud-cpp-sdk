@@ -203,7 +203,7 @@ namespace AirticketOpen20230117
       /**
        * @summary Collects lowest-price flight information.
        *
-       * @description Collects lowest-price flight information.
+       * @description The data collection for low-cost flight information.
        *
        * @param tmpReq CollectFlightLowestPriceRequest
        * @param headers CollectFlightLowestPriceHeaders
@@ -215,7 +215,7 @@ namespace AirticketOpen20230117
       /**
        * @summary Collects lowest-price flight information.
        *
-       * @description Collects lowest-price flight information.
+       * @description The data collection for low-cost flight information.
        *
        * @param request CollectFlightLowestPriceRequest
        * @return CollectFlightLowestPriceResponse
@@ -301,7 +301,7 @@ namespace AirticketOpen20230117
       /**
        * @summary Queries luggage through-check information for an itinerary.
        *
-       * @description Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+       * @description Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
        *
        * @param tmpReq LuggageDirectRequest
        * @param headers LuggageDirectHeaders
@@ -313,7 +313,7 @@ namespace AirticketOpen20230117
       /**
        * @summary Queries luggage through-check information for an itinerary.
        *
-       * @description Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+       * @description Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
        *
        * @param request LuggageDirectRequest
        * @return LuggageDirectResponse
@@ -537,7 +537,7 @@ namespace AirticketOpen20230117
       Models::TicketCreateOrderResponse ticketCreateOrder(const Models::TicketCreateOrderRequest &request);
 
       /**
-       * @summary Queries ticket products by paging.
+       * @summary Performs a paging query of ticket products.
        *
        * @param request TicketPageQueryProductRequest
        * @param headers map
@@ -547,7 +547,7 @@ namespace AirticketOpen20230117
       Models::TicketPageQueryProductResponse ticketPageQueryProductWithOptions(const Models::TicketPageQueryProductRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries ticket products by paging.
+       * @summary Performs a paging query of ticket products.
        *
        * @param request TicketPageQueryProductRequest
        * @return TicketPageQueryProductResponse
@@ -1209,6 +1209,168 @@ namespace AirticketOpen20230117
        * @return SearchHotelListResponse
        */
       Models::SearchHotelListResponse searchHotelList(const Models::SearchHotelListRequest &request);
+
+      /**
+       * @summary 创建预订·验价预占
+       *
+       * @param tmpReq TravelokaBookRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaBookResponse
+       */
+      Models::TravelokaBookResponse travelokaBookWithOptions(const Models::TravelokaBookRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 创建预订·验价预占
+       *
+       * @param request TravelokaBookRequest
+       * @return TravelokaBookResponse
+       */
+      Models::TravelokaBookResponse travelokaBook(const Models::TravelokaBookRequest &request);
+
+      /**
+       * @summary 预订摘要
+       *
+       * @param request TravelokaBookingSummaryRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaBookingSummaryResponse
+       */
+      Models::TravelokaBookingSummaryResponse travelokaBookingSummaryWithOptions(const Models::TravelokaBookingSummaryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 预订摘要
+       *
+       * @param request TravelokaBookingSummaryRequest
+       * @return TravelokaBookingSummaryResponse
+       */
+      Models::TravelokaBookingSummaryResponse travelokaBookingSummary(const Models::TravelokaBookingSummaryRequest &request);
+
+      /**
+       * @summary 批量房型搜索
+       *
+       * @param tmpReq TravelokaBulkRoomListRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaBulkRoomListResponse
+       */
+      Models::TravelokaBulkRoomListResponse travelokaBulkRoomListWithOptions(const Models::TravelokaBulkRoomListRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 批量房型搜索
+       *
+       * @param request TravelokaBulkRoomListRequest
+       * @return TravelokaBulkRoomListResponse
+       */
+      Models::TravelokaBulkRoomListResponse travelokaBulkRoomList(const Models::TravelokaBulkRoomListRequest &request);
+
+      /**
+       * @summary 取消预订
+       *
+       * @param tmpReq TravelokaCancelRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaCancelResponse
+       */
+      Models::TravelokaCancelResponse travelokaCancelWithOptions(const Models::TravelokaCancelRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 取消预订
+       *
+       * @param request TravelokaCancelRequest
+       * @return TravelokaCancelResponse
+       */
+      Models::TravelokaCancelResponse travelokaCancel(const Models::TravelokaCancelRequest &request);
+
+      /**
+       * @summary 酒店列表搜索
+       *
+       * @param tmpReq TravelokaHotelListRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaHotelListResponse
+       */
+      Models::TravelokaHotelListResponse travelokaHotelListWithOptions(const Models::TravelokaHotelListRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 酒店列表搜索
+       *
+       * @param request TravelokaHotelListRequest
+       * @return TravelokaHotelListResponse
+       */
+      Models::TravelokaHotelListResponse travelokaHotelList(const Models::TravelokaHotelListRequest &request);
+
+      /**
+       * @summary 静态数据导入V2
+       *
+       * @param tmpReq TravelokaHotelOperationV2Request
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaHotelOperationV2Response
+       */
+      Models::TravelokaHotelOperationV2Response travelokaHotelOperationV2WithOptions(const Models::TravelokaHotelOperationV2Request &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 静态数据导入V2
+       *
+       * @param request TravelokaHotelOperationV2Request
+       * @return TravelokaHotelOperationV2Response
+       */
+      Models::TravelokaHotelOperationV2Response travelokaHotelOperationV2(const Models::TravelokaHotelOperationV2Request &request);
+
+      /**
+       * @summary 出票确认·正式创单
+       *
+       * @param tmpReq TravelokaIssueRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaIssueResponse
+       */
+      Models::TravelokaIssueResponse travelokaIssueWithOptions(const Models::TravelokaIssueRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 出票确认·正式创单
+       *
+       * @param request TravelokaIssueRequest
+       * @return TravelokaIssueResponse
+       */
+      Models::TravelokaIssueResponse travelokaIssue(const Models::TravelokaIssueRequest &request);
+
+      /**
+       * @summary 出票状态检查
+       *
+       * @param request TravelokaIssueCheckRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaIssueCheckResponse
+       */
+      Models::TravelokaIssueCheckResponse travelokaIssueCheckWithOptions(const Models::TravelokaIssueCheckRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 出票状态检查
+       *
+       * @param request TravelokaIssueCheckRequest
+       * @return TravelokaIssueCheckResponse
+       */
+      Models::TravelokaIssueCheckResponse travelokaIssueCheck(const Models::TravelokaIssueCheckRequest &request);
+
+      /**
+       * @summary 房型列表搜索
+       *
+       * @param tmpReq TravelokaRoomListRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TravelokaRoomListResponse
+       */
+      Models::TravelokaRoomListResponse travelokaRoomListWithOptions(const Models::TravelokaRoomListRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 房型列表搜索
+       *
+       * @param request TravelokaRoomListRequest
+       * @return TravelokaRoomListResponse
+       */
+      Models::TravelokaRoomListResponse travelokaRoomList(const Models::TravelokaRoomListRequest &request);
 
       /**
        * @summary Validates the price.
