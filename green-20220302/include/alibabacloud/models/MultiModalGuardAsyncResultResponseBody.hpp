@@ -71,21 +71,25 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const RedactResult& obj) { 
           DARABONBA_PTR_TO_JSON(ProcessType, processType_);
+          DARABONBA_PTR_TO_JSON(RedactionSegments, redactionSegments_);
           DARABONBA_PTR_TO_JSON(ResultOssBucketName, resultOssBucketName_);
           DARABONBA_PTR_TO_JSON(ResultOssObjectName, resultOssObjectName_);
           DARABONBA_PTR_TO_JSON(ResultOssRegionId, resultOssRegionId_);
           DARABONBA_PTR_TO_JSON(ResultUrl, resultUrl_);
           DARABONBA_PTR_TO_JSON(SourceUrl, sourceUrl_);
           DARABONBA_PTR_TO_JSON(Status, status_);
+          DARABONBA_PTR_TO_JSON(Video, video_);
         };
         friend void from_json(const Darabonba::Json& j, RedactResult& obj) { 
           DARABONBA_PTR_FROM_JSON(ProcessType, processType_);
+          DARABONBA_PTR_FROM_JSON(RedactionSegments, redactionSegments_);
           DARABONBA_PTR_FROM_JSON(ResultOssBucketName, resultOssBucketName_);
           DARABONBA_PTR_FROM_JSON(ResultOssObjectName, resultOssObjectName_);
           DARABONBA_PTR_FROM_JSON(ResultOssRegionId, resultOssRegionId_);
           DARABONBA_PTR_FROM_JSON(ResultUrl, resultUrl_);
           DARABONBA_PTR_FROM_JSON(SourceUrl, sourceUrl_);
           DARABONBA_PTR_FROM_JSON(Status, status_);
+          DARABONBA_PTR_FROM_JSON(Video, video_);
         };
         RedactResult() = default ;
         RedactResult(const RedactResult &) = default ;
@@ -98,14 +102,132 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Video : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Video& obj) { 
+            DARABONBA_PTR_TO_JSON(Fps, fps_);
+          };
+          friend void from_json(const Darabonba::Json& j, Video& obj) { 
+            DARABONBA_PTR_FROM_JSON(Fps, fps_);
+          };
+          Video() = default ;
+          Video(const Video &) = default ;
+          Video(Video &&) = default ;
+          Video(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Video() = default ;
+          Video& operator=(const Video &) = default ;
+          Video& operator=(Video &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->fps_ == nullptr; };
+          // fps Field Functions 
+          bool hasFps() const { return this->fps_ != nullptr;};
+          void deleteFps() { this->fps_ = nullptr;};
+          inline int32_t getFps() const { DARABONBA_PTR_GET_DEFAULT(fps_, 0) };
+          inline Video& setFps(int32_t fps) { DARABONBA_PTR_SET_VALUE(fps_, fps) };
+
+
+        protected:
+          // The frames per second (FPS) of the video.
+          shared_ptr<int32_t> fps_ {};
+        };
+
+        class RedactionSegments : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const RedactionSegments& obj) { 
+            DARABONBA_PTR_TO_JSON(EndFrame, endFrame_);
+            DARABONBA_PTR_TO_JSON(EndTime, endTime_);
+            DARABONBA_PTR_TO_JSON(SegmentId, segmentId_);
+            DARABONBA_PTR_TO_JSON(StartFrame, startFrame_);
+            DARABONBA_PTR_TO_JSON(StartTime, startTime_);
+          };
+          friend void from_json(const Darabonba::Json& j, RedactionSegments& obj) { 
+            DARABONBA_PTR_FROM_JSON(EndFrame, endFrame_);
+            DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
+            DARABONBA_PTR_FROM_JSON(SegmentId, segmentId_);
+            DARABONBA_PTR_FROM_JSON(StartFrame, startFrame_);
+            DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
+          };
+          RedactionSegments() = default ;
+          RedactionSegments(const RedactionSegments &) = default ;
+          RedactionSegments(RedactionSegments &&) = default ;
+          RedactionSegments(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~RedactionSegments() = default ;
+          RedactionSegments& operator=(const RedactionSegments &) = default ;
+          RedactionSegments& operator=(RedactionSegments &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->endFrame_ == nullptr
+        && this->endTime_ == nullptr && this->segmentId_ == nullptr && this->startFrame_ == nullptr && this->startTime_ == nullptr; };
+          // endFrame Field Functions 
+          bool hasEndFrame() const { return this->endFrame_ != nullptr;};
+          void deleteEndFrame() { this->endFrame_ = nullptr;};
+          inline int64_t getEndFrame() const { DARABONBA_PTR_GET_DEFAULT(endFrame_, 0L) };
+          inline RedactionSegments& setEndFrame(int64_t endFrame) { DARABONBA_PTR_SET_VALUE(endFrame_, endFrame) };
+
+
+          // endTime Field Functions 
+          bool hasEndTime() const { return this->endTime_ != nullptr;};
+          void deleteEndTime() { this->endTime_ = nullptr;};
+          inline double getEndTime() const { DARABONBA_PTR_GET_DEFAULT(endTime_, 0.0) };
+          inline RedactionSegments& setEndTime(double endTime) { DARABONBA_PTR_SET_VALUE(endTime_, endTime) };
+
+
+          // segmentId Field Functions 
+          bool hasSegmentId() const { return this->segmentId_ != nullptr;};
+          void deleteSegmentId() { this->segmentId_ = nullptr;};
+          inline string getSegmentId() const { DARABONBA_PTR_GET_DEFAULT(segmentId_, "") };
+          inline RedactionSegments& setSegmentId(string segmentId) { DARABONBA_PTR_SET_VALUE(segmentId_, segmentId) };
+
+
+          // startFrame Field Functions 
+          bool hasStartFrame() const { return this->startFrame_ != nullptr;};
+          void deleteStartFrame() { this->startFrame_ = nullptr;};
+          inline int64_t getStartFrame() const { DARABONBA_PTR_GET_DEFAULT(startFrame_, 0L) };
+          inline RedactionSegments& setStartFrame(int64_t startFrame) { DARABONBA_PTR_SET_VALUE(startFrame_, startFrame) };
+
+
+          // startTime Field Functions 
+          bool hasStartTime() const { return this->startTime_ != nullptr;};
+          void deleteStartTime() { this->startTime_ = nullptr;};
+          inline double getStartTime() const { DARABONBA_PTR_GET_DEFAULT(startTime_, 0.0) };
+          inline RedactionSegments& setStartTime(double startTime) { DARABONBA_PTR_SET_VALUE(startTime_, startTime) };
+
+
+        protected:
+          // The end frame number of the redaction segment.
+          shared_ptr<int64_t> endFrame_ {};
+          // The end time of the redaction segment in seconds.
+          shared_ptr<double> endTime_ {};
+          // The ID of the redaction segment.
+          shared_ptr<string> segmentId_ {};
+          // The start frame number of the redaction segment.
+          shared_ptr<int64_t> startFrame_ {};
+          // The start time of the redaction segment in seconds.
+          shared_ptr<double> startTime_ {};
+        };
+
         virtual bool empty() const override { return this->processType_ == nullptr
-        && this->resultOssBucketName_ == nullptr && this->resultOssObjectName_ == nullptr && this->resultOssRegionId_ == nullptr && this->resultUrl_ == nullptr && this->sourceUrl_ == nullptr
-        && this->status_ == nullptr; };
+        && this->redactionSegments_ == nullptr && this->resultOssBucketName_ == nullptr && this->resultOssObjectName_ == nullptr && this->resultOssRegionId_ == nullptr && this->resultUrl_ == nullptr
+        && this->sourceUrl_ == nullptr && this->status_ == nullptr && this->video_ == nullptr; };
         // processType Field Functions 
         bool hasProcessType() const { return this->processType_ != nullptr;};
         void deleteProcessType() { this->processType_ = nullptr;};
         inline string getProcessType() const { DARABONBA_PTR_GET_DEFAULT(processType_, "") };
         inline RedactResult& setProcessType(string processType) { DARABONBA_PTR_SET_VALUE(processType_, processType) };
+
+
+        // redactionSegments Field Functions 
+        bool hasRedactionSegments() const { return this->redactionSegments_ != nullptr;};
+        void deleteRedactionSegments() { this->redactionSegments_ = nullptr;};
+        inline const vector<RedactResult::RedactionSegments> & getRedactionSegments() const { DARABONBA_PTR_GET_CONST(redactionSegments_, vector<RedactResult::RedactionSegments>) };
+        inline vector<RedactResult::RedactionSegments> getRedactionSegments() { DARABONBA_PTR_GET(redactionSegments_, vector<RedactResult::RedactionSegments>) };
+        inline RedactResult& setRedactionSegments(const vector<RedactResult::RedactionSegments> & redactionSegments) { DARABONBA_PTR_SET_VALUE(redactionSegments_, redactionSegments) };
+        inline RedactResult& setRedactionSegments(vector<RedactResult::RedactionSegments> && redactionSegments) { DARABONBA_PTR_SET_RVALUE(redactionSegments_, redactionSegments) };
 
 
         // resultOssBucketName Field Functions 
@@ -150,9 +272,20 @@ namespace Models
         inline RedactResult& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+        // video Field Functions 
+        bool hasVideo() const { return this->video_ != nullptr;};
+        void deleteVideo() { this->video_ = nullptr;};
+        inline const RedactResult::Video & getVideo() const { DARABONBA_PTR_GET_CONST(video_, RedactResult::Video) };
+        inline RedactResult::Video getVideo() { DARABONBA_PTR_GET(video_, RedactResult::Video) };
+        inline RedactResult& setVideo(const RedactResult::Video & video) { DARABONBA_PTR_SET_VALUE(video_, video) };
+        inline RedactResult& setVideo(RedactResult::Video && video) { DARABONBA_PTR_SET_RVALUE(video_, video) };
+
+
       protected:
         // The processing type.
         shared_ptr<string> processType_ {};
+        // The list of specific time periods for masking. If the storage budget is exceeded, the earlier prefixes are retained.
+        shared_ptr<vector<RedactResult::RedactionSegments>> redactionSegments_ {};
         // The name of the OSS bucket that stores the redacted object.
         shared_ptr<string> resultOssBucketName_ {};
         // The name of the redacted OSS object.
@@ -161,10 +294,12 @@ namespace Models
         shared_ptr<string> resultOssRegionId_ {};
         // The temporary URL of the redacted object.
         shared_ptr<string> resultUrl_ {};
-        // The source URL before redaction.
+        // The URL before redaction.
         shared_ptr<string> sourceUrl_ {};
         // The status.
         shared_ptr<string> status_ {};
+        // The media information of the redacted output. This field is returned only when the measured frame rate is valid.
+        shared_ptr<RedactResult::Video> video_ {};
       };
 
       class FrameResult : public Darabonba::Model {
@@ -313,7 +448,7 @@ namespace Models
 
 
             protected:
-              // The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+              // The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
               shared_ptr<float> confidence_ {};
               // The label description.
               shared_ptr<string> description_ {};
@@ -370,17 +505,18 @@ namespace Models
             shared_ptr<string> level_ {};
             // The detection result.
             shared_ptr<vector<Detail::Result>> result_ {};
-            // The moderation suggestion. Valid values:
+            // The moderation suggestion.
+            // 
             // - block: Block.
             // - pass: Pass.
-            // - watch: Monitor.
-            // - mask: Redact.
+            // - watch: Watch.
+            // - mask: Mask.
             shared_ptr<string> suggestion_ {};
             // The detection type. Valid values:
             // - contentModeration: Content compliance detection.
             // - promptAttack: Prompt attack detection.
             // - sensitiveData: Sensitive content detection.
-            // - modelHallucination: Model hallucination detection.
+            // - modelHallucination: Model hallucination.
             // - maliciousFile: Malicious file detection.
             shared_ptr<string> type_ {};
           };
@@ -446,13 +582,14 @@ namespace Models
           shared_ptr<int32_t> errorCode_ {};
           // The error message.
           shared_ptr<string> errorMsg_ {};
-          // The frame offset.
+          // The frame capture position.
           shared_ptr<float> offset_ {};
-          // The moderation suggestion. Valid values:
+          // The moderation suggestion.
+          // 
           // - block: Block.
           // - pass: Pass.
-          // - watch: Monitor.
-          // - mask: Redact.
+          // - watch: Watch.
+          // - mask: Mask.
           shared_ptr<string> suggestion_ {};
           // The absolute timestamp, in milliseconds.
           shared_ptr<int64_t> timestamp_ {};
@@ -490,11 +627,12 @@ namespace Models
         shared_ptr<vector<FrameResult::Frames>> frames_ {};
         // The number of segments.
         shared_ptr<int32_t> sliceNum_ {};
-        // The moderation suggestion. Valid values:
+        // The moderation suggestion.
+        // 
         // - block: Block.
         // - pass: Pass.
-        // - watch: Monitor.
-        // - mask: Redact.
+        // - watch: Watch.
+        // - mask: Mask.
         shared_ptr<string> suggestion_ {};
       };
 
@@ -642,7 +780,7 @@ namespace Models
 
 
             protected:
-              // The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+              // The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
               shared_ptr<float> confidence_ {};
               // The label description.
               shared_ptr<string> description_ {};
@@ -699,17 +837,18 @@ namespace Models
             shared_ptr<string> level_ {};
             // The list of detection results.
             shared_ptr<vector<Detail::Result>> result_ {};
-            // The moderation suggestion. Valid values:
+            // The moderation suggestion.
+            // 
             // - block: Block.
             // - pass: Pass.
-            // - watch: Monitor.
-            // - mask: Redact.
+            // - watch: Watch.
+            // - mask: Mask.
             shared_ptr<string> suggestion_ {};
             // The detection type. Valid values:
             // - contentModeration: Content compliance detection.
             // - promptAttack: Prompt attack detection.
             // - sensitiveData: Sensitive content detection.
-            // - modelHallucination: Model hallucination detection.
+            // - modelHallucination: Model hallucination.
             // - maliciousFile: Malicious file detection.
             shared_ptr<string> type_ {};
           };
@@ -767,11 +906,12 @@ namespace Models
           shared_ptr<int64_t> endTime_ {};
           // The start time of the segment, in seconds.
           shared_ptr<int64_t> startTime_ {};
-          // The moderation suggestion. Valid values:
+          // The moderation suggestion.
+          // 
           // - block: Block.
           // - pass: Pass.
-          // - watch: Monitor.
-          // - mask: Redact.
+          // - watch: Watch.
+          // - mask: Mask.
           shared_ptr<string> suggestion_ {};
           // The transcribed text of the audio segment.
           shared_ptr<string> text_ {};
@@ -872,9 +1012,9 @@ namespace Models
 
 
     protected:
-      // The segmented results of audio moderation.
+      // The audio moderation segment results.
       shared_ptr<Data::AudioResult> audioResult_ {};
-      // The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.
+      // The value of the dataId parameter passed in the API request. This field is not returned if the parameter is not passed in the request.
       shared_ptr<string> dataId_ {};
       // The list of video frame capture results.
       shared_ptr<Data::FrameResult> frameResult_ {};
@@ -882,11 +1022,12 @@ namespace Models
       shared_ptr<string> liveId_ {};
       // The data redaction result.
       shared_ptr<Data::RedactResult> redactResult_ {};
-      // The suggestion. Valid values:
+      // The suggestion.
+      // 
       // - block: Block.
       // - pass: Pass.
-      // - watch: Monitor.
-      // - mask: Redact.
+      // - watch: Watch.
+      // - mask: Mask.
       shared_ptr<string> suggestion_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
