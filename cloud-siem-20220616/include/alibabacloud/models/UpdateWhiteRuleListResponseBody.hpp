@@ -77,18 +77,17 @@ namespace Models
 
 
   protected:
-    // The status code of the request.
+    // The status code.
     shared_ptr<int32_t> code_ {};
-    // The return value of the request.
+    // The response data.
     Darabonba::Json data_ {};
-    // The message returned for the request.
+    // The response message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - true: The request was successful.
-    // 
+    // - true: The request is successful.
     // - false: The request failed.
     shared_ptr<bool> success_ {};
   };

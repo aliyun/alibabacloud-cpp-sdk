@@ -239,11 +239,11 @@ namespace Models
           shared_ptr<string> logName_ {};
           // **[Deprecated]** This parameter is deprecated and can be ignored.
           shared_ptr<string> logNameEn_ {};
-          // The language code of the log, which is used to display multilingual names.
+          // The log language code used to display multilingual names.
           shared_ptr<string> logNameKey_ {};
           // The log delivery status. Valid values:
-          // - true: Delivery is in progress.  
-          // - false: Delivery is disabled.
+          // - true: Delivering.  
+          // - false: Delivery disabled.
           shared_ptr<bool> status_ {};
           // The topic of the log in the Logstore. It is an index field of the Logstore and can be used to distinguish different logs.
           shared_ptr<string> topic_ {};
@@ -286,7 +286,7 @@ namespace Models
       protected:
         // The cloud services that do not have finer categories.
         shared_ptr<vector<ProductList::LogList>> logList_ {};
-        // The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs included in the group are the value.
+        // The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs contained in the group are the value.
         shared_ptr<map<string, vector<DataProductListLogMapValue>>> logMap_ {};
         // The code of the cloud service. Valid values:
         // - qcloud_waf
@@ -364,19 +364,19 @@ namespace Models
 
 
     protected:
-      // The URL for dashboard display on the log analysis page.
+      // The URL for dashboard display on the Log Analysis page.
       shared_ptr<string> dashboardUrl_ {};
       // Specifies whether to display the delivery switch. Default value: true. Valid values:
       // - true: Display the delivery switch.
       // - false: Hide the delivery switch.
       shared_ptr<bool> displaySwitchOrNot_ {};
-      // The name of the Logstore on the user side of Threat Analysis. Format: cloud_siem.
+      // The name of the user-side Logstore for Threat Analysis. Format: cloud_siem.
       shared_ptr<string> logStoreName_ {};
       // The list of products.
       shared_ptr<vector<Data::ProductList>> productList_ {};
-      // The name of the Log Service project on the user side of Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.
+      // The name of the user-side Simple Log Service project for Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.
       shared_ptr<string> projectName_ {};
-      // The URL for query and analysis on the log analysis page.
+      // The URL for query and analysis on the Log Analysis page.
       shared_ptr<string> searchUrl_ {};
     };
 

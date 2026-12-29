@@ -198,14 +198,14 @@ namespace Models
 
 
       protected:
-        // The action configuration of the automated response rule, in JSON array format.
+        // The action configuration of the automated response rule in JSON array format.
         shared_ptr<string> actionConfig_ {};
-        // The types of the actions. Multiple values are separated by commas. Valid values:
+        // The type of the action. Multiple values are separated by commas. Valid values:
         // - **doPlaybook**: Execute a playbook.
         // - **changeEventStatus**: Change the event status.
-        // - **changeThreatLevel**: Change the event threat level.
+        // - **changeThreatLevel**: Change the threat level of the event.
         shared_ptr<string> actionType_ {};
-        // The ID of the primary Alibaba Cloud account associated with the SIEM rule.
+        // The ID of the primary account associated with the SIEM rule.
         shared_ptr<int64_t> aliuid_ {};
         // The type of the automated response. Valid values:
         // - **event**: Event.
@@ -213,15 +213,16 @@ namespace Models
         shared_ptr<string> autoResponseType_ {};
         // The data type of the condition field in the automated response rule.
         shared_ptr<int32_t> dataType_ {};
-        // The cause of the automated response rule, in JSON format.
+        // The trigger condition of the automated response rule, in JSON format.
         shared_ptr<string> executionCondition_ {};
         // The time when the rule was created.
         shared_ptr<string> gmtCreate_ {};
-        // The time when the rule was last modified.
+        // The time when the rule was modified.
         shared_ptr<string> gmtModified_ {};
         // The ID of the automated response rule.
         shared_ptr<int64_t> id_ {};
         // The type of the response rule. Valid values:
+        // 
         // - preset: Predefined.
         // - custom: Custom.
         shared_ptr<string> responseRuleType_ {};
@@ -282,7 +283,7 @@ namespace Models
 
 
       protected:
-        // The current page number.
+        // The number of the current page.
         shared_ptr<int32_t> currentPage_ {};
         // The number of entries returned per page.
         shared_ptr<int32_t> pageSize_ {};
@@ -361,7 +362,7 @@ namespace Models
     shared_ptr<int32_t> code_ {};
     // The data returned in the response.
     shared_ptr<ListAutomateResponseConfigsResponseBody::Data> data_ {};
-    // The message returned for the request.
+    // The message returned in the response.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

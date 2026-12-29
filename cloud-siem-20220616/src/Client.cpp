@@ -43,8 +43,8 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 /**
  * @summary Adds a data source under the bound multi-cloud account.
  *
- * @description Before calling this operation to add a data source, complete the following prerequisites in sequence:
- * 1. Call the AddCloudVendorAccountAK operation of Security Center (Sas) to add the AccessKey pair configuration for the multi-cloud account.
+ * @description Before you call this operation to add a data source, complete the following prerequisites in sequence:
+ * 1. Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.
  * 2. Call the BindAccount operation to bind the multi-cloud account.
  * 3. Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.
  *
@@ -103,8 +103,8 @@ AddDataSourceResponse Client::addDataSourceWithOptions(const AddDataSourceReques
 /**
  * @summary Adds a data source under the bound multi-cloud account.
  *
- * @description Before calling this operation to add a data source, complete the following prerequisites in sequence:
- * 1. Call the AddCloudVendorAccountAK operation of Security Center (Sas) to add the AccessKey pair configuration for the multi-cloud account.
+ * @description Before you call this operation to add a data source, complete the following prerequisites in sequence:
+ * 1. Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.
  * 2. Call the BindAccount operation to bind the multi-cloud account.
  * 3. Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.
  *
@@ -255,7 +255,7 @@ AddUserSourceLogConfigResponse Client::addUserSourceLogConfig(const AddUserSourc
 }
 
 /**
- * @summary Binds a multi-cloud account configured in the multi-cloud assets of Security Center to Threat Analysis.
+ * @summary Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.
  *
  * @param request BindAccountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -310,7 +310,7 @@ BindAccountResponse Client::bindAccountWithOptions(const BindAccountRequest &req
 }
 
 /**
- * @summary Binds a multi-cloud account configured in the multi-cloud assets of Security Center to Threat Analysis.
+ * @summary Associates the multi-cloud accounts configured in the multi-cloud assets of Security Center with threat analysis.
  *
  * @param request BindAccountRequest
  * @return BindAccountResponse
@@ -321,7 +321,7 @@ BindAccountResponse Client::bindAccount(const BindAccountRequest &request) {
 }
 
 /**
- * @summary Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs of the corresponding type are written to the user\\"s Logstore.
+ * @summary Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.
  *
  * @param request CloseDeliveryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -368,7 +368,7 @@ CloseDeliveryResponse Client::closeDeliveryWithOptions(const CloseDeliveryReques
 }
 
 /**
- * @summary Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs of the corresponding type are written to the user\\"s Logstore.
+ * @summary Disables log delivery for an integrated cloud service. After the delivery is disabled, no new logs are written to the corresponding Logstore.
  *
  * @param request CloseDeliveryRequest
  * @return CloseDeliveryResponse
@@ -1165,7 +1165,7 @@ DescribeAlertsResponse Client::describeAlerts(const DescribeAlertsRequest &reque
 }
 
 /**
- * @summary Retrieves the counts of alerts by severity level.
+ * @summary Retrieves the counts of alerts at different severity levels.
  *
  * @param request DescribeAlertsCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1216,7 +1216,7 @@ DescribeAlertsCountResponse Client::describeAlertsCountWithOptions(const Describ
 }
 
 /**
- * @summary Retrieves the counts of alerts by severity level.
+ * @summary Retrieves the counts of alerts at different severity levels.
  *
  * @param request DescribeAlertsCountRequest
  * @return DescribeAlertsCountResponse
@@ -1907,7 +1907,7 @@ DescribeCustomizeRuleCountResponse Client::describeCustomizeRuleCount(const Desc
 }
 
 /**
- * @summary Retrieves historical simulated data from a test scenario.
+ * @summary Retrieves historical simulated data for impersonation test scenarios.
  *
  * @param request DescribeCustomizeRuleTestRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1950,7 +1950,7 @@ DescribeCustomizeRuleTestResponse Client::describeCustomizeRuleTestWithOptions(c
 }
 
 /**
- * @summary Retrieves historical simulated data from a test scenario.
+ * @summary Retrieves historical simulated data for impersonation test scenarios.
  *
  * @param request DescribeCustomizeRuleTestRequest
  * @return DescribeCustomizeRuleTestResponse
@@ -2119,7 +2119,7 @@ DescribeDataSourceParametersResponse Client::describeDataSourceParameters(const 
 }
 
 /**
- * @summary Retrieves the list of entities and playbooks to be handled.
+ * @summary Retrieves the list of entities and playbooks that require remediation.
  *
  * @param request DescribeDisposeAndPlaybookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2137,6 +2137,10 @@ DescribeDisposeAndPlaybookResponse Client::describeDisposeAndPlaybookWithOptions
   }
 
   json body = {};
+  if (!!request.hasAlertUuid()) {
+    body["AlertUuid"] = request.getAlertUuid();
+  }
+
   if (!!request.hasCurrentPage()) {
     body["CurrentPage"] = request.getCurrentPage();
   }
@@ -2188,7 +2192,7 @@ DescribeDisposeAndPlaybookResponse Client::describeDisposeAndPlaybookWithOptions
 }
 
 /**
- * @summary Retrieves the list of entities and playbooks to be handled.
+ * @summary Retrieves the list of entities and playbooks that require remediation.
  *
  * @param request DescribeDisposeAndPlaybookRequest
  * @return DescribeDisposeAndPlaybookResponse
@@ -3051,7 +3055,7 @@ DescribeWafScopeResponse Client::describeWafScope(const DescribeWafScopeRequest 
 }
 
 /**
- * @summary Retrieves a list of alert allowlist rules.
+ * @summary Retrieves alert whitelist rules.
  *
  * @param request DescribeWhiteRuleListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3110,7 +3114,7 @@ DescribeWhiteRuleListResponse Client::describeWhiteRuleListWithOptions(const Des
 }
 
 /**
- * @summary Retrieves a list of alert allowlist rules.
+ * @summary Retrieves alert whitelist rules.
  *
  * @param request DescribeWhiteRuleListRequest
  * @return DescribeWhiteRuleListResponse
@@ -3179,7 +3183,13 @@ EnableAccessForCloudSiemResponse Client::enableAccessForCloudSiem(const EnableAc
 }
 
 /**
- * @summary Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.
+ * @summary Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.
+ *
+ * @description Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:
+ * 1. Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.
+ * 2. Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.
+ * 3. On the **Trusted Services** page of the Resource Directory, add the account as a delegated administrator for **Security Center - Threat Analysis**.
+ * After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.
  *
  * @param request EnableServiceForCloudSiemRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3210,7 +3220,13 @@ EnableServiceForCloudSiemResponse Client::enableServiceForCloudSiemWithOptions(c
 }
 
 /**
- * @summary Enables resource directory authorization for threat analysis. This operation can be called only by a resource directory administrator.
+ * @summary Grants Resource Directory authorization to Threat Detection and Response. This operation must be called by the Resource Directory management account.
+ *
+ * @description Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:
+ * 1. Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.
+ * 2. Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.
+ * 3. On the **Trusted Services** page of the Resource Directory, add the account as a delegated administrator for **Security Center - Threat Analysis**.
+ * After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.
  *
  * @param request EnableServiceForCloudSiemRequest
  * @return EnableServiceForCloudSiemResponse
@@ -3327,7 +3343,7 @@ GetDataStorageResponse Client::getDataStorage(const GetDataStorageRequest &reque
 /**
  * @summary Queries the entity count.
  *
- * @description The JsonConfig request parameter is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request GetEntitiyStatRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3408,7 +3424,7 @@ GetEntitiyStatResponse Client::getEntitiyStatWithOptions(const GetEntitiyStatReq
 /**
  * @summary Queries the entity count.
  *
- * @description The JsonConfig request parameter is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request GetEntitiyStatRequest
  * @return GetEntitiyStatResponse
@@ -3420,6 +3436,8 @@ GetEntitiyStatResponse Client::getEntitiyStat(const GetEntitiyStatRequest &reque
 
 /**
  * @summary Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.
+ *
+ * @description 调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-<阿里云账号ID>-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。
  *
  * @param request GetStorageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3460,6 +3478,8 @@ GetStorageResponse Client::getStorageWithOptions(const GetStorageRequest &reques
 /**
  * @summary Retrieves the storage settings created by the Threat Analysis and Response product in your Simple Log Service (SLS). These settings include the storage duration and storage region.
  *
+ * @description 调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-<阿里云账号ID>-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。
+ *
  * @param request GetStorageRequest
  * @return GetStorageResponse
  */
@@ -3469,11 +3489,13 @@ GetStorageResponse Client::getStorage(const GetStorageRequest &request) {
 }
 
 /**
- * @summary Queries the list of multi-cloud AccessKeyIds that are already bound.
+ * @summary Queries the list of bound multi-cloud AccessKey IDs.
  *
- * @description Before calling this operation to view the list of bound multi-cloud AccessKeys, complete the following preparations:
- * 1. Activate the Cloud Threat Detection and Response (CTDR) service in Security Center.
- * 2. Configure the SIEM AccessKey for threat detection and response.
+ * @description Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:
+ * 1. Cloud Threat Detection and Response (CTDR) is activated.
+ * 2. Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.
+ * 3. Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.
+ * 4. Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.
  *
  * @param request ListAccountAccessIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3516,11 +3538,13 @@ ListAccountAccessIdResponse Client::listAccountAccessIdWithOptions(const ListAcc
 }
 
 /**
- * @summary Queries the list of multi-cloud AccessKeyIds that are already bound.
+ * @summary Queries the list of bound multi-cloud AccessKey IDs.
  *
- * @description Before calling this operation to view the list of bound multi-cloud AccessKeys, complete the following preparations:
- * 1. Activate the Cloud Threat Detection and Response (CTDR) service in Security Center.
- * 2. Configure the SIEM AccessKey for threat detection and response.
+ * @description Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:
+ * 1. Cloud Threat Detection and Response (CTDR) is activated.
+ * 2. Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.
+ * 3. Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.
+ * 4. Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.
  *
  * @param request ListAccountAccessIdRequest
  * @return ListAccountAccessIdResponse
@@ -3647,7 +3671,7 @@ ListAllProdsResponse Client::listAllProds(const ListAllProdsRequest &request) {
 }
 
 /**
- * @summary Retrieves a list of automated response rules.
+ * @summary Queries the list of automated response rules.
  *
  * @param request ListAutomateResponseConfigsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3726,7 +3750,7 @@ ListAutomateResponseConfigsResponse Client::listAutomateResponseConfigsWithOptio
 }
 
 /**
- * @summary Retrieves a list of automated response rules.
+ * @summary Queries the list of automated response rules.
  *
  * @param request ListAutomateResponseConfigsRequest
  * @return ListAutomateResponseConfigsResponse
@@ -4227,7 +4251,7 @@ ListDataSourceTypesResponse Client::listDataSourceTypes(const ListDataSourceType
 }
 
 /**
- * @summary Queries the products and logs integrated with Threat Analysis for the entire enterprise or regular members, along with the data delivery status of these logs.
+ * @summary Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.
  *
  * @param request ListDeliveryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4266,7 +4290,7 @@ ListDeliveryResponse Client::listDeliveryWithOptions(const ListDeliveryRequest &
 }
 
 /**
- * @summary Queries the products and logs integrated with Threat Analysis for the entire enterprise or regular members, along with the data delivery status of these logs.
+ * @summary Queries the products and logs connected to Threat Analysis for the entire enterprise or regular members, as well as the data delivery status of these logs.
  *
  * @param request ListDeliveryRequest
  * @return ListDeliveryResponse
@@ -4277,7 +4301,7 @@ ListDeliveryResponse Client::listDelivery(const ListDeliveryRequest &request) {
 }
 
 /**
- * @summary Queries the list of system-recommended response policies.
+ * @summary Retrieves the list of system-recommended response policies.
  *
  * @param tmpReq ListDisposeStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4420,7 +4444,7 @@ ListDisposeStrategyResponse Client::listDisposeStrategyWithOptions(const ListDis
 }
 
 /**
- * @summary Queries the list of system-recommended response policies.
+ * @summary Retrieves the list of system-recommended response policies.
  *
  * @param request ListDisposeStrategyRequest
  * @return ListDisposeStrategyResponse
@@ -4757,10 +4781,12 @@ ModifyBindAccountResponse Client::modifyBindAccount(const ModifyBindAccountReque
 /**
  * @summary Modifies the description of an existing data source.
  *
- * @description Before you call this operation to modify a data source, you must complete the following prerequisites in sequence:
- * 1. Purchase the Cloud SIEM service.
- * 2. Call the BindAccount operation to bind a third-party cloud account.
- * 3. Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId).
+ * @description Before calling this operation to update a data source, complete the following prerequisites in sequence:
+ * 1. Purchase and activate Cloud Threat Detection and Response (CTDR).
+ * 2. Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.
+ * 3. Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.
+ * 4. Call the BindAccount operation to bind the third-party cloud account.
+ * 5. Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.
  *
  * @param request ModifyDataSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4821,10 +4847,12 @@ ModifyDataSourceResponse Client::modifyDataSourceWithOptions(const ModifyDataSou
 /**
  * @summary Modifies the description of an existing data source.
  *
- * @description Before you call this operation to modify a data source, you must complete the following prerequisites in sequence:
- * 1. Purchase the Cloud SIEM service.
- * 2. Call the BindAccount operation to bind a third-party cloud account.
- * 3. Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId).
+ * @description Before calling this operation to update a data source, complete the following prerequisites in sequence:
+ * 1. Purchase and activate Cloud Threat Detection and Response (CTDR).
+ * 2. Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.
+ * 3. Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.
+ * 4. Call the BindAccount operation to bind the third-party cloud account.
+ * 5. Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.
  *
  * @param request ModifyDataSourceRequest
  * @return ModifyDataSourceResponse
@@ -5163,7 +5191,7 @@ PostCustomizeRuleResponse Client::postCustomizeRule(const PostCustomizeRuleReque
 }
 
 /**
- * @summary Submits a custom rule for testing.
+ * @summary Submits a custom rule test.
  *
  * @param request PostCustomizeRuleTestRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5214,7 +5242,7 @@ PostCustomizeRuleTestResponse Client::postCustomizeRuleTestWithOptions(const Pos
 }
 
 /**
- * @summary Submits a custom rule for testing.
+ * @summary Submits a custom rule test.
  *
  * @param request PostCustomizeRuleTestRequest
  * @return PostCustomizeRuleTestResponse
@@ -5729,7 +5757,7 @@ UpdateAutomateResponseConfigStatusResponse Client::updateAutomateResponseConfigS
 }
 
 /**
- * @summary Adds or updates alert whitelist rules.
+ * @summary Adds or updates an alert whitelist rule.
  *
  * @param request UpdateWhiteRuleListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5780,7 +5808,7 @@ UpdateWhiteRuleListResponse Client::updateWhiteRuleListWithOptions(const UpdateW
 }
 
 /**
- * @summary Adds or updates alert whitelist rules.
+ * @summary Adds or updates an alert whitelist rule.
  *
  * @param request UpdateWhiteRuleListRequest
  * @return UpdateWhiteRuleListResponse

@@ -96,7 +96,7 @@ namespace Models
   protected:
     // The logical ID of the entity.
     shared_ptr<int64_t> entityId_ {};
-    // The feature value of the entity. You can use this parameter to perform a fuzzy search for handled entities.
+    // The feature value of the entity. You can use this parameter to perform a fuzzy search for the entity to be handled.
     shared_ptr<string> entityIdentity_ {};
     // The globally unique UUID of the incident.
     shared_ptr<string> incidentUuid_ {};
@@ -107,8 +107,9 @@ namespace Models
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
     // The view type. Valid values:
-    // - 0: the view of the current Alibaba Cloud account
-    // - 1: the view of all accounts in the enterprise
+    // 
+    // - 0: the view of the current Alibaba Cloud account.
+    // - 1: the view of all accounts in the enterprise.
     shared_ptr<int32_t> roleType_ {};
     // The ID of the SOAR response policy.
     shared_ptr<string> sophonTaskId_ {};

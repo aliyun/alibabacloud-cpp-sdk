@@ -63,7 +63,7 @@ namespace Models
     // 
     // - ap-southeast-1: Assets are in regions outside China.
     shared_ptr<string> regionId_ {};
-    // The user ID of a member. An administrator can use this ID to switch to the member\\"s perspective.
+    // The user ID of a member. An administrator can use this ID to switch to the member\"s perspective.
     shared_ptr<int64_t> roleFor_ {};
     // The type of view. Valid values:
     // 

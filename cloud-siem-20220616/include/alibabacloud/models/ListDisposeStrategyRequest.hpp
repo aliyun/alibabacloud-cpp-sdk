@@ -283,45 +283,45 @@ namespace Models
   protected:
     // The UUID of the alert.
     shared_ptr<string> alertUuid_ {};
-    // The number of the current page. The value must be greater than or equal to 1.
+    // The page number of the current page. The value must be greater than or equal to 1.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The status of the policy. Valid values:
-    // - 0: invalid
-    // - 1: valid
+    // The policy status. Valid values:
+    // - 0: Invalid.
+    // - 1: Valid.
     shared_ptr<int32_t> effectiveStatus_ {};
     // The end time of the query. Unit: milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The identity value of the entity. You can use this parameter to perform a fuzzy search for response entities.
+    // The identity value of the entity. You can perform a fuzzy search for the entity to be handled.
     shared_ptr<string> entityIdentity_ {};
-    // The type of the entity. Valid values:
-    // - ip: IP address
-    // - process: process
-    // - file: file
+    // The entity type. Valid values:
+    // - ip: IP address.
+    // - process: Process.
+    // - file: File.
     shared_ptr<string> entityType_ {};
     // The list of entity UUIDs.
     shared_ptr<vector<string>> entityUuidList_ {};
     // The grouping dimension.
     shared_ptr<string> groupBy_ {};
-    // The grouping key value.
+    // The grouping key.
     shared_ptr<string> groupKey_ {};
     // The ID of the incident.
     shared_ptr<string> incidentUuid_ {};
     // The maximum number of records to return in a single query.
     shared_ptr<int32_t> maxResults_ {};
-    // The token used to query the next page.
+    // The pagination token for the next page.
     shared_ptr<string> nextToken_ {};
     // The sort order. Valid values:
-    // - desc: descending order
-    // - asc: ascending order
+    // - desc: Descending order.
+    // - asc: Ascending order.
     shared_ptr<string> order_ {};
-    // The field used for sorting. Valid values:
-    // - GmtModified: sort by update time
-    // - GmtCreate: sort by creation time
-    // - FinishTime: sort by policy end time
+    // The sort field. Valid values:
+    // - GmtModified: Sort by update time.
+    // - GmtCreate: Sort by creation time.
+    // - FinishTime: Sort by policy end time.
     shared_ptr<string> orderField_ {};
     // The number of entries per page. Maximum value: 100.
     // 
@@ -329,29 +329,28 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The unique name of the playbook.
     shared_ptr<string> playbookName_ {};
-    // The type of the playbook. Valid values:
-    // - system: manual response
-    // - custom: event-triggered playbook
-    // - custom_alert: alert-triggered playbook
-    // - soar-manual: manually run playbook
-    // - soar-mdr: MDR-run playbook
+    // The playbook type. Valid values:
+    // - system: Manual response.
+    // - custom: Event-triggered playbook.
+    // - custom_alert: Alert-triggered playbook.
+    // - soar-manual: Manually run playbook.
+    // - soar-mdr: MDR-run playbook.
     shared_ptr<string> playbookTypes_ {};
     // The UUID of the playbook.
     shared_ptr<string> playbookUuid_ {};
     // The query mode.
     shared_ptr<string> queryMode_ {};
-    // The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. You must select the region of the management center based on the region where your assets reside. Valid values:
-    // - cn-hangzhou: assets reside in the Chinese mainland and Hong Kong (China)
-    // - ap-southeast-1: assets reside in regions outside China
+    // The region where the data management center of Threat Analysis and Response is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the response rule.
     shared_ptr<string> responseRuleId_ {};
-    // The Alibaba Cloud account ID of the member whose perspective the administrator switches to.
+    // The Alibaba Cloud account ID of the member whose view the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
-    // The type of the view. Valid values:
-    // 
-    // - 0: view of the current Alibaba Cloud account
-    // - 1: view of all accounts in the enterprise
+    // The view type. Valid values:
+    // - 0: Current Alibaba Cloud account view.
+    // - 1: View of all accounts in the enterprise.
     shared_ptr<int32_t> roleType_ {};
     // The ID of the Security Orchestration, Automation, and Response (SOAR) response policy.
     shared_ptr<string> sophonTaskId_ {};

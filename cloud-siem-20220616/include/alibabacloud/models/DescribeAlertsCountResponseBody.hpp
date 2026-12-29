@@ -116,15 +116,15 @@ namespace Models
     protected:
       // The total number of alerts.
       shared_ptr<int64_t> all_ {};
-      // The counts by severity level.
+      // The count for each severity level.
       shared_ptr<map<string, int64_t>> countMap_ {};
-      // The number of high-risk alerts.
+      // The number of high-severity alerts.
       shared_ptr<int64_t> high_ {};
-      // The number of low-risk alerts.
+      // The number of low-severity alerts.
       shared_ptr<int64_t> low_ {};
-      // The number of medium-risk alerts.
+      // The number of medium-severity alerts.
       shared_ptr<int64_t> medium_ {};
-      // The number of connected products.
+      // The number of onboarded products.
       shared_ptr<int32_t> productNum_ {};
     };
 
@@ -170,15 +170,15 @@ namespace Models
   protected:
     // The status code of the request.
     shared_ptr<int32_t> code_ {};
-    // The return value of the request.
+    // The response data.
     shared_ptr<DescribeAlertsCountResponseBody::Data> data_ {};
-    // The response message.
+    // The message returned by the request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
-    // - true: The request is successful.
-    // - false: The request fails.
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

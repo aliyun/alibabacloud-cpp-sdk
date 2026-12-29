@@ -209,7 +209,7 @@ namespace Models
       protected:
         // The threat type.
         shared_ptr<string> alertType_ {};
-        // The ATT\\&CK technique.
+        // The ATT\&CK technique.
         shared_ptr<string> attCk_ {};
         // The event generation method. Valid values:
         // 

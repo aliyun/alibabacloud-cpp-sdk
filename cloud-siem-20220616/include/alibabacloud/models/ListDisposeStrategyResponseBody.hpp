@@ -307,47 +307,47 @@ namespace Models
       protected:
         // The name of the associated alert.
         shared_ptr<string> alertName_ {};
-        // The alert UUID.
+        // The UUID of the alert.
         shared_ptr<string> alertUuid_ {};
-        // The ID of the SIEM primary account associated with the policy.
+        // The ID of the primary account associated with the policy in Security Information and Event Management (SIEM).
         shared_ptr<int64_t> aliuid_ {};
-        // The status of the policy. Valid values:
-        // - 0: invalid
-        // - 1: valid
+        // The policy status. Valid values:
+        // - 0: Invalid.
+        // - 1: Valid.
         shared_ptr<int32_t> effectiveStatus_ {};
         // The entity details in JSON array format.
         shared_ptr<vector<Darabonba::Json>> entity_ {};
         // The entity ID.
         shared_ptr<int64_t> entityId_ {};
-        // The type of the entity. Valid values:
-        // - ip: IP address
-        // - process: process
-        // - file: file
+        // The entity type. Valid values:
+        // - ip: IP address.
+        // - process: Process.
+        // - file: File.
         shared_ptr<string> entityType_ {};
         // The error code of the response task.
         shared_ptr<string> errorCode_ {};
         // The failure summary of the task.
         shared_ptr<string> errorMessage_ {};
-        // The end time of the task. Format: YYYY-MM-DD HH:mm:ss.
+        // The end time of the task. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> finishTime_ {};
         // The creation time.
         shared_ptr<string> gmtCreate_ {};
-        // The update time.
+        // The modification time.
         shared_ptr<string> gmtModified_ {};
         // The policy ID.
         shared_ptr<int64_t> id_ {};
         // The incident name.
         shared_ptr<string> incidentName_ {};
-        // The globally unique UUID of the incident.
+        // The globally unique identifier (UUID) of the incident.
         shared_ptr<string> incidentUuid_ {};
         // The unique name of the playbook.
         shared_ptr<string> playbookName_ {};
-        // The type of the playbook. Valid values:
-        // - system: manual response
-        // - custom: event-triggered playbook
-        // - custom_alert: alert-triggered playbook
-        // - soar-manual: manually run playbook
-        // - soar-mdr: MDR-run playbook
+        // The playbook type. Valid values:
+        // - system: Manual response.
+        // - custom: Event-triggered playbook.
+        // - custom_alert: Alert-triggered playbook.
+        // - soar-manual: Manually run playbook.
+        // - soar-mdr: MDR-run playbook.
         shared_ptr<string> playbookType_ {};
         // The UUID of the playbook.
         shared_ptr<string> playbookUuid_ {};
@@ -356,14 +356,14 @@ namespace Models
         // The ID of the Security Orchestration, Automation, and Response (SOAR) response policy.
         shared_ptr<string> sophonTaskId_ {};
         // The playbook invocation status. Valid values:
-        // - 200: successful
-        // - 10: deleted
-        // - 5: failed
-        // - 0: initial status
+        // - 200: Successful.
+        // - 10: Deleted.
+        // - 5: Failed.
+        // - 0: Initial status.
         shared_ptr<int32_t> status_ {};
         // The ID of the Alibaba Cloud account that configured the policy.
         shared_ptr<int64_t> subAliuid_ {};
-        // The playbook trigger parameters in JSON format.
+        // The parameters used to trigger the playbook in JSON format.
         shared_ptr<string> taskParam_ {};
         // The playbook URL.
         shared_ptr<string> taskUrl_ {};
@@ -418,9 +418,9 @@ namespace Models
       protected:
         // The current page number.
         shared_ptr<int32_t> currentPage_ {};
-        // The number of records per page.
+        // The number of entries returned per page.
         shared_ptr<int32_t> pageSize_ {};
-        // The total number of records.
+        // The total number of entries.
         shared_ptr<int64_t> totalCount_ {};
       };
 
@@ -495,7 +495,7 @@ namespace Models
 
 
         protected:
-          // The group information.
+          // The information about the group.
           Darabonba::Json groupInfo_ {};
         };
 
@@ -590,25 +590,25 @@ namespace Models
 
 
       protected:
-        // The number of failed response records in the group.
+        // The number of failed handling records in the group.
         shared_ptr<int64_t> failedCount_ {};
-        // The first occurrence time of the response records in the group.
+        // The first occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> firstOccurrenceTime_ {};
         // The grouping dimension.
         shared_ptr<string> groupBy_ {};
-        // The grouping key value.
+        // The grouping key.
         shared_ptr<string> groupKey_ {};
-        // The group metadata.
+        // The metadata of the group.
         shared_ptr<Groups::GroupMeta> groupMeta_ {};
         // The name of the response record group.
         shared_ptr<string> groupName_ {};
-        // The group title.
+        // The title of the group.
         shared_ptr<string> groupTitle_ {};
-        // The last occurrence time of handling records in the group.
+        // The last occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> lastOccurrenceTime_ {};
-        // The latest modification time of handling records in the group.
+        // The latest modification time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> latestModifiedTime_ {};
-        // The number of in-progress response records in the group.
+        // The number of running response records in the group.
         shared_ptr<int64_t> runningCount_ {};
         // The number of successful response records in the group.
         shared_ptr<int64_t> successCount_ {};
@@ -696,15 +696,15 @@ namespace Models
   protected:
     // The request status code.
     shared_ptr<int32_t> code_ {};
-    // The response data.
+    // The data returned in the response.
     shared_ptr<ListDisposeStrategyResponseBody::Data> data_ {};
-    // The response message.
+    // The message returned for the request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
-    // - true: successful
-    // - false: failed
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

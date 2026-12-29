@@ -277,31 +277,26 @@ namespace Models
 
 
     protected:
-      // The threat type.
+      // The type of the threat.
       shared_ptr<string> alertType_ {};
-      // The Medusa code of the threat type.
+      // The Medusa code for the threat type.
       shared_ptr<string> alertTypeMds_ {};
-      // The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.
+      // The Alibaba Cloud account ID that purchased the threat analysis product.
       shared_ptr<int64_t> aliuid_ {};
-      // The ATT\\&CK attack technique.
+      // The ATT&CK additional field for the alert.
       shared_ptr<string> attCk_ {};
-      // The data type of the condition field in the automated response rule.
+      // The data type of the condition field for the automated response rule.
       shared_ptr<int32_t> dataType_ {};
-      // The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window. You must unescape the HTML escape characters.
+      // The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the period length and unit of the alert aggregation window. HTML escape characters must be unescaped.
       shared_ptr<string> eventTransferExt_ {};
-      // Indicates whether alerts are converted into events. Valid values:
-      // 
-      // - 0: no
-      // 
-      // - 1: yes
+      // Specifies whether to convert alerts into events. Valid values:
+      // - 0: Do not convert.
+      // - 1: Convert.
       shared_ptr<int32_t> eventTransferSwitch_ {};
-      // The event generation method. Valid values:
-      // 
-      // - default: the default method
-      // 
-      // - singleToSingle: An event is generated for each alert.
-      // 
-      // - allToSingle: An event is generated for all alerts in a period.
+      // The method used to generate events. Valid values:
+      // - default: Default built-in method.
+      // - singleToSingle: Generate one event for each alert.
+      // - allToSingle: Generate one event for all alerts within a cycle.
       shared_ptr<string> eventTransferType_ {};
       // The time when the custom rule was created.
       shared_ptr<string> gmtCreate_ {};
@@ -309,51 +304,41 @@ namespace Models
       shared_ptr<string> gmtModified_ {};
       // The ID of the custom rule.
       shared_ptr<int64_t> id_ {};
-      // The log source of the rule.
+      // The log source corresponding to the rule.
       shared_ptr<string> logSource_ {};
-      // The Medusa code of the log source.
+      // The Medusa code of the log source associated with the rule.
       shared_ptr<string> logSourceMds_ {};
-      // The log type of the rule.
+      // The log type corresponding to the rule.
       shared_ptr<string> logType_ {};
-      // The Medusa code of the log type.
+      // The Medusa code for the log type corresponding to the rule.
       shared_ptr<string> logTypeMds_ {};
-      // The length of the rule window. You must unescape the HTML escape characters.
+      // The length of the rule window. HTML escape characters must be unescaped.
       shared_ptr<string> queryCycle_ {};
-      // The query condition of the rule in the JSON format. You must unescape the HTML escape characters.
+      // The JSON-formatted rule query conditions. HTML escape characters must be unescaped.
       shared_ptr<string> ruleCondition_ {};
       // The description of the rule.
       shared_ptr<string> ruleDesc_ {};
-      // The fields that are used to group logs. The value is a JSON array. You must unescape the HTML escape characters.
+      // The JSON array of log aggregation fields. HTML escape characters must be unescaped.
       shared_ptr<string> ruleGroup_ {};
       // The name of the rule.
       shared_ptr<string> ruleName_ {};
-      // The threshold configuration of the rule in the JSON format. You must unescape the HTML escape characters.
+      // The JSON-formatted rule threshold configuration. HTML escape characters must be unescaped.
       shared_ptr<string> ruleThreshold_ {};
       // The rule type. Valid values:
-      // 
-      // - predefine: predefined
-      // 
-      // - customize: custom
+      // - predefine: Predefined.
+      // - customize: Custom.
       shared_ptr<string> ruleType_ {};
-      // The status of the rule. Valid values:
-      // 
-      // - 0: initial
-      // 
-      // - 10: testing with simulated data
-      // 
-      // - 15: testing with business data
-      // 
-      // - 20: test with business data ends
-      // 
-      // - 100: published
+      // The rule status. Valid values:
+      // - 0: Initial status.
+      // - 10: Simulated data testing.
+      // - 15: Analog data testing in progress.
+      // - 20: Analog data testing completed.
+      // - 100: Rule online.
       shared_ptr<int32_t> status_ {};
       // The threat level. Valid values:
-      // 
-      // - serious: high
-      // 
-      // - suspicious: medium
-      // 
-      // - remind: low
+      // - serious: High-risk.
+      // - suspicious: Medium-risk.
+      // - remind: Low-risk.
       shared_ptr<string> threatLevel_ {};
     };
 
@@ -397,19 +382,17 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code of the request.
     shared_ptr<int32_t> code_ {};
-    // The data returned.
+    // The response data.
     shared_ptr<PostCustomizeRuleResponseBody::Data> data_ {};
-    // The returned message.
+    // The response message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true: The request was successful.
-    // 
-    // - false: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

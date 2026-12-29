@@ -102,18 +102,18 @@ namespace Models
     shared_ptr<string> cloudCode_ {};
     // The name of the data source.
     shared_ptr<string> dataSourceInstanceName_ {};
-    // The parameters of the data source. The value is a JSON array.
+    // The parameters of the data source, in JSON array format.
     shared_ptr<string> dataSourceInstanceParams_ {};
-    // The remark of the data source.
+    // The remark for the data source.
     shared_ptr<string> dataSourceInstanceRemark_ {};
     // The type of the data source. Valid values:
-    // - obs: Huawei Cloud OBS.
-    // - wafApi: Tencent Cloud WAF download API. 
-    // - ckafka: Tencent Cloud CKafka.
+    //  - obs: Huawei Cloud OBS
+    //  - wafApi: Tencent Cloud WAF download API 
+    //  - ckafka: Tencent Cloud CKafka
     shared_ptr<string> dataSourceType_ {};
-    // The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // The location of the data management center for Cloud Threat Detection and Response (CTDR). You must select the location of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-    // - ap-southeast-1: Assets are located outside China.
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
   };
 

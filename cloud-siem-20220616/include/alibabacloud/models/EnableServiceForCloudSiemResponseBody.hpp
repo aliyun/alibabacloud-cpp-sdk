@@ -49,12 +49,10 @@ namespace Models
 
   protected:
     // The return value. Valid values:
-    // 
-    // - true: The service is enabled.
-    // 
-    // - false: The service failed to be enabled.
+    // - true: The authorization is granted.
+    // - false: The authorization fails to be granted.
     shared_ptr<bool> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

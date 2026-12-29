@@ -305,7 +305,7 @@ namespace Models
         shared_ptr<string> alertTypeMds_ {};
         // The ID of the Alibaba Cloud account.
         shared_ptr<int64_t> aliuid_ {};
-        // The ATT\\&CK attack technique.
+        // The ATT\&CK attack technique.
         shared_ptr<string> attCk_ {};
         // The view type.
         // 

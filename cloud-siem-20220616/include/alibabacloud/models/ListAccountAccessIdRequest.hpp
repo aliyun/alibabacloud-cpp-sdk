@@ -66,20 +66,19 @@ namespace Models
 
 
   protected:
-    // The code of the multi-cloud provider.
+    // The multi-cloud code.
     // 
     // This parameter is required.
     shared_ptr<string> cloudCode_ {};
-    // The location of the data management center for threat detection and response. Select the management center location based on the region of your assets. Valid values:
-    // - cn-hangzhou: Your assets belong to the Chinese mainland or Hong Kong (China).
-    // - ap-southeast-1: Your assets belong to regions outside China.
+    // The region of the data management center for CTDR. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+    // - ap-southeast-1: Assets are located outside China.
     shared_ptr<string> regionId_ {};
-    // The ID of the member to which the administrator switches the view.
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
     // The view type. Valid values:
-    // 
-    // - 0: the view of the current Alibaba Cloud account.
-    // - 1: the view of all accounts in the enterprise.
+    // - 0: The view of the current Alibaba Cloud account.
+    // - 1: The view of all accounts in the enterprise.
     shared_ptr<int32_t> roleType_ {};
   };
 

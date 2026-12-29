@@ -222,71 +222,59 @@ namespace Models
 
 
   protected:
-    // The threat type.
+    // The type of the threat.
     shared_ptr<string> alertType_ {};
-    // The Medusa code of the threat type.
+    // The Medusa code for the threat type.
     shared_ptr<string> alertTypeMds_ {};
-    // The ATT\\&CK technique.
+    // The MITRE ATT&CK attack techniques associated with the custom rule.
     shared_ptr<string> attCk_ {};
-    // The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window.
+    // The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the cycle length and cycle unit of the alert aggregation window.
     shared_ptr<string> eventTransferExt_ {};
     // Specifies whether to convert alerts into events. Valid values:
-    // 
-    // - 0: no
-    // 
-    // - 1: yes
+    // - 0: Do not convert.
+    // - 1: Convert.
     shared_ptr<int32_t> eventTransferSwitch_ {};
-    // The event generation method. Valid values:
-    // 
-    // - default: the default method
-    // 
-    // - singleToSingle: An event is generated for each alert.
-    // 
-    // - allToSingle: An event is generated for all alerts in a period.
+    // The method used to generate events. Valid values:
+    // - default: Default built-in method.
+    // - singleToSingle: Generate one event for each alert.
+    // - allToSingle: Generate one event for all alerts within a cycle.
     shared_ptr<string> eventTransferType_ {};
     // The ID of the custom rule.
     shared_ptr<int64_t> id_ {};
-    // The log source of the rule.
+    // The log source corresponding to the rule.
     shared_ptr<string> logSource_ {};
-    // The Medusa code of the log source.
+    // The Medusa code for the log source corresponding to the rule.
     shared_ptr<string> logSourceMds_ {};
-    // The log type of the rule.
+    // The log type corresponding to the rule.
     shared_ptr<string> logType_ {};
-    // The Medusa code of the log type.
+    // The Medusa code for the log type corresponding to the rule.
     shared_ptr<string> logTypeMds_ {};
     // The length of the rule window.
     shared_ptr<string> queryCycle_ {};
-    // The region where the data management center of Threat Analysis is located. Select the region where your assets are located. Valid values:
-    // 
-    // - cn-hangzhou: assets in the Chinese mainland and China (Hong Kong)
-    // 
-    // - ap-southeast-1: assets outside China
+    // The region of the data management center for Threat Analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+    // - ap-southeast-1: Assets are located outside China.
     shared_ptr<string> regionId_ {};
-    // The user ID that is used to switch the administrator\\"s perspective to a member\\"s perspective.
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
-    // The view type.
-    // 
-    // - 0: the view of the current Alibaba Cloud account.
-    // 
-    // - 1: the view of all accounts that are managed by the administrator.
+    // The view type. Valid values:
+    // - 0: Current Alibaba Cloud account view.
+    // - 1: View of all accounts under the enterprise.
     shared_ptr<int32_t> roleType_ {};
-    // The query condition of the rule. The value is a JSON string.
+    // The JSON string of the query conditions for the rule.
     shared_ptr<string> ruleCondition_ {};
     // The description of the rule.
     shared_ptr<string> ruleDesc_ {};
-    // The fields that are used to group logs. The value is a JSON array.
+    // The log aggregation fields in JSON array format.
     shared_ptr<string> ruleGroup_ {};
     // The name of the rule.
     shared_ptr<string> ruleName_ {};
-    // The threshold configuration of the rule. The value is a JSON string.
+    // The JSON string of the threshold configuration for the rule.
     shared_ptr<string> ruleThreshold_ {};
     // The threat level. Valid values:
-    // 
-    // - serious: high
-    // 
-    // - suspicious: medium
-    // 
-    // - remind: low
+    // - serious: High-risk.
+    // - suspicious: Medium-risk.
+    // - remind: Low-risk.
     shared_ptr<string> threatLevel_ {};
   };
 

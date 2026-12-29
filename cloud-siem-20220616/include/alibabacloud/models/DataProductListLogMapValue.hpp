@@ -156,11 +156,11 @@ namespace Models
     shared_ptr<string> logName_ {};
     // **[Deprecated]** This parameter is deprecated and can be ignored.
     shared_ptr<string> logNameEn_ {};
-    // The language code of the log, which is used to display multilingual names.
+    // The log language code used to display multilingual names.
     shared_ptr<string> logNameKey_ {};
     // The log delivery status. Valid values:
-    // - true: Delivery is in progress.  
-    // - false: Delivery is disabled.
+    // - true: Delivering.  
+    // - false: Delivery disabled.
     shared_ptr<bool> status_ {};
     // Specifies whether the log delivery switch can be operated. Only the delegated administrator of Threat Analysis can operate the log delivery switch. Valid values:
     // - true: The switch can be operated.  

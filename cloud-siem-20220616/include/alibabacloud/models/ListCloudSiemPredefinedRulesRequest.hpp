@@ -200,7 +200,7 @@ namespace Models
   protected:
     // The alert type.
     shared_ptr<string> alertType_ {};
-    // The ATT\\&CK technique.
+    // The ATT\&CK technique.
     shared_ptr<string> attCk_ {};
     // The page number. The value must be greater than or equal to 1.
     // 

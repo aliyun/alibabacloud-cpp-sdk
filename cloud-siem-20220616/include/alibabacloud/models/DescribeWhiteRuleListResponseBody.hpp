@@ -218,13 +218,12 @@ namespace Models
 
             protected:
               // Specifies whether the right value is a constant or a runtime variable that obtains its value from the runtime context. Valid values:
-              // 
-              // - true: Runtime variable.
-              // - false: Constant.
+              // - true: runtime variable
+              // - false: constant
               shared_ptr<bool> isVar_ {};
-              // The remark.
+              // The remarks.
               shared_ptr<string> modifier_ {};
-              // The key-value pair for the remark.
+              // The key-value pairs of the remarks.
               Darabonba::Json modifierParam_ {};
               // The data type.
               shared_ptr<string> type_ {};
@@ -300,18 +299,16 @@ namespace Models
 
             protected:
               // Specifies whether the left value is a variable. Valid values:
-              // 
-              // - true: Variable.
-              // - false: Constant.
+              // - true: variable
+              // - false: constant
               shared_ptr<bool> isVar_ {};
-              // The remark.
+              // The remarks.
               shared_ptr<string> modifier_ {};
-              // The key-value pair for the remark.
+              // The key-value pairs of the remarks.
               Darabonba::Json modifierParam_ {};
               // Specifies whether the left value is a constant. Valid values:
-              // 
-              // - true: Yes.
-              // - false: No.
+              // - true: yes
+              // - false: no
               shared_ptr<string> type_ {};
               // The variable name of the left value.
               shared_ptr<string> value_ {};
@@ -360,22 +357,20 @@ namespace Models
 
           protected:
             // Specifies whether to negate the result. Valid values:
-            // 
-            // - true: Negated.
-            // - false: Not negated.
+            // - true: negated
+            // - false: not negated
             shared_ptr<bool> isNot_ {};
             // The condition ID.
             shared_ptr<int32_t> itemId_ {};
             // The left value of the condition.
             shared_ptr<Conditions::Left> left_ {};
-            // The aggregation method for dispatch rule conditions. Valid values:
-            // 
-            // - `=`: Equal to.
-            // - `<>`: Not equal to.
-            // - `in`: Included in.
-            // - `not in`: Not included in.
-            // - `REGEXP`: Matches the regular expression.
-            // - `NOT REGEXP`: Does not match the regular expression.
+            // The operator for the dispatch rule conditions. Valid values:
+            // - `=`: equal to
+            // - `<>`: not equal to
+            // - `in`: contains
+            // - `not in`: does not contain
+            // - `REGEXP`: matches the regular expression
+            // - `NOT REGEXP`: does not match the regular expression
             shared_ptr<string> operator_ {};
             // The right value object.
             shared_ptr<Conditions::Right> right_ {};
@@ -506,29 +501,29 @@ namespace Models
       protected:
         // The alert name.
         shared_ptr<string> alertName_ {};
-        // The identifier of the alert name.
+        // The alert name identifier.
         shared_ptr<string> alertNameId_ {};
         // The alerting type.
         shared_ptr<string> alertType_ {};
         // The alerting type identifier.
         shared_ptr<string> alertTypeId_ {};
-        // The UUID of the alert.
+        // The alert UUID.
         shared_ptr<string> alertUuid_ {};
         // The Alibaba Cloud account ID that activated Cloud Threat Detection and Response (CTDR).
         shared_ptr<int64_t> aliuid_ {};
         // The rule set in JSON array format.
         shared_ptr<ResponseData::Expression> expression_ {};
-        // The time when the rule was created.
+        // The creation time.
         shared_ptr<string> gmtCreate_ {};
-        // The time when the rule was updated.
+        // The update time.
         shared_ptr<string> gmtModified_ {};
         // The unique ID of the allowlist rule.
         shared_ptr<int64_t> id_ {};
         // The globally unique UUID of the incident.
         shared_ptr<string> incidentUuid_ {};
         // The enabled status of the rule. Valid values:
-        // - 1: Enabled.
-        // - 0: Disabled.
+        // - 1: enabled
+        // - 0: disabled
         shared_ptr<int32_t> status_ {};
         // The Alibaba Cloud account ID that created the rule.
         shared_ptr<int64_t> subAliuid_ {};
@@ -583,9 +578,9 @@ namespace Models
       protected:
         // The current page number.
         shared_ptr<int32_t> currentPage_ {};
-        // The number of entries returned per page.
+        // The number of records per page.
         shared_ptr<int32_t> pageSize_ {};
-        // The total number of entries.
+        // The total number of records.
         shared_ptr<int64_t> totalCount_ {};
       };
 
@@ -656,17 +651,17 @@ namespace Models
 
 
   protected:
-    // The status code of the request.
+    // The request status code.
     shared_ptr<int32_t> code_ {};
-    // The data returned in the response.
+    // The response data.
     shared_ptr<DescribeWhiteRuleListResponseBody::Data> data_ {};
-    // The message returned for the request.
+    // The response message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
-    // - true: Successful.
-    // - false: Failed.
+    // - true: successful
+    // - false: failed
     shared_ptr<bool> success_ {};
   };
 

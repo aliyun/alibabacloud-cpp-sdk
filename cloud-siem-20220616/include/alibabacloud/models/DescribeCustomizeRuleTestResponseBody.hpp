@@ -84,21 +84,16 @@ namespace Models
 
 
     protected:
-      // The ID of the custom rule.
+      // The custom rule ID.
       shared_ptr<int64_t> id_ {};
-      // The historical data of the simulated test case.
+      // The historical test case data for simulation.
       shared_ptr<string> simulateData_ {};
-      // The status of the rule. Valid values:
-      // 
-      // - 0: initial
-      // 
-      // - 10: simulated data test
-      // 
-      // - 15: real-time data test in progress
-      // 
-      // - 20: real-time data test complete
-      // 
-      // - 100: published
+      // The rule status. Valid values:
+      // - 0: Initial state.
+      // - 10: Simulated data testing.
+      // - 15: Analog data testing in progress.
+      // - 20: Analog data testing completed.
+      // - 100: Rule online.
       shared_ptr<int32_t> status_ {};
     };
 
@@ -142,19 +137,17 @@ namespace Models
 
 
   protected:
-    // The HTTP status code returned.
+    // The request status code.
     shared_ptr<int32_t> code_ {};
-    // The data returned.
+    // The response data.
     shared_ptr<DescribeCustomizeRuleTestResponseBody::Data> data_ {};
-    // The returned message.
+    // The response message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - true: The request was successful.
-    // 
-    // - false: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

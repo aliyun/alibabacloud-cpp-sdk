@@ -76,7 +76,7 @@ namespace Models
     // 
     // - ap-southeast-1: Your assets are in a region outside China.
     shared_ptr<string> regionId_ {};
-    // The UID of the member. An administrator can use this parameter to switch to the member\\"s view.
+    // The UID of the member. An administrator can use this parameter to switch to the member\"s view.
     shared_ptr<int64_t> roleFor_ {};
     // The type of view.
     // 

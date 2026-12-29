@@ -101,7 +101,7 @@ namespace Models
       shared_ptr<bool> displayRegion_ {};
       // The storage region.
       // 
-      // If the Data Management hub is in the **cn-hangzhou** region, the default value of **Region** is \\`cn-shanghai\\`. If the Data Management hub is in the **ap-southeast-1** region, the default value of **Region** is \\`ap-southeast-1\\`.
+      // If the Data Management hub is in the **cn-hangzhou** region, the default value of **Region** is \`cn-shanghai\`. If the Data Management hub is in the **ap-southeast-1** region, the default value of **Region** is \`ap-southeast-1\`.
       shared_ptr<string> region_ {};
       // The storage duration in days. The default value is 180. The value must be an integer from 30 to 3000.
       shared_ptr<int32_t> ttl_ {};

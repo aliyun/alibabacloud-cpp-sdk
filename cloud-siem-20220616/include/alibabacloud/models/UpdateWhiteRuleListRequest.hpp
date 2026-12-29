@@ -84,25 +84,26 @@ namespace Models
 
 
   protected:
-    // The alert whitelist rule. This is a JSON object.
+    // The alert whitelist rule. Encode the following content as a JSON string.
+    // 
+    // - To update an existing rule, set WhiteRuleId to the ID of the existing rule and set Expression to a single expression object. You can use the Expression object returned by DescribeWhiteRuleList and retain the capitalization of fields such as Logic and Conditions.
+    // - To create a rule, set WhiteRuleId to 0 and set Expression to an array of rule objects. The expression field of each rule object contains an expression object.
     // 
     // This parameter is required.
     shared_ptr<string> expression_ {};
-    // The global unique ID of the event.
+    // The globally unique ID of the incident.
     shared_ptr<string> incidentUuid_ {};
-    // The region of the Data Management center for threat analysis. Select a region for the Data Management center based on the region of your assets. Valid values:
+    // The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
     // 
-    // - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
-    // 
-    // - ap-southeast-1: Your assets are outside China.
+    // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The user ID of the member. This parameter is used when an administrator switches to the perspective of a member.
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
-    // The view type.
+    // The view type. Valid values:
     // 
     // - 0: The view of the current Alibaba Cloud account.
-    // 
-    // - 1: The view of all accounts that belong to the enterprise.
+    // - 1: The view of all accounts in the enterprise.
     shared_ptr<int32_t> roleType_ {};
     // The unique ID of the whitelist rule.
     // 

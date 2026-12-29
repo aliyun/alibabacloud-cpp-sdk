@@ -99,15 +99,15 @@ namespace Models
     protected:
       // The logical ID of the entity.
       shared_ptr<int64_t> entityId_ {};
-      // The entity information.
+      // The information about the entity.
       Darabonba::Json entityInfo_ {};
-      // The entity type. Valid values:
+      // The type of the entity. Valid values:
       // - ip: IP address
-      // - domain: Domain name
+      // - domain: domain name
       // - url: URL
-      // - process: Process
-      // - file: File
-      // - host: Host
+      // - process: process
+      // - file: file
+      // - host: host
       shared_ptr<string> entityType_ {};
       // The threat intelligence information.
       Darabonba::Json tipInfo_ {};
@@ -157,13 +157,13 @@ namespace Models
     shared_ptr<int32_t> code_ {};
     // The response data.
     shared_ptr<DescribeEntityInfoResponseBody::Data> data_ {};
-    // The response message.
+    // The message returned for the request.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // - true: successful
-    // - false: failed
+    // Indicates whether the request was successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

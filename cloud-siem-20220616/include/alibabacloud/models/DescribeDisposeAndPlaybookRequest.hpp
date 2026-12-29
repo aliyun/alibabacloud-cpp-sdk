@@ -13,6 +13,7 @@ namespace Models
   class DescribeDisposeAndPlaybookRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeDisposeAndPlaybookRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AlertUuid, alertUuid_);
       DARABONBA_PTR_TO_JSON(AvailableOnly, availableOnly_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(EntityType, entityType_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RoleType, roleType_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeDisposeAndPlaybookRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AlertUuid, alertUuid_);
       DARABONBA_PTR_FROM_JSON(AvailableOnly, availableOnly_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(EntityType, entityType_);
@@ -47,9 +49,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->availableOnly_ == nullptr
-        && this->currentPage_ == nullptr && this->entityType_ == nullptr && this->entityUuid_ == nullptr && this->entityUuidList_ == nullptr && this->incidentUuid_ == nullptr
-        && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->roleFor_ == nullptr && this->roleType_ == nullptr; };
+    virtual bool empty() const override { return this->alertUuid_ == nullptr
+        && this->availableOnly_ == nullptr && this->currentPage_ == nullptr && this->entityType_ == nullptr && this->entityUuid_ == nullptr && this->entityUuidList_ == nullptr
+        && this->incidentUuid_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->roleFor_ == nullptr && this->roleType_ == nullptr; };
+    // alertUuid Field Functions 
+    bool hasAlertUuid() const { return this->alertUuid_ != nullptr;};
+    void deleteAlertUuid() { this->alertUuid_ = nullptr;};
+    inline string getAlertUuid() const { DARABONBA_PTR_GET_DEFAULT(alertUuid_, "") };
+    inline DescribeDisposeAndPlaybookRequest& setAlertUuid(string alertUuid) { DARABONBA_PTR_SET_VALUE(alertUuid_, alertUuid) };
+
+
     // availableOnly Field Functions 
     bool hasAvailableOnly() const { return this->availableOnly_ != nullptr;};
     void deleteAvailableOnly() { this->availableOnly_ = nullptr;};
@@ -121,7 +130,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether to return only available playbooks.
+    // The alert ID.
+    shared_ptr<string> alertUuid_ {};
+    // Specifies whether to return only available remediation playbooks.
     shared_ptr<bool> availableOnly_ {};
     // The current page number. The value must be greater than or equal to 1.
     shared_ptr<int32_t> currentPage_ {};
@@ -130,23 +141,24 @@ namespace Models
     // - process: Process.
     // - file: File.
     shared_ptr<string> entityType_ {};
-    // The UUID of the entity.
+    // The entity UUID.
     shared_ptr<string> entityUuid_ {};
-    // The list of entity UUIDs. Separate multiple UUIDs with commas (,).
+    // The list of entity UUIDs. Separate multiple UUIDs with commas.
     shared_ptr<string> entityUuidList_ {};
-    // The UUID of the incident.
+    // The incident UUID.
     shared_ptr<string> incidentUuid_ {};
     // The number of entries per page. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // The region where the data management center of Threat Analysis is located. You must select the region based on the location of your assets. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
     // - ap-southeast-1: Assets are located outside China.
     shared_ptr<string> regionId_ {};
-    // The ID of the user whose view the administrator switches to.
+    // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
     // The view type. Valid values:
-    // - 0: Current Alibaba Cloud account view.
-    // - 1: View of all accounts in the enterprise.
+    // 
+    // - 0: The view of the current Alibaba Cloud account.
+    // - 1: The view of all accounts in the enterprise.
     shared_ptr<int32_t> roleType_ {};
   };
 

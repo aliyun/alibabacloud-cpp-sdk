@@ -122,21 +122,21 @@ namespace Models
 
 
     protected:
-      // The bound AccessKeyId.
+      // The bound AccessKey ID.
       shared_ptr<string> accessId_ {};
-      // The MD5 value of the multi-cloud AccessKeyId.
+      // The MD5 hash value of the multi-cloud AccessKey ID.
       shared_ptr<string> accessIdMd5_ {};
       // The cloud account ID.
       shared_ptr<string> accountId_ {};
-      // The account information of the multi-cloud AccessKeyId. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKeyId.
+      // The account information to which the multi-cloud AccessKey ID belongs. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKey ID.
       shared_ptr<string> accountStr_ {};
-      // Indicates whether the AccessKeyId is bound to threat detection and response. Valid values:
-      //  - 0: Not bound.
-      //  - 1: Bound.
+      // Indicates whether the AccessKey ID is bound to CTDR. Valid values:
+      // - 0: Not bound.
+      // - 1: Bound.
       shared_ptr<int32_t> bound_ {};
-      // The code of the multi-cloud provider.
+      // The multi-cloud code.
       shared_ptr<string> cloudCode_ {};
-      // The Alibaba Cloud account ID that corresponds to the multi-cloud AccessKeyId.
+      // The Alibaba Cloud account ID corresponding to the multi-cloud AccessKey ID.
       shared_ptr<int64_t> subUserId_ {};
     };
 
@@ -184,13 +184,13 @@ namespace Models
     shared_ptr<int32_t> code_ {};
     // The response data.
     shared_ptr<vector<ListAccountAccessIdResponseBody::Data>> data_ {};
-    // The returned message description.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // - true: Successful.
-    // - false: Failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

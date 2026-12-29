@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The region of the data management center for Threat Analysis. Select the region of the management center based on the region of your assets. Valid values:
-    // - cn-hangzhou: Select this value if your assets are in the Chinese mainland and Hong Kong (China).
-    // - ap-southeast-1: Select this value if your assets are outside China.
+    // The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).
+    // - ap-southeast-1: Select this value if your assets are located outside China.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};

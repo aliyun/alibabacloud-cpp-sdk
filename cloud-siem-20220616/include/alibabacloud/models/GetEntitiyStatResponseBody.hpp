@@ -155,7 +155,7 @@ namespace Models
 
 
   protected:
-    // The status code of the request.
+    // The status code.
     shared_ptr<int32_t> code_ {};
     // The response data.
     shared_ptr<vector<GetEntitiyStatResponseBody::Data>> data_ {};
@@ -163,9 +163,9 @@ namespace Models
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // - true: The request is successful.
-    // - false: The request fails.
+    // Indicates whether the request was successful. Valid values:
+    // - true: The request was successful.
+    // - false: The request failed.
     shared_ptr<bool> success_ {};
   };
 

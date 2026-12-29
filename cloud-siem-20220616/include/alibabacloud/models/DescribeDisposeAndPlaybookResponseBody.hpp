@@ -240,7 +240,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether the playbook is available. Valid values:
+          // Indicates whether the playbook is available. Valid values:
           // 
           // - 1: Available.
           // - 0: Unavailable.
@@ -249,31 +249,31 @@ namespace Models
           shared_ptr<string> description_ {};
           // The display name of the playbook.
           shared_ptr<string> displayName_ {};
-          // The processing status.
+          // The handling status.
           shared_ptr<string> disposeStatus_ {};
-          // The processing error message.
+          // The error message for the handling operation.
           shared_ptr<string> errorMessage_ {};
           // The name of the playbook, which is the unique identifier of the playbook.
           shared_ptr<string> name_ {};
-          // The playbook opcode, which corresponds to the recommended playbook opcode for processing the entity.
+          // The playbook opcode, which corresponds to the recommended playbook opcode for handling the entity.
           shared_ptr<string> opCode_ {};
-          // Specifies whether the one-click processing for the event is selected by default. Valid values:
+          // Indicates whether one-click event handling is selected by default. Valid values:
           // 
           // - 2: Selected. 
-          // - 1: Displayed but not selected.
+          // - 1: Displayed only.
           shared_ptr<string> opLevel_ {};
-          // The list of parameters and the corresponding parameter attributes of the playbook.
+          // The parameter list of the playbook and the corresponding parameter properties.
           shared_ptr<vector<Darabonba::Json>> paramConfig_ {};
           // The opcode configuration.
           shared_ptr<string> taskConfig_ {};
           // The code indicating why the playbook is unavailable. Valid values:
           // 
-          // - PARAM_INVALID: The input parameters are invalid. 
-          // - NO_INGESTION: The corresponding service is not connected.
+          // - PARAM_INVALID: Invalid input parameters. 
+          // - NO_INGESTION: The corresponding product is not integrated.
           shared_ptr<string> unAvailableCode_ {};
           // The UUID of the playbook, which is the unique identifier of the playbook.
           shared_ptr<string> uuid_ {};
-          // Specifies whether the playbook is a WAF playbook. Valid values:
+          // Indicates whether the playbook is a WAF playbook. Valid values:
           // 
           // - true: Yes.
           // - false: No.
@@ -366,7 +366,7 @@ namespace Models
       protected:
         // The number of alerts associated with the entity.
         shared_ptr<int32_t> alertNum_ {};
-        // The object to be processed.
+        // The target object.
         shared_ptr<string> dispose_ {};
         // The entity ID.
         shared_ptr<int64_t> entityId_ {};
@@ -374,21 +374,21 @@ namespace Models
         Darabonba::Json entityInfo_ {};
         // The entity type. Valid values:
         // - ip: IP address.
-        // - domain: Domain name.
+        // - domain: domain name.
         // - url: URL.
-        // - process: Process.
-        // - file: File.
-        // - host: Host.
+        // - process: process.
+        // - file: file.
+        // - host: host.
         shared_ptr<string> entityType_ {};
         // The entity UUID.
         shared_ptr<string> entityUuid_ {};
         // The key-value pairs of opcode and opLevel.
         shared_ptr<map<string, string>> opcodeMap_ {};
-        // The recommended playbook code for processing the entity.
+        // The recommended playbook code for entity handling.
         shared_ptr<vector<string>> opcodeSet_ {};
-        // The list of playbooks that can process the entity.
+        // The list of playbooks that can handle the entity.
         shared_ptr<vector<ResponseData::PlaybookList>> playbookList_ {};
-        // The processing scope and the list of user IDs that can be processed.
+        // The handling scope, which is a list of user IDs available for handling.
         shared_ptr<vector<Darabonba::Json>> scope_ {};
       };
 
@@ -441,7 +441,7 @@ namespace Models
       protected:
         // The current page number.
         shared_ptr<int32_t> currentPage_ {};
-        // The number of entries returned per page.
+        // The number of entries per page.
         shared_ptr<int32_t> pageSize_ {};
         // The total number of entries.
         shared_ptr<int64_t> totalCount_ {};
@@ -475,7 +475,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether an available playbook for processing exists.
+      // Indicates whether an available handling playbook exists.
       shared_ptr<bool> available_ {};
       // The pagination information.
       shared_ptr<Data::PageInfo> pageInfo_ {};

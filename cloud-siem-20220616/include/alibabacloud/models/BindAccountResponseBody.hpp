@@ -59,7 +59,7 @@ namespace Models
 
 
     protected:
-      // The number of added account bindings.
+      // The number of account bindings added.
       shared_ptr<int32_t> count_ {};
     };
 
@@ -82,7 +82,7 @@ namespace Models
 
 
   protected:
-    // The specific content returned by the Threat Analysis service.
+    // The specific content returned by the threat analysis service.
     shared_ptr<BindAccountResponseBody::Data> data_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
