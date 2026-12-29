@@ -251,11 +251,11 @@ namespace Models
       // - **ECC**: ECC algorithm.
       // - **SM2**: SM2 algorithm.
       shared_ptr<string> algorithm_ {};
-      // The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services.
+      // The global certificate ID. The format is Certificate ID + "-" + site region ID. This ID is commonly used across various Alibaba Cloud services.
       // - For the China site, the format is Certificate ID + "-cn-hangzhou".
-      // - For the International site, the format is Certificate ID + "-ap-southeast-1".
+      // - For the international site, the format is Certificate ID + "-ap-southeast-1".
       // 
-      // For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the International site is "123-ap-southeast-1".
+      // For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the international site is "123-ap-southeast-1".
       shared_ptr<string> certIdentifier_ {};
       // The ID of the certificate.
       shared_ptr<string> certificateId_ {};
@@ -280,19 +280,19 @@ namespace Models
       shared_ptr<bool> existPrivateKey_ {};
       // The public key fingerprint.
       shared_ptr<string> fingerPrint_ {};
-      // The certificate instance ID.
+      // The instance ID of the certificate.
       shared_ptr<string> instanceId_ {};
-      // The certificate issuer.
+      // The certification authority.
       shared_ptr<string> issuer_ {};
       // The key length of the algorithm.
-      // - The length of the RSA algorithm is typically 2048, 3072, or 4096 bits.
-      // - The length of the ECC and SM2 algorithms is typically 256 bits.
+      // - The length of the RSA algorithm is generally 2048, 3072, or 4096.
+      // - The length of the ECC and SM2 algorithms is generally 256.
       shared_ptr<int32_t> keySize_ {};
       // The end time of the certificate validity period.
       shared_ptr<int64_t> notAfter_ {};
       // The start time of the certificate validity period.
       shared_ptr<int64_t> notBefore_ {};
-      // The certificate sequence number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+      // The certificate serial number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
       shared_ptr<string> serialNo_ {};
       // The branch name, tag name, or commit version.
       shared_ptr<string> sha_ {};
@@ -348,7 +348,7 @@ namespace Models
     shared_ptr<vector<ListUploadInstanceCertificatesResponseBody::CertificateList>> certificateList_ {};
     // The maximum number of entries to return per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. If NextToken is empty, no more results are available.
+    // The token used to start the next query. If NextToken is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

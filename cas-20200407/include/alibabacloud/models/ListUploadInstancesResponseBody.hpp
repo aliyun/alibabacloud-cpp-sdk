@@ -232,7 +232,7 @@ namespace Models
 
 
     protected:
-      // The key algorithm used by the CSR. Valid values: RSA, ECC, and SM2.
+      // The key algorithm used for the CSR. Valid values: RSA, ECC, and SM2.
       shared_ptr<string> algorithm_ {};
       // All domain names.
       shared_ptr<string> allDomain_ {};
@@ -243,20 +243,20 @@ namespace Models
       // The name of the certificate.
       shared_ptr<string> certificateName_ {};
       // The status of the certificate. Valid values:
-      // - **issued**: issued
-      // - **revoked**: revoked
-      // - **willExpire**: about to expire
-      // - **expired**: expired
+      // - **issued**: Issued.
+      // - **revoked**: Revoked.
+      // - **willExpire**: Expiring soon.
+      // - **expired**: Expired.
       shared_ptr<string> certificateStatus_ {};
-      // The domain name associated with the certificate.
+      // The domain name bound to the certificate.
       shared_ptr<string> domain_ {};
       // The ID of the instance.
       shared_ptr<string> instanceId_ {};
       // The issuer.
       shared_ptr<string> issuer_ {};
-      // The length of the key algorithm.
-      // - The length of the RSA algorithm is generally 2048, 3072, or 4096.
-      // - The length of the ECC and SM2 algorithms is generally 256.
+      // The key length.
+      // - For the RSA algorithm, the key length is typically 2048, 3072, or 4096.
+      // - For the ECC and SM2 algorithms, the key length is typically 256.
       shared_ptr<int32_t> keySize_ {};
       // The name of the contact.
       shared_ptr<string> name_ {};
@@ -266,22 +266,20 @@ namespace Models
       shared_ptr<int64_t> notBefore_ {};
       // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The subject alternative names (SANs) of the certificate.
+      // The Subject Alternative Names (SANs) of the certificate.
       shared_ptr<string> sans_ {};
       // The instance status. Valid values:
-      // - **inactive**: not in use
-      // - **pending**: under review, and the latest certificate is committed for review
-      // - **willExpire**: the instance is about to expire
-      // - **expired**: the instance has expired
-      // - **refund**: refunded
-      // - **normal**: normal
-      // - **closed**: shutdown and unavailable
+      // - **inactive**: Pending use.
+      // - **pending**: Under review. The latest certificate is committed for review.
+      // - **willExpire**: Expiring soon.
+      // - **expired**: Expired.
+      // - **refund**: Refunded.
+      // - **normal**: Normal.
+      // - **closed**: Shutdown and unavailable.
       shared_ptr<string> status_ {};
-      // Specifies whether hosting is enabled.
-      // 
-      // Valid values:
-      // - 1: yes.
-      // - 0: no.
+      // Specifies whether hosting is enabled. Valid values:
+      // - 1: Yes.
+      // - 0: No.
       shared_ptr<int32_t> trusteeFlag_ {};
       // The number of cloud services where the certificate is deployed.
       shared_ptr<int32_t> updatedCount_ {};
@@ -331,13 +329,13 @@ namespace Models
   protected:
     // The instances.
     shared_ptr<vector<ListUploadInstancesResponseBody::InstanceList>> instanceList_ {};
-    // The maximum number of entries to return for a single request. Default value: 20.
+    // The maximum number of entries to return per page. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. If this parameter is empty, no more results are available.
+    // The token used to start the next query. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of results.
+    // The total number of entries returned.
     shared_ptr<int64_t> totalCount_ {};
   };
 

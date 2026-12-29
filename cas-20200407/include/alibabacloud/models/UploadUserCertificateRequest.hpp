@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const UploadUserCertificateRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Cert, cert_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(EncryptCert, encryptCert_);
       DARABONBA_PTR_TO_JSON(EncryptPrivateKey, encryptPrivateKey_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
@@ -29,6 +30,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, UploadUserCertificateRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Cert, cert_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(EncryptCert, encryptCert_);
       DARABONBA_PTR_FROM_JSON(EncryptPrivateKey, encryptPrivateKey_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
@@ -95,8 +97,9 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->cert_ == nullptr
-        && this->clientToken_ == nullptr && this->encryptCert_ == nullptr && this->encryptPrivateKey_ == nullptr && this->instanceId_ == nullptr && this->key_ == nullptr
-        && this->name_ == nullptr && this->resourceGroupId_ == nullptr && this->signCert_ == nullptr && this->signPrivateKey_ == nullptr && this->tags_ == nullptr; };
+        && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->encryptCert_ == nullptr && this->encryptPrivateKey_ == nullptr && this->instanceId_ == nullptr
+        && this->key_ == nullptr && this->name_ == nullptr && this->resourceGroupId_ == nullptr && this->signCert_ == nullptr && this->signPrivateKey_ == nullptr
+        && this->tags_ == nullptr; };
     // cert Field Functions 
     bool hasCert() const { return this->cert_ != nullptr;};
     void deleteCert() { this->cert_ = nullptr;};
@@ -109,6 +112,13 @@ namespace Models
     void deleteClientToken() { this->clientToken_ = nullptr;};
     inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
     inline UploadUserCertificateRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline UploadUserCertificateRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // encryptCert Field Functions 
@@ -177,28 +187,34 @@ namespace Models
 
 
   protected:
-    // The content of a non-ShangMi certificate in PEM format.
+    // The content of the non-ShangMi (SM) certificate in PEM format.
     shared_ptr<string> cert_ {};
     // The client token that is used to ensure the idempotence of the request.
     shared_ptr<string> clientToken_ {};
-    // The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+    // Specifies whether to perform a dry run on this request. Valid values:
+    // 
+    // - **true**: sends a check request and does not create an application load balancing instance. The check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+    // 
+    // - **false** (default): sends a normal request. If the check succeeds, the HTTP 2xx status code is returned and the operation is directly performed.
+    shared_ptr<bool> dryRun_ {};
+    // The content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
     shared_ptr<string> encryptCert_ {};
-    // The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+    // The private key content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
     shared_ptr<string> encryptPrivateKey_ {};
     // The identifier of the upload instance after certificate upload hosting is enabled.
     shared_ptr<string> instanceId_ {};
-    // The private key content of a non-ShangMi certificate in PEM format.
+    // The private key content of the non-ShangMi (SM) certificate in PEM format.
     shared_ptr<string> key_ {};
-    // The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.
-    // > Certificate names must be unique within the same account.
+    // The custom certificate name. Maximum length: 63 characters. All character types are supported, including letters, digits, and underscores.
+    // > The certificate name must be unique within the same account.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+    // The content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
     shared_ptr<string> signCert_ {};
-    // The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+    // The private key content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
     shared_ptr<string> signPrivateKey_ {};
     // The list of tags.
     shared_ptr<vector<UploadUserCertificateRequest::Tags>> tags_ {};

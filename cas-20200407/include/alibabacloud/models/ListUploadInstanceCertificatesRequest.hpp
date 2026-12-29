@@ -81,11 +81,11 @@ namespace Models
     // - **willExpire**: Expiring soon.
     // - **expired**: Expired.
     shared_ptr<string> certificateStatus_ {};
-    // The identifier of the upload instance after upload certificate hosting is enabled.
+    // The identifier of the upload instance after uploaded certificate hosting is enabled.
     shared_ptr<string> instanceId_ {};
-    // The maximum number of entries to return in this request.
+    // The maximum number of entries to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. If NextToken is empty, no more results are available.
+    // The token used to start the next query. If NextToken is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // The ID of the resource group. You can obtain the ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
     shared_ptr<string> resourceGroupId_ {};

@@ -66,14 +66,15 @@ namespace Models
 
 
   protected:
-    // The ID of the certificate. You must specify either CertificateId or OrderId.
+    // The ID of the certificate. You must specify either CertificateId or OrderId. They cannot both be empty.
     shared_ptr<int64_t> certificateId_ {};
     // The ID of the instance. You can obtain the instance ID by purchasing a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
     shared_ptr<string> instanceId_ {};
     // The custom certificate name. The name can be up to 128 characters in length and can contain all types of characters, including letters, digits, and underscores.
-    // > Certificate names must be unique for the same user.
+    // > Certificate names must be unique within the same account.
     shared_ptr<string> name_ {};
     // Specifies whether hosting is enabled. Valid values:
+    // 
     // - 1: Yes.
     // - 0: No.
     shared_ptr<int32_t> trusteeFlag_ {};

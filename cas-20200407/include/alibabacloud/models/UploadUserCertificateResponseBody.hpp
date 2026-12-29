@@ -79,7 +79,7 @@ namespace Models
     shared_ptr<int64_t> certId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The instance ID of the certificate to be operated on.
+    // The instance ID of the certificate to be operated.
     shared_ptr<string> resourceId_ {};
     // The primary key of the upload instance.
     shared_ptr<int64_t> uploadInstanceId_ {};

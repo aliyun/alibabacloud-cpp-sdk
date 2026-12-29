@@ -85,20 +85,22 @@ namespace Models
 
   protected:
     // The status of the certificate. Valid values:
-    // - **issued**: issued
-    // - **revoked**: revoked
-    // - **willExpire**: about to expire
-    // - **expired**: expired
+    // - **issued**: Issued.
+    // - **revoked**: Revoked.
+    // - **willExpire**: Expiring soon.
+    // - **expired**: Expired.
     shared_ptr<string> certificateStatus_ {};
-    // The keyword for fuzzy match, which matches domain names, instance names, or corresponding resource IDs.
+    // The keyword for fuzzy match. The keyword matches domain names, instance names, or corresponding resource IDs.
     shared_ptr<string> keyword_ {};
-    // The maximum number of entries to return for a single request. Default value: 20.
+    // The maximum number of entries to return per page. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. If this parameter is empty, no more results are available.
+    // The token used to start the next query. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // Specifies whether hosting is enabled. Valid values: 1: yes. 0: no.
+    // Specifies whether hosting is enabled. Valid values:
+    // - 1: Yes.
+    // - 0: No.
     shared_ptr<int32_t> trusteeFlag_ {};
   };
 
