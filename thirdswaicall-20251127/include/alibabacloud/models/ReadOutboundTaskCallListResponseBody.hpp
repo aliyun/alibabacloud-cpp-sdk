@@ -67,6 +67,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
         DARABONBA_PTR_TO_JSON(GmtModified, gmtModified_);
         DARABONBA_PTR_TO_JSON(HangupDirection, hangupDirection_);
+        DARABONBA_PTR_TO_JSON(HangupDirectionCode, hangupDirectionCode_);
         DARABONBA_PTR_TO_JSON(Id, id_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_TO_JSON(LabelTags, labelTags_);
@@ -83,6 +84,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(TenantId, tenantId_);
         DARABONBA_PTR_TO_JSON(TtsVoiceCode, ttsVoiceCode_);
         DARABONBA_PTR_TO_JSON(TtsVoiceDesc, ttsVoiceDesc_);
+        DARABONBA_PTR_TO_JSON(UnconnectedReason, unconnectedReason_);
         DARABONBA_PTR_TO_JSON(UserId, userId_);
       };
       friend void from_json(const Darabonba::Json& j, Records& obj) { 
@@ -102,6 +104,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
         DARABONBA_PTR_FROM_JSON(GmtModified, gmtModified_);
         DARABONBA_PTR_FROM_JSON(HangupDirection, hangupDirection_);
+        DARABONBA_PTR_FROM_JSON(HangupDirectionCode, hangupDirectionCode_);
         DARABONBA_PTR_FROM_JSON(Id, id_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_FROM_JSON(LabelTags, labelTags_);
@@ -118,6 +121,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(TenantId, tenantId_);
         DARABONBA_PTR_FROM_JSON(TtsVoiceCode, ttsVoiceCode_);
         DARABONBA_PTR_FROM_JSON(TtsVoiceDesc, ttsVoiceDesc_);
+        DARABONBA_PTR_FROM_JSON(UnconnectedReason, unconnectedReason_);
         DARABONBA_PTR_FROM_JSON(UserId, userId_);
       };
       Records() = default ;
@@ -241,10 +245,10 @@ namespace Models
         && this->callEndTime_ == nullptr && this->callId_ == nullptr && this->callStartTime_ == nullptr && this->callSummary_ == nullptr && this->channel_ == nullptr
         && this->customerName_ == nullptr && this->customerPhone_ == nullptr && this->dialogueList_ == nullptr && this->displayStatus_ == nullptr && this->duration_ == nullptr
         && this->durationText_ == nullptr && this->extInfo_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->hangupDirection_ == nullptr
-        && this->id_ == nullptr && this->instanceId_ == nullptr && this->labelTags_ == nullptr && this->recordDetailReady_ == nullptr && this->recordUrl_ == nullptr
-        && this->remark_ == nullptr && this->retryCount_ == nullptr && this->robot_ == nullptr && this->robotReason_ == nullptr && this->sceneId_ == nullptr
-        && this->status_ == nullptr && this->structuredLabelTags_ == nullptr && this->taskId_ == nullptr && this->tenantId_ == nullptr && this->ttsVoiceCode_ == nullptr
-        && this->ttsVoiceDesc_ == nullptr && this->userId_ == nullptr; };
+        && this->hangupDirectionCode_ == nullptr && this->id_ == nullptr && this->instanceId_ == nullptr && this->labelTags_ == nullptr && this->recordDetailReady_ == nullptr
+        && this->recordUrl_ == nullptr && this->remark_ == nullptr && this->retryCount_ == nullptr && this->robot_ == nullptr && this->robotReason_ == nullptr
+        && this->sceneId_ == nullptr && this->status_ == nullptr && this->structuredLabelTags_ == nullptr && this->taskId_ == nullptr && this->tenantId_ == nullptr
+        && this->ttsVoiceCode_ == nullptr && this->ttsVoiceDesc_ == nullptr && this->unconnectedReason_ == nullptr && this->userId_ == nullptr; };
       // billingDuration Field Functions 
       bool hasBillingDuration() const { return this->billingDuration_ != nullptr;};
       void deleteBillingDuration() { this->billingDuration_ = nullptr;};
@@ -357,6 +361,13 @@ namespace Models
       void deleteHangupDirection() { this->hangupDirection_ = nullptr;};
       inline string getHangupDirection() const { DARABONBA_PTR_GET_DEFAULT(hangupDirection_, "") };
       inline Records& setHangupDirection(string hangupDirection) { DARABONBA_PTR_SET_VALUE(hangupDirection_, hangupDirection) };
+
+
+      // hangupDirectionCode Field Functions 
+      bool hasHangupDirectionCode() const { return this->hangupDirectionCode_ != nullptr;};
+      void deleteHangupDirectionCode() { this->hangupDirectionCode_ = nullptr;};
+      inline string getHangupDirectionCode() const { DARABONBA_PTR_GET_DEFAULT(hangupDirectionCode_, "") };
+      inline Records& setHangupDirectionCode(string hangupDirectionCode) { DARABONBA_PTR_SET_VALUE(hangupDirectionCode_, hangupDirectionCode) };
 
 
       // id Field Functions 
@@ -475,6 +486,13 @@ namespace Models
       inline Records& setTtsVoiceDesc(string ttsVoiceDesc) { DARABONBA_PTR_SET_VALUE(ttsVoiceDesc_, ttsVoiceDesc) };
 
 
+      // unconnectedReason Field Functions 
+      bool hasUnconnectedReason() const { return this->unconnectedReason_ != nullptr;};
+      void deleteUnconnectedReason() { this->unconnectedReason_ = nullptr;};
+      inline string getUnconnectedReason() const { DARABONBA_PTR_GET_DEFAULT(unconnectedReason_, "") };
+      inline Records& setUnconnectedReason(string unconnectedReason) { DARABONBA_PTR_SET_VALUE(unconnectedReason_, unconnectedReason) };
+
+
       // userId Field Functions 
       bool hasUserId() const { return this->userId_ != nullptr;};
       void deleteUserId() { this->userId_ = nullptr;};
@@ -499,6 +517,7 @@ namespace Models
       shared_ptr<string> gmtCreate_ {};
       shared_ptr<string> gmtModified_ {};
       shared_ptr<string> hangupDirection_ {};
+      shared_ptr<string> hangupDirectionCode_ {};
       shared_ptr<int64_t> id_ {};
       shared_ptr<string> instanceId_ {};
       shared_ptr<vector<string>> labelTags_ {};
@@ -515,6 +534,7 @@ namespace Models
       shared_ptr<string> tenantId_ {};
       shared_ptr<string> ttsVoiceCode_ {};
       shared_ptr<string> ttsVoiceDesc_ {};
+      shared_ptr<string> unconnectedReason_ {};
       shared_ptr<string> userId_ {};
     };
 

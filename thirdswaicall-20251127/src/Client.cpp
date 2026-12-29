@@ -207,6 +207,10 @@ ReadOutboundTaskCallListResponse Client::readOutboundTaskCallListWithOptions(con
     request.setStructuredLabelTagsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getStructuredLabelTags(), "StructuredLabelTags", "json"));
   }
 
+  if (!!tmpReq.hasUnconnectedReasonList()) {
+    request.setUnconnectedReasonListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getUnconnectedReasonList(), "UnconnectedReasonList", "json"));
+  }
+
   json body = {};
   if (!!request.hasCallEndTimeBegin()) {
     body["CallEndTimeBegin"] = request.getCallEndTimeBegin();
@@ -214,6 +218,10 @@ ReadOutboundTaskCallListResponse Client::readOutboundTaskCallListWithOptions(con
 
   if (!!request.hasCallEndTimeEnd()) {
     body["CallEndTimeEnd"] = request.getCallEndTimeEnd();
+  }
+
+  if (!!request.hasCallId()) {
+    body["CallId"] = request.getCallId();
   }
 
   if (!!request.hasCallStartTimeBegin()) {
@@ -274,6 +282,10 @@ ReadOutboundTaskCallListResponse Client::readOutboundTaskCallListWithOptions(con
 
   if (!!request.hasTaskId()) {
     body["TaskId"] = request.getTaskId();
+  }
+
+  if (!!request.hasUnconnectedReasonListShrink()) {
+    body["UnconnectedReasonList"] = request.getUnconnectedReasonListShrink();
   }
 
   if (!!request.hasUserId()) {

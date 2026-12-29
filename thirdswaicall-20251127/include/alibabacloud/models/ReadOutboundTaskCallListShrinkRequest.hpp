@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ReadOutboundTaskCallListShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CallEndTimeBegin, callEndTimeBegin_);
       DARABONBA_PTR_TO_JSON(CallEndTimeEnd, callEndTimeEnd_);
+      DARABONBA_PTR_TO_JSON(CallId, callId_);
       DARABONBA_PTR_TO_JSON(CallStartTimeBegin, callStartTimeBegin_);
       DARABONBA_PTR_TO_JSON(CallStartTimeEnd, callStartTimeEnd_);
       DARABONBA_PTR_TO_JSON(CallerUacAccountId, callerUacAccountId_);
@@ -30,11 +31,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Size, size_);
       DARABONBA_PTR_TO_JSON(StructuredLabelTags, structuredLabelTagsShrink_);
       DARABONBA_PTR_TO_JSON(TaskId, taskId_);
+      DARABONBA_PTR_TO_JSON(UnconnectedReasonList, unconnectedReasonListShrink_);
       DARABONBA_PTR_TO_JSON(UserId, userId_);
     };
     friend void from_json(const Darabonba::Json& j, ReadOutboundTaskCallListShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CallEndTimeBegin, callEndTimeBegin_);
       DARABONBA_PTR_FROM_JSON(CallEndTimeEnd, callEndTimeEnd_);
+      DARABONBA_PTR_FROM_JSON(CallId, callId_);
       DARABONBA_PTR_FROM_JSON(CallStartTimeBegin, callStartTimeBegin_);
       DARABONBA_PTR_FROM_JSON(CallStartTimeEnd, callStartTimeEnd_);
       DARABONBA_PTR_FROM_JSON(CallerUacAccountId, callerUacAccountId_);
@@ -50,6 +53,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Size, size_);
       DARABONBA_PTR_FROM_JSON(StructuredLabelTags, structuredLabelTagsShrink_);
       DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
+      DARABONBA_PTR_FROM_JSON(UnconnectedReasonList, unconnectedReasonListShrink_);
       DARABONBA_PTR_FROM_JSON(UserId, userId_);
     };
     ReadOutboundTaskCallListShrinkRequest() = default ;
@@ -64,10 +68,10 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->callEndTimeBegin_ == nullptr
-        && this->callEndTimeEnd_ == nullptr && this->callStartTimeBegin_ == nullptr && this->callStartTimeEnd_ == nullptr && this->callerUacAccountId_ == nullptr && this->current_ == nullptr
-        && this->currentWorkspaceCode_ == nullptr && this->currentWorkspaceId_ == nullptr && this->customerNameOrPhone_ == nullptr && this->displayStatusListShrink_ == nullptr && this->durationRangeListShrink_ == nullptr
-        && this->labelTagsShrink_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->size_ == nullptr && this->structuredLabelTagsShrink_ == nullptr
-        && this->taskId_ == nullptr && this->userId_ == nullptr; };
+        && this->callEndTimeEnd_ == nullptr && this->callId_ == nullptr && this->callStartTimeBegin_ == nullptr && this->callStartTimeEnd_ == nullptr && this->callerUacAccountId_ == nullptr
+        && this->current_ == nullptr && this->currentWorkspaceCode_ == nullptr && this->currentWorkspaceId_ == nullptr && this->customerNameOrPhone_ == nullptr && this->displayStatusListShrink_ == nullptr
+        && this->durationRangeListShrink_ == nullptr && this->labelTagsShrink_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->size_ == nullptr
+        && this->structuredLabelTagsShrink_ == nullptr && this->taskId_ == nullptr && this->unconnectedReasonListShrink_ == nullptr && this->userId_ == nullptr; };
     // callEndTimeBegin Field Functions 
     bool hasCallEndTimeBegin() const { return this->callEndTimeBegin_ != nullptr;};
     void deleteCallEndTimeBegin() { this->callEndTimeBegin_ = nullptr;};
@@ -80,6 +84,13 @@ namespace Models
     void deleteCallEndTimeEnd() { this->callEndTimeEnd_ = nullptr;};
     inline int64_t getCallEndTimeEnd() const { DARABONBA_PTR_GET_DEFAULT(callEndTimeEnd_, 0L) };
     inline ReadOutboundTaskCallListShrinkRequest& setCallEndTimeEnd(int64_t callEndTimeEnd) { DARABONBA_PTR_SET_VALUE(callEndTimeEnd_, callEndTimeEnd) };
+
+
+    // callId Field Functions 
+    bool hasCallId() const { return this->callId_ != nullptr;};
+    void deleteCallId() { this->callId_ = nullptr;};
+    inline string getCallId() const { DARABONBA_PTR_GET_DEFAULT(callId_, "") };
+    inline ReadOutboundTaskCallListShrinkRequest& setCallId(string callId) { DARABONBA_PTR_SET_VALUE(callId_, callId) };
 
 
     // callStartTimeBegin Field Functions 
@@ -187,6 +198,13 @@ namespace Models
     inline ReadOutboundTaskCallListShrinkRequest& setTaskId(string taskId) { DARABONBA_PTR_SET_VALUE(taskId_, taskId) };
 
 
+    // unconnectedReasonListShrink Field Functions 
+    bool hasUnconnectedReasonListShrink() const { return this->unconnectedReasonListShrink_ != nullptr;};
+    void deleteUnconnectedReasonListShrink() { this->unconnectedReasonListShrink_ = nullptr;};
+    inline string getUnconnectedReasonListShrink() const { DARABONBA_PTR_GET_DEFAULT(unconnectedReasonListShrink_, "") };
+    inline ReadOutboundTaskCallListShrinkRequest& setUnconnectedReasonListShrink(string unconnectedReasonListShrink) { DARABONBA_PTR_SET_VALUE(unconnectedReasonListShrink_, unconnectedReasonListShrink) };
+
+
     // userId Field Functions 
     bool hasUserId() const { return this->userId_ != nullptr;};
     void deleteUserId() { this->userId_ = nullptr;};
@@ -197,6 +215,7 @@ namespace Models
   protected:
     shared_ptr<int64_t> callEndTimeBegin_ {};
     shared_ptr<int64_t> callEndTimeEnd_ {};
+    shared_ptr<string> callId_ {};
     shared_ptr<int64_t> callStartTimeBegin_ {};
     shared_ptr<int64_t> callStartTimeEnd_ {};
     shared_ptr<string> callerUacAccountId_ {};
@@ -212,6 +231,7 @@ namespace Models
     shared_ptr<int32_t> size_ {};
     shared_ptr<string> structuredLabelTagsShrink_ {};
     shared_ptr<string> taskId_ {};
+    shared_ptr<string> unconnectedReasonListShrink_ {};
     shared_ptr<string> userId_ {};
   };
 
