@@ -13,11 +13,13 @@ namespace Models
   class SddpGetBucketStatisticsRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const SddpGetBucketStatisticsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AsyncQuery, asyncQuery_);
       DARABONBA_PTR_TO_JSON(BucketName, bucketName_);
       DARABONBA_PTR_TO_JSON(BucketRegionId, bucketRegionId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
     };
     friend void from_json(const Darabonba::Json& j, SddpGetBucketStatisticsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AsyncQuery, asyncQuery_);
       DARABONBA_PTR_FROM_JSON(BucketName, bucketName_);
       DARABONBA_PTR_FROM_JSON(BucketRegionId, bucketRegionId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
@@ -33,8 +35,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->bucketName_ == nullptr
-        && this->bucketRegionId_ == nullptr && this->lang_ == nullptr; };
+    virtual bool empty() const override { return this->asyncQuery_ == nullptr
+        && this->bucketName_ == nullptr && this->bucketRegionId_ == nullptr && this->lang_ == nullptr; };
+    // asyncQuery Field Functions 
+    bool hasAsyncQuery() const { return this->asyncQuery_ != nullptr;};
+    void deleteAsyncQuery() { this->asyncQuery_ = nullptr;};
+    inline bool getAsyncQuery() const { DARABONBA_PTR_GET_DEFAULT(asyncQuery_, false) };
+    inline SddpGetBucketStatisticsRequest& setAsyncQuery(bool asyncQuery) { DARABONBA_PTR_SET_VALUE(asyncQuery_, asyncQuery) };
+
+
     // bucketName Field Functions 
     bool hasBucketName() const { return this->bucketName_ != nullptr;};
     void deleteBucketName() { this->bucketName_ = nullptr;};
@@ -57,6 +66,8 @@ namespace Models
 
 
   protected:
+    // Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the operation with the same parameters.
+    shared_ptr<bool> asyncQuery_ {};
     // The name of the OSS bucket.
     // 
     // This parameter is required.

@@ -70,13 +70,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bucketName_ {};
-    // The ID of the region where the OSS bucket resides. Select this region when you call the operation.
+    // The ID of the region where the OSS bucket resides. Specify this region when you call the API operation.
     // 
     // This parameter is required.
     shared_ptr<string> bucketRegionId_ {};
     // The ID of the recognition task. The value must match the task in the specified region and bucket.
     shared_ptr<int64_t> id_ {};
-    // The language of the localized text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
+    // The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
     shared_ptr<string> lang_ {};
   };
 

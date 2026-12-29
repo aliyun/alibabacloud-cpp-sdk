@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the request. You can use the ID to query call records.
+    // The unique ID of the request. You can use the ID to query call records.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the task status has been updated. A value of true indicates that the request was successfully processed.
+    // Indicates whether the task status is updated. A value of true indicates that the request is successfully processed.
     shared_ptr<bool> updated_ {};
   };
 

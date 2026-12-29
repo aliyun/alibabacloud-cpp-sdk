@@ -81,11 +81,11 @@ namespace Models
     shared_ptr<string> bucketRegionId_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
+    // The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
     shared_ptr<string> lang_ {};
-    // The task name used for fuzzy match. The task name typically corresponds to the bucket name.
+    // The keyword used to filter tasks by fuzzy match on the task name. The task name usually corresponds to the bucket name.
     shared_ptr<string> name_ {};
-    // The number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+    // The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
   };
 

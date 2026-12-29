@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The idempotency parameter. **[Deprecated]**
+    // The idempotence parameter. **[Deprecated]**
     shared_ptr<string> clientToken_ {};
     // The version number to upgrade to.
     shared_ptr<int32_t> ossVersion_ {};

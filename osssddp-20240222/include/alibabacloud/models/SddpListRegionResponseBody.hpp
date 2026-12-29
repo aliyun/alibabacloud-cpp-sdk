@@ -108,7 +108,7 @@ namespace Models
   protected:
     // The list of regions that contain synchronized OSS buckets.
     shared_ptr<vector<SddpListRegionResponseBody::RegionList>> regionList_ {};
-    // The unique identifier of the request, which can be used to query call records.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

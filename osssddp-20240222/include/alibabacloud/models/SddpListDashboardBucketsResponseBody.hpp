@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Items, items_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(SyncStatus, syncStatus_);
       DARABONBA_PTR_TO_JSON(TotalCount, totalCount_);
     };
     friend void from_json(const Darabonba::Json& j, SddpListDashboardBucketsResponseBody& obj) { 
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Items, items_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(SyncStatus, syncStatus_);
       DARABONBA_PTR_FROM_JSON(TotalCount, totalCount_);
     };
     SddpListDashboardBucketsResponseBody() = default ;
@@ -117,7 +119,9 @@ namespace Models
 
 
       protected:
+        // The model tag ID.
         shared_ptr<int64_t> id_ {};
+        // The model tag name. Available only when the name is included in the response.
         shared_ptr<string> name_ {};
       };
 
@@ -212,22 +216,34 @@ namespace Models
 
 
     protected:
+      // The number of objects at each risk level, corresponding to S0 to S10 in sequence, separated by commas (,).
       shared_ptr<string> countDetails_ {};
+      // The bucket identifier, which is the same as the Name.
       shared_ptr<string> id_ {};
+      // The latest scan time among the recognized objects in the bucket, in the format of a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> lastFinishTime_ {};
+      // The list of model tags matched in the latest recognition results of the bucket.
       shared_ptr<vector<Items::ModelTags>> modelTags_ {};
+      // The bucket name.
       shared_ptr<string> name_ {};
+      // The asset type code. OSS is returned for OSS buckets.
       shared_ptr<string> productCode_ {};
+      // The ID of the OSS region.
       shared_ptr<string> regionId_ {};
+      // The name of the OSS region.
       shared_ptr<string> regionName_ {};
+      // The highest risk level of the recognized objects in the bucket. The risk level ID. ID `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` to `S10` in sequence. A larger number indicates a higher risk level.
       shared_ptr<int64_t> riskLevelId_ {};
+      // The number of objects in the bucket that match at least one piece of sensitive data.
       shared_ptr<int64_t> sensitiveCount_ {};
+      // The ID of the recognition template used by OSS.
       shared_ptr<int64_t> templateId_ {};
+      // The number of objects included in the recognition result statistics for the bucket.
       shared_ptr<int64_t> totalCount_ {};
     };
 
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->items_ == nullptr && this->pageSize_ == nullptr && this->requestId_ == nullptr && this->totalCount_ == nullptr; };
+        && this->items_ == nullptr && this->pageSize_ == nullptr && this->requestId_ == nullptr && this->syncStatus_ == nullptr && this->totalCount_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -258,6 +274,13 @@ namespace Models
     inline SddpListDashboardBucketsResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+    // syncStatus Field Functions 
+    bool hasSyncStatus() const { return this->syncStatus_ != nullptr;};
+    void deleteSyncStatus() { this->syncStatus_ = nullptr;};
+    inline string getSyncStatus() const { DARABONBA_PTR_GET_DEFAULT(syncStatus_, "") };
+    inline SddpListDashboardBucketsResponseBody& setSyncStatus(string syncStatus) { DARABONBA_PTR_SET_VALUE(syncStatus_, syncStatus) };
+
+
     // totalCount Field Functions 
     bool hasTotalCount() const { return this->totalCount_ != nullptr;};
     void deleteTotalCount() { this->totalCount_ = nullptr;};
@@ -266,10 +289,17 @@ namespace Models
 
 
   protected:
+    // The current page number returned.
     shared_ptr<int32_t> currentPage_ {};
+    // The recognition statistics for each bucket on the current page.
     shared_ptr<vector<SddpListDashboardBucketsResponseBody::Items>> items_ {};
+    // The number of records per page used for the current pagination.
     shared_ptr<int32_t> pageSize_ {};
+    // The unique identifier of the request, which can be used to query call records.
     shared_ptr<string> requestId_ {};
+    // The status of the asynchronous query. Processing indicates that the query is in progress, and Completed indicates that the results are ready.
+    shared_ptr<string> syncStatus_ {};
+    // The total number of records that meet the current query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

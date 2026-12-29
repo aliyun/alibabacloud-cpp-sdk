@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The Sensitive Data Discovery and Protection version number.
+    // The version number of Sensitive Data Discovery and Protection (SDDP).
     shared_ptr<int32_t> content_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

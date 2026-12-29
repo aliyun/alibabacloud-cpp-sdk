@@ -103,13 +103,13 @@ namespace Models
     protected:
       // The name of the OSS bucket.
       shared_ptr<string> bucketName_ {};
-      // The error code returned when the processing of the bucket fails.
+      // The error code returned when the bucket fails to be processed.
       shared_ptr<string> code_ {};
-      // The error message returned when the processing of the bucket fails.
+      // The error message returned when the bucket fails to be processed.
       shared_ptr<string> message_ {};
-      // Indicates whether the bucket is processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.
+      // Indicates whether the bucket was successfully processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.
       shared_ptr<bool> success_ {};
-      // The task ID returned when the processing is successful. You can use this ID to query or manage the task for the bucket.
+      // The task ID returned when the processing is successful. You can use it to query or manage the task for the bucket.
       shared_ptr<int64_t> taskId_ {};
     };
 
@@ -150,9 +150,9 @@ namespace Models
     shared_ptr<int32_t> failedCount_ {};
     // The processing results of each bucket, returned in the same order as the input in BucketList.
     shared_ptr<vector<SddpBatchCreateTasksResponseBody::Items>> items_ {};
-    // The unique identifier of the request. You can use this ID to query the call records.
+    // The unique identifier of the request, which can be used to query the call history.
     shared_ptr<string> requestId_ {};
-    // The number of successfully processed buckets, including buckets for which an existing task ID is returned.
+    // The number of buckets that were successfully processed, including buckets for which an existing task ID is returned.
     shared_ptr<int32_t> successCount_ {};
   };
 

@@ -13,6 +13,7 @@ namespace Models
   class SddpListDashboardBucketsRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const SddpListDashboardBucketsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AsyncQuery, asyncQuery_);
       DARABONBA_PTR_TO_JSON(BucketName, bucketName_);
       DARABONBA_PTR_TO_JSON(BucketRegionId, bucketRegionId_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(SearchKey, searchKey_);
     };
     friend void from_json(const Darabonba::Json& j, SddpListDashboardBucketsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AsyncQuery, asyncQuery_);
       DARABONBA_PTR_FROM_JSON(BucketName, bucketName_);
       DARABONBA_PTR_FROM_JSON(BucketRegionId, bucketRegionId_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
@@ -43,9 +45,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->bucketName_ == nullptr
-        && this->bucketRegionId_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->orderBy_ == nullptr && this->pageSize_ == nullptr
-        && this->riskLevels_ == nullptr && this->searchKey_ == nullptr; };
+    virtual bool empty() const override { return this->asyncQuery_ == nullptr
+        && this->bucketName_ == nullptr && this->bucketRegionId_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->orderBy_ == nullptr
+        && this->pageSize_ == nullptr && this->riskLevels_ == nullptr && this->searchKey_ == nullptr; };
+    // asyncQuery Field Functions 
+    bool hasAsyncQuery() const { return this->asyncQuery_ != nullptr;};
+    void deleteAsyncQuery() { this->asyncQuery_ = nullptr;};
+    inline bool getAsyncQuery() const { DARABONBA_PTR_GET_DEFAULT(asyncQuery_, false) };
+    inline SddpListDashboardBucketsRequest& setAsyncQuery(bool asyncQuery) { DARABONBA_PTR_SET_VALUE(asyncQuery_, asyncQuery) };
+
+
     // bucketName Field Functions 
     bool hasBucketName() const { return this->bucketName_ != nullptr;};
     void deleteBucketName() { this->bucketName_ = nullptr;};
@@ -103,14 +112,25 @@ namespace Models
 
 
   protected:
+    // Specifies whether to perform an asynchronous query. By default, the query is synchronous. If you set this parameter to true and the SyncStatus is Processing, poll the API with the same parameters.
+    shared_ptr<bool> asyncQuery_ {};
+    // Limits the scope of recognition results by the exact bucket name. If omitted, all eligible buckets in the region are queried.
     shared_ptr<string> bucketName_ {};
+    // The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
+    // 
     // This parameter is required.
     shared_ptr<string> bucketRegionId_ {};
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
+    // The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
     shared_ptr<string> lang_ {};
+    // The sorting format, which consists of a field name, a space, and a direction. Use asc for ascending order and desc for descending order. Sort by RiskLevelId to prioritize high-risk buckets, by SensitiveCount to locate buckets with more sensitive objects, or by LastFinishTime to view recently scanned buckets. If omitted, the results are sorted by SensitiveCount in descending order, and then by name in ascending order for identical values.
     shared_ptr<string> orderBy_ {};
+    // The maximum number of records to return per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
+    // Filters by the highest risk level ID of the bucket. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 in sequence. Separate multiple IDs with commas (,). For example, 3,4 queries S2 or S3. If omitted, no risk level is specified.
     shared_ptr<string> riskLevels_ {};
+    // Matches by the inclusion of the keyword in the bucket name. Maximum length: 4,096 characters.
     shared_ptr<string> searchKey_ {};
   };
 

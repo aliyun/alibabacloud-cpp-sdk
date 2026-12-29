@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the identification task returned after the task is created. If the task already exists, the existing task ID is returned.
+    // The ID of the detection task returned after the task is created. If the task already exists, the ID of the existing task is returned.
     shared_ptr<int64_t> content_ {};
-    // The unique identifier of the request. You can use the ID to query call records.
+    // The unique identifier of the request. You can use this ID to query the call history.
     shared_ptr<string> requestId_ {};
   };
 

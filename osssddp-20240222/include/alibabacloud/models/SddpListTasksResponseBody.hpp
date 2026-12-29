@@ -181,23 +181,25 @@ namespace Models
       shared_ptr<int64_t> gmtCreate_ {};
       // The ID of the identification task.
       shared_ptr<int64_t> id_ {};
-      // Indicates whether incremental scan is enabled for the task. A value of true indicates that incremental scan is enabled, and a value of false indicates that it is disabled.
+      // Indicates whether incremental scan is enabled for the task. Valid values:
+      // - true: Enabled.
+      // - false: Disabled.
       shared_ptr<bool> incrementScan_ {};
-      // The ID of the data asset instance. This operation returns the name of the bucket associated with the task.
+      // The ID of the data asset instance. This operation returns the name of the bucket that corresponds to the task.
       shared_ptr<string> instanceId_ {};
       // The saved immediate scan option. A value of true indicates that immediate scheduling is required when the configuration is saved.
       shared_ptr<bool> instantlyScan_ {};
       // The end time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.
       shared_ptr<int64_t> lastEndTime_ {};
-      // The end time of the last run, which corresponds to LastEndTime. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.
+      // The completion time of the last run, which corresponds to LastEndTime. The value is a UNIX timestamp in milliseconds. This parameter is empty if the end time is not recorded.
       shared_ptr<int64_t> lastFinishTime_ {};
-      // The start time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if no run records are available.
+      // The start time of the last run. The value is a UNIX timestamp in milliseconds. This parameter is empty if no run records exist.
       shared_ptr<int64_t> lastStartTime_ {};
-      // The name of the identification task. The task name is the bucket name.
+      // The name of the identification task, which is the bucket name.
       shared_ptr<string> name_ {};
       // The ID of the OSS region.
       shared_ptr<string> regionId_ {};
-      // The saved periodic scheduling configuration, returned as a JSON object string. After parsing, intervalType is a string and can be `EveryDay` (daily), `EveryWeek` (weekly), or `EveryMonth` (monthly). runHour and runMinute are integers. intervalDate is the day value within the period, ranging from 1 to 7 for weekly and 1 to 28 for monthly. For complete rules, see ScanPeriodConfig in SddpCreateTask.
+      // The saved periodic scheduling configuration, returned as a JSON string. After parsing, intervalType is a string and can be EveryDay (daily), EveryWeek (weekly), or EveryMonth (monthly). runHour and runMinute are integers. intervalDate is the day value within the period, ranging from 1 to 7 for weekly and 1 to 28 for monthly. For complete rules, see ScanPeriodConfig in SddpCreateTask.
       // 
       // ```json
       // {
@@ -208,9 +210,12 @@ namespace Models
       // }
       // ```
       shared_ptr<string> scanPeriodConfig_ {};
-      // The scheduling status of the identification task. Valid values: `1` (Enabled, which allows periodic scheduling) and `2` (Paused, during which no subsequent periodic tasks are generated). You can call the SddpUpdateTaskStatus operation to modify the status.
+      // The scheduling status of the identification task. Valid values:
+      // - 1: Enabled. Periodic scheduling is allowed.
+      // - 2: Paused. Subsequent periodic tasks are not generated during the pause period.
+      // You can modify the status by calling SddpUpdateTaskStatus.
       shared_ptr<int32_t> status_ {};
-      // The saved scan scope, returned as a JSON object string. After parsing, type is an integer. A value of `0` indicates the entire bucket, and `1` indicates filtering by condition. bucketList is a string array. include and exclude are optional objects that contain the string keys path, prefix, and fileType. sampleRate and depth are optional integers. instantlyScan and incrementScan are booleans that record the immediate scan and incremental scan settings saved when the task is created or updated. For complete rules, see UnStructIdentifyRange in SddpCreateTask.
+      // The saved scan scope, returned as a JSON string. After parsing, type is an integer. 0 indicates the entire bucket, and 1 indicates filtering by condition. bucketList is a string array. include and exclude are optional objects that contain the string keys path, prefix, and fileType. sampleRate and depth are optional integers. instantlyScan and incrementScan are booleans that record the immediate scan and incremental scan settings saved when the task is created or updated. For complete rules, see UnStructIdentifyRange in SddpCreateTask.
       // 
       // ```json
       // {
@@ -276,11 +281,11 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> currentPage_ {};
-    // The OSS identification tasks on the current page.
+    // The list of OSS identification tasks on the current page.
     shared_ptr<vector<SddpListTasksResponseBody::Items>> items_ {};
     // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request.
+    // The unique identifier of the request. You can use this ID to query call records.
     shared_ptr<string> requestId_ {};
     // The total number of entries that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};

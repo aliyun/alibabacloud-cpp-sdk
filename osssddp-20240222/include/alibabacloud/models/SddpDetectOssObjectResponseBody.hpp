@@ -165,7 +165,7 @@ namespace Models
         shared_ptr<vector<string>> data_ {};
         // The description of the hit data category or rule.
         shared_ptr<string> description_ {};
-        // The ID of the identification rule associated with the hit entry.
+        // The ID of the recognition rule associated with the hit entry.
         shared_ptr<int64_t> id_ {};
         // The sensitivity level of the hit entry.
         shared_ptr<int64_t> sensitiveLevel_ {};
@@ -271,13 +271,13 @@ namespace Models
     protected:
       // The name of the OSS bucket.
       shared_ptr<string> bucketName_ {};
-      // The file format ID determined by the identification engine.
+      // The file format ID determined by the recognition engine.
       shared_ptr<int64_t> category_ {};
-      // The file category code. You can call SddpListFileCategories to obtain this code.
+      // The file category code. You can obtain this code by calling the SddpListFileCategories operation.
       shared_ptr<int64_t> fileCategoryCode_ {};
       // The MD5 digest of the object content.
       shared_ptr<string> fileMd5_ {};
-      // Specifies whether sensitive data is identified. A value of true indicates that sensitive data is identified.
+      // Indicates whether sensitive data is recognized. A value of true indicates that sensitive data is recognized.
       shared_ptr<bool> isSensitive_ {};
       // The MIME type of the object.
       shared_ptr<string> mimeType_ {};
@@ -285,15 +285,15 @@ namespace Models
       shared_ptr<string> objectKey_ {};
       // The risk level ID. ID `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` to `S10` in sequence. A larger number indicates a higher risk level.
       shared_ptr<int64_t> riskLevelId_ {};
-      // The number of identification rules hit by the object.
+      // The number of recognition rules hit by the object.
       shared_ptr<int32_t> ruleCount_ {};
       // The number of sensitive data entries hit in the object.
       shared_ptr<int32_t> sensitiveCount_ {};
-      // The hit sensitive data entries, including the identification rules and hit information.
+      // The sensitive data entries that are hit, including the recognition rules and hit information.
       shared_ptr<vector<Result::SensitiveData>> sensitiveData_ {};
-      // The size of the object. Unit: bytes.
+      // The size of the object, in bytes.
       shared_ptr<int64_t> size_ {};
-      // The ID of the identification template used for OSS.
+      // The ID of the recognition template used by OSS.
       shared_ptr<int64_t> templateId_ {};
     };
 
@@ -337,18 +337,18 @@ namespace Models
 
 
   protected:
-    // The cause returned when the identification task fails.
+    // The cause returned when the recognition task fails.
     shared_ptr<string> errorMessage_ {};
-    // The unique identifier of the request. You can use the ID to query call records.
+    // The unique identifier of the request. You can use this ID to query call records.
     shared_ptr<string> requestId_ {};
-    // The single-file identification results. This parameter is returned only when State is SUCCESS.
+    // The single-file recognition results. This parameter is returned only when State is SUCCESS.
     shared_ptr<SddpDetectOssObjectResponseBody::Result> result_ {};
-    // The result ID of the identification task. Pass this ID back as the ResultId request parameter when you query the results.
+    // The result ID of the recognition task. Pass this value back as the ResultId request parameter when you query the results.
     shared_ptr<string> resultId_ {};
-    // The asynchronous status of the single-file identification task. This status determines whether to continue querying the results. Valid values:
+    // The asynchronous status of the single-file recognition task. This parameter determines whether to continue querying the results. Valid values:
     // - `PROCESSING`: The task is submitted or being processed. Retain the ResultId and continue to query the results by using the same region, bucket, and object name.
-    // - `SUCCESS`: The identification task is complete. Read Result to obtain the hit data and risk level.
-    // - `FAILED`: The identification task failed. Read ErrorMessage and check object access or file format, or resubmit the task based on the cause.
+    // - `SUCCESS`: The recognition task is complete. Read Result to obtain the hit data and risk level.
+    // - `FAILED`: The recognition task failed. Read ErrorMessage to check object access and file format, or resubmit the task based on the cause.
     shared_ptr<string> state_ {};
   };
 

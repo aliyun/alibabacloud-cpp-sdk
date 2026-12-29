@@ -48,11 +48,9 @@ namespace Models
 
 
   protected:
-    // Indicates whether the service-linked role is successfully activated. Valid values:
-    // - true: Activated.
-    // - false: Not activated.
+    // Indicates whether the service-linked role is successfully activated. A value of true indicates that the role is activated. A value of false indicates that the role is not activated.
     shared_ptr<bool> hasPermission_ {};
-    // The unique ID of the request. You can use the ID to query call records.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

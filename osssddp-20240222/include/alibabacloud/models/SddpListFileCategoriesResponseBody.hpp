@@ -70,7 +70,9 @@ namespace Models
 
 
     protected:
+      // The file category code. You can obtain it by calling SddpListFileCategories.
       shared_ptr<int64_t> code_ {};
+      // The name of the file category.
       shared_ptr<string> name_ {};
     };
 
@@ -93,7 +95,9 @@ namespace Models
 
 
   protected:
+    // The list of file categories.
     shared_ptr<vector<SddpListFileCategoriesResponseBody::FileCategoryList>> fileCategoryList_ {};
+    // The unique identifier of the request. You can use it to query call records.
     shared_ptr<string> requestId_ {};
   };
 

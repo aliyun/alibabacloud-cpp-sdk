@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(RuleList, ruleList_);
       DARABONBA_PTR_TO_JSON(Stat, stat_);
+      DARABONBA_PTR_TO_JSON(SyncStatus, syncStatus_);
       DARABONBA_PTR_TO_JSON(UsageStatistics, usageStatistics_);
     };
     friend void from_json(const Darabonba::Json& j, SddpGetBucketStatisticsResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(RuleList, ruleList_);
       DARABONBA_PTR_FROM_JSON(Stat, stat_);
+      DARABONBA_PTR_FROM_JSON(SyncStatus, syncStatus_);
       DARABONBA_PTR_FROM_JSON(UsageStatistics, usageStatistics_);
     };
     SddpGetBucketStatisticsResponseBody() = default ;
@@ -188,7 +190,7 @@ namespace Models
 
 
     protected:
-      // The number of objects based on the tag statistics for model labels. A single object can hit multiple labels.
+      // The tag statistics of objects by model label. A single object can hit multiple labels.
       shared_ptr<vector<Stat::ModelTagStat>> modelTagStat_ {};
       // The number of recognized objects and sensitive objects in the bucket.
       shared_ptr<Stat::SensitiveIdentifyStat> sensitiveIdentifyStat_ {};
@@ -250,7 +252,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->requestId_ == nullptr
-        && this->ruleList_ == nullptr && this->stat_ == nullptr && this->usageStatistics_ == nullptr; };
+        && this->ruleList_ == nullptr && this->stat_ == nullptr && this->syncStatus_ == nullptr && this->usageStatistics_ == nullptr; };
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
@@ -276,6 +278,13 @@ namespace Models
     inline SddpGetBucketStatisticsResponseBody& setStat(SddpGetBucketStatisticsResponseBody::Stat && stat) { DARABONBA_PTR_SET_RVALUE(stat_, stat) };
 
 
+    // syncStatus Field Functions 
+    bool hasSyncStatus() const { return this->syncStatus_ != nullptr;};
+    void deleteSyncStatus() { this->syncStatus_ = nullptr;};
+    inline string getSyncStatus() const { DARABONBA_PTR_GET_DEFAULT(syncStatus_, "") };
+    inline SddpGetBucketStatisticsResponseBody& setSyncStatus(string syncStatus) { DARABONBA_PTR_SET_VALUE(syncStatus_, syncStatus) };
+
+
     // usageStatistics Field Functions 
     bool hasUsageStatistics() const { return this->usageStatistics_ != nullptr;};
     void deleteUsageStatistics() { this->usageStatistics_ = nullptr;};
@@ -288,21 +297,23 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The top five recognition rules sorted in descending order of the total number of hits.
     shared_ptr<vector<SddpGetBucketStatisticsResponseBody::RuleList>> ruleList_ {};
-    // The number of objects in the bucket counted by model tags and sensitive data recognition results.
+    // The number of objects in the bucket, counted by model tags and sensitive data recognition results.
     shared_ptr<SddpGetBucketStatisticsResponseBody::Stat> stat_ {};
-    // The OSS recognition usage of the bucket, returned as a JSON object string. It can be used to compare the cumulative total of the current month with the previous full calendar month.
+    // The status of the asynchronous query. Processing indicates that the query is in progress, and Completed indicates that the results are ready.
+    shared_ptr<string> syncStatus_ {};
+    // The OSS recognition usage of the bucket, returned as a JSON object string. You can use it to compare the cumulative usage of the current month with that of the previous full calendar month.
     // 
     // | Key | JSON type | Description |
     // | --- | --- | --- |
     // | `available` | boolean | Specifies whether the usage data is obtained. If the value is false, only this flag is returned. You can query the data later. |
-    // | `currentStartDate`, `currentEndDate` | string | The first day of the current month and the day of the query. |
-    // | `previousStartDate`, `previousEndDate` | string | The first and last days of the previous full calendar month. |
-    // | `current`, `previous` | object | The cumulative usage of the current month and the full usage of the previous month. |
-    // | `current.textDetectSize`, `previous.textDetectSize` | integer | The amount of data for text recognition, in bytes. |
-    // | `current.aiTextUsed`, `previous.aiTextUsed` | integer | The AI text recognition usage, in the number of calls. |
-    // | `current.aiImageUsed`, `previous.aiImageUsed` | integer | The AI image recognition usage, in the number of calls. |
+    // | `currentStartDate` and `currentEndDate` | string | The first day of the current month and the day of the query. |
+    // | `previousStartDate` and `previousEndDate` | string | The first and last days of the previous full calendar month. |
+    // | `current` and `previous` | object | The cumulative usage of the current month and the usage of the previous full month. |
+    // | `current.textDetectSize` and `previous.textDetectSize` | integer | The amount of data for text recognition, in bytes. |
+    // | `current.aiTextUsed` and `previous.aiTextUsed` | integer | The AI text recognition usage, in the number of calls. |
+    // | `current.aiImageUsed` and `previous.aiImageUsed` | integer | The AI image recognition usage, in the number of calls. |
     // 
-    // The four date fields use the `YYYY-MM-DD` format in UTC+8. The following is an example when available is true.
+    // The four date fields use the `YYYY-MM-DD` format in UTC+8. The following example shows the response when available is true.
     // 
     // ```json
     // {

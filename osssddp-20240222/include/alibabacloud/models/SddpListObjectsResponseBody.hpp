@@ -160,23 +160,23 @@ namespace Models
     protected:
       // The name of the OSS bucket.
       shared_ptr<string> bucketName_ {};
-      // The file category code. You can call the SddpListFileCategories operation to obtain it.
+      // The file category code. You can call the SddpListFileCategories operation to obtain the code.
       shared_ptr<int64_t> fileCategoryCode_ {};
       // The name of the file category.
       shared_ptr<string> fileCategoryName_ {};
-      // The object identifier, which is the same as Name.
+      // The object identifier. The value is the same as the value of Name.
       shared_ptr<string> id_ {};
-      // The latest scan time of the object, which is a UNIX timestamp in milliseconds.
+      // The time when the object was last scanned. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> lastScanTime_ {};
-      // The full name of the object, which is the object key. It includes the directory prefix and is case-sensitive.
+      // The full name of the object, also known as the object key. The name includes the directory prefix and is case-sensitive.
       shared_ptr<string> name_ {};
       // The ID of the OSS region.
       shared_ptr<string> regionId_ {};
-      // The risk level of the object recognition result. ID `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` to `S10` in sequence. A larger number indicates a higher risk level.
+      // The risk level of the object recognition result. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 in sequence. A larger number indicates a higher risk level.
       shared_ptr<int64_t> riskLevelId_ {};
-      // The number of recognition rules hit by the object.
+      // The number of recognition rules matched by the object.
       shared_ptr<int64_t> ruleCount_ {};
-      // The number of sensitive data entries hit in the object.
+      // The number of sensitive data entries matched in the object.
       shared_ptr<int64_t> sensitiveCount_ {};
       // The size of the object, in bytes.
       shared_ptr<int64_t> size_ {};
@@ -222,15 +222,15 @@ namespace Models
 
 
   protected:
-    // The page number of the returned page.
+    // The current page number.
     shared_ptr<int32_t> currentPage_ {};
     // The OSS object recognition results on the current page.
     shared_ptr<vector<SddpListObjectsResponseBody::Items>> items_ {};
-    // The number of records per page used for the current pagination.
+    // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique identifier of the request, which can be used to query call records.
+    // The unique identifier of the request. You can use this ID to query call records.
     shared_ptr<string> requestId_ {};
-    // Indicates whether there is a next page under the current filter conditions. A value of true indicates that more data is available, and a value of false indicates that the last page is returned.
+    // Indicates whether more pages are available under the current filter conditions. A value of true indicates that more data is available. A value of false indicates that the last page is returned.
     shared_ptr<bool> truncated_ {};
   };
 

@@ -85,9 +85,9 @@ namespace Models
     shared_ptr<string> bucketRegionId_ {};
     // The ID of the recognition task. The value must match the task in the specified region and bucket.
     shared_ptr<int64_t> id_ {};
-    // The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+    // The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
     shared_ptr<string> lang_ {};
-    // Sets the scheduling status of the periodic task. A value of `1` indicates enabling or resuming, and subsequent tasks are scheduled based on the original cycle. A value of `2` indicates pausing, which temporarily stops scanning. Pausing prevents subsequent periodic scheduling and stops subtasks that are still being created or running.
+    // Sets the scheduling status of the periodic task. A value of `1` indicates that the task is enabled or resumed, and subsequent tasks are scheduled based on the original cycle. A value of `2` indicates that the task is paused to temporarily stop scanning. Pausing prevents subsequent periodic runs and stops subtasks that are still being created or running.
     // 
     // This parameter is required.
     shared_ptr<int32_t> status_ {};

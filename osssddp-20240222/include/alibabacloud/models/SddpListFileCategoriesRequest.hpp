@@ -57,9 +57,13 @@ namespace Models
 
 
   protected:
+    // A compatibility parameter. The file category list is universal within the specified region. Passing this value does not filter the list by bucket.
     shared_ptr<string> bucketName_ {};
+    // The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.
+    // 
     // This parameter is required.
     shared_ptr<string> bucketRegionId_ {};
+    // The language for localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
     shared_ptr<string> lang_ {};
   };
 

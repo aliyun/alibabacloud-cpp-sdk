@@ -13,11 +13,13 @@ namespace Models
   class SddpGetDataDashboardRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const SddpGetDataDashboardRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AsyncQuery, asyncQuery_);
       DARABONBA_PTR_TO_JSON(BucketName, bucketName_);
       DARABONBA_PTR_TO_JSON(BucketRegionId, bucketRegionId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
     };
     friend void from_json(const Darabonba::Json& j, SddpGetDataDashboardRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AsyncQuery, asyncQuery_);
       DARABONBA_PTR_FROM_JSON(BucketName, bucketName_);
       DARABONBA_PTR_FROM_JSON(BucketRegionId, bucketRegionId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
@@ -33,8 +35,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->bucketName_ == nullptr
-        && this->bucketRegionId_ == nullptr && this->lang_ == nullptr; };
+    virtual bool empty() const override { return this->asyncQuery_ == nullptr
+        && this->bucketName_ == nullptr && this->bucketRegionId_ == nullptr && this->lang_ == nullptr; };
+    // asyncQuery Field Functions 
+    bool hasAsyncQuery() const { return this->asyncQuery_ != nullptr;};
+    void deleteAsyncQuery() { this->asyncQuery_ = nullptr;};
+    inline bool getAsyncQuery() const { DARABONBA_PTR_GET_DEFAULT(asyncQuery_, false) };
+    inline SddpGetDataDashboardRequest& setAsyncQuery(bool asyncQuery) { DARABONBA_PTR_SET_VALUE(asyncQuery_, asyncQuery) };
+
+
     // bucketName Field Functions 
     bool hasBucketName() const { return this->bucketName_ != nullptr;};
     void deleteBucketName() { this->bucketName_ = nullptr;};
@@ -57,13 +66,15 @@ namespace Models
 
 
   protected:
-    // A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter the results by bucket.
+    // Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the API with the same parameters.
+    shared_ptr<bool> asyncQuery_ {};
+    // A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter results by bucket.
     shared_ptr<string> bucketName_ {};
     // The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
     // 
     // This parameter is required.
     shared_ptr<string> bucketRegionId_ {};
-    // The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+    // The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
     shared_ptr<string> lang_ {};
   };
 

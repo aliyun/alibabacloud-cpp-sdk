@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Indicates whether the asset synchronization request is accepted. A value of true indicates that the synchronization request has been sent and the assets will be updated subsequently.
+    // Indicates whether the asset synchronization request is accepted. A value of true indicates that the synchronization request is sent and the assets are subsequently updated.
     shared_ptr<bool> accepted_ {};
-    // The unique identifier of the request, which can be used to query call records.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

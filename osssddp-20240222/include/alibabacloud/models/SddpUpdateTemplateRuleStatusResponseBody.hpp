@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the request, which can be used to query call records.
+    // The unique identifier of the request. You can use this ID to query call records.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the switch update and rule publishing for the model were successful. A value of true indicates success.
+    // Indicates whether the switch update and rule publishing for the model are successful. A value of true indicates success.
     shared_ptr<bool> success_ {};
   };
 

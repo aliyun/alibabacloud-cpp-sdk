@@ -189,13 +189,13 @@ namespace Models
         shared_ptr<int64_t> count_ {};
         // The list of tags associated with the hit model.
         shared_ptr<vector<RuleList::ModelTags>> modelTags_ {};
-        // The risk level of the rule hits. The risk level ID. An ID of `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` to `S10` respectively. A larger number indicates a higher risk level.
+        // The risk level of the rule hits. The risk level ID. An ID of `1` corresponds to `S0`, and IDs `2` to `11` correspond to `S1` to `S10` in sequence. A larger number indicates a higher risk level.
         shared_ptr<int64_t> riskLevelId_ {};
         // The name of the hit recognition rule.
         shared_ptr<string> ruleName_ {};
         // The list of hit samples returned for the rule.
         shared_ptr<vector<string>> sampleList_ {};
-        // The raw JSON array string of hit samples. When parsed, it becomes a string array where each string represents a sample. For example, the following array contains one email sample. You can directly use the parsed SampleList field.
+        // The original JSON array string of the hit samples. After parsing, it becomes a string array where each string represents a sample. For example, the following array contains one email sample. You can directly use the parsed SampleList field.
         // 
         // ```json
         // [
@@ -241,7 +241,7 @@ namespace Models
   protected:
     // The details of rule hits for the current object.
     shared_ptr<SddpGetObjectResponseBody::OssObjectDetail> ossObjectDetail_ {};
-    // The unique ID of the request. You can use this ID to query call records.
+    // The unique identifier of the request. You can use this ID to query call records.
     shared_ptr<string> requestId_ {};
   };
 

@@ -79,7 +79,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bucketName_ {};
-    // The ID of the region where the OSS bucket resides. Specify this region when you call this operation.
+    // The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
     // 
     // This parameter is required.
     shared_ptr<string> bucketRegionId_ {};
@@ -89,7 +89,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> objectKey_ {};
-    // Omit this parameter when you submit a task for the first time. Specify the ResultId returned by the submit operation when you query the results.
+    // Omit this parameter when you submit a task for the first time. When you query the results, specify the ResultId returned by the submit operation.
     shared_ptr<string> resultId_ {};
   };
 

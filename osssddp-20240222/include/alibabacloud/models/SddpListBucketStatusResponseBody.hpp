@@ -94,13 +94,15 @@ namespace Models
 
 
     protected:
-      // The Data Security Center authorization status of the bucket. A value of `1` indicates that a recognition task is created, and the authorization is retained even if the task is paused. A value of `0` indicates that no recognition task is created.
+      // The Data Security Center authorization status of the bucket. Valid values:
+      // - 1: An identification task is created. The authorization is retained even if the task is paused.
+      // - 0: No identification task is created.
       shared_ptr<int32_t> authStatus_ {};
       // The name of the OSS bucket.
       shared_ptr<string> bucketName_ {};
-      // The ID of the OSS region.
+      // The OSS region ID.
       shared_ptr<string> regionId_ {};
-      // The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity has not been synchronized.
+      // The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity is not synchronized.
       shared_ptr<int64_t> storageSize_ {};
     };
 
@@ -144,15 +146,15 @@ namespace Models
 
 
   protected:
-    // The current page number returned.
+    // The current page number.
     shared_ptr<int32_t> currentPage_ {};
     // The list of buckets that meet the filtering conditions for region, name, and authorization status.
     shared_ptr<vector<SddpListBucketStatusResponseBody::Items>> items_ {};
-    // The number of records per page used for the current pagination.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique identifier of the request, which can be used to query call records.
+    // The unique ID of the request. You can use the ID to query call records.
     shared_ptr<string> requestId_ {};
-    // The total number of records that meet the current query conditions.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -48,7 +48,11 @@ namespace Models
 
 
   protected:
+    // Indicates whether the service-linked role exists. Valid values:
+    // - true: The role exists.
+    // - false: The role does not exist.
     shared_ptr<bool> exists_ {};
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

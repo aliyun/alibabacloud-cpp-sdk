@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The idempotency parameter. **[Deprecated]**
+    // The idempotence parameter. **[Deprecated]**
     shared_ptr<string> clientToken_ {};
   };
 
