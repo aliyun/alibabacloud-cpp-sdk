@@ -819,8 +819,8 @@ CreateContextDatabaseSyncConnectionResponse Client::createContextDatabaseSyncCon
 /**
  * @summary Creates an import task.
  *
- * @description Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
- * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+ * @description You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+ * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
  *
  * @param tmpReq CreateContextDatabaseSyncJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -830,8 +830,16 @@ CreateContextDatabaseSyncJobResponse Client::createContextDatabaseSyncJobWithOpt
   tmpReq.validate();
   CreateContextDatabaseSyncJobShrinkRequest request = CreateContextDatabaseSyncJobShrinkRequest();
   Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCustomMetadataMapping()) {
+    request.setCustomMetadataMappingShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCustomMetadataMapping(), "CustomMetadataMapping", "json"));
+  }
+
   if (!!tmpReq.hasFilters()) {
     request.setFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFilters(), "Filters", "json"));
+  }
+
+  if (!!tmpReq.hasJobConfig()) {
+    request.setJobConfigShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getJobConfig(), "JobConfig", "json"));
   }
 
   json query = {};
@@ -839,8 +847,16 @@ CreateContextDatabaseSyncJobResponse Client::createContextDatabaseSyncJobWithOpt
     query["ClientToken"] = request.getClientToken();
   }
 
+  if (!!request.hasCustomMetadataMappingShrink()) {
+    query["CustomMetadataMapping"] = request.getCustomMetadataMappingShrink();
+  }
+
   if (!!request.hasFiltersShrink()) {
     query["Filters"] = request.getFiltersShrink();
+  }
+
+  if (!!request.hasJobConfigShrink()) {
+    query["JobConfig"] = request.getJobConfigShrink();
   }
 
   if (!!request.hasKnowledgeBaseId()) {
@@ -891,8 +907,8 @@ CreateContextDatabaseSyncJobResponse Client::createContextDatabaseSyncJobWithOpt
 /**
  * @summary Creates an import task.
  *
- * @description Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
- * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+ * @description You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+ * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
  *
  * @param request CreateContextDatabaseSyncJobRequest
  * @return CreateContextDatabaseSyncJobResponse
@@ -3751,7 +3767,7 @@ GetContextDatabaseSyncDiscoveryTaskResponse Client::getContextDatabaseSyncDiscov
 }
 
 /**
- * @summary Retrieves the details of an import job.
+ * @summary Retrieves the details of an import task.
  *
  * @description Retrieves the details of a job.
  *
@@ -3788,7 +3804,7 @@ GetContextDatabaseSyncJobResponse Client::getContextDatabaseSyncJobWithOptions(c
 }
 
 /**
- * @summary Retrieves the details of an import job.
+ * @summary Retrieves the details of an import task.
  *
  * @description Retrieves the details of a job.
  *
@@ -5155,7 +5171,7 @@ ListContextDatabaseSyncJobExclusionsResponse Client::listContextDatabaseSyncJobE
 /**
  * @summary Lists import jobs.
  *
- * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
+ * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters.
  * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
  *
  * @param request ListContextDatabaseSyncJobsRequest
@@ -5201,7 +5217,7 @@ ListContextDatabaseSyncJobsResponse Client::listContextDatabaseSyncJobsWithOptio
 /**
  * @summary Lists import jobs.
  *
- * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
+ * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters.
  * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
  *
  * @param request ListContextDatabaseSyncJobsRequest
@@ -5259,9 +5275,9 @@ ListContextDatabaseSyncPluginsResponse Client::listContextDatabaseSyncPlugins(co
 }
 
 /**
- * @summary Lists the run records.
+ * @summary Lists run records.
  *
- * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+ * @description The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
  * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
  *
  * @param request ListContextDatabaseSyncRunItemsRequest
@@ -5305,9 +5321,9 @@ ListContextDatabaseSyncRunItemsResponse Client::listContextDatabaseSyncRunItemsW
 }
 
 /**
- * @summary Lists the run records.
+ * @summary Lists run records.
  *
- * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+ * @description The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
  * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
  *
  * @param request ListContextDatabaseSyncRunItemsRequest
@@ -5381,8 +5397,8 @@ ListContextDatabaseSyncRunLogsResponse Client::listContextDatabaseSyncRunLogs(co
 /**
  * @summary Lists runs.
  *
- * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
- * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+ * @description By default, the list API returns paginated results. Page and PageSize are optional parameters.
+ * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
  *
  * @param request ListContextDatabaseSyncRunsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5427,8 +5443,8 @@ ListContextDatabaseSyncRunsResponse Client::listContextDatabaseSyncRunsWithOptio
 /**
  * @summary Lists runs.
  *
- * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
- * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+ * @description By default, the list API returns paginated results. Page and PageSize are optional parameters.
+ * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
  *
  * @param request ListContextDatabaseSyncRunsRequest
  * @return ListContextDatabaseSyncRunsResponse
@@ -5827,7 +5843,7 @@ ListLLMTokenUsageResponse Client::listLLMTokenUsage(const ListLLMTokenUsageReque
 }
 
 /**
- * @summary Queries a list of basic information about all inspection configurations for a specified user ID.
+ * @summary Queries a list of basic information for all inspection configurations under a specified user ID.
  *
  * @param request ListScheduledTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5866,7 +5882,7 @@ ListScheduledTasksResponse Client::listScheduledTasksWithOptions(const ListSched
 }
 
 /**
- * @summary Queries a list of basic information about all inspection configurations for a specified user ID.
+ * @summary Queries a list of basic information for all inspection configurations under a specified user ID.
  *
  * @param request ListScheduledTasksRequest
  * @return ListScheduledTasksResponse
@@ -6698,6 +6714,10 @@ ModifyScheduledTaskResponse Client::modifyScheduledTaskWithOptions(const ModifyS
   json query = {};
   if (!!request.hasDescription()) {
     query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasEnabled()) {
+    query["Enabled"] = request.getEnabled();
   }
 
   if (!!request.hasFrequency()) {
@@ -7853,7 +7873,7 @@ UpdateContextDatabaseSyncConnectionCredentialResponse Client::updateContextDatab
 /**
  * @summary Updates the metadata of an import task.
  *
- * @description For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+ * @description For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
  *
  * @param tmpReq UpdateContextDatabaseSyncJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7863,13 +7883,25 @@ UpdateContextDatabaseSyncJobResponse Client::updateContextDatabaseSyncJobWithOpt
   tmpReq.validate();
   UpdateContextDatabaseSyncJobShrinkRequest request = UpdateContextDatabaseSyncJobShrinkRequest();
   Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCustomMetadataMapping()) {
+    request.setCustomMetadataMappingShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCustomMetadataMapping(), "CustomMetadataMapping", "json"));
+  }
+
   if (!!tmpReq.hasFilters()) {
     request.setFiltersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFilters(), "Filters", "json"));
+  }
+
+  if (!!tmpReq.hasJobConfig()) {
+    request.setJobConfigShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getJobConfig(), "JobConfig", "json"));
   }
 
   json query = {};
   if (!!request.hasClientToken()) {
     query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasCustomMetadataMappingShrink()) {
+    query["CustomMetadataMapping"] = request.getCustomMetadataMappingShrink();
   }
 
   if (!!request.hasEnabled()) {
@@ -7878,6 +7910,10 @@ UpdateContextDatabaseSyncJobResponse Client::updateContextDatabaseSyncJobWithOpt
 
   if (!!request.hasFiltersShrink()) {
     query["Filters"] = request.getFiltersShrink();
+  }
+
+  if (!!request.hasJobConfigShrink()) {
+    query["JobConfig"] = request.getJobConfigShrink();
   }
 
   if (!!request.hasJobId()) {
@@ -7920,7 +7956,7 @@ UpdateContextDatabaseSyncJobResponse Client::updateContextDatabaseSyncJobWithOpt
 /**
  * @summary Updates the metadata of an import task.
  *
- * @description For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+ * @description For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
  *
  * @param request UpdateContextDatabaseSyncJobRequest
  * @return UpdateContextDatabaseSyncJobResponse

@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The destination knowledge base ID.
+    // The target knowledge base ID.
     shared_ptr<string> knowledgeBaseId_ {};
     // The page number, starting from 1.
     shared_ptr<int32_t> page_ {};

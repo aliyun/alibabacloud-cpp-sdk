@@ -71,10 +71,13 @@ namespace Models
           DARABONBA_PTR_TO_JSON(AutoPauseReason, autoPauseReason_);
           DARABONBA_PTR_TO_JSON(AutoPaused, autoPaused_);
           DARABONBA_PTR_TO_JSON(ConfigVersion, configVersion_);
+          DARABONBA_PTR_TO_JSON(CustomMetadataMapping, customMetadataMapping_);
           DARABONBA_PTR_TO_JSON(Enabled, enabled_);
           DARABONBA_PTR_TO_JSON(Filters, filters_);
           DARABONBA_PTR_TO_JSON(Id, id_);
+          DARABONBA_PTR_TO_JSON(JobConfig, jobConfig_);
           DARABONBA_PTR_TO_JSON(KnowledgeBaseId, knowledgeBaseId_);
+          DARABONBA_PTR_TO_JSON(MetadataMapping, metadataMapping_);
           DARABONBA_PTR_TO_JSON(Name, name_);
           DARABONBA_PTR_TO_JSON(NextRunAt, nextRunAt_);
           DARABONBA_PTR_TO_JSON(ScheduleType, scheduleType_);
@@ -85,10 +88,13 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(AutoPauseReason, autoPauseReason_);
           DARABONBA_PTR_FROM_JSON(AutoPaused, autoPaused_);
           DARABONBA_PTR_FROM_JSON(ConfigVersion, configVersion_);
+          DARABONBA_PTR_FROM_JSON(CustomMetadataMapping, customMetadataMapping_);
           DARABONBA_PTR_FROM_JSON(Enabled, enabled_);
           DARABONBA_PTR_FROM_JSON(Filters, filters_);
           DARABONBA_PTR_FROM_JSON(Id, id_);
+          DARABONBA_PTR_FROM_JSON(JobConfig, jobConfig_);
           DARABONBA_PTR_FROM_JSON(KnowledgeBaseId, knowledgeBaseId_);
+          DARABONBA_PTR_FROM_JSON(MetadataMapping, metadataMapping_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
           DARABONBA_PTR_FROM_JSON(NextRunAt, nextRunAt_);
           DARABONBA_PTR_FROM_JSON(ScheduleType, scheduleType_);
@@ -106,6 +112,101 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class JobConfig : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const JobConfig& obj) { 
+            DARABONBA_PTR_TO_JSON(NodeSync, nodeSync_);
+          };
+          friend void from_json(const Darabonba::Json& j, JobConfig& obj) { 
+            DARABONBA_PTR_FROM_JSON(NodeSync, nodeSync_);
+          };
+          JobConfig() = default ;
+          JobConfig(const JobConfig &) = default ;
+          JobConfig(JobConfig &&) = default ;
+          JobConfig(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~JobConfig() = default ;
+          JobConfig& operator=(const JobConfig &) = default ;
+          JobConfig& operator=(JobConfig &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class NodeSync : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const NodeSync& obj) { 
+              DARABONBA_PTR_TO_JSON(SourceDeletion, sourceDeletion_);
+              DARABONBA_PTR_TO_JSON(StructureConflict, structureConflict_);
+              DARABONBA_PTR_TO_JSON(StructureMode, structureMode_);
+            };
+            friend void from_json(const Darabonba::Json& j, NodeSync& obj) { 
+              DARABONBA_PTR_FROM_JSON(SourceDeletion, sourceDeletion_);
+              DARABONBA_PTR_FROM_JSON(StructureConflict, structureConflict_);
+              DARABONBA_PTR_FROM_JSON(StructureMode, structureMode_);
+            };
+            NodeSync() = default ;
+            NodeSync(const NodeSync &) = default ;
+            NodeSync(NodeSync &&) = default ;
+            NodeSync(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~NodeSync() = default ;
+            NodeSync& operator=(const NodeSync &) = default ;
+            NodeSync& operator=(NodeSync &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->sourceDeletion_ == nullptr
+        && this->structureConflict_ == nullptr && this->structureMode_ == nullptr; };
+            // sourceDeletion Field Functions 
+            bool hasSourceDeletion() const { return this->sourceDeletion_ != nullptr;};
+            void deleteSourceDeletion() { this->sourceDeletion_ = nullptr;};
+            inline string getSourceDeletion() const { DARABONBA_PTR_GET_DEFAULT(sourceDeletion_, "") };
+            inline NodeSync& setSourceDeletion(string sourceDeletion) { DARABONBA_PTR_SET_VALUE(sourceDeletion_, sourceDeletion) };
+
+
+            // structureConflict Field Functions 
+            bool hasStructureConflict() const { return this->structureConflict_ != nullptr;};
+            void deleteStructureConflict() { this->structureConflict_ = nullptr;};
+            inline string getStructureConflict() const { DARABONBA_PTR_GET_DEFAULT(structureConflict_, "") };
+            inline NodeSync& setStructureConflict(string structureConflict) { DARABONBA_PTR_SET_VALUE(structureConflict_, structureConflict) };
+
+
+            // structureMode Field Functions 
+            bool hasStructureMode() const { return this->structureMode_ != nullptr;};
+            void deleteStructureMode() { this->structureMode_ = nullptr;};
+            inline string getStructureMode() const { DARABONBA_PTR_GET_DEFAULT(structureMode_, "") };
+            inline NodeSync& setStructureMode(string structureMode) { DARABONBA_PTR_SET_VALUE(structureMode_, structureMode) };
+
+
+          protected:
+            // The source deletion policy. Valid values:
+            // - keep: Retains the content on the target side after the source node is deleted.
+            // - delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.
+            shared_ptr<string> sourceDeletion_ {};
+            // The structure conflict policy on the target side. Valid values:
+            // - preserve-user: Retains the node names or locations modified by users on the target side and does not overwrite them with source values.
+            // - source-wins: Overwrites target values with source values.
+            shared_ptr<string> structureConflict_ {};
+            // The directory structure mode. Valid values:
+            // - flat: Does not retain the source directory hierarchy. Documents are directly written to the target knowledge base.
+            // - source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.
+            shared_ptr<string> structureMode_ {};
+          };
+
+          virtual bool empty() const override { return this->nodeSync_ == nullptr; };
+          // nodeSync Field Functions 
+          bool hasNodeSync() const { return this->nodeSync_ != nullptr;};
+          void deleteNodeSync() { this->nodeSync_ = nullptr;};
+          inline const JobConfig::NodeSync & getNodeSync() const { DARABONBA_PTR_GET_CONST(nodeSync_, JobConfig::NodeSync) };
+          inline JobConfig::NodeSync getNodeSync() { DARABONBA_PTR_GET(nodeSync_, JobConfig::NodeSync) };
+          inline JobConfig& setNodeSync(const JobConfig::NodeSync & nodeSync) { DARABONBA_PTR_SET_VALUE(nodeSync_, nodeSync) };
+          inline JobConfig& setNodeSync(JobConfig::NodeSync && nodeSync) { DARABONBA_PTR_SET_RVALUE(nodeSync_, nodeSync) };
+
+
+        protected:
+          // The source directory node synchronization configuration.
+          shared_ptr<JobConfig::NodeSync> nodeSync_ {};
+        };
+
         class Filters : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Filters& obj) { 
@@ -185,16 +286,16 @@ namespace Models
           shared_ptr<vector<string>> excludedDocumentIds_ {};
           // The list of inclusion rules.
           shared_ptr<vector<string>> include_ {};
-          // The size limit in bytes.
+          // The size limit, in bytes.
           shared_ptr<int64_t> sizeLimit_ {};
           // The list of allowed document types.
           shared_ptr<vector<string>> typeAllowlist_ {};
         };
 
         virtual bool empty() const override { return this->autoPauseReason_ == nullptr
-        && this->autoPaused_ == nullptr && this->configVersion_ == nullptr && this->enabled_ == nullptr && this->filters_ == nullptr && this->id_ == nullptr
-        && this->knowledgeBaseId_ == nullptr && this->name_ == nullptr && this->nextRunAt_ == nullptr && this->scheduleType_ == nullptr && this->sourceId_ == nullptr
-        && this->targetId_ == nullptr; };
+        && this->autoPaused_ == nullptr && this->configVersion_ == nullptr && this->customMetadataMapping_ == nullptr && this->enabled_ == nullptr && this->filters_ == nullptr
+        && this->id_ == nullptr && this->jobConfig_ == nullptr && this->knowledgeBaseId_ == nullptr && this->metadataMapping_ == nullptr && this->name_ == nullptr
+        && this->nextRunAt_ == nullptr && this->scheduleType_ == nullptr && this->sourceId_ == nullptr && this->targetId_ == nullptr; };
         // autoPauseReason Field Functions 
         bool hasAutoPauseReason() const { return this->autoPauseReason_ != nullptr;};
         void deleteAutoPauseReason() { this->autoPauseReason_ = nullptr;};
@@ -214,6 +315,13 @@ namespace Models
         void deleteConfigVersion() { this->configVersion_ = nullptr;};
         inline int32_t getConfigVersion() const { DARABONBA_PTR_GET_DEFAULT(configVersion_, 0) };
         inline Jobs& setConfigVersion(int32_t configVersion) { DARABONBA_PTR_SET_VALUE(configVersion_, configVersion) };
+
+
+        // customMetadataMapping Field Functions 
+        bool hasCustomMetadataMapping() const { return this->customMetadataMapping_ != nullptr;};
+        void deleteCustomMetadataMapping() { this->customMetadataMapping_ = nullptr;};
+        inline string getCustomMetadataMapping() const { DARABONBA_PTR_GET_DEFAULT(customMetadataMapping_, "") };
+        inline Jobs& setCustomMetadataMapping(string customMetadataMapping) { DARABONBA_PTR_SET_VALUE(customMetadataMapping_, customMetadataMapping) };
 
 
         // enabled Field Functions 
@@ -239,11 +347,27 @@ namespace Models
         inline Jobs& setId(string id) { DARABONBA_PTR_SET_VALUE(id_, id) };
 
 
+        // jobConfig Field Functions 
+        bool hasJobConfig() const { return this->jobConfig_ != nullptr;};
+        void deleteJobConfig() { this->jobConfig_ = nullptr;};
+        inline const Jobs::JobConfig & getJobConfig() const { DARABONBA_PTR_GET_CONST(jobConfig_, Jobs::JobConfig) };
+        inline Jobs::JobConfig getJobConfig() { DARABONBA_PTR_GET(jobConfig_, Jobs::JobConfig) };
+        inline Jobs& setJobConfig(const Jobs::JobConfig & jobConfig) { DARABONBA_PTR_SET_VALUE(jobConfig_, jobConfig) };
+        inline Jobs& setJobConfig(Jobs::JobConfig && jobConfig) { DARABONBA_PTR_SET_RVALUE(jobConfig_, jobConfig) };
+
+
         // knowledgeBaseId Field Functions 
         bool hasKnowledgeBaseId() const { return this->knowledgeBaseId_ != nullptr;};
         void deleteKnowledgeBaseId() { this->knowledgeBaseId_ = nullptr;};
         inline string getKnowledgeBaseId() const { DARABONBA_PTR_GET_DEFAULT(knowledgeBaseId_, "") };
         inline Jobs& setKnowledgeBaseId(string knowledgeBaseId) { DARABONBA_PTR_SET_VALUE(knowledgeBaseId_, knowledgeBaseId) };
+
+
+        // metadataMapping Field Functions 
+        bool hasMetadataMapping() const { return this->metadataMapping_ != nullptr;};
+        void deleteMetadataMapping() { this->metadataMapping_ = nullptr;};
+        inline string getMetadataMapping() const { DARABONBA_PTR_GET_DEFAULT(metadataMapping_, "") };
+        inline Jobs& setMetadataMapping(string metadataMapping) { DARABONBA_PTR_SET_VALUE(metadataMapping_, metadataMapping) };
 
 
         // name Field Functions 
@@ -282,20 +406,26 @@ namespace Models
 
 
       protected:
-        // The auto-pause reason.
+        // The reason for the automatic pause.
         shared_ptr<string> autoPauseReason_ {};
         // Indicates whether the job is automatically paused.
         shared_ptr<bool> autoPaused_ {};
         // The configuration version number.
         shared_ptr<int32_t> configVersion_ {};
+        // The custom metadata mapping part of the job. It is a JSON string where keys are metadata field names. This field is not returned if it is not configured.
+        shared_ptr<string> customMetadataMapping_ {};
         // Indicates whether the job is enabled.
         shared_ptr<bool> enabled_ {};
         // The filter conditions.
         shared_ptr<Jobs::Filters> filters_ {};
         // The job ID, which is a system-generated UUID.
         shared_ptr<string> id_ {};
-        // The destination knowledge base ID.
+        // The currently effective configuration of the job. Currently, only nodeSync is included.
+        shared_ptr<Jobs::JobConfig> jobConfig_ {};
+        // The target knowledge base ID.
         shared_ptr<string> knowledgeBaseId_ {};
+        // The complete metadata mapping that finally takes effect for the job, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where keys are metadata field names.
+        shared_ptr<string> metadataMapping_ {};
         // The name.
         shared_ptr<string> name_ {};
         // The next run time.
@@ -304,7 +434,7 @@ namespace Models
         shared_ptr<string> scheduleType_ {};
         // The data source ID, which is a system-generated UUID.
         shared_ptr<string> sourceId_ {};
-        // The destination ID, which is a system-generated UUID.
+        // The target ID, which is a system-generated UUID.
         shared_ptr<string> targetId_ {};
       };
 

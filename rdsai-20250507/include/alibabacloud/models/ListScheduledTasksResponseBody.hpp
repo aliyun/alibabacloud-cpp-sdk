@@ -47,6 +47,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Schedules& obj) { 
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(Description, description_);
+        DARABONBA_PTR_TO_JSON(Enabled, enabled_);
         DARABONBA_PTR_TO_JSON(Frequency, frequency_);
         DARABONBA_PTR_TO_JSON(InspectionItems, inspectionItems_);
         DARABONBA_PTR_TO_JSON(InstanceCount, instanceCount_);
@@ -63,6 +64,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Schedules& obj) { 
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
+        DARABONBA_PTR_FROM_JSON(Enabled, enabled_);
         DARABONBA_PTR_FROM_JSON(Frequency, frequency_);
         DARABONBA_PTR_FROM_JSON(InspectionItems, inspectionItems_);
         DARABONBA_PTR_FROM_JSON(InstanceCount, instanceCount_);
@@ -88,9 +90,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->description_ == nullptr && this->frequency_ == nullptr && this->inspectionItems_ == nullptr && this->instanceCount_ == nullptr && this->name_ == nullptr
-        && this->regionId_ == nullptr && this->reportLanguage_ == nullptr && this->reportType_ == nullptr && this->scheduledId_ == nullptr && this->taskStartTime_ == nullptr
-        && this->templateId_ == nullptr && this->templateName_ == nullptr && this->timeRange_ == nullptr; };
+        && this->description_ == nullptr && this->enabled_ == nullptr && this->frequency_ == nullptr && this->inspectionItems_ == nullptr && this->instanceCount_ == nullptr
+        && this->name_ == nullptr && this->regionId_ == nullptr && this->reportLanguage_ == nullptr && this->reportType_ == nullptr && this->scheduledId_ == nullptr
+        && this->taskStartTime_ == nullptr && this->templateId_ == nullptr && this->templateName_ == nullptr && this->timeRange_ == nullptr; };
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -103,6 +105,13 @@ namespace Models
       void deleteDescription() { this->description_ = nullptr;};
       inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
       inline Schedules& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+      // enabled Field Functions 
+      bool hasEnabled() const { return this->enabled_ != nullptr;};
+      void deleteEnabled() { this->enabled_ = nullptr;};
+      inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
+      inline Schedules& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
 
 
       // frequency Field Functions 
@@ -194,16 +203,18 @@ namespace Models
       shared_ptr<string> createTime_ {};
       // The description of the inspection.
       shared_ptr<string> description_ {};
-      // The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
-      // * DAILY: every day
-      // * Monday: Monday
-      // * Tuesday: Tuesday
-      // * Wednesday: Wednesday
-      // * Thursday: Thursday
-      // * Friday: Friday
-      // * Saturday: Saturday
-      // * Sunday: Sunday
-      // ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+      // Indicates whether the scheduled inspection is enabled. A value of false indicates that the inspection is paused.
+      shared_ptr<bool> enabled_ {};
+      // The inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
+      // * DAILY: Every day.
+      // * Monday: Monday.
+      // * Tuesday: Tuesday.
+      // * Wednesday: Wednesday.
+      // * Thursday: Thursday.
+      // * Friday: Friday.
+      // * Saturday: Saturday.
+      // * Sunday: Sunday.
+      // ### Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
       shared_ptr<string> frequency_ {};
       // The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
       shared_ptr<string> inspectionItems_ {};
@@ -213,7 +224,7 @@ namespace Models
       shared_ptr<string> name_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
+      // The language of the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
       shared_ptr<string> reportLanguage_ {};
       // The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.
       shared_ptr<string> reportType_ {};

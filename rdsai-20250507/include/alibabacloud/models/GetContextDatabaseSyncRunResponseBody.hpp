@@ -99,6 +99,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Deferred, deferred_);
           DARABONBA_PTR_TO_JSON(Failed, failed_);
           DARABONBA_PTR_TO_JSON(MetadataUpdated, metadataUpdated_);
+          DARABONBA_PTR_TO_JSON(Nodes, nodes_);
           DARABONBA_PTR_TO_JSON(Processing, processing_);
           DARABONBA_PTR_TO_JSON(Skipped, skipped_);
           DARABONBA_PTR_TO_JSON(Unchanged, unchanged_);
@@ -110,6 +111,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Deferred, deferred_);
           DARABONBA_PTR_FROM_JSON(Failed, failed_);
           DARABONBA_PTR_FROM_JSON(MetadataUpdated, metadataUpdated_);
+          DARABONBA_PTR_FROM_JSON(Nodes, nodes_);
           DARABONBA_PTR_FROM_JSON(Processing, processing_);
           DARABONBA_PTR_FROM_JSON(Skipped, skipped_);
           DARABONBA_PTR_FROM_JSON(Unchanged, unchanged_);
@@ -127,9 +129,131 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Nodes : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Nodes& obj) { 
+            DARABONBA_PTR_TO_JSON(Applied, applied_);
+            DARABONBA_PTR_TO_JSON(Blocked, blocked_);
+            DARABONBA_PTR_TO_JSON(Conflicts, conflicts_);
+            DARABONBA_PTR_TO_JSON(DeletePending, deletePending_);
+            DARABONBA_PTR_TO_JSON(Deleted, deleted_);
+            DARABONBA_PTR_TO_JSON(Observed, observed_);
+            DARABONBA_PTR_TO_JSON(Retained, retained_);
+            DARABONBA_PTR_TO_JSON(ScanComplete, scanComplete_);
+            DARABONBA_PTR_TO_JSON(TargetAbsent, targetAbsent_);
+          };
+          friend void from_json(const Darabonba::Json& j, Nodes& obj) { 
+            DARABONBA_PTR_FROM_JSON(Applied, applied_);
+            DARABONBA_PTR_FROM_JSON(Blocked, blocked_);
+            DARABONBA_PTR_FROM_JSON(Conflicts, conflicts_);
+            DARABONBA_PTR_FROM_JSON(DeletePending, deletePending_);
+            DARABONBA_PTR_FROM_JSON(Deleted, deleted_);
+            DARABONBA_PTR_FROM_JSON(Observed, observed_);
+            DARABONBA_PTR_FROM_JSON(Retained, retained_);
+            DARABONBA_PTR_FROM_JSON(ScanComplete, scanComplete_);
+            DARABONBA_PTR_FROM_JSON(TargetAbsent, targetAbsent_);
+          };
+          Nodes() = default ;
+          Nodes(const Nodes &) = default ;
+          Nodes(Nodes &&) = default ;
+          Nodes(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Nodes() = default ;
+          Nodes& operator=(const Nodes &) = default ;
+          Nodes& operator=(Nodes &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->applied_ == nullptr
+        && this->blocked_ == nullptr && this->conflicts_ == nullptr && this->deletePending_ == nullptr && this->deleted_ == nullptr && this->observed_ == nullptr
+        && this->retained_ == nullptr && this->scanComplete_ == nullptr && this->targetAbsent_ == nullptr; };
+          // applied Field Functions 
+          bool hasApplied() const { return this->applied_ != nullptr;};
+          void deleteApplied() { this->applied_ = nullptr;};
+          inline int32_t getApplied() const { DARABONBA_PTR_GET_DEFAULT(applied_, 0) };
+          inline Nodes& setApplied(int32_t applied) { DARABONBA_PTR_SET_VALUE(applied_, applied) };
+
+
+          // blocked Field Functions 
+          bool hasBlocked() const { return this->blocked_ != nullptr;};
+          void deleteBlocked() { this->blocked_ = nullptr;};
+          inline int32_t getBlocked() const { DARABONBA_PTR_GET_DEFAULT(blocked_, 0) };
+          inline Nodes& setBlocked(int32_t blocked) { DARABONBA_PTR_SET_VALUE(blocked_, blocked) };
+
+
+          // conflicts Field Functions 
+          bool hasConflicts() const { return this->conflicts_ != nullptr;};
+          void deleteConflicts() { this->conflicts_ = nullptr;};
+          inline int32_t getConflicts() const { DARABONBA_PTR_GET_DEFAULT(conflicts_, 0) };
+          inline Nodes& setConflicts(int32_t conflicts) { DARABONBA_PTR_SET_VALUE(conflicts_, conflicts) };
+
+
+          // deletePending Field Functions 
+          bool hasDeletePending() const { return this->deletePending_ != nullptr;};
+          void deleteDeletePending() { this->deletePending_ = nullptr;};
+          inline int32_t getDeletePending() const { DARABONBA_PTR_GET_DEFAULT(deletePending_, 0) };
+          inline Nodes& setDeletePending(int32_t deletePending) { DARABONBA_PTR_SET_VALUE(deletePending_, deletePending) };
+
+
+          // deleted Field Functions 
+          bool hasDeleted() const { return this->deleted_ != nullptr;};
+          void deleteDeleted() { this->deleted_ = nullptr;};
+          inline int32_t getDeleted() const { DARABONBA_PTR_GET_DEFAULT(deleted_, 0) };
+          inline Nodes& setDeleted(int32_t deleted) { DARABONBA_PTR_SET_VALUE(deleted_, deleted) };
+
+
+          // observed Field Functions 
+          bool hasObserved() const { return this->observed_ != nullptr;};
+          void deleteObserved() { this->observed_ = nullptr;};
+          inline int32_t getObserved() const { DARABONBA_PTR_GET_DEFAULT(observed_, 0) };
+          inline Nodes& setObserved(int32_t observed) { DARABONBA_PTR_SET_VALUE(observed_, observed) };
+
+
+          // retained Field Functions 
+          bool hasRetained() const { return this->retained_ != nullptr;};
+          void deleteRetained() { this->retained_ = nullptr;};
+          inline int32_t getRetained() const { DARABONBA_PTR_GET_DEFAULT(retained_, 0) };
+          inline Nodes& setRetained(int32_t retained) { DARABONBA_PTR_SET_VALUE(retained_, retained) };
+
+
+          // scanComplete Field Functions 
+          bool hasScanComplete() const { return this->scanComplete_ != nullptr;};
+          void deleteScanComplete() { this->scanComplete_ = nullptr;};
+          inline bool getScanComplete() const { DARABONBA_PTR_GET_DEFAULT(scanComplete_, false) };
+          inline Nodes& setScanComplete(bool scanComplete) { DARABONBA_PTR_SET_VALUE(scanComplete_, scanComplete) };
+
+
+          // targetAbsent Field Functions 
+          bool hasTargetAbsent() const { return this->targetAbsent_ != nullptr;};
+          void deleteTargetAbsent() { this->targetAbsent_ = nullptr;};
+          inline int32_t getTargetAbsent() const { DARABONBA_PTR_GET_DEFAULT(targetAbsent_, 0) };
+          inline Nodes& setTargetAbsent(int32_t targetAbsent) { DARABONBA_PTR_SET_VALUE(targetAbsent_, targetAbsent) };
+
+
+        protected:
+          // The number of node operations that were written and confirmed by read-back during this run, including creating folders, creating or binding documents, and updating node names or locations.
+          shared_ptr<int32_t> applied_ {};
+          // The number of nodes that failed to synchronize because target-side validation failed or writes were rejected. Each node is counted only once. For specific reasons, see the run details.
+          shared_ptr<int32_t> blocked_ {};
+          // The number of nodes whose names or locations on the target side are inconsistent with the source side, and for which user modifications are retained according to the conflict policy.
+          shared_ptr<int32_t> conflicts_ {};
+          // The number of documents that are confirmed deleted on the source side, for which deletion has been initiated on the target side and is pending completion.
+          shared_ptr<int32_t> deletePending_ {};
+          // The number of folders that are confirmed deleted on the source side and have been deleted and confirmed non-existent on the target side.
+          shared_ptr<int32_t> deleted_ {};
+          // The number of source directory nodes observed during this run, deduplicated by source node keys.
+          shared_ptr<int32_t> observed_ {};
+          // The number of nodes that are confirmed deleted on the source side but retained on the target side according to the keep policy.
+          shared_ptr<int32_t> retained_ {};
+          // Indicates whether the source directory was fully scanned during this run. If this value is false, deletions on the source side are not processed. The related judgments are deferred to the next full scan run, and the run status is partial.
+          shared_ptr<bool> scanComplete_ {};
+          // The number of source nodes whose corresponding nodes no longer exist on the target side, usually because they were manually deleted by users. These nodes are not automatically rebuilt.
+          shared_ptr<int32_t> targetAbsent_ {};
+        };
+
         virtual bool empty() const override { return this->cancelled_ == nullptr
-        && this->deferred_ == nullptr && this->failed_ == nullptr && this->metadataUpdated_ == nullptr && this->processing_ == nullptr && this->skipped_ == nullptr
-        && this->unchanged_ == nullptr && this->uploadAccepted_ == nullptr && this->uploaded_ == nullptr; };
+        && this->deferred_ == nullptr && this->failed_ == nullptr && this->metadataUpdated_ == nullptr && this->nodes_ == nullptr && this->processing_ == nullptr
+        && this->skipped_ == nullptr && this->unchanged_ == nullptr && this->uploadAccepted_ == nullptr && this->uploaded_ == nullptr; };
         // cancelled Field Functions 
         bool hasCancelled() const { return this->cancelled_ != nullptr;};
         void deleteCancelled() { this->cancelled_ = nullptr;};
@@ -156,6 +280,15 @@ namespace Models
         void deleteMetadataUpdated() { this->metadataUpdated_ = nullptr;};
         inline int32_t getMetadataUpdated() const { DARABONBA_PTR_GET_DEFAULT(metadataUpdated_, 0) };
         inline Summary& setMetadataUpdated(int32_t metadataUpdated) { DARABONBA_PTR_SET_VALUE(metadataUpdated_, metadataUpdated) };
+
+
+        // nodes Field Functions 
+        bool hasNodes() const { return this->nodes_ != nullptr;};
+        void deleteNodes() { this->nodes_ = nullptr;};
+        inline const Summary::Nodes & getNodes() const { DARABONBA_PTR_GET_CONST(nodes_, Summary::Nodes) };
+        inline Summary::Nodes getNodes() { DARABONBA_PTR_GET(nodes_, Summary::Nodes) };
+        inline Summary& setNodes(const Summary::Nodes & nodes) { DARABONBA_PTR_SET_VALUE(nodes_, nodes) };
+        inline Summary& setNodes(Summary::Nodes && nodes) { DARABONBA_PTR_SET_RVALUE(nodes_, nodes) };
 
 
         // processing Field Functions 
@@ -202,6 +335,8 @@ namespace Models
         shared_ptr<int32_t> failed_ {};
         // The number of items with updated metadata.
         shared_ptr<int32_t> metadataUpdated_ {};
+        // The summary statistics of source directory node synchronization. This field is returned only when the job is configured with structureMode=source-tree or sourceDeletion=delete-confirmed.
+        shared_ptr<Summary::Nodes> nodes_ {};
         // The number of items being processed.
         shared_ptr<int32_t> processing_ {};
         // The number of skipped items.
@@ -352,11 +487,11 @@ namespace Models
       shared_ptr<int32_t> attempt_ {};
       // The time when the cancellation was requested.
       shared_ptr<string> cancelRequestedAt_ {};
-      // Specifies whether the run is a dry run.
+      // Indicates whether the run is a dry run.
       shared_ptr<bool> dryRun_ {};
       // The end time.
       shared_ptr<string> finishedAt_ {};
-      // Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
+      // Indicates whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
       shared_ptr<bool> force_ {};
       // The configuration version number of the import job.
       shared_ptr<int32_t> jobConfigVersion_ {};

@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyScheduledTaskRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(Enabled, enabled_);
       DARABONBA_PTR_TO_JSON(Frequency, frequency_);
       DARABONBA_PTR_TO_JSON(InspectionItems, inspectionItems_);
       DARABONBA_PTR_TO_JSON(InstanceIds, instanceIds_);
@@ -26,6 +27,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ModifyScheduledTaskRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(Enabled, enabled_);
       DARABONBA_PTR_FROM_JSON(Frequency, frequency_);
       DARABONBA_PTR_FROM_JSON(InspectionItems, inspectionItems_);
       DARABONBA_PTR_FROM_JSON(InstanceIds, instanceIds_);
@@ -48,13 +50,20 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->frequency_ == nullptr && this->inspectionItems_ == nullptr && this->instanceIds_ == nullptr && this->name_ == nullptr && this->reportLanguage_ == nullptr
-        && this->scheduledId_ == nullptr && this->startTime_ == nullptr && this->templateId_ == nullptr && this->timeRange_ == nullptr; };
+        && this->enabled_ == nullptr && this->frequency_ == nullptr && this->inspectionItems_ == nullptr && this->instanceIds_ == nullptr && this->name_ == nullptr
+        && this->reportLanguage_ == nullptr && this->scheduledId_ == nullptr && this->startTime_ == nullptr && this->templateId_ == nullptr && this->timeRange_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline ModifyScheduledTaskRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // enabled Field Functions 
+    bool hasEnabled() const { return this->enabled_ != nullptr;};
+    void deleteEnabled() { this->enabled_ = nullptr;};
+    inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
+    inline ModifyScheduledTaskRequest& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
 
 
     // frequency Field Functions 
@@ -123,24 +132,26 @@ namespace Models
   protected:
     // The new description of the inspection configuration.
     shared_ptr<string> description_ {};
+    // Specifies whether to enable the scheduled inspection. This parameter is valid only when passed together with ScheduledId. Set this parameter to false to pause subsequent schedules and retain the task, or set it to true to resume the task at the next scheduled time. If this parameter is not specified, the original state is retained.
+    shared_ptr<bool> enabled_ {};
     // The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
-    // - DAILY: Every day.
-    // - Monday: Monday.
-    // - Tuesday: Tuesday.
-    // - Wednesday: Wednesday.
-    // - Thursday: Thursday.
-    // - Friday: Friday.
-    // - Saturday: Saturday.
-    // - Sunday: Sunday.
-    // ### Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
+    // * DAILY: every day
+    // * Monday: Monday
+    // * Tuesday: Tuesday
+    // * Wednesday: Wednesday
+    // * Thursday: Thursday
+    // * Friday: Friday
+    // * Saturday: Saturday
+    // * Sunday: Sunday
+    // ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
     shared_ptr<string> frequency_ {};
-    // The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is performed based on the template content. If you do not specify this parameter or no valid items are provided, the original settings are retained.
+    // The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is executed based on the template content. If this parameter is not specified or no valid items are provided, the original settings are retained.
     shared_ptr<string> inspectionItems_ {};
-    // The new list of associated instance IDs. Separate multiple IDs with commas (,).
+    // The new list of associated instances. Separate multiple values with commas (,).
     shared_ptr<string> instanceIds_ {};
     // The new name of the inspection configuration.
     shared_ptr<string> name_ {};
-    // The new language of the report. If you do not specify this parameter, the original configuration is retained. Valid values: zh-CN (Simplified Chinese), zh-TW (Traditional Chinese), en-US (English), and ja-JP (Japanese).
+    // The new language of the report. If this parameter is not specified, the original configuration is retained. Valid values: zh-CN (Simplified Chinese), zh-TW (Traditional Chinese), en-US (English), and ja-JP (Japanese).
     shared_ptr<string> reportLanguage_ {};
     // The ID of the scheduled inspection configuration.
     // 
@@ -148,7 +159,7 @@ namespace Models
     shared_ptr<string> scheduledId_ {};
     // The new time to execute the inspection task. Format: HH:mm:ssZ (UTC time).
     shared_ptr<string> startTime_ {};
-    // The new ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If you specify a non-empty and accessible template ID, the original template is replaced. If you do not specify this parameter or leave it empty, the original template is retained.
+    // The new ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If a non-empty and accessible template ID is specified, the original template is replaced. If this parameter is not specified or is left empty, the original template is retained.
     shared_ptr<string> templateId_ {};
     // The time range for the inspection. Default value: the last 24 hours. Valid values: 1 to 168 (up to 7 days).
     shared_ptr<string> timeRange_ {};

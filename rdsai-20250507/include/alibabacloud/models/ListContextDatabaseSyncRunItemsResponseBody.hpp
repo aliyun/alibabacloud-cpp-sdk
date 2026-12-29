@@ -72,8 +72,11 @@ namespace Models
           DARABONBA_PTR_TO_JSON(CtxdbDocumentId, ctxdbDocumentId_);
           DARABONBA_PTR_TO_JSON(Decision, decision_);
           DARABONBA_PTR_TO_JSON(DecisionCategory, decisionCategory_);
+          DARABONBA_PTR_TO_JSON(ItemKind, itemKind_);
           DARABONBA_PTR_TO_JSON(LinkHop, linkHop_);
           DARABONBA_PTR_TO_JSON(LinkParentProviderDocumentId, linkParentProviderDocumentId_);
+          DARABONBA_PTR_TO_JSON(NodeItemKey, nodeItemKey_);
+          DARABONBA_PTR_TO_JSON(NodeResult, nodeResult_);
           DARABONBA_PTR_TO_JSON(ProviderDocumentId, providerDocumentId_);
           DARABONBA_PTR_TO_JSON(Reason, reason_);
           DARABONBA_PTR_TO_JSON(SizeBytes, sizeBytes_);
@@ -81,14 +84,18 @@ namespace Models
           DARABONBA_PTR_TO_JSON(SourceRecordId, sourceRecordId_);
           DARABONBA_PTR_TO_JSON(Title, title_);
           DARABONBA_PTR_TO_JSON(UpdatedAt, updatedAt_);
+          DARABONBA_PTR_TO_JSON(WriteState, writeState_);
         };
         friend void from_json(const Darabonba::Json& j, Items& obj) { 
           DARABONBA_PTR_FROM_JSON(ArtifactIndex, artifactIndex_);
           DARABONBA_PTR_FROM_JSON(CtxdbDocumentId, ctxdbDocumentId_);
           DARABONBA_PTR_FROM_JSON(Decision, decision_);
           DARABONBA_PTR_FROM_JSON(DecisionCategory, decisionCategory_);
+          DARABONBA_PTR_FROM_JSON(ItemKind, itemKind_);
           DARABONBA_PTR_FROM_JSON(LinkHop, linkHop_);
           DARABONBA_PTR_FROM_JSON(LinkParentProviderDocumentId, linkParentProviderDocumentId_);
+          DARABONBA_PTR_FROM_JSON(NodeItemKey, nodeItemKey_);
+          DARABONBA_PTR_FROM_JSON(NodeResult, nodeResult_);
           DARABONBA_PTR_FROM_JSON(ProviderDocumentId, providerDocumentId_);
           DARABONBA_PTR_FROM_JSON(Reason, reason_);
           DARABONBA_PTR_FROM_JSON(SizeBytes, sizeBytes_);
@@ -96,6 +103,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(SourceRecordId, sourceRecordId_);
           DARABONBA_PTR_FROM_JSON(Title, title_);
           DARABONBA_PTR_FROM_JSON(UpdatedAt, updatedAt_);
+          DARABONBA_PTR_FROM_JSON(WriteState, writeState_);
         };
         Items() = default ;
         Items(const Items &) = default ;
@@ -108,10 +116,77 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class NodeResult : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const NodeResult& obj) { 
+            DARABONBA_PTR_TO_JSON(DisplayNameConflict, displayNameConflict_);
+            DARABONBA_PTR_TO_JSON(ParentConflict, parentConflict_);
+            DARABONBA_PTR_TO_JSON(TargetNodeId, targetNodeId_);
+            DARABONBA_PTR_TO_JSON(TargetNodeType, targetNodeType_);
+          };
+          friend void from_json(const Darabonba::Json& j, NodeResult& obj) { 
+            DARABONBA_PTR_FROM_JSON(DisplayNameConflict, displayNameConflict_);
+            DARABONBA_PTR_FROM_JSON(ParentConflict, parentConflict_);
+            DARABONBA_PTR_FROM_JSON(TargetNodeId, targetNodeId_);
+            DARABONBA_PTR_FROM_JSON(TargetNodeType, targetNodeType_);
+          };
+          NodeResult() = default ;
+          NodeResult(const NodeResult &) = default ;
+          NodeResult(NodeResult &&) = default ;
+          NodeResult(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~NodeResult() = default ;
+          NodeResult& operator=(const NodeResult &) = default ;
+          NodeResult& operator=(NodeResult &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->displayNameConflict_ == nullptr
+        && this->parentConflict_ == nullptr && this->targetNodeId_ == nullptr && this->targetNodeType_ == nullptr; };
+          // displayNameConflict Field Functions 
+          bool hasDisplayNameConflict() const { return this->displayNameConflict_ != nullptr;};
+          void deleteDisplayNameConflict() { this->displayNameConflict_ = nullptr;};
+          inline bool getDisplayNameConflict() const { DARABONBA_PTR_GET_DEFAULT(displayNameConflict_, false) };
+          inline NodeResult& setDisplayNameConflict(bool displayNameConflict) { DARABONBA_PTR_SET_VALUE(displayNameConflict_, displayNameConflict) };
+
+
+          // parentConflict Field Functions 
+          bool hasParentConflict() const { return this->parentConflict_ != nullptr;};
+          void deleteParentConflict() { this->parentConflict_ = nullptr;};
+          inline bool getParentConflict() const { DARABONBA_PTR_GET_DEFAULT(parentConflict_, false) };
+          inline NodeResult& setParentConflict(bool parentConflict) { DARABONBA_PTR_SET_VALUE(parentConflict_, parentConflict) };
+
+
+          // targetNodeId Field Functions 
+          bool hasTargetNodeId() const { return this->targetNodeId_ != nullptr;};
+          void deleteTargetNodeId() { this->targetNodeId_ = nullptr;};
+          inline string getTargetNodeId() const { DARABONBA_PTR_GET_DEFAULT(targetNodeId_, "") };
+          inline NodeResult& setTargetNodeId(string targetNodeId) { DARABONBA_PTR_SET_VALUE(targetNodeId_, targetNodeId) };
+
+
+          // targetNodeType Field Functions 
+          bool hasTargetNodeType() const { return this->targetNodeType_ != nullptr;};
+          void deleteTargetNodeType() { this->targetNodeType_ = nullptr;};
+          inline string getTargetNodeType() const { DARABONBA_PTR_GET_DEFAULT(targetNodeType_, "") };
+          inline NodeResult& setTargetNodeType(string targetNodeType) { DARABONBA_PTR_SET_VALUE(targetNodeType_, targetNodeType) };
+
+
+        protected:
+          // Indicates whether the destination node name is inconsistent with the source and is retained. A value of true indicates that the user has modified the name and this run does not overwrite it.
+          shared_ptr<bool> displayNameConflict_ {};
+          // Indicates whether the destination node location is inconsistent with the source and is retained. A value of true indicates that the user has moved the parent directory of the node and this run does not overwrite it.
+          shared_ptr<bool> parentConflict_ {};
+          // The ID of the corresponding node, such as a folder or document, in the destination knowledge base.
+          shared_ptr<string> targetNodeId_ {};
+          // The destination node type. A value of FOLDER indicates a folder, and FILE indicates a document. This field is returned only when the write operation on the destination side is confirmed.
+          shared_ptr<string> targetNodeType_ {};
+        };
+
         virtual bool empty() const override { return this->artifactIndex_ == nullptr
-        && this->ctxdbDocumentId_ == nullptr && this->decision_ == nullptr && this->decisionCategory_ == nullptr && this->linkHop_ == nullptr && this->linkParentProviderDocumentId_ == nullptr
-        && this->providerDocumentId_ == nullptr && this->reason_ == nullptr && this->sizeBytes_ == nullptr && this->sourcePath_ == nullptr && this->sourceRecordId_ == nullptr
-        && this->title_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->ctxdbDocumentId_ == nullptr && this->decision_ == nullptr && this->decisionCategory_ == nullptr && this->itemKind_ == nullptr && this->linkHop_ == nullptr
+        && this->linkParentProviderDocumentId_ == nullptr && this->nodeItemKey_ == nullptr && this->nodeResult_ == nullptr && this->providerDocumentId_ == nullptr && this->reason_ == nullptr
+        && this->sizeBytes_ == nullptr && this->sourcePath_ == nullptr && this->sourceRecordId_ == nullptr && this->title_ == nullptr && this->updatedAt_ == nullptr
+        && this->writeState_ == nullptr; };
         // artifactIndex Field Functions 
         bool hasArtifactIndex() const { return this->artifactIndex_ != nullptr;};
         void deleteArtifactIndex() { this->artifactIndex_ = nullptr;};
@@ -140,6 +215,13 @@ namespace Models
         inline Items& setDecisionCategory(string decisionCategory) { DARABONBA_PTR_SET_VALUE(decisionCategory_, decisionCategory) };
 
 
+        // itemKind Field Functions 
+        bool hasItemKind() const { return this->itemKind_ != nullptr;};
+        void deleteItemKind() { this->itemKind_ = nullptr;};
+        inline string getItemKind() const { DARABONBA_PTR_GET_DEFAULT(itemKind_, "") };
+        inline Items& setItemKind(string itemKind) { DARABONBA_PTR_SET_VALUE(itemKind_, itemKind) };
+
+
         // linkHop Field Functions 
         bool hasLinkHop() const { return this->linkHop_ != nullptr;};
         void deleteLinkHop() { this->linkHop_ = nullptr;};
@@ -152,6 +234,22 @@ namespace Models
         void deleteLinkParentProviderDocumentId() { this->linkParentProviderDocumentId_ = nullptr;};
         inline string getLinkParentProviderDocumentId() const { DARABONBA_PTR_GET_DEFAULT(linkParentProviderDocumentId_, "") };
         inline Items& setLinkParentProviderDocumentId(string linkParentProviderDocumentId) { DARABONBA_PTR_SET_VALUE(linkParentProviderDocumentId_, linkParentProviderDocumentId) };
+
+
+        // nodeItemKey Field Functions 
+        bool hasNodeItemKey() const { return this->nodeItemKey_ != nullptr;};
+        void deleteNodeItemKey() { this->nodeItemKey_ = nullptr;};
+        inline string getNodeItemKey() const { DARABONBA_PTR_GET_DEFAULT(nodeItemKey_, "") };
+        inline Items& setNodeItemKey(string nodeItemKey) { DARABONBA_PTR_SET_VALUE(nodeItemKey_, nodeItemKey) };
+
+
+        // nodeResult Field Functions 
+        bool hasNodeResult() const { return this->nodeResult_ != nullptr;};
+        void deleteNodeResult() { this->nodeResult_ = nullptr;};
+        inline const Items::NodeResult & getNodeResult() const { DARABONBA_PTR_GET_CONST(nodeResult_, Items::NodeResult) };
+        inline Items::NodeResult getNodeResult() { DARABONBA_PTR_GET(nodeResult_, Items::NodeResult) };
+        inline Items& setNodeResult(const Items::NodeResult & nodeResult) { DARABONBA_PTR_SET_VALUE(nodeResult_, nodeResult) };
+        inline Items& setNodeResult(Items::NodeResult && nodeResult) { DARABONBA_PTR_SET_RVALUE(nodeResult_, nodeResult) };
 
 
         // providerDocumentId Field Functions 
@@ -203,6 +301,13 @@ namespace Models
         inline Items& setUpdatedAt(string updatedAt) { DARABONBA_PTR_SET_VALUE(updatedAt_, updatedAt) };
 
 
+        // writeState Field Functions 
+        bool hasWriteState() const { return this->writeState_ != nullptr;};
+        void deleteWriteState() { this->writeState_ = nullptr;};
+        inline string getWriteState() const { DARABONBA_PTR_GET_DEFAULT(writeState_, "") };
+        inline Items& setWriteState(string writeState) { DARABONBA_PTR_SET_VALUE(writeState_, writeState) };
+
+
       protected:
         // The document shard index.
         shared_ptr<int32_t> artifactIndex_ {};
@@ -212,10 +317,16 @@ namespace Models
         shared_ptr<string> decision_ {};
         // The aggregated display status of the current synchronization item. Known mappings include success, failure, processing, and skipped. Unknown Decision values are passed through as-is.
         shared_ptr<string> decisionCategory_ {};
-        // The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user\"s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user\"s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.
+        // The item type. This field is returned only for source directory node items and is fixed to node. This field is not returned for document items.
+        shared_ptr<string> itemKind_ {};
+        // The number of link hops, which indicates how many levels of intra-document links the document has passed through from the user-selected scope to be brought into the current synchronization. The value starts from 1, and the upper limit is determined by the linkDepth parameter in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user-selected scope, including child documents expanded along the folder, are not brought in by links, and null is returned.
         shared_ptr<int32_t> linkHop_ {};
-        // The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user\"s selected scope, null is returned.
+        // The document ID of the source parent document on the source side, which is the previous-hop document that contains the link in its body and brings this document into the current synchronization. This field is returned together with LinkHop. For documents within the user-selected scope, null is returned.
         shared_ptr<string> linkParentProviderDocumentId_ {};
+        // The stable identifier of the source node, which is the SHA-256 digest of the source node key. The identifier remains the same for the same source directory node across multiple runs.
+        shared_ptr<string> nodeItemKey_ {};
+        // The synchronization result of the source node. This field is returned only when result fields are available. It is not returned in the pending state.
+        shared_ptr<Items::NodeResult> nodeResult_ {};
         // The source document ID.
         shared_ptr<string> providerDocumentId_ {};
         // The processing reason or failure reason.
@@ -230,6 +341,8 @@ namespace Models
         shared_ptr<string> title_ {};
         // The update time.
         shared_ptr<string> updatedAt_ {};
+        // The node write status. A value of pending indicates that the write operation on the destination side is not yet confirmed. A value of settled indicates that a conclusion has been reached in this run.
+        shared_ptr<string> writeState_ {};
       };
 
       virtual bool empty() const override { return this->items_ == nullptr

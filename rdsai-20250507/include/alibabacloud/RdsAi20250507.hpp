@@ -246,8 +246,8 @@ namespace RdsAi20250507
       /**
        * @summary Creates an import task.
        *
-       * @description Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-       * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+       * @description You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+       * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
        *
        * @param tmpReq CreateContextDatabaseSyncJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -258,8 +258,8 @@ namespace RdsAi20250507
       /**
        * @summary Creates an import task.
        *
-       * @description Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-       * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+       * @description You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+       * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
        *
        * @param request CreateContextDatabaseSyncJobRequest
        * @return CreateContextDatabaseSyncJobResponse
@@ -1328,7 +1328,7 @@ namespace RdsAi20250507
       Models::GetContextDatabaseSyncDiscoveryTaskResponse getContextDatabaseSyncDiscoveryTask(const Models::GetContextDatabaseSyncDiscoveryTaskRequest &request);
 
       /**
-       * @summary Retrieves the details of an import job.
+       * @summary Retrieves the details of an import task.
        *
        * @description Retrieves the details of a job.
        *
@@ -1339,7 +1339,7 @@ namespace RdsAi20250507
       Models::GetContextDatabaseSyncJobResponse getContextDatabaseSyncJobWithOptions(const Models::GetContextDatabaseSyncJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of an import job.
+       * @summary Retrieves the details of an import task.
        *
        * @description Retrieves the details of a job.
        *
@@ -1823,7 +1823,7 @@ namespace RdsAi20250507
       /**
        * @summary Lists import jobs.
        *
-       * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
+       * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters.
        * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
        *
        * @param request ListContextDatabaseSyncJobsRequest
@@ -1835,7 +1835,7 @@ namespace RdsAi20250507
       /**
        * @summary Lists import jobs.
        *
-       * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
+       * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters.
        * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
        *
        * @param request ListContextDatabaseSyncJobsRequest
@@ -1865,9 +1865,9 @@ namespace RdsAi20250507
       Models::ListContextDatabaseSyncPluginsResponse listContextDatabaseSyncPlugins(const Models::ListContextDatabaseSyncPluginsRequest &request);
 
       /**
-       * @summary Lists the run records.
+       * @summary Lists run records.
        *
-       * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+       * @description The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
        * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
        *
        * @param request ListContextDatabaseSyncRunItemsRequest
@@ -1877,9 +1877,9 @@ namespace RdsAi20250507
       Models::ListContextDatabaseSyncRunItemsResponse listContextDatabaseSyncRunItemsWithOptions(const Models::ListContextDatabaseSyncRunItemsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the run records.
+       * @summary Lists run records.
        *
-       * @description By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+       * @description The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
        * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
        *
        * @param request ListContextDatabaseSyncRunItemsRequest
@@ -1913,8 +1913,8 @@ namespace RdsAi20250507
       /**
        * @summary Lists runs.
        *
-       * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
-       * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+       * @description By default, the list API returns paginated results. Page and PageSize are optional parameters.
+       * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
        *
        * @param request ListContextDatabaseSyncRunsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1925,8 +1925,8 @@ namespace RdsAi20250507
       /**
        * @summary Lists runs.
        *
-       * @description The list API returns paginated results by default. Page and PageSize are optional parameters.
-       * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+       * @description By default, the list API returns paginated results. Page and PageSize are optional parameters.
+       * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
        *
        * @param request ListContextDatabaseSyncRunsRequest
        * @return ListContextDatabaseSyncRunsResponse
@@ -2075,7 +2075,7 @@ namespace RdsAi20250507
       Models::ListLLMTokenUsageResponse listLLMTokenUsage(const Models::ListLLMTokenUsageRequest &request);
 
       /**
-       * @summary Queries a list of basic information about all inspection configurations for a specified user ID.
+       * @summary Queries a list of basic information for all inspection configurations under a specified user ID.
        *
        * @param request ListScheduledTasksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2084,7 +2084,7 @@ namespace RdsAi20250507
       Models::ListScheduledTasksResponse listScheduledTasksWithOptions(const Models::ListScheduledTasksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of basic information about all inspection configurations for a specified user ID.
+       * @summary Queries a list of basic information for all inspection configurations under a specified user ID.
        *
        * @param request ListScheduledTasksRequest
        * @return ListScheduledTasksResponse
@@ -2796,7 +2796,7 @@ namespace RdsAi20250507
       /**
        * @summary Updates the metadata of an import task.
        *
-       * @description For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+       * @description For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
        *
        * @param tmpReq UpdateContextDatabaseSyncJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2807,7 +2807,7 @@ namespace RdsAi20250507
       /**
        * @summary Updates the metadata of an import task.
        *
-       * @description For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+       * @description For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
        *
        * @param request UpdateContextDatabaseSyncJobRequest
        * @return UpdateContextDatabaseSyncJobResponse
