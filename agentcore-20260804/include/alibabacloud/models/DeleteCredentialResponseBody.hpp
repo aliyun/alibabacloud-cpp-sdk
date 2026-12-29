@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_DELETECREDENTIALRESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_DELETECREDENTIALRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -42,13 +43,29 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(createdAt, createdAt_);
         DARABONBA_PTR_TO_JSON(credentialId, credentialId_);
+        DARABONBA_PTR_TO_JSON(credentialMetadata, credentialMetadata_);
+        DARABONBA_PTR_TO_JSON(credentialType, credentialType_);
+        DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(name, name_);
+        DARABONBA_PTR_TO_JSON(regionId, regionId_);
+        DARABONBA_PTR_TO_JSON(resourceRefs, resourceRefs_);
+        DARABONBA_PTR_TO_JSON(resourceScope, resourceScope_);
+        DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
         DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(createdAt, createdAt_);
         DARABONBA_PTR_FROM_JSON(credentialId, credentialId_);
+        DARABONBA_PTR_FROM_JSON(credentialMetadata, credentialMetadata_);
+        DARABONBA_PTR_FROM_JSON(credentialType, credentialType_);
+        DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(name, name_);
+        DARABONBA_PTR_FROM_JSON(regionId, regionId_);
+        DARABONBA_PTR_FROM_JSON(resourceRefs, resourceRefs_);
+        DARABONBA_PTR_FROM_JSON(resourceScope, resourceScope_);
+        DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
         DARABONBA_PTR_FROM_JSON(workspaceId, workspaceId_);
       };
       Data() = default ;
@@ -62,8 +79,71 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->credentialId_ == nullptr
-        && this->name_ == nullptr && this->workspaceId_ == nullptr; };
+      class ResourceRefs : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ResourceRefs& obj) { 
+          DARABONBA_PTR_TO_JSON(resourceId, resourceId_);
+          DARABONBA_PTR_TO_JSON(resourceName, resourceName_);
+          DARABONBA_PTR_TO_JSON(resourceType, resourceType_);
+        };
+        friend void from_json(const Darabonba::Json& j, ResourceRefs& obj) { 
+          DARABONBA_PTR_FROM_JSON(resourceId, resourceId_);
+          DARABONBA_PTR_FROM_JSON(resourceName, resourceName_);
+          DARABONBA_PTR_FROM_JSON(resourceType, resourceType_);
+        };
+        ResourceRefs() = default ;
+        ResourceRefs(const ResourceRefs &) = default ;
+        ResourceRefs(ResourceRefs &&) = default ;
+        ResourceRefs(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ResourceRefs() = default ;
+        ResourceRefs& operator=(const ResourceRefs &) = default ;
+        ResourceRefs& operator=(ResourceRefs &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->resourceId_ == nullptr
+        && this->resourceName_ == nullptr && this->resourceType_ == nullptr; };
+        // resourceId Field Functions 
+        bool hasResourceId() const { return this->resourceId_ != nullptr;};
+        void deleteResourceId() { this->resourceId_ = nullptr;};
+        inline string getResourceId() const { DARABONBA_PTR_GET_DEFAULT(resourceId_, "") };
+        inline ResourceRefs& setResourceId(string resourceId) { DARABONBA_PTR_SET_VALUE(resourceId_, resourceId) };
+
+
+        // resourceName Field Functions 
+        bool hasResourceName() const { return this->resourceName_ != nullptr;};
+        void deleteResourceName() { this->resourceName_ = nullptr;};
+        inline string getResourceName() const { DARABONBA_PTR_GET_DEFAULT(resourceName_, "") };
+        inline ResourceRefs& setResourceName(string resourceName) { DARABONBA_PTR_SET_VALUE(resourceName_, resourceName) };
+
+
+        // resourceType Field Functions 
+        bool hasResourceType() const { return this->resourceType_ != nullptr;};
+        void deleteResourceType() { this->resourceType_ = nullptr;};
+        inline string getResourceType() const { DARABONBA_PTR_GET_DEFAULT(resourceType_, "") };
+        inline ResourceRefs& setResourceType(string resourceType) { DARABONBA_PTR_SET_VALUE(resourceType_, resourceType) };
+
+
+      protected:
+        // The resource ID.
+        shared_ptr<string> resourceId_ {};
+        // The resource name.
+        shared_ptr<string> resourceName_ {};
+        // The resource type.
+        shared_ptr<string> resourceType_ {};
+      };
+
+      virtual bool empty() const override { return this->createdAt_ == nullptr
+        && this->credentialId_ == nullptr && this->credentialMetadata_ == nullptr && this->credentialType_ == nullptr && this->description_ == nullptr && this->name_ == nullptr
+        && this->regionId_ == nullptr && this->resourceRefs_ == nullptr && this->resourceScope_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
+      // createdAt Field Functions 
+      bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
+      void deleteCreatedAt() { this->createdAt_ = nullptr;};
+      inline string getCreatedAt() const { DARABONBA_PTR_GET_DEFAULT(createdAt_, "") };
+      inline Data& setCreatedAt(string createdAt) { DARABONBA_PTR_SET_VALUE(createdAt_, createdAt) };
+
+
       // credentialId Field Functions 
       bool hasCredentialId() const { return this->credentialId_ != nullptr;};
       void deleteCredentialId() { this->credentialId_ = nullptr;};
@@ -71,11 +151,62 @@ namespace Models
       inline Data& setCredentialId(string credentialId) { DARABONBA_PTR_SET_VALUE(credentialId_, credentialId) };
 
 
+      // credentialMetadata Field Functions 
+      bool hasCredentialMetadata() const { return this->credentialMetadata_ != nullptr;};
+      void deleteCredentialMetadata() { this->credentialMetadata_ = nullptr;};
+      inline string getCredentialMetadata() const { DARABONBA_PTR_GET_DEFAULT(credentialMetadata_, "") };
+      inline Data& setCredentialMetadata(string credentialMetadata) { DARABONBA_PTR_SET_VALUE(credentialMetadata_, credentialMetadata) };
+
+
+      // credentialType Field Functions 
+      bool hasCredentialType() const { return this->credentialType_ != nullptr;};
+      void deleteCredentialType() { this->credentialType_ = nullptr;};
+      inline string getCredentialType() const { DARABONBA_PTR_GET_DEFAULT(credentialType_, "") };
+      inline Data& setCredentialType(string credentialType) { DARABONBA_PTR_SET_VALUE(credentialType_, credentialType) };
+
+
+      // description Field Functions 
+      bool hasDescription() const { return this->description_ != nullptr;};
+      void deleteDescription() { this->description_ = nullptr;};
+      inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
+      inline Data& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
       // name Field Functions 
       bool hasName() const { return this->name_ != nullptr;};
       void deleteName() { this->name_ = nullptr;};
       inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
       inline Data& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+      // regionId Field Functions 
+      bool hasRegionId() const { return this->regionId_ != nullptr;};
+      void deleteRegionId() { this->regionId_ = nullptr;};
+      inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+      inline Data& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+      // resourceRefs Field Functions 
+      bool hasResourceRefs() const { return this->resourceRefs_ != nullptr;};
+      void deleteResourceRefs() { this->resourceRefs_ = nullptr;};
+      inline const vector<Data::ResourceRefs> & getResourceRefs() const { DARABONBA_PTR_GET_CONST(resourceRefs_, vector<Data::ResourceRefs>) };
+      inline vector<Data::ResourceRefs> getResourceRefs() { DARABONBA_PTR_GET(resourceRefs_, vector<Data::ResourceRefs>) };
+      inline Data& setResourceRefs(const vector<Data::ResourceRefs> & resourceRefs) { DARABONBA_PTR_SET_VALUE(resourceRefs_, resourceRefs) };
+      inline Data& setResourceRefs(vector<Data::ResourceRefs> && resourceRefs) { DARABONBA_PTR_SET_RVALUE(resourceRefs_, resourceRefs) };
+
+
+      // resourceScope Field Functions 
+      bool hasResourceScope() const { return this->resourceScope_ != nullptr;};
+      void deleteResourceScope() { this->resourceScope_ = nullptr;};
+      inline string getResourceScope() const { DARABONBA_PTR_GET_DEFAULT(resourceScope_, "") };
+      inline Data& setResourceScope(string resourceScope) { DARABONBA_PTR_SET_VALUE(resourceScope_, resourceScope) };
+
+
+      // updatedAt Field Functions 
+      bool hasUpdatedAt() const { return this->updatedAt_ != nullptr;};
+      void deleteUpdatedAt() { this->updatedAt_ = nullptr;};
+      inline string getUpdatedAt() const { DARABONBA_PTR_GET_DEFAULT(updatedAt_, "") };
+      inline Data& setUpdatedAt(string updatedAt) { DARABONBA_PTR_SET_VALUE(updatedAt_, updatedAt) };
 
 
       // workspaceId Field Functions 
@@ -86,10 +217,26 @@ namespace Models
 
 
     protected:
+      // The time when the credential was created. The time is in RFC 3339 format and UTC time zone.
+      shared_ptr<string> createdAt_ {};
       // The credential ID.
       shared_ptr<string> credentialId_ {};
-      // The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+      // The desensitized credential metadata in JSON string format. The client secret is not returned for OAuth 2.0 credentials.
+      shared_ptr<string> credentialMetadata_ {};
+      // The credential type. apiKey indicates an API key, mcpHeader indicates an MCP request header credential, and oauth2 indicates an OAuth 2.0 credential.
+      shared_ptr<string> credentialType_ {};
+      // The purpose description provided when the credential is created or updated.
+      shared_ptr<string> description_ {};
+      // The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
       shared_ptr<string> name_ {};
+      // The ID of the region to which the credential belongs.
+      shared_ptr<string> regionId_ {};
+      // The list of resources to which the credential can be applied.
+      shared_ptr<vector<Data::ResourceRefs>> resourceRefs_ {};
+      // The application scope of the credential resource.
+      shared_ptr<string> resourceScope_ {};
+      // The time when the credential was last updated. The time is in RFC 3339 format and UTC time zone.
+      shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
     };
@@ -147,7 +294,7 @@ namespace Models
     shared_ptr<DeleteCredentialResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The response message. Returns an error description if the request fails.
+    // The response message. Returns an error description when the request fails.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

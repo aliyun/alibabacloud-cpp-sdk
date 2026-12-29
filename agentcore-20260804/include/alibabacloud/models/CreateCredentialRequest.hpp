@@ -112,7 +112,7 @@ namespace Models
         shared_ptr<string> resourceId_ {};
         // The resource name. This field is empty if the resource is deleted.
         shared_ptr<string> resourceName_ {};
-        // The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
+        // The resource type. Set this parameter to mcpServer, which indicates an MCP service.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -163,7 +163,7 @@ namespace Models
 
 
     protected:
-      // The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, and each item contains a name and a value.
+      // The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, where each item contains a name and a value.
       // 
       // This parameter is required.
       shared_ptr<string> credentialMetadata_ {};
@@ -173,7 +173,7 @@ namespace Models
       shared_ptr<string> credentialType_ {};
       // The credential description. The description can be up to 256 characters in length.
       shared_ptr<string> description_ {};
-      // The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+      // The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};

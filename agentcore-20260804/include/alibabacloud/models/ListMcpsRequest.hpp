@@ -114,7 +114,7 @@ namespace Models
   protected:
     // Filters the results by custom tag. The value must exactly match the tag.
     shared_ptr<string> customTag_ {};
-    // Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.
+    // Specifies whether to return the full configuration of the virtual MCP.
     shared_ptr<bool> includeVirtualConfig_ {};
     // The maximum number of entries to return per page.
     shared_ptr<int32_t> maxResults_ {};
@@ -126,9 +126,9 @@ namespace Models
     shared_ptr<string> officialTag_ {};
     // The name matching mode. This parameter takes effect only when Name is specified. Valid values: accurate (exact match) and blur (fuzzy match). Default value: blur.
     shared_ptr<string> searchType_ {};
-    // Filters the results by MCP type. If this parameter is not specified, all types are returned.
+    // Filters the results by MCP type. If omitted, all types are returned.
     shared_ptr<string> type_ {};
-    // Specifies whether the service is still subject to the official template usage constraints.
+    // Specifies whether the service is still constrained by the official template usage.
     shared_ptr<bool> usageActive_ {};
   };
 

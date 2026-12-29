@@ -43,6 +43,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(deploymentConfig, deploymentConfig_);
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(expectedRevision, expectedRevision_);
+        DARABONBA_PTR_TO_JSON(headerPassthrough, headerPassthrough_);
         DARABONBA_PTR_TO_JSON(originProtocolVersion, originProtocolVersion_);
         DARABONBA_PTR_TO_JSON(permissionMode, permissionMode_);
         DARABONBA_PTR_TO_JSON(protocol, protocol_);
@@ -57,6 +58,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(deploymentConfig, deploymentConfig_);
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(expectedRevision, expectedRevision_);
+        DARABONBA_PTR_FROM_JSON(headerPassthrough, headerPassthrough_);
         DARABONBA_PTR_FROM_JSON(originProtocolVersion, originProtocolVersion_);
         DARABONBA_PTR_FROM_JSON(permissionMode, permissionMode_);
         DARABONBA_PTR_FROM_JSON(protocol, protocol_);
@@ -152,7 +154,7 @@ namespace Models
 
 
           protected:
-            // Required for virtual MCP. The definition digest obtained from the ListMcpTools operation or validation result of the source MCP. The client passes it back as-is without calculating it. It is used only as a validation baseline for manual updates and does not freeze the runtime schema.
+            // Required for virtual MCP. The SHA-256 definition digest returned by ListMcpTools or the validation result.
             shared_ptr<string> expectedDigest_ {};
             // Required for virtual MCP. The name of the source tool.
             shared_ptr<string> name_ {};
@@ -179,7 +181,7 @@ namespace Models
         protected:
           // Required for virtual MCP. The ID of the source MCP in the current workspace.
           shared_ptr<string> mcpServerId_ {};
-          // Required for virtual MCP. The manually selected tools. Specify at least one tool for each source, and up to 100 tools in total across all sources.
+          // Required for virtual MCP. The manually selected tools. You must select at least one tool per source, and the total number of tools across all sources cannot exceed 100.
           shared_ptr<vector<Sources::Tools>> tools_ {};
         };
 
@@ -194,8 +196,54 @@ namespace Models
 
 
       protected:
-        // Required for virtual MCP. Specify 1 to 10 different source MCPs.
+        // The source MCPs selected for the virtual MCP.
         shared_ptr<vector<VirtualConfig::Sources>> sources_ {};
+      };
+
+      class HeaderPassthrough : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const HeaderPassthrough& obj) { 
+          DARABONBA_PTR_TO_JSON(enabled, enabled_);
+          DARABONBA_PTR_TO_JSON(headerNames, headerNames_);
+        };
+        friend void from_json(const Darabonba::Json& j, HeaderPassthrough& obj) { 
+          DARABONBA_PTR_FROM_JSON(enabled, enabled_);
+          DARABONBA_PTR_FROM_JSON(headerNames, headerNames_);
+        };
+        HeaderPassthrough() = default ;
+        HeaderPassthrough(const HeaderPassthrough &) = default ;
+        HeaderPassthrough(HeaderPassthrough &&) = default ;
+        HeaderPassthrough(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~HeaderPassthrough() = default ;
+        HeaderPassthrough& operator=(const HeaderPassthrough &) = default ;
+        HeaderPassthrough& operator=(HeaderPassthrough &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->enabled_ == nullptr
+        && this->headerNames_ == nullptr; };
+        // enabled Field Functions 
+        bool hasEnabled() const { return this->enabled_ != nullptr;};
+        void deleteEnabled() { this->enabled_ = nullptr;};
+        inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
+        inline HeaderPassthrough& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
+
+
+        // headerNames Field Functions 
+        bool hasHeaderNames() const { return this->headerNames_ != nullptr;};
+        void deleteHeaderNames() { this->headerNames_ = nullptr;};
+        inline const vector<string> & getHeaderNames() const { DARABONBA_PTR_GET_CONST(headerNames_, vector<string>) };
+        inline vector<string> getHeaderNames() { DARABONBA_PTR_GET(headerNames_, vector<string>) };
+        inline HeaderPassthrough& setHeaderNames(const vector<string> & headerNames) { DARABONBA_PTR_SET_VALUE(headerNames_, headerNames) };
+        inline HeaderPassthrough& setHeaderNames(vector<string> && headerNames) { DARABONBA_PTR_SET_RVALUE(headerNames_, headerNames) };
+
+
+      protected:
+        // Specifies whether to enable request header passthrough for direct MCP. A value of true indicates that the request headers specified in headerNames are passed through. A value of false indicates that passthrough is disabled. This switch is independent of the backend authentication switch. When modifying only the passthrough configuration, omit body.auth to retain the original authentication configuration.
+        shared_ptr<bool> enabled_ {};
+        // The names of the headers to pass through.
+        shared_ptr<vector<string>> headerNames_ {};
       };
 
       class DeploymentConfig : public Darabonba::Model {
@@ -338,9 +386,9 @@ namespace Models
 
 
         protected:
-          // The CPU specification, in cores. Default value: 0.25.
+          // The CPU specifications, in cores. Default value: 0.25.
           shared_ptr<double> cpu_ {};
-          // The temporary disk size, in MB. Valid values: 512 and 10240.
+          // The size of the temporary disk, in MB. Valid values: 512 and 10240.
           shared_ptr<int32_t> diskSize_ {};
           // The environment variables.
           shared_ptr<map<string, string>> environmentVariables_ {};
@@ -348,11 +396,11 @@ namespace Models
           shared_ptr<string> executionRoleArn_ {};
           // The maximum number of concurrent requests per instance. Default value: 200.
           shared_ptr<int32_t> instanceConcurrency_ {};
-          // The memory specification, in MB. Default value: 512.
+          // The memory specifications, in MB. Default value: 512.
           shared_ptr<int32_t> memory_ {};
-          // The service port. Default value: 9000.
+          // Default value: 9000.
           shared_ptr<int32_t> port_ {};
-          // The function timeout period, in seconds. Default value: 300.
+          // The timeout period for the function, in seconds. Default value: 300.
           shared_ptr<int32_t> timeout_ {};
         };
 
@@ -437,9 +485,9 @@ namespace Models
         protected:
           // Specifies whether to enable parameter transformation and result enhancement.
           shared_ptr<bool> enabled_ {};
-          // The reserved reference to the parameter transformation and result enhancement rule set.
+          // The reserved parameter transformation and result enhancement rule set reference.
           shared_ptr<string> ruleSetId_ {};
-          // The transformation rule version.
+          // The version of the transformation rule.
           shared_ptr<string> version_ {};
         };
 
@@ -529,9 +577,9 @@ namespace Models
           protected:
             // The name of the OSS bucket.
             shared_ptr<string> bucketName_ {};
-            // The path of the OSS bucket.
+            // The path in the OSS bucket.
             shared_ptr<string> bucketPath_ {};
-            // The OSS endpoint.
+            // The OSS service endpoint.
             shared_ptr<string> endpoint_ {};
             // The local mount directory.
             shared_ptr<string> mountDir_ {};
@@ -618,7 +666,7 @@ namespace Models
           shared_ptr<string> securityGroupId_ {};
           // The list of vSwitch IDs.
           shared_ptr<vector<string>> vSwitchIds_ {};
-          // The ID of the virtual private cloud (VPC).
+          // The VPC ID.
           shared_ptr<string> vpcId_ {};
         };
 
@@ -696,7 +744,7 @@ namespace Models
             shared_ptr<bool> enableTls_ {};
             // The local mount directory.
             shared_ptr<string> mountDir_ {};
-            // The NAS server address.
+            // The NAS service address.
             shared_ptr<string> serverAddr_ {};
           };
 
@@ -799,15 +847,15 @@ namespace Models
 
 
         protected:
-          // The MCP endpoint path, such as /mcp or /sse.
+          // Example: /mcp or /sse.
           shared_ptr<string> endpointPath_ {};
-          // The session concurrency per instance. This value is currently fixed at 1.
+          // The value is currently fixed at 1.
           shared_ptr<int32_t> sessionConcurrencyPerInstance_ {};
-          // The session idle timeout in seconds. Default value: 1800.
+          // Unit: seconds. Default value: 1800.
           shared_ptr<int32_t> sessionIdleTimeoutSeconds_ {};
-          // The maximum session lifetime in seconds. Default value: 21600.
+          // Unit: seconds. Default value: 21600.
           shared_ptr<int32_t> sessionMaxLifetimeSeconds_ {};
-          // Applies only to StreamableHTTP. Defaults to STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity and prevents the stdio gateway from enabling stateful mode. Native HTTP services must natively support stateless MCP.
+          // The session mode.
           shared_ptr<string> sessionMode_ {};
         };
 
@@ -880,7 +928,7 @@ namespace Models
           shared_ptr<bool> enableInstanceMetrics_ {};
           // Specifies whether to collect request metrics.
           shared_ptr<bool> enableRequestMetrics_ {};
-          // The start rule for Function Compute log segmentation.
+          // The start rule for Function Compute log splitting.
           shared_ptr<string> logBeginRule_ {};
           // The name of the Logstore.
           shared_ptr<string> logstore_ {};
@@ -993,19 +1041,19 @@ namespace Models
 
 
           protected:
-            // The hook API version.
+            // The API version of the hook.
             shared_ptr<string> apiVersion_ {};
-            // The hook description.
+            // The description of the hook.
             shared_ptr<string> description_ {};
             // Specifies whether to enable the hook.
             shared_ptr<bool> enabled_ {};
             // The hook event.
             shared_ptr<string> event_ {};
-            // The hook request headers.
+            // The request headers of the hook.
             shared_ptr<map<string, string>> headers_ {};
-            // The timeout period in milliseconds.
+            // The timeout period of the hook, in milliseconds.
             shared_ptr<int32_t> timeout_ {};
-            // The hook callback URL.
+            // The callback URL of the hook.
             shared_ptr<string> url_ {};
           };
 
@@ -1020,7 +1068,7 @@ namespace Models
 
 
         protected:
-          // Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.
+          // Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order they appear in the array.
           shared_ptr<vector<HookConfiguration::Hooks>> hooks_ {};
         };
 
@@ -1127,11 +1175,11 @@ namespace Models
 
 
             protected:
-              // The ID of the security group used to pull images.
+              // The ID of the security group.
               shared_ptr<string> securityGroupId_ {};
-              // The ID of the vSwitch used to pull images.
+              // The ID of the vSwitch.
               shared_ptr<string> vSwitchId_ {};
-              // The ID of the VPC where the image registry is located.
+              // VPC ID
               shared_ptr<string> vpcId_ {};
             };
 
@@ -1173,9 +1221,9 @@ namespace Models
 
 
             protected:
-              // Specifies whether to skip the verification of the image registry TLS certificate. Default value: false.
+              // Specifies whether to skip certificate verification.
               shared_ptr<bool> insecure_ {};
-              // The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.
+              // The root certificate.
               shared_ptr<string> rootCaCertBase64_ {};
             };
 
@@ -1217,9 +1265,9 @@ namespace Models
 
 
             protected:
-              // The image registry password. It is encrypted and stored by the server, and is not returned in queries. Omit this field during updates to retain the existing password.
+              // The password for the image registry.
               shared_ptr<string> password_ {};
-              // The image registry username.
+              // The username for the image registry.
               shared_ptr<string> userName_ {};
             };
 
@@ -1253,11 +1301,11 @@ namespace Models
 
 
           protected:
-            // The image registry authentication configuration. Specify this when the image registry requires username and password authentication.
+            // The authentication configuration for the image registry.
             shared_ptr<RegistryConfig::AuthConfig> authConfig_ {};
-            // The image registry TLS certificate verification configuration.
+            // The certificate configuration for the image registry.
             shared_ptr<RegistryConfig::CertConfig> certConfig_ {};
-            // The image pull network configuration. Specify this when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.
+            // The network configuration for pulling images.
             shared_ptr<RegistryConfig::NetworkConfig> networkConfig_ {};
           };
 
@@ -1327,19 +1375,19 @@ namespace Models
 
 
         protected:
-          // The ACR instance ID.
+          // The ID of the ACR instance.
           shared_ptr<string> acrInstanceId_ {};
           // The startup command.
           shared_ptr<vector<string>> command_ {};
-          // The container entrypoint parameters.
+          // The entrypoint parameters for the container.
           shared_ptr<vector<string>> entrypoint_ {};
-          // The container image address.
+          // The address of the container image.
           shared_ptr<string> image_ {};
-          // The image registry type.
+          // The type of the image registry.
           shared_ptr<string> imageRegistryType_ {};
           // The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set this to SELF_HOSTED.
           shared_ptr<string> mcpRuntimeMode_ {};
-          // The custom image registry configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
+          // The configuration of the custom image registry.
           shared_ptr<ContainerConfiguration::RegistryConfig> registryConfig_ {};
           // The container source type. Currently, this is fixed to CONTAINER_IMAGE.
           shared_ptr<string> sourceType_ {};
@@ -1416,11 +1464,11 @@ namespace Models
           shared_ptr<string> codePackageToken_ {};
           // The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
           shared_ptr<vector<string>> command_ {};
-          // The code package runtime. Valid values: python3.13, nodejs22, and java17.
+          // The runtime environment for the code package, such as python3.13, nodejs22, or java17.
           shared_ptr<string> language_ {};
-          // The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore- (matching the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore). This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries, and the platform does not retain a copy.
+          // The name of the customer-owned OSS bucket.
           shared_ptr<string> ossBucketName_ {};
-          // The relative object key of the ZIP code package in the customer\"s OSS bucket in the same region. The key must end with .zip and cannot start with / or \. This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries.
+          // The object key of the code package in the customer-owned OSS bucket.
           shared_ptr<string> ossObjectName_ {};
         };
 
@@ -1482,9 +1530,9 @@ namespace Models
         protected:
           // Specifies whether to enable authorization.
           shared_ptr<bool> authorizationEnabled_ {};
-          // The credential provider ARN.
+          // The ARN of the credential provider.
           shared_ptr<string> credentialProviderArn_ {};
-          // The credential provider type.
+          // The type of the credential provider.
           shared_ptr<string> credentialProviderType_ {};
           // Specifies whether to enable Agent Identity.
           shared_ptr<bool> enabled_ {};
@@ -1537,11 +1585,11 @@ namespace Models
 
 
         protected:
-          // References an AgentCore credential when mode is set to CREDENTIAL.
+          // The AgentCore credential referenced when the mode is CREDENTIAL.
           shared_ptr<string> credentialId_ {};
-          // Specifies whether to enable entry access control.
+          // Specifies whether to enable ingress access control.
           shared_ptr<bool> enabled_ {};
-          // ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
+          // The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates access using AgentCore credentials.
           shared_ptr<string> mode_ {};
         };
 
@@ -1674,7 +1722,7 @@ namespace Models
 
 
       protected:
-        // The MCP entry access control.
+        // The MCP ingress access control.
         shared_ptr<DeploymentConfig::AccessControl> accessControl_ {};
         // The Agent Identity configuration.
         shared_ptr<DeploymentConfig::AgentIdentityConfiguration> agentIdentityConfiguration_ {};
@@ -1707,16 +1755,20 @@ namespace Models
       class Auth : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Auth& obj) { 
+          DARABONBA_PTR_TO_JSON(authenticationType, authenticationType_);
           DARABONBA_PTR_TO_JSON(codePackage, codePackage_);
           DARABONBA_PTR_TO_JSON(directProxy, directProxy_);
           DARABONBA_PTR_TO_JSON(enabled, enabled_);
           DARABONBA_PTR_TO_JSON(httpToMcp, httpToMcp_);
+          DARABONBA_PTR_TO_JSON(oauth2CredentialId, oauth2CredentialId_);
         };
         friend void from_json(const Darabonba::Json& j, Auth& obj) { 
+          DARABONBA_PTR_FROM_JSON(authenticationType, authenticationType_);
           DARABONBA_PTR_FROM_JSON(codePackage, codePackage_);
           DARABONBA_PTR_FROM_JSON(directProxy, directProxy_);
           DARABONBA_PTR_FROM_JSON(enabled, enabled_);
           DARABONBA_PTR_FROM_JSON(httpToMcp, httpToMcp_);
+          DARABONBA_PTR_FROM_JSON(oauth2CredentialId, oauth2CredentialId_);
         };
         Auth() = default ;
         Auth(const Auth &) = default ;
@@ -1800,7 +1852,7 @@ namespace Models
           shared_ptr<string> id_ {};
           // The name.
           shared_ptr<string> name_ {};
-          // The position of the credential.
+          // The location of the credential.
           shared_ptr<string> position_ {};
           // The type.
           shared_ptr<string> type_ {};
@@ -1888,14 +1940,21 @@ namespace Models
 
 
         protected:
-          // The API key used to validate the MCP caller.
+          // The API key used to verify MCP callers.
           shared_ptr<string> apiKey_ {};
-          // The name of the header that carries the API key.
+          // The name of the request header that carries the API key.
           shared_ptr<string> headerName_ {};
         };
 
-        virtual bool empty() const override { return this->codePackage_ == nullptr
-        && this->directProxy_ == nullptr && this->enabled_ == nullptr && this->httpToMcp_ == nullptr; };
+        virtual bool empty() const override { return this->authenticationType_ == nullptr
+        && this->codePackage_ == nullptr && this->directProxy_ == nullptr && this->enabled_ == nullptr && this->httpToMcp_ == nullptr && this->oauth2CredentialId_ == nullptr; };
+        // authenticationType Field Functions 
+        bool hasAuthenticationType() const { return this->authenticationType_ != nullptr;};
+        void deleteAuthenticationType() { this->authenticationType_ = nullptr;};
+        inline string getAuthenticationType() const { DARABONBA_PTR_GET_DEFAULT(authenticationType_, "") };
+        inline Auth& setAuthenticationType(string authenticationType) { DARABONBA_PTR_SET_VALUE(authenticationType_, authenticationType) };
+
+
         // codePackage Field Functions 
         bool hasCodePackage() const { return this->codePackage_ != nullptr;};
         void deleteCodePackage() { this->codePackage_ = nullptr;};
@@ -1930,7 +1989,16 @@ namespace Models
         inline Auth& setHttpToMcp(vector<Auth::HttpToMcp> && httpToMcp) { DARABONBA_PTR_SET_RVALUE(httpToMcp_, httpToMcp) };
 
 
+        // oauth2CredentialId Field Functions 
+        bool hasOauth2CredentialId() const { return this->oauth2CredentialId_ != nullptr;};
+        void deleteOauth2CredentialId() { this->oauth2CredentialId_ = nullptr;};
+        inline string getOauth2CredentialId() const { DARABONBA_PTR_GET_DEFAULT(oauth2CredentialId_, "") };
+        inline Auth& setOauth2CredentialId(string oauth2CredentialId) { DARABONBA_PTR_SET_VALUE(oauth2CredentialId_, oauth2CredentialId) };
+
+
       protected:
+        // The direct authentication method.
+        shared_ptr<string> authenticationType_ {};
         // The caller API key authentication configuration for a code-deployed MCP.
         shared_ptr<Auth::CodePackage> codePackage_ {};
         // The direct proxy authentication configuration.
@@ -1939,12 +2007,14 @@ namespace Models
         shared_ptr<bool> enabled_ {};
         // The list of HTTP_TO_MCP authentication configurations.
         shared_ptr<vector<Auth::HttpToMcp>> httpToMcp_ {};
+        // The OAuth2 credential ID.
+        shared_ptr<string> oauth2CredentialId_ {};
       };
 
       virtual bool empty() const override { return this->addresses_ == nullptr
         && this->auth_ == nullptr && this->backendMcpProtocol_ == nullptr && this->customTags_ == nullptr && this->deploymentConfig_ == nullptr && this->description_ == nullptr
-        && this->expectedRevision_ == nullptr && this->originProtocolVersion_ == nullptr && this->permissionMode_ == nullptr && this->protocol_ == nullptr && this->swaggerConfig_ == nullptr
-        && this->virtualConfig_ == nullptr; };
+        && this->expectedRevision_ == nullptr && this->headerPassthrough_ == nullptr && this->originProtocolVersion_ == nullptr && this->permissionMode_ == nullptr && this->protocol_ == nullptr
+        && this->swaggerConfig_ == nullptr && this->virtualConfig_ == nullptr; };
       // addresses Field Functions 
       bool hasAddresses() const { return this->addresses_ != nullptr;};
       void deleteAddresses() { this->addresses_ = nullptr;};
@@ -2002,6 +2072,15 @@ namespace Models
       inline Body& setExpectedRevision(int64_t expectedRevision) { DARABONBA_PTR_SET_VALUE(expectedRevision_, expectedRevision) };
 
 
+      // headerPassthrough Field Functions 
+      bool hasHeaderPassthrough() const { return this->headerPassthrough_ != nullptr;};
+      void deleteHeaderPassthrough() { this->headerPassthrough_ = nullptr;};
+      inline const Body::HeaderPassthrough & getHeaderPassthrough() const { DARABONBA_PTR_GET_CONST(headerPassthrough_, Body::HeaderPassthrough) };
+      inline Body::HeaderPassthrough getHeaderPassthrough() { DARABONBA_PTR_GET(headerPassthrough_, Body::HeaderPassthrough) };
+      inline Body& setHeaderPassthrough(const Body::HeaderPassthrough & headerPassthrough) { DARABONBA_PTR_SET_VALUE(headerPassthrough_, headerPassthrough) };
+      inline Body& setHeaderPassthrough(Body::HeaderPassthrough && headerPassthrough) { DARABONBA_PTR_SET_RVALUE(headerPassthrough_, headerPassthrough) };
+
+
       // originProtocolVersion Field Functions 
       bool hasOriginProtocolVersion() const { return this->originProtocolVersion_ != nullptr;};
       void deleteOriginProtocolVersion() { this->originProtocolVersion_ = nullptr;};
@@ -2042,27 +2121,29 @@ namespace Models
     protected:
       // The list of MCP service addresses.
       shared_ptr<vector<string>> addresses_ {};
-      // The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name and value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
+      // The backend authentication configuration. When enabled is set to true, specify directProxy (name and value) for DIRECT_PROXY. For HTTP_TO_MCP, specify the httpToMcp array. Each item requires id, type, and credential, and apiKey also requires position and name. Multiple authentication objects are supported, and the first one is used as the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
       shared_ptr<Body::Auth> auth_ {};
-      // Optional. Valid values: legacy and modern. This is used only for DIRECT_PROXY. If omitted for direct connection, the current value is retained and validated against the existing protocol of the resource. modern is incompatible with SSE. The update is rejected if it breaks existing client access contracts. For CODE_PACKAGE, this parameter is not required. Valid inputs are ignored, existing field values are not changed, and no publication or change to Function Compute (FC) session affinity is triggered. FC session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode. The gateway protocol is determined by the result of successful probing after FC deployment. For HTTP_TO_MCP, valid values are ignored and not saved.
+      // The backend MCP protocol policy.
       shared_ptr<string> backendMcpProtocol_ {};
-      // The custom tags. Multiple tags are supported. Pass an empty list to clear the tags.
+      // The custom tags. You can specify multiple tags. Pass an empty list to clear the tags.
       shared_ptr<vector<string>> customTags_ {};
-      // The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.
+      // The deployment configuration patch for CODE_PACKAGE MCP, where object fields are merged hierarchically. If you do not replace the code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. If you replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.
       shared_ptr<Body::DeploymentConfig> deploymentConfig_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The current revision that must be passed when updating virtualConfig. If it does not match, a conflict is returned. Modifying the source or tool selection is not allowed during the CREATING or UPDATING state, and McpServer.Publish.InProgress is returned. However, you can still modify only the description and tags.
+      // The current revision that must be passed when updating virtualConfig. A conflict is returned if the revision does not match.
       shared_ptr<int64_t> expectedRevision_ {};
-      // Optional. The format is YYYY-MM-DD. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It only saves and displays the origin protocol date metadata. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, does not indicate that real-time validation has passed, and does not trigger deployment. No default value is set, and the date is not restricted by legacy or modern. For HTTP_TO_MCP, valid dates are ignored and not saved.
+      // The header passthrough configuration for direct MCP.
+      shared_ptr<Body::HeaderPassthrough> headerPassthrough_ {};
+      // The date version of the origin MCP protocol.
       shared_ptr<string> originProtocolVersion_ {};
       // The access permission mode. PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.
       shared_ptr<string> permissionMode_ {};
-      // Optional. Valid values: SSE and StreamableHTTP. If omitted or set to the current value, the original protocol is retained. Actual modification is allowed only when the initial origin probing for CODE_PACKAGE fails and the status is CREATE_PROBE_FAILED. After the server verifies that there are no successfully published versions, no gateway publications, and no pending tasks, a new compute deployment and origin probing are initiated, and the status returns to CREATING. Protocol modification is not allowed for update failures after a successful publication.
+      // The MCP protocol.
       shared_ptr<string> protocol_ {};
       // This field is required if the type is HTTP_TO_MCP.
       shared_ptr<string> swaggerConfig_ {};
-      // The source and tool selection for a virtual MCP. This is used only for VIRTUAL type, and the tool list is updated only manually.
+      // The source and tool selection for a virtual MCP. This is used only for the VIRTUAL type, and the tool list is updated manually.
       shared_ptr<Body::VirtualConfig> virtualConfig_ {};
     };
 
@@ -2087,7 +2168,7 @@ namespace Models
   protected:
     // The request body.
     shared_ptr<UpdateMcpRequest::Body> body_ {};
-    // The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier.
+    // The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees, such as deduplication or result recovery, based on this identifier.
     shared_ptr<string> clientToken_ {};
   };
 

@@ -96,15 +96,15 @@ namespace Models
 
 
       protected:
-        // The logical sequence number of the chunk within the asset, starting from 1. This number must be returned together with the chunkToken of the item.
+        // The logical sequence number of the chunk within the asset, starting from 1. This number must be passed back together with the chunkToken of the item.
         // 
         // This parameter is required.
         shared_ptr<int32_t> chunkSeq_ {};
-        // The chunk token returned by the query. Pass this value back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.
+        // The chunkToken returned by the query, passed back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.
         // 
         // This parameter is required.
         shared_ptr<string> chunkToken_ {};
-        // Specifies whether to enable the chunk. Valid values:
+        // Specifies whether the chunk is enabled. Valid values:
         // - true: Enabled.
         // - false: Disabled.
         // Only the published results determined at the start of the request are modified. Indexes are synchronized asynchronously, and retrieval may experience brief delays.
@@ -124,7 +124,7 @@ namespace Models
 
 
     protected:
-      // The list of chunks. 1 to 100 items are supported, and chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.
+      // 1 to 100 items. chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.
       // 
       // This parameter is required.
       shared_ptr<vector<Body::Chunks>> chunks_ {};

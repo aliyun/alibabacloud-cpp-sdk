@@ -217,7 +217,7 @@ namespace Models
 
 
     protected:
-      // The creation time, in UTC format compliant with RFC 3339.
+      // The creation time in UTC format based on RFC 3339.
       shared_ptr<string> createdAt_ {};
       // The credential ID.
       shared_ptr<string> credentialId_ {};
@@ -227,15 +227,15 @@ namespace Models
       shared_ptr<string> credentialType_ {};
       // The credential description. The description can be up to 256 characters in length.
       shared_ptr<string> description_ {};
-      // The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
+      // The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
       shared_ptr<string> name_ {};
       // The region ID of the resource.
       shared_ptr<string> regionId_ {};
-      // The list of MCP services to which the credential applies.
+      // The list of MCP services applicable to the credential.
       shared_ptr<vector<Data::ResourceRefs>> resourceRefs_ {};
       // The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates the specified MCP services.
       shared_ptr<string> resourceScope_ {};
-      // The time of the last modification, in UTC format compliant with RFC 3339.
+      // The time of the last modification in UTC format based on RFC 3339.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};

@@ -130,7 +130,7 @@ namespace Models
         shared_ptr<string> resourceId_ {};
         // The resource name. This field is empty if the resource is deleted.
         shared_ptr<string> resourceName_ {};
-        // The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
+        // The resource type. Set this parameter to mcpServer, which indicates an MCP service.
         shared_ptr<string> resourceType_ {};
       };
 
@@ -227,7 +227,7 @@ namespace Models
       shared_ptr<string> credentialType_ {};
       // The credential description. The description can be up to 256 characters in length.
       shared_ptr<string> description_ {};
-      // The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+      // The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
       shared_ptr<string> name_ {};
       // The region ID of the resource.
       shared_ptr<string> regionId_ {};
@@ -290,7 +290,7 @@ namespace Models
   protected:
     // The business status code.
     shared_ptr<string> code_ {};
-    // The information about the created credential.
+    // The created credential information.
     shared_ptr<CreateCredentialResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

@@ -179,15 +179,15 @@ namespace Models
 
 
         protected:
-          // The normalized score for the fusion stage. It is not returned if this stage is not involved.
+          // The normalized score of the fusion stage. This score is not returned if the stage is not involved.
           shared_ptr<double> fusion_ {};
-          // The normalized score for the keyword channel. It is not returned if this stage is not involved.
+          // The normalized score of the keyword channel. This score is not returned if the channel is not involved.
           shared_ptr<double> keyword_ {};
-          // The normalized score for the reranking stage. It is not returned if this stage is not involved.
+          // The normalized score of the reranking stage. This score is not returned if the stage is not involved.
           shared_ptr<double> rerank_ {};
-          // The normalized score for the vector channel. It is not returned if this stage is not involved.
+          // The normalized score of the vector channel. This field is not returned if the vector stage is not involved.
           shared_ptr<double> vector_ {};
-          // 图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。
+          // The normalized score of the visual vector channel for the image-text model. This score is returned only when a visual vector match occurs.
           shared_ptr<double> visual_ {};
         };
 
@@ -306,25 +306,25 @@ namespace Models
 
 
         protected:
-          // 相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。
+          // The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This field is omitted if the image cannot be located.
           shared_ptr<vector<int32_t>> boxPx_ {};
-          // 相对原始媒体起点的毫秒数。
+          // The start time of the segment in milliseconds relative to the beginning of the original media.
           shared_ptr<int64_t> endMs_ {};
-          // 图片在对应位置的序号，从 1 开始。
+          // The sequence number of the image at the corresponding location, starting from 1.
           shared_ptr<int32_t> figure_ {};
-          // page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。
+          // The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
           shared_ptr<string> kind_ {};
-          // 视觉检索命中视频画面的毫秒位置。
+          // The timestamp in milliseconds of the video frame matched by visual retrieval.
           shared_ptr<int64_t> matchedFrameMs_ {};
-          // 从 1 开始，仅在 kind 为 page 时返回。
+          // The page number starting from 1. This field is returned only when kind is page.
           shared_ptr<int32_t> page_ {};
-          // 依次为宽和高，无法定位页面时省略。
+          // The width and height of the page in pixels. This field is omitted if the page cannot be located.
           shared_ptr<vector<int32_t>> pageSizePx_ {};
-          // 从 1 开始，仅在 kind 为 paragraph 时返回。
+          // The paragraph number starting from 1. This field is returned only when kind is paragraph.
           shared_ptr<int32_t> paragraph_ {};
-          // 从 1 开始，仅在 kind 为 slide 时返回。
+          // The slide number starting from 1. This field is returned only when kind is slide.
           shared_ptr<int32_t> slide_ {};
-          // 相对原始媒体起点的毫秒数。
+          // The start time of the segment in milliseconds relative to the beginning of the original media.
           shared_ptr<int64_t> startMs_ {};
         };
 
@@ -461,35 +461,35 @@ namespace Models
         shared_ptr<string> assetId_ {};
         // The display name of the matched asset.
         shared_ptr<string> assetName_ {};
-        // The 1-based logical sequence number within the published asset.
+        // The logical sequence number starting from 1 within the published asset.
         shared_ptr<int32_t> chunkSeq_ {};
-        // An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.
+        // The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
         shared_ptr<string> chunkToken_ {};
-        // TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。
+        // The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.
         shared_ptr<string> chunkType_ {};
-        // The chunk content that has passed permission, enablement status, and published version validations.
+        // The chunk content that has passed the permission, enablement status, and published version validations.
         shared_ptr<string> content_ {};
-        // OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。
+        // The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.
         shared_ptr<string> contentSource_ {};
-        // 签名地址对应媒体文件的 MIME 类型。
+        // The MIME type of the media file corresponding to the signed URL.
         shared_ptr<string> contentType_ {};
-        // 媒体签名地址过期的 UTC 时间。
+        // The UTC time when the signed media URL expires.
         shared_ptr<string> expiresAt_ {};
-        // The file name that matches the published original file. It is not affected by changes to the asset display name.
+        // The file name that matches the published original file, which is not affected by changes to the asset display name.
         shared_ptr<string> fileName_ {};
-        // 文档页码、段落、整图或音视频起止时间。
+        // The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.
         shared_ptr<Chunks::Location> location_ {};
-        // 有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。
+        // The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
         shared_ptr<string> mediaToken_ {};
-        // URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。
+        // The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.
         shared_ptr<string> mediaUrl_ {};
-        // The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.
+        // The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.
         shared_ptr<double> score_ {};
-        // Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.
+        // The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.
         shared_ptr<Chunks::Scores> scores_ {};
-        // The source location, such as p.3 for PDF pages, s.2 for PPT slides, or a worksheet name. It is not returned if it cannot be mapped.
+        // The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.
         shared_ptr<string> sourceLocation_ {};
-        // The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.
+        // The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.
         shared_ptr<string> titlePath_ {};
       };
 
@@ -519,9 +519,9 @@ namespace Models
 
 
     protected:
-      // The final authorized and published candidates, which may be fewer than topK. Backend failures return an error rather than faking success with empty results.
+      // The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.
       shared_ptr<vector<Data::Chunks>> chunks_ {};
-      // Specifies the actual final ranking stage: keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.
+      // The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.
       shared_ptr<string> scoreType_ {};
       // The server-side processing duration for this knowledge base retrieval, in milliseconds.
       shared_ptr<int64_t> timeSpent_ {};
@@ -576,13 +576,13 @@ namespace Models
   protected:
     // The stable result code.
     shared_ptr<string> code_ {};
-    // Contains only published results that the caller is authorized to access.
+    // The published results that the caller has permission to access.
     shared_ptr<SearchKnowledgeBaseResponseBody::Data> data_ {};
     // The actual HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The description of the data masking result.
     shared_ptr<string> message_ {};
-    // The request trace ID.
+    // The request tracking ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

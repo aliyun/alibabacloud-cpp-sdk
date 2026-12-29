@@ -147,7 +147,7 @@ namespace Models
     protected:
       // The credential content, submitted as a JSON string. For the apiKey type, it only contains a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, where each item includes a name and a value.
       shared_ptr<string> credentialMetadata_ {};
-      // The new description of the credential. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.
+      // The new credential description. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.
       shared_ptr<string> description_ {};
       // The list of applicable resources for the MCP header credential. If you submit this field, you must also submit resourceScope. An empty array [] is allowed when the scope is SPECIFIED. Omit this field when the scope is ALL.
       shared_ptr<vector<Body::ResourceRefs>> resourceRefs_ {};

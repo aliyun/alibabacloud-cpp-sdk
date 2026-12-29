@@ -104,15 +104,15 @@ namespace Models
 
 
     protected:
-      // The currently applied revision number of the virtual MCP.
+      // The applied revision.
       shared_ptr<int64_t> appliedRevision_ {};
-      // The ID of the MCP service updated in this request.
+      // The MCP service ID.
       shared_ptr<string> mcpServerId_ {};
-      // The ID of the most recent publish task for the virtual MCP.
+      // The publish task ID.
       shared_ptr<string> operationTaskId_ {};
-      // The target revision number of the virtual MCP.
+      // The target revision.
       shared_ptr<int64_t> revision_ {};
-      // The resource status after the update is accepted. The UPDATING status does not indicate that the update has taken effect.
+      // The resource status.
       shared_ptr<string> status_ {};
     };
 
@@ -165,7 +165,7 @@ namespace Models
   protected:
     // The business status code.
     shared_ptr<string> code_ {};
-    // For the VIRTUAL type, the update status, revision number, and publish task ID are returned. For a standard MCP, the original empty data response is retained.
+    // The update result.
     shared_ptr<UpdateMcpResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

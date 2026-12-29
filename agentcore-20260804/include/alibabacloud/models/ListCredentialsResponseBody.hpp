@@ -235,11 +235,11 @@ namespace Models
     protected:
       // The number of agents to which the credential is bound.
       shared_ptr<int32_t> boundAgentsCounts_ {};
-      // The creation time. The time is in UTC and follows the RFC 3339 format.
+      // The creation time in UTC format based on RFC 3339.
       shared_ptr<string> createdAt_ {};
       // The credential ID.
       shared_ptr<string> credentialId_ {};
-      // The desensitized credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
+      // The desensitized result of the credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
       shared_ptr<string> credentialMetadata_ {};
       // The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).
       shared_ptr<string> credentialType_ {};
@@ -251,9 +251,9 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The list of MCP services to which the credential applies.
       shared_ptr<vector<Items::ResourceRefs>> resourceRefs_ {};
-      // The applicable scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
+      // The application scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
       shared_ptr<string> resourceScope_ {};
-      // The time of the last modification. The time is in UTC and follows the RFC 3339 format.
+      // The time of the last modification in UTC format based on RFC 3339.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};

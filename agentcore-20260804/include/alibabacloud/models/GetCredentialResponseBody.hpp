@@ -281,9 +281,9 @@ namespace Models
       shared_ptr<string> credentialId_ {};
       // The masked result of the credential content. For the apiKey type, the key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
       shared_ptr<string> credentialMetadata_ {};
-      // The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).
+      // The credential type. Supported values are apiKey (API key) and mcpHeader (MCP request header).
       shared_ptr<string> credentialType_ {};
-      // The credential description. The length cannot exceed 256 characters.
+      // The credential description. The description can be up to 256 characters in length.
       shared_ptr<string> description_ {};
       // The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
       shared_ptr<string> name_ {};
@@ -291,9 +291,9 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The list of MCP services to which the credential applies.
       shared_ptr<vector<Data::ResourceRefs>> resourceRefs_ {};
-      // The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.
+      // The applicable scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specified MCP services.
       shared_ptr<string> resourceScope_ {};
-      // The time of the last modification. The time is in UTC and follows the RFC 3339 format.
+      // The last update time. The time is in UTC and follows the RFC 3339 format.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};

@@ -143,7 +143,7 @@ namespace Models
   protected:
     // The result code of the request. Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.
     shared_ptr<string> code_ {};
-    // The media download information returned when the request is successful, including the signed download URL, URL expiration time, and MIME type of the media file.
+    // The media download information returned when the request is successful, including the signed download URL, the expiration time of the URL, and the MIME type of the media file.
     shared_ptr<GetChunkMediaUrlResponseBody::Data> data_ {};
     // The HTTP status code of the request. Returns 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
@@ -151,7 +151,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The unique identifier of the request. Provide this ID when you troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the download URL is successfully obtained. A value of true indicates success, and a value of false indicates failure.
+    // Indicates whether the download URL is successfully obtained. true indicates success, and false indicates failure.
     shared_ptr<bool> success_ {};
   };
 
