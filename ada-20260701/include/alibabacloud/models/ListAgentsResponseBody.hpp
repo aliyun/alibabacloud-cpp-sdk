@@ -97,11 +97,11 @@ namespace Models
 
 
   protected:
-    // The list of agent summaries. For field details of each element, see the supplementary description of response parameters.
+    // The list of agent summaries. For element fields, refer to the supplementary description of response parameters.
     shared_ptr<vector<Darabonba::Json>> agents_ {};
     // The actual page size used for cursor-based pagination.
     shared_ptr<int32_t> maxResults_ {};
-    // The next token. An empty string is returned if there are no more pages.
+    // The next page token. An empty string is returned if no next page exists.
     shared_ptr<string> nextToken_ {};
     // The current page number.
     shared_ptr<int64_t> pageNumber_ {};
@@ -109,7 +109,7 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The request ID, which is used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The total number of agents that match the filter conditions.
+    // The total number of agents that meet the conditions.
     shared_ptr<int64_t> total_ {};
   };
 

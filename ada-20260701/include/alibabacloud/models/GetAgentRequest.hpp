@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the agent.
+    // The agent name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

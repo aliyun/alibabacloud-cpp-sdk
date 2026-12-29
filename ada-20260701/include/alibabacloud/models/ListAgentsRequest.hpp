@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Q, q_);
       DARABONBA_PTR_TO_JSON(RequiredRuntime, requiredRuntime_);
       DARABONBA_PTR_TO_JSON(Scope, scope_);
+      DARABONBA_PTR_TO_JSON(Tag, tag_);
       DARABONBA_PTR_TO_JSON(Visibility, visibility_);
     };
     friend void from_json(const Darabonba::Json& j, ListAgentsRequest& obj) { 
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Q, q_);
       DARABONBA_PTR_FROM_JSON(RequiredRuntime, requiredRuntime_);
       DARABONBA_PTR_FROM_JSON(Scope, scope_);
+      DARABONBA_PTR_FROM_JSON(Tag, tag_);
       DARABONBA_PTR_FROM_JSON(Visibility, visibility_);
     };
     ListAgentsRequest() = default ;
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->creatorId_ == nullptr
         && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->q_ == nullptr
-        && this->requiredRuntime_ == nullptr && this->scope_ == nullptr && this->visibility_ == nullptr; };
+        && this->requiredRuntime_ == nullptr && this->scope_ == nullptr && this->tag_ == nullptr && this->visibility_ == nullptr; };
     // creatorId Field Functions 
     bool hasCreatorId() const { return this->creatorId_ != nullptr;};
     void deleteCreatorId() { this->creatorId_ = nullptr;};
@@ -104,6 +106,13 @@ namespace Models
     inline ListAgentsRequest& setScope(string scope) { DARABONBA_PTR_SET_VALUE(scope_, scope) };
 
 
+    // tag Field Functions 
+    bool hasTag() const { return this->tag_ != nullptr;};
+    void deleteTag() { this->tag_ = nullptr;};
+    inline string getTag() const { DARABONBA_PTR_GET_DEFAULT(tag_, "") };
+    inline ListAgentsRequest& setTag(string tag) { DARABONBA_PTR_SET_VALUE(tag_, tag) };
+
+
     // visibility Field Functions 
     bool hasVisibility() const { return this->visibility_ != nullptr;};
     void deleteVisibility() { this->visibility_ = nullptr;};
@@ -112,11 +121,11 @@ namespace Models
 
 
   protected:
-    // Filters agents by the exact creator ID.
+    // Filters the results by the exact creator ID.
     shared_ptr<string> creatorId_ {};
     // The number of entries per page for cursor-based pagination. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The next token returned in the previous response.
+    // The next page token returned in the previous response.
     shared_ptr<string> nextToken_ {};
     // The page number for page number-based pagination. Minimum value: 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
@@ -124,11 +133,13 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The search keyword used to match the name, display name, or description.
     shared_ptr<string> q_ {};
-    // Filters agents by the runtime tag.
+    // Filters the results by runtime tag.
     shared_ptr<string> requiredRuntime_ {};
-    // The query scope. Valid values: SYSTEM and CUSTOM.
+    // The query scope. Valid values: `SYSTEM` and `CUSTOM`.
     shared_ptr<string> scope_ {};
-    // Filters agents by visibility scope. Valid values: user and tenant.
+    // Optional. Specifies a single tag for exact match. Leading and trailing spaces are removed, and the match is case-sensitive, such as flink. A blank value causes a parameter error. This condition intersects with other existing filter conditions such as Q, CreatorId, Visibility, Scope, and RequiredRuntime. If this parameter is not specified, agents are not filtered by tag.
+    shared_ptr<string> tag_ {};
+    // Filters the results by visibility scope. Valid values: `user` and `tenant`.
     shared_ptr<string> visibility_ {};
   };
 

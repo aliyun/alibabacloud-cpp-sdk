@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_GETAGENTRESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_GETAGENTRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_ANY_TO_JSON(Skills, skills_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(SystemPrompt, systemPrompt_);
+      DARABONBA_PTR_TO_JSON(Tags, tags_);
       DARABONBA_ANY_TO_JSON(Tools, tools_);
       DARABONBA_PTR_TO_JSON(UpdatedAt, updatedAt_);
       DARABONBA_PTR_TO_JSON(Visibility, visibility_);
@@ -50,6 +52,7 @@ namespace Models
       DARABONBA_ANY_FROM_JSON(Skills, skills_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(SystemPrompt, systemPrompt_);
+      DARABONBA_PTR_FROM_JSON(Tags, tags_);
       DARABONBA_ANY_FROM_JSON(Tools, tools_);
       DARABONBA_PTR_FROM_JSON(UpdatedAt, updatedAt_);
       DARABONBA_PTR_FROM_JSON(Visibility, visibility_);
@@ -69,7 +72,7 @@ namespace Models
         && this->agentVersion_ == nullptr && this->canDelete_ == nullptr && this->canModify_ == nullptr && this->createdAt_ == nullptr && this->description_ == nullptr
         && this->displayName_ == nullptr && this->knowledgeBases_ == nullptr && this->metadata_ == nullptr && this->model_ == nullptr && this->name_ == nullptr
         && this->official_ == nullptr && this->requestId_ == nullptr && this->skills_ == nullptr && this->status_ == nullptr && this->systemPrompt_ == nullptr
-        && this->tools_ == nullptr && this->updatedAt_ == nullptr && this->visibility_ == nullptr; };
+        && this->tags_ == nullptr && this->tools_ == nullptr && this->updatedAt_ == nullptr && this->visibility_ == nullptr; };
     // agentId Field Functions 
     bool hasAgentId() const { return this->agentId_ != nullptr;};
     void deleteAgentId() { this->agentId_ = nullptr;};
@@ -190,6 +193,15 @@ namespace Models
     inline GetAgentResponseBody& setSystemPrompt(string systemPrompt) { DARABONBA_PTR_SET_VALUE(systemPrompt_, systemPrompt) };
 
 
+    // tags Field Functions 
+    bool hasTags() const { return this->tags_ != nullptr;};
+    void deleteTags() { this->tags_ = nullptr;};
+    inline const vector<string> & getTags() const { DARABONBA_PTR_GET_CONST(tags_, vector<string>) };
+    inline vector<string> getTags() { DARABONBA_PTR_GET(tags_, vector<string>) };
+    inline GetAgentResponseBody& setTags(const vector<string> & tags) { DARABONBA_PTR_SET_VALUE(tags_, tags) };
+    inline GetAgentResponseBody& setTags(vector<string> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
+
+
     // tools Field Functions 
     bool hasTools() const { return this->tools_ != nullptr;};
     void deleteTools() { this->tools_ = nullptr;};
@@ -218,9 +230,9 @@ namespace Models
     shared_ptr<string> agentId_ {};
     // The current configuration revision number.
     shared_ptr<int64_t> agentVersion_ {};
-    // Specifies whether the current identity can delete the agent.
+    // Indicates whether the current identity can delete the agent.
     shared_ptr<bool> canDelete_ {};
-    // Specifies whether the current identity can modify the agent.
+    // Indicates whether the current identity can modify the agent.
     shared_ptr<bool> canModify_ {};
     // The creation time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createdAt_ {};
@@ -228,24 +240,26 @@ namespace Models
     shared_ptr<string> description_ {};
     // The display name of the agent. This field may not be returned if it is not configured.
     shared_ptr<string> displayName_ {};
-    // The list of knowledge base references. The list contains at most one element.
+    // The list of knowledge base references. This list contains at most one element.
     Darabonba::Json knowledgeBases_ {};
-    // The display metadata of the agent. For specific fields, see the supplementary description of response parameters.
+    // The display metadata of the agent. For specific fields, refer to the supplementary description of response parameters.
     Darabonba::Json metadata_ {};
-    // The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \]. Object arrays retain the original order, duplicate names, and object fields.
+    // The saved model configuration. This information is returned only for official agents. Supports an array of objects and is compatible with legacy single objects and strings. An empty array returns [ \]. The object array retains the original order, duplicate names, and object fields.
     Darabonba::Json model_ {};
-    // The name of the agent.
+    // The agent name.
     shared_ptr<string> name_ {};
-    // Specifies whether the agent is an official agent provided by the platform.
+    // Indicates whether the agent is an official agent provided by the platform.
     shared_ptr<bool> official_ {};
     // The request ID. It is used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The list of skill references. For specific fields, see the supplementary description of response parameters.
+    // The list of skill references. For specific fields, refer to the supplementary description of response parameters.
     Darabonba::Json skills_ {};
     // The status of the agent. The default status of a newly created agent is `draft`.
     shared_ptr<string> status_ {};
     // The system prompt. This field may not be returned if it is not configured.
     shared_ptr<string> systemPrompt_ {};
+    // The list of tags.
+    shared_ptr<vector<string>> tags_ {};
     // The list of MCP server and connector name references. For element fields, see the following sections.
     Darabonba::Json tools_ {};
     // The last update time. The value is a UNIX timestamp in milliseconds.
