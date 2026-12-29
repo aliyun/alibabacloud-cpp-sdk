@@ -107,17 +107,17 @@ namespace Models
     shared_ptr<string> latestDetail_ {};
     // The stage of the latest event.
     shared_ptr<string> latestStage_ {};
-    // The latest sample_status.
+    // The latest sample status.
     shared_ptr<string> latestStatus_ {};
-    // The millisecond timestamp of the latest event.
+    // The timestamp of the latest event in milliseconds.
     shared_ptr<int64_t> latestTimestampMs_ {};
     // The sample UID.
     shared_ptr<string> promptUid_ {};
-    // The trajectory ordinal number (numeric string).
+    // The trajectory index (numeric string).
     shared_ptr<string> sampleIndex_ {};
-    // The desired state. Valid values: trained (training completed) and empty string (in progress). The current frame does not perform oversampling, so discarded and cancelled do not occur.
+    // A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.
     shared_ptr<string> terminalState_ {};
-    // The number of trace rows for the trajectory, including B/C type allocations.
+    // The number of event records associated with the trajectory.
     shared_ptr<int64_t> traceCount_ {};
   };
 

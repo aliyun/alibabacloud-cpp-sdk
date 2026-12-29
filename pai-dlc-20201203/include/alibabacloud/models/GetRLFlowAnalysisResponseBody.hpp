@@ -23,6 +23,7 @@ namespace Models
   class GetRLFlowAnalysisResponseBody : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const GetRLFlowAnalysisResponseBody& obj) { 
+      DARABONBA_PTR_TO_JSON(EvalOnly, evalOnly_);
       DARABONBA_PTR_TO_JSON(Found, found_);
       DARABONBA_PTR_TO_JSON(Funnel, funnel_);
       DARABONBA_PTR_TO_JSON(InflightByMilestone, inflightByMilestone_);
@@ -40,6 +41,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Waste, waste_);
     };
     friend void from_json(const Darabonba::Json& j, GetRLFlowAnalysisResponseBody& obj) { 
+      DARABONBA_PTR_FROM_JSON(EvalOnly, evalOnly_);
       DARABONBA_PTR_FROM_JSON(Found, found_);
       DARABONBA_PTR_FROM_JSON(Funnel, funnel_);
       DARABONBA_PTR_FROM_JSON(InflightByMilestone, inflightByMilestone_);
@@ -67,10 +69,17 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->found_ == nullptr
-        && this->funnel_ == nullptr && this->inflightByMilestone_ == nullptr && this->jobId_ == nullptr && this->megaStepOffset_ == nullptr && this->nowMs_ == nullptr
-        && this->requestId_ == nullptr && this->sankey_ == nullptr && this->stepSource_ == nullptr && this->steps_ == nullptr && this->stuck_ == nullptr
-        && this->totals_ == nullptr && this->transitions_ == nullptr && this->turns_ == nullptr && this->waste_ == nullptr; };
+    virtual bool empty() const override { return this->evalOnly_ == nullptr
+        && this->found_ == nullptr && this->funnel_ == nullptr && this->inflightByMilestone_ == nullptr && this->jobId_ == nullptr && this->megaStepOffset_ == nullptr
+        && this->nowMs_ == nullptr && this->requestId_ == nullptr && this->sankey_ == nullptr && this->stepSource_ == nullptr && this->steps_ == nullptr
+        && this->stuck_ == nullptr && this->totals_ == nullptr && this->transitions_ == nullptr && this->turns_ == nullptr && this->waste_ == nullptr; };
+    // evalOnly Field Functions 
+    bool hasEvalOnly() const { return this->evalOnly_ != nullptr;};
+    void deleteEvalOnly() { this->evalOnly_ = nullptr;};
+    inline bool getEvalOnly() const { DARABONBA_PTR_GET_DEFAULT(evalOnly_, false) };
+    inline GetRLFlowAnalysisResponseBody& setEvalOnly(bool evalOnly) { DARABONBA_PTR_SET_VALUE(evalOnly_, evalOnly) };
+
+
     // found Field Functions 
     bool hasFound() const { return this->found_ != nullptr;};
     void deleteFound() { this->found_ = nullptr;};
@@ -195,15 +204,17 @@ namespace Models
 
 
   protected:
-    // Indicates whether trajectory data exists within the query window.
+    // Indicates whether the result uses the evaluation process. If TrajectoryKind is set to eval, this parameter is true even if no matching trajectories are found. If TrajectoryKind is omitted or left empty, this parameter is true only when the query window contains only evaluation trajectories.
+    shared_ptr<bool> evalOnly_ {};
+    // Indicates whether trajectory data exists within the window.
     shared_ptr<bool> found_ {};
-    // The 6-level funnel: traj → dispatch → run → push → selected → trained.
+    // The trajectory flow funnel with six levels: traj, dispatch, run, push, selected, and trained.
     shared_ptr<vector<RLFlowFunnelStage>> funnel_ {};
     // The count of in-flight trajectories by milestone, sorted by Count in descending order.
     shared_ptr<vector<RLFlowMilestoneCount>> inflightByMilestone_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 or 1.
+    // The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 and 1.
     shared_ptr<int64_t> megaStepOffset_ {};
     // The server observation time in milliseconds, calculated as min(EndTime, now). This is the baseline for calculating in-flight idle time.
     shared_ptr<int64_t> nowMs_ {};
@@ -211,17 +222,17 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The Sankey diagram.
     shared_ptr<RLFlowSankey> sankey_ {};
-    // The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.
+    // The time source for steps. A value of progress indicates that the time is obtained from the step markers in the node logs. A value of trace indicates that the time is aligned with the global_step in the trace. An empty value indicates that no step data is available.
     shared_ptr<string> stepSource_ {};
     // The step production-consumption view.
     shared_ptr<vector<RLFlowStep>> steps_ {};
-    // The top 100 in-flight stuck points, sorted by IdleSec in descending order.
+    // The top 100 in-flight bottlenecks sorted by IdleSec in descending order.
     shared_ptr<vector<RLFlowStuckItem>> stuck_ {};
     // The total statistics.
     shared_ptr<RLFlowTotals> totals_ {};
-    // The percentile statistics for the duration in seconds of 8 stages.
+    // The percentile statistics for the duration in seconds of eight stages.
     shared_ptr<vector<RLFlowTransition>> transitions_ {};
-    // The distribution of generation turns.
+    // The generation turn distribution.
     shared_ptr<RLFlowTurns> turns_ {};
     // The oversampling waste.
     shared_ptr<RLFlowWaste> waste_ {};

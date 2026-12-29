@@ -100,15 +100,15 @@ namespace Models
   protected:
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The effective page number. If pagination parameters are not specified, the default value 1 is used.
+    // The effective page number. If pagination parameters are not provided, the default value 1 is used.
     shared_ptr<int32_t> pageNumber_ {};
-    // The effective number of entries per page. If pagination parameters are not specified, the default value 10 is used.
+    // The effective number of entries per page. If pagination parameters are not provided, the default value 10 is used.
     shared_ptr<int32_t> pageSize_ {};
     // The sample UID.
     shared_ptr<string> promptUid_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of trajectories under the UID before pagination. This is an exact value, unless Truncated is true, in which case it represents a lower bound.
+    // The total number of trajectories under the specified UID before pagination. This is an exact value and represents a lower bound only when Truncated is true.
     shared_ptr<int32_t> totalCount_ {};
     // The list of trajectories on the current page, sorted in ascending order by SampleIndex.
     shared_ptr<vector<RLTrajectory>> trajectories_ {};

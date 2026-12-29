@@ -98,7 +98,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The trajectory index.
     shared_ptr<string> sampleIndex_ {};
-    // The total number of returned events.
+    // The number of returned events.
     shared_ptr<int32_t> totalCount_ {};
   };
 

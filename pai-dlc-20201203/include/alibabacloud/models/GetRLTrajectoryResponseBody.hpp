@@ -97,7 +97,7 @@ namespace Models
     shared_ptr<string> sampleIndex_ {};
     // The number of turn rows. The maximum number of turns per trajectory is 100.
     shared_ptr<int32_t> totalCount_ {};
-    // The raw sgl-metric rows for each turn. The schema is dynamic and retains Logstore column names. JSON strings are parsed back into objects, and system fields with the __ prefix are excluded.
+    // The raw rows of sgl-metric for each turn. The schema is dynamic. Logstore column names are retained. JSON strings are parsed back into objects, and system fields with the __ prefix are removed.
     shared_ptr<vector<Darabonba::Json>> turns_ {};
   };
 

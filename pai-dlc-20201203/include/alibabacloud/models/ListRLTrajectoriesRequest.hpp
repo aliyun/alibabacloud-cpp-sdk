@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // The end time of the query window in UTC RFC3339 format. Default value: the current time.
+    // The end time of the query window in UTC RFC3339 format. Default value: now.
     shared_ptr<string> endTime_ {};
-    // The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.
+    // The page number, starting from 1. This parameter must be provided together with PageSize. If neither is provided, the default pagination settings are used: PageNumber=1 and PageSize=10.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.
+    // The number of entries per page. Maximum value: 1000. This parameter must be provided together with PageNumber. If neither is provided, the default value is 10.
     shared_ptr<int32_t> pageSize_ {};
     // The sample UID.
     // 
     // This parameter is required.
     shared_ptr<string> promptUid_ {};
-    // The start time of the query window in UTC RFC3339 format. Default value: EndTime minus 7 days.
+    // The start time of the query window in UTC RFC3339 format. Default value: EndTime-7d.
     shared_ptr<string> startTime_ {};
   };
 

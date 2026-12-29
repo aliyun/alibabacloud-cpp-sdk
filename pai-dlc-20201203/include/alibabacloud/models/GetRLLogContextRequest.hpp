@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The text of the anchor log. The fallback path locates the log by prefix matching. This value is from Fatal[].RawMessage.
+    // The text of the anchor log. The fallback path locates the log by prefix matching. This value is obtained from Fatal[].RawMessage.
     shared_ptr<string> anchorMessage_ {};
-    // The timestamp of the anchor log line in UTC RFC3339 format with second precision.
+    // The time of the anchor log line in UTC RFC 3339 format with second precision.
     // 
     // This parameter is required.
     shared_ptr<string> anchorTime_ {};
-    // The agent_collect_time of the anchor line as a nanosecond string. This value is from Fatal[].CollectNs. If this parameter is provided, the exact path is used.
+    // The agent_collect_time of the anchor line as a nanosecond string. This value is obtained from Fatal[].CollectNs. If provided, the exact path is used.
     shared_ptr<string> collectTime_ {};
   };
 

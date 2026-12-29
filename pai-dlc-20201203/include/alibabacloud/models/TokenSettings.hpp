@@ -15,10 +15,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const TokenSettings& obj) { 
       DARABONBA_PTR_TO_JSON(EnableCrossAccountAccess, enableCrossAccountAccess_);
       DARABONBA_PTR_TO_JSON(EnableLogDownloadJob, enableLogDownloadJob_);
+      DARABONBA_PTR_TO_JSON(ShareType, shareType_);
     };
     friend void from_json(const Darabonba::Json& j, TokenSettings& obj) { 
       DARABONBA_PTR_FROM_JSON(EnableCrossAccountAccess, enableCrossAccountAccess_);
       DARABONBA_PTR_FROM_JSON(EnableLogDownloadJob, enableLogDownloadJob_);
+      DARABONBA_PTR_FROM_JSON(ShareType, shareType_);
     };
     TokenSettings() = default ;
     TokenSettings(const TokenSettings &) = default ;
@@ -32,7 +34,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->enableCrossAccountAccess_ == nullptr
-        && this->enableLogDownloadJob_ == nullptr; };
+        && this->enableLogDownloadJob_ == nullptr && this->shareType_ == nullptr; };
     // enableCrossAccountAccess Field Functions 
     bool hasEnableCrossAccountAccess() const { return this->enableCrossAccountAccess_ != nullptr;};
     void deleteEnableCrossAccountAccess() { this->enableCrossAccountAccess_ = nullptr;};
@@ -47,11 +49,22 @@ namespace Models
     inline TokenSettings& setEnableLogDownloadJob(bool enableLogDownloadJob) { DARABONBA_PTR_SET_VALUE(enableLogDownloadJob_, enableLogDownloadJob) };
 
 
+    // shareType Field Functions 
+    bool hasShareType() const { return this->shareType_ != nullptr;};
+    void deleteShareType() { this->shareType_ = nullptr;};
+    inline string getShareType() const { DARABONBA_PTR_GET_DEFAULT(shareType_, "") };
+    inline TokenSettings& setShareType(string shareType) { DARABONBA_PTR_SET_VALUE(shareType_, shareType) };
+
+
   protected:
-    // Specifies whether cross-account access through sharing links is allowed.
+    // Specifies whether to allow cross-account access by using a shared link.
     shared_ptr<bool> enableCrossAccountAccess_ {};
-    // Specifies whether task logs can be downloaded through sharing links.
+    // Specifies whether to allow downloading task logs by using a shared link.
     shared_ptr<bool> enableLogDownloadJob_ {};
+    // Specifies the purpose of the token. This parameter takes effect only when TargetType is set to tensorboard. Valid values:
+    // - Share: Used to share TensorBoard task information. It allows querying TensorBoard task details but does not allow access to the TensorBoard page. This is the default value.
+    // - Access: Used to log on to and access the TensorBoard page. The token can be used for logon within 15 minutes after it is issued, and the access validity period is 24 hours after issuance.
+    shared_ptr<string> shareType_ {};
   };
 
   } // namespace Models

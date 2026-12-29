@@ -89,7 +89,7 @@ namespace PaiDlc20201203
        *
        * @description ## Request description
        * - This API operation sends a specific signal to one or more pods of a specified job.
-       * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+       * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is processed by background workers.
        * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
        *
        * @param request CreateSignalRequest
@@ -104,7 +104,7 @@ namespace PaiDlc20201203
        *
        * @description ## Request description
        * - This API operation sends a specific signal to one or more pods of a specified job.
-       * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+       * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is processed by background workers.
        * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
        *
        * @param request CreateSignalRequest
@@ -305,8 +305,8 @@ namespace PaiDlc20201203
       /**
        * @summary Retrieves paginated task-level aggregated logs.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request GetJobPagedLogsRequest
        * @param headers map
@@ -318,8 +318,8 @@ namespace PaiDlc20201203
       /**
        * @summary Retrieves paginated task-level aggregated logs.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request GetJobPagedLogsRequest
        * @return GetJobPagedLogsResponse
@@ -415,7 +415,7 @@ namespace PaiDlc20201203
       Models::GetPodContextEventsResponse getPodContextEvents(const string &JobId, const string &PodId, const Models::GetPodContextEventsRequest &request);
 
       /**
-       * @summary Queries the context logs of a specific log entry.
+       * @summary Queries the context logs of a specified log entry.
        *
        * @param request GetPodContextLogsRequest
        * @param headers map
@@ -425,7 +425,7 @@ namespace PaiDlc20201203
       Models::GetPodContextLogsResponse getPodContextLogsWithOptions(const string &JobId, const string &PodId, const Models::GetPodContextLogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the context logs of a specific log entry.
+       * @summary Queries the context logs of a specified log entry.
        *
        * @param request GetPodContextLogsRequest
        * @return GetPodContextLogsResponse
@@ -487,7 +487,7 @@ namespace PaiDlc20201203
       Models::GetPodPagedEventsResponse getPodPagedEvents(const string &JobId, const string &PodId, const Models::GetPodPagedEventsRequest &request);
 
       /**
-       * @summary Retrieves paginated logs for a specified pod.
+       * @summary Retrieves a segment of logs for a specified pod in a paginated manner.
        *
        * @param request GetPodPagedLogsRequest
        * @param headers map
@@ -497,7 +497,7 @@ namespace PaiDlc20201203
       Models::GetPodPagedLogsResponse getPodPagedLogsWithOptions(const string &JobId, const string &PodId, const Models::GetPodPagedLogsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves paginated logs for a specified pod.
+       * @summary Retrieves a segment of logs for a specified pod in a paginated manner.
        *
        * @param request GetPodPagedLogsRequest
        * @return GetPodPagedLogsResponse
@@ -505,9 +505,9 @@ namespace PaiDlc20201203
       Models::GetPodPagedLogsResponse getPodPagedLogs(const string &JobId, const string &PodId, const Models::GetPodPagedLogsRequest &request);
 
       /**
-       * @summary Retrieves the RL trajectory flow analysis of a DLC job.
+       * @summary Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
        *
-       * @description Retrieves the RL trajectory flow analysis of a DLC job.
+       * @description Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
        *
        * @param request GetRLFlowAnalysisRequest
        * @param headers map
@@ -517,9 +517,9 @@ namespace PaiDlc20201203
       Models::GetRLFlowAnalysisResponse getRLFlowAnalysisWithOptions(const string &JobId, const Models::GetRLFlowAnalysisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the RL trajectory flow analysis of a DLC job.
+       * @summary Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
        *
-       * @description Retrieves the RL trajectory flow analysis of a DLC job.
+       * @description Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
        *
        * @param request GetRLFlowAnalysisRequest
        * @return GetRLFlowAnalysisResponse
@@ -549,9 +549,9 @@ namespace PaiDlc20201203
       Models::GetRLLogContextResponse getRLLogContext(const string &JobId, const Models::GetRLLogContextRequest &request);
 
       /**
-       * @summary Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+       * @summary Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
        *
-       * @description Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+       * @description Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
        *
        * @param request GetRLSampleRequest
        * @param headers map
@@ -561,9 +561,9 @@ namespace PaiDlc20201203
       Models::GetRLSampleResponse getRLSampleWithOptions(const string &JobId, const Models::GetRLSampleRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+       * @summary Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
        *
-       * @description Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+       * @description Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
        *
        * @param request GetRLSampleRequest
        * @return GetRLSampleResponse
@@ -571,7 +571,7 @@ namespace PaiDlc20201203
       Models::GetRLSampleResponse getRLSample(const string &JobId, const Models::GetRLSampleRequest &request);
 
       /**
-       * @summary Retrieves the RL training progress of a DLC job.
+       * @summary Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.
        *
        * @description Retrieves the RL training progress of a DLC job.
        *
@@ -583,7 +583,7 @@ namespace PaiDlc20201203
       Models::GetRLTrainingProgressResponse getRLTrainingProgressWithOptions(const string &JobId, const Models::GetRLTrainingProgressRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the RL training progress of a DLC job.
+       * @summary Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.
        *
        * @description Retrieves the RL training progress of a DLC job.
        *
@@ -662,7 +662,7 @@ namespace PaiDlc20201203
        * @summary Queries the details of a specific signal under a specified job.
        *
        * @description ## Request description
-       * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
+       * This API allows you to retrieve the details of a signal specified by `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the `Status`, `Reason`, and `Message` fields to indicate the overall signal processing status.
        *
        * @param request GetSignalRequest
        * @param headers map
@@ -675,7 +675,7 @@ namespace PaiDlc20201203
        * @summary Queries the details of a specific signal under a specified job.
        *
        * @description ## Request description
-       * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
+       * This API allows you to retrieve the details of a signal specified by `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the `Status`, `Reason`, and `Message` fields to indicate the overall signal processing status.
        *
        * @param request GetSignalRequest
        * @return GetSignalResponse
@@ -809,7 +809,7 @@ namespace PaiDlc20201203
       Models::ListJobTemplatesResponse listJobTemplates(const Models::ListJobTemplatesRequest &request);
 
       /**
-       * @summary Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+       * @summary Queries a list of jobs with support for pagination, sorting, and conditional filtering.
        *
        * @param tmpReq ListJobsRequest
        * @param headers map
@@ -819,7 +819,7 @@ namespace PaiDlc20201203
       Models::ListJobsResponse listJobsWithOptions(const Models::ListJobsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+       * @summary Queries a list of jobs with support for pagination, sorting, and conditional filtering.
        *
        * @param request ListJobsRequest
        * @return ListJobsResponse
@@ -849,9 +849,9 @@ namespace PaiDlc20201203
       Models::ListRLSamplesResponse listRLSamples(const string &JobId, const Models::ListRLSamplesRequest &request);
 
       /**
-       * @summary Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+       * @summary Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
        *
-       * @description Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+       * @description Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
        *
        * @param request ListRLTrajectoriesRequest
        * @param headers map
@@ -861,9 +861,9 @@ namespace PaiDlc20201203
       Models::ListRLTrajectoriesResponse listRLTrajectoriesWithOptions(const string &JobId, const Models::ListRLTrajectoriesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+       * @summary Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
        *
-       * @description Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+       * @description Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
        *
        * @param request ListRLTrajectoriesRequest
        * @return ListRLTrajectoriesResponse
@@ -893,10 +893,10 @@ namespace PaiDlc20201203
       Models::ListRayHistoryServersResponse listRayHistoryServers(const Models::ListRayHistoryServersRequest &request);
 
       /**
-       * @summary Queries all signal records for a specified job.
+       * @summary Queries all signal records of a specified job.
        *
-       * @description ## Request description
-       * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
+       * @description ## Operation description
+       * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.
        *
        * @param request ListSignalsRequest
        * @param headers map
@@ -906,10 +906,10 @@ namespace PaiDlc20201203
       Models::ListSignalsResponse listSignalsWithOptions(const string &JobId, const Models::ListSignalsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries all signal records for a specified job.
+       * @summary Queries all signal records of a specified job.
        *
-       * @description ## Request description
-       * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
+       * @description ## Operation description
+       * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.
        *
        * @param request ListSignalsRequest
        * @return ListSignalsResponse
@@ -933,6 +933,24 @@ namespace PaiDlc20201203
        * @return ListTensorboardsResponse
        */
       Models::ListTensorboardsResponse listTensorboards(const Models::ListTensorboardsRequest &request);
+
+      /**
+       * @summary Restarts a DLC job in place.
+       *
+       * @param request RestartJobRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RestartJobResponse
+       */
+      Models::RestartJobResponse restartJobWithOptions(const Models::RestartJobRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Restarts a DLC job in place.
+       *
+       * @param request RestartJobRequest
+       * @return RestartJobResponse
+       */
+      Models::RestartJobResponse restartJob(const Models::RestartJobRequest &request);
 
       /**
        * @summary Sets the default version of a template.
@@ -1053,9 +1071,9 @@ namespace PaiDlc20201203
       Models::StopTensorboardResponse stopTensorboard(const string &TensorboardId, const Models::StopTensorboardRequest &request);
 
       /**
-       * @summary Adds tags to resources.
+       * @summary Creates and attaches tags to resources.
        *
-       * @description Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+       * @description Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
        *
        * @param request TagResourcesRequest
        * @param headers map
@@ -1065,9 +1083,9 @@ namespace PaiDlc20201203
       Models::TagResourcesResponse tagResourcesWithOptions(const Models::TagResourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds tags to resources.
+       * @summary Creates and attaches tags to resources.
        *
-       * @description Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+       * @description Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
        *
        * @param request TagResourcesRequest
        * @return TagResourcesResponse
@@ -1075,7 +1093,7 @@ namespace PaiDlc20201203
       Models::TagResourcesResponse tagResources(const Models::TagResourcesRequest &request);
 
       /**
-       * @summary Disassociates tags from the specified resources.
+       * @summary Removes tags from a specified list of resources.
        *
        * @param tmpReq UntagResourcesRequest
        * @param headers map
@@ -1085,7 +1103,7 @@ namespace PaiDlc20201203
       Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Disassociates tags from the specified resources.
+       * @summary Removes tags from a specified list of resources.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse

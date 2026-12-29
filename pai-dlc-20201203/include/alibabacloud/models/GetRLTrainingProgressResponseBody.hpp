@@ -238,11 +238,11 @@ namespace Models
     shared_ptr<RLProgressConfig> config_ {};
     // The readiness of the eval buffer (tag=-1).
     shared_ptr<RLProgressEval> eval_ {};
-    // The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.
+    // The fatal errors. A maximum of 5 errors are returned, and sandbox business noise is excluded.
     shared_ptr<vector<RLProgressFatal>> fatal_ {};
-    // Indicates whether master-0 has logs within the window. If the value is false, other fields use default values.
+    // Indicates whether master-0 has logs within the query window. If the value is false, other fields use default values.
     shared_ptr<bool> found_ {};
-    // Indicates whether no fatal errors are found. If Fatal is empty, the value is true.
+    // Indicates whether no fatal errors are found. The value is true if the Fatal field is empty.
     shared_ptr<bool> healthOk_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
@@ -256,19 +256,19 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The rollout throughput.
     shared_ptr<RLProgressRollout> rollout_ {};
-    // The current server time in UNIX seconds, used by the frontend to calculate the time since the last log.
+    // The current server time in UNIX seconds, used by the frontend to calculate the time elapsed since the last log.
     shared_ptr<int64_t> serverNow_ {};
-    // The soft alerts for slow inference. Up to 20 details are included.
+    // The soft alerts for slow inference. A maximum of 20 details are returned.
     shared_ptr<RLProgressSlow> slow_ {};
     // The phase pipeline.
     shared_ptr<RLProgressStages> stages_ {};
-    // The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
+    // The step progress. Pace is calculated by the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
     shared_ptr<RLProgressStep> step_ {};
     // The latest generation throughput in tokens per second.
     shared_ptr<double> throughput_ {};
     // The training mode. Valid values: disagg (decoupled training and inference), colocate (co-located training and inference), or an empty string (unrecognized).
     shared_ptr<string> trainMode_ {};
-    // The internal status of the trainer, such as mini-batch, micro-batch, or parameter synchronization.
+    // The internal status of the trainer, including mini-batch, micro-batch, and parameter synchronization.
     shared_ptr<RLProgressTrainer> trainer_ {};
   };
 

@@ -149,9 +149,9 @@ namespace Models
 
 
   protected:
-    // The information about the containers that may be associated with the node.
+    // The information about containers that may be associated with the node.
     shared_ptr<ContainerInfo> containerInfo_ {};
-    // The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
+    // The names of the containers used to filter logs. Separate multiple container names with commas (,).
     shared_ptr<string> containers_ {};
     // The end time of the log query. The time is in UTC.
     shared_ptr<string> endTime_ {};
@@ -165,11 +165,12 @@ namespace Models
     shared_ptr<int32_t> maxLines_ {};
     // The list of requested pod IDs.
     shared_ptr<vector<string>> pods_ {};
-    // The ID of the request.
+    // The ID of the request, which is used for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // Specifies whether the logs are sorted in descending order. Valid values:
-    // - **true**: The logs are sorted in descending order.
-    // - **false**: The logs are sorted in ascending order.
+    // Indicates whether the logs are sorted in descending order. Valid values:
+    // 
+    //   - **true**: The logs are sorted in descending order.
+    //   - **false**: The logs are sorted in ascending order.
     shared_ptr<bool> reverse_ {};
     // The start time of the aggregated logs. The time is in UTC.
     shared_ptr<string> startTime_ {};

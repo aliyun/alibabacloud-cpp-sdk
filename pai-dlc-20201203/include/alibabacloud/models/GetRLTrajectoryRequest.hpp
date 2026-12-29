@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The end time of the query window in UTC RFC 3339 format. Default value: now.
+    // The end time of the query window in UTC RFC 3339 format. Default value: the current time.
     shared_ptr<string> endTime_ {};
     // The sample UID.
     // 
@@ -76,7 +76,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> sampleIndex_ {};
-    // The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.
+    // The start time of the query window in UTC RFC 3339 format. Default value: 7 days before the end time.
     shared_ptr<string> startTime_ {};
   };
 

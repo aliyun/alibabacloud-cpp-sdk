@@ -147,15 +147,15 @@ namespace Models
   protected:
     // The creation time.
     shared_ptr<string> gmtCreated_ {};
-    // The update time.
+    // The modification time.
     shared_ptr<string> gmtModified_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The **status description**, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.
+    // **Status description**, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.
     shared_ptr<string> message_ {};
     // The list of pod names.
     shared_ptr<vector<string>> podNames_ {};
-    // The **status reason code**, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
+    // **Status reason code**, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
     shared_ptr<string> reason_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

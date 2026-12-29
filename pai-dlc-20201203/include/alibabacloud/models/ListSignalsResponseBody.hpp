@@ -157,9 +157,9 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<string> gmtCreated_ {};
-      // The modification time.
+      // The update time.
       shared_ptr<string> gmtModified_ {};
-      // The prompt message for the returned result.
+      // The message returned in the result.
       shared_ptr<string> message_ {};
       // The list of pod names.
       shared_ptr<vector<string>> podNames_ {};
@@ -232,7 +232,7 @@ namespace Models
     shared_ptr<int64_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of signal records for the job. The structure of each element is the same as that returned by GetSignal.
+    // The list of signal records for the job. The structure of each element is the same as the response of GetSignal.
     shared_ptr<vector<ListSignalsResponseBody::Signals>> signals_ {};
     // The total number of records.
     shared_ptr<int64_t> totalCount_ {};

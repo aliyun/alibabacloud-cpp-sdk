@@ -275,6 +275,9 @@
 #include <alibabacloud/models/ListTensorboardsRequest.hpp>
 #include <alibabacloud/models/ListTensorboardsResponseBody.hpp>
 #include <alibabacloud/models/ListTensorboardsResponse.hpp>
+#include <alibabacloud/models/RestartJobRequest.hpp>
+#include <alibabacloud/models/RestartJobResponseBody.hpp>
+#include <alibabacloud/models/RestartJobResponse.hpp>
 #include <alibabacloud/models/SetJobTemplateDefaultVersionRequest.hpp>
 #include <alibabacloud/models/SetJobTemplateDefaultVersionResponseBody.hpp>
 #include <alibabacloud/models/SetJobTemplateDefaultVersionResponse.hpp>
