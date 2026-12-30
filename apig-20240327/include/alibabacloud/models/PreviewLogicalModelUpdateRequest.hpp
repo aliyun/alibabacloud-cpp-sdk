@@ -14,7 +14,9 @@ namespace Models
   class PreviewLogicalModelUpdateRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const PreviewLogicalModelUpdateRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(billingMode, billingMode_);
       DARABONBA_PTR_TO_JSON(callStrategy, callStrategy_);
+      DARABONBA_PTR_TO_JSON(credit, credit_);
       DARABONBA_PTR_TO_JSON(fallbackTargets, fallbackTargets_);
       DARABONBA_PTR_TO_JSON(name, name_);
       DARABONBA_PTR_TO_JSON(responseModel, responseModel_);
@@ -23,7 +25,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(targets, targets_);
     };
     friend void from_json(const Darabonba::Json& j, PreviewLogicalModelUpdateRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(billingMode, billingMode_);
       DARABONBA_PTR_FROM_JSON(callStrategy, callStrategy_);
+      DARABONBA_PTR_FROM_JSON(credit, credit_);
       DARABONBA_PTR_FROM_JSON(fallbackTargets, fallbackTargets_);
       DARABONBA_PTR_FROM_JSON(name, name_);
       DARABONBA_PTR_FROM_JSON(responseModel, responseModel_);
@@ -80,11 +84,11 @@ namespace Models
 
 
     protected:
-      // The actual source model card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+      // The actual source model card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.
       // 
       // This parameter is required.
       shared_ptr<string> modelCardId_ {};
-      // The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
+      // The weight. Valid values: integers from 0 to 10000. The original value is saved. For Mapping, 0 is allowed.
       // 
       // This parameter is required.
       shared_ptr<int32_t> weight_ {};
@@ -141,7 +145,7 @@ namespace Models
 
 
       protected:
-        // The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+        // The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -175,7 +179,7 @@ namespace Models
 
 
       protected:
-        // The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+        // The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -209,7 +213,7 @@ namespace Models
 
 
       protected:
-        // The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+        // The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -245,15 +249,15 @@ namespace Models
 
 
     protected:
-      // The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The complex slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Complex>> complex_ {};
-      // The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The simple slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Simple>> simple_ {};
-      // The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The standard slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Standard>> standard_ {};
@@ -293,14 +297,96 @@ namespace Models
       shared_ptr<string> modelCardId_ {};
     };
 
-    virtual bool empty() const override { return this->callStrategy_ == nullptr
-        && this->fallbackTargets_ == nullptr && this->name_ == nullptr && this->responseModel_ == nullptr && this->routingPolicy_ == nullptr && this->slots_ == nullptr
-        && this->targets_ == nullptr; };
+    class Credit : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const Credit& obj) { 
+        DARABONBA_PTR_TO_JSON(cacheCost, cacheCost_);
+        DARABONBA_PTR_TO_JSON(inputCost, inputCost_);
+        DARABONBA_PTR_TO_JSON(outputCost, outputCost_);
+        DARABONBA_PTR_TO_JSON(type, type_);
+      };
+      friend void from_json(const Darabonba::Json& j, Credit& obj) { 
+        DARABONBA_PTR_FROM_JSON(cacheCost, cacheCost_);
+        DARABONBA_PTR_FROM_JSON(inputCost, inputCost_);
+        DARABONBA_PTR_FROM_JSON(outputCost, outputCost_);
+        DARABONBA_PTR_FROM_JSON(type, type_);
+      };
+      Credit() = default ;
+      Credit(const Credit &) = default ;
+      Credit(Credit &&) = default ;
+      Credit(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~Credit() = default ;
+      Credit& operator=(const Credit &) = default ;
+      Credit& operator=(Credit &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->cacheCost_ == nullptr
+        && this->inputCost_ == nullptr && this->outputCost_ == nullptr && this->type_ == nullptr; };
+      // cacheCost Field Functions 
+      bool hasCacheCost() const { return this->cacheCost_ != nullptr;};
+      void deleteCacheCost() { this->cacheCost_ = nullptr;};
+      inline float getCacheCost() const { DARABONBA_PTR_GET_DEFAULT(cacheCost_, 0.0) };
+      inline Credit& setCacheCost(float cacheCost) { DARABONBA_PTR_SET_VALUE(cacheCost_, cacheCost) };
+
+
+      // inputCost Field Functions 
+      bool hasInputCost() const { return this->inputCost_ != nullptr;};
+      void deleteInputCost() { this->inputCost_ = nullptr;};
+      inline float getInputCost() const { DARABONBA_PTR_GET_DEFAULT(inputCost_, 0.0) };
+      inline Credit& setInputCost(float inputCost) { DARABONBA_PTR_SET_VALUE(inputCost_, inputCost) };
+
+
+      // outputCost Field Functions 
+      bool hasOutputCost() const { return this->outputCost_ != nullptr;};
+      void deleteOutputCost() { this->outputCost_ = nullptr;};
+      inline float getOutputCost() const { DARABONBA_PTR_GET_DEFAULT(outputCost_, 0.0) };
+      inline Credit& setOutputCost(float outputCost) { DARABONBA_PTR_SET_VALUE(outputCost_, outputCost) };
+
+
+      // type Field Functions 
+      bool hasType() const { return this->type_ != nullptr;};
+      void deleteType() { this->type_ = nullptr;};
+      inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+      inline Credit& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+    protected:
+      // The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+      shared_ptr<float> cacheCost_ {};
+      // The unit price per million input tokens, in credits. The cached portion is billed based on cacheCost. The value cannot be less than 0.
+      shared_ptr<float> inputCost_ {};
+      // The unit price per million output tokens, in credits. The value cannot be less than 0.
+      shared_ptr<float> outputCost_ {};
+      // The pricing type. Valid values: fixed, which indicates that credits are deducted based on a fixed unit price.
+      shared_ptr<string> type_ {};
+    };
+
+    virtual bool empty() const override { return this->billingMode_ == nullptr
+        && this->callStrategy_ == nullptr && this->credit_ == nullptr && this->fallbackTargets_ == nullptr && this->name_ == nullptr && this->responseModel_ == nullptr
+        && this->routingPolicy_ == nullptr && this->slots_ == nullptr && this->targets_ == nullptr; };
+    // billingMode Field Functions 
+    bool hasBillingMode() const { return this->billingMode_ != nullptr;};
+    void deleteBillingMode() { this->billingMode_ = nullptr;};
+    inline string getBillingMode() const { DARABONBA_PTR_GET_DEFAULT(billingMode_, "") };
+    inline PreviewLogicalModelUpdateRequest& setBillingMode(string billingMode) { DARABONBA_PTR_SET_VALUE(billingMode_, billingMode) };
+
+
     // callStrategy Field Functions 
     bool hasCallStrategy() const { return this->callStrategy_ != nullptr;};
     void deleteCallStrategy() { this->callStrategy_ = nullptr;};
     inline string getCallStrategy() const { DARABONBA_PTR_GET_DEFAULT(callStrategy_, "") };
     inline PreviewLogicalModelUpdateRequest& setCallStrategy(string callStrategy) { DARABONBA_PTR_SET_VALUE(callStrategy_, callStrategy) };
+
+
+    // credit Field Functions 
+    bool hasCredit() const { return this->credit_ != nullptr;};
+    void deleteCredit() { this->credit_ = nullptr;};
+    inline const PreviewLogicalModelUpdateRequest::Credit & getCredit() const { DARABONBA_PTR_GET_CONST(credit_, PreviewLogicalModelUpdateRequest::Credit) };
+    inline PreviewLogicalModelUpdateRequest::Credit getCredit() { DARABONBA_PTR_GET(credit_, PreviewLogicalModelUpdateRequest::Credit) };
+    inline PreviewLogicalModelUpdateRequest& setCredit(const PreviewLogicalModelUpdateRequest::Credit & credit) { DARABONBA_PTR_SET_VALUE(credit_, credit) };
+    inline PreviewLogicalModelUpdateRequest& setCredit(PreviewLogicalModelUpdateRequest::Credit && credit) { DARABONBA_PTR_SET_RVALUE(credit_, credit) };
 
 
     // fallbackTargets Field Functions 
@@ -352,27 +438,31 @@ namespace Models
 
 
   protected:
-    // The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.
+    // The billing basis for FinOps credits. If Logical is specified, unified pricing is applied based on the entry. If Actual is specified, pricing is applied based on the actual executed model. The default value for creation is Actual. If omitted during an update, the original configuration is retained.
+    shared_ptr<string> billingMode_ {};
+    // The call strategy. Required for new Auto requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.
     shared_ptr<string> callStrategy_ {};
-    // The ordered fallback targets. A maximum of five targets are allowed. They are deduplicated by the actual card ID and can be an empty array.
+    // The credit configuration. Provided only when Logical is specified. Specifies the credits per million tokens for input, output, and cache hits. All three fields are required and can be zero.
+    shared_ptr<PreviewLogicalModelUpdateRequest::Credit> credit_ {};
+    // The ordered fallback targets. Specify up to 5 targets. Targets are deduplicated by actual card ID. An empty array is allowed.
     // 
     // This parameter is required.
     shared_ptr<vector<PreviewLogicalModelUpdateRequest::FallbackTargets>> fallbackTargets_ {};
-    // The client logical call name. It must be encoded in UTF-8 and up to 256 bytes in length. It cannot contain spaces or slashes, or start with auto.
+    // The client logical call name. It must be encoded in UTF-8, up to 256 bytes in length, contain no whitespace or slashes, and not start with auto.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The response model. If this parameter is set to Actual, the public name of the actual model is returned. If this parameter is set to Logical, the entry name is returned, including Server-Sent Events (SSE).
+    // The response model. If Actual is specified, the public name of the actual model is returned. If Logical is specified, the entry name is returned, including SSE.
     // 
     // This parameter is required.
     shared_ptr<string> responseModel_ {};
-    // The routing policy. Valid values: Mapping, Weighted, and Auto. If this parameter is set to Auto, targets must be an empty array and slots is required.
+    // The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.
     // 
     // This parameter is required.
     shared_ptr<string> routingPolicy_ {};
-    // The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.
+    // The slots. Required only for Auto. Specify 1 to 3 source cards for each of the simple, standard, and complex slots. Cards are globally deduplicated across the three slots by modelCardId. Omit this parameter for Mapping and Weighted.
     shared_ptr<PreviewLogicalModelUpdateRequest::Slots> slots_ {};
-    // The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, this parameter must be an empty array.
+    // The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
     // 
     // This parameter is required.
     shared_ptr<vector<PreviewLogicalModelUpdateRequest::Targets>> targets_ {};

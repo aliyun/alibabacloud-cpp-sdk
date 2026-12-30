@@ -223,9 +223,11 @@ namespace Models
         class Vpc : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Vpc& obj) { 
+            DARABONBA_PTR_TO_JSON(name, name_);
             DARABONBA_PTR_TO_JSON(vpcId, vpcId_);
           };
           friend void from_json(const Darabonba::Json& j, Vpc& obj) { 
+            DARABONBA_PTR_FROM_JSON(name, name_);
             DARABONBA_PTR_FROM_JSON(vpcId, vpcId_);
           };
           Vpc() = default ;
@@ -239,7 +241,15 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->vpcId_ == nullptr; };
+          virtual bool empty() const override { return this->name_ == nullptr
+        && this->vpcId_ == nullptr; };
+          // name Field Functions 
+          bool hasName() const { return this->name_ != nullptr;};
+          void deleteName() { this->name_ = nullptr;};
+          inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+          inline Vpc& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
           // vpcId Field Functions 
           bool hasVpcId() const { return this->vpcId_ != nullptr;};
           void deleteVpcId() { this->vpcId_ = nullptr;};
@@ -248,6 +258,8 @@ namespace Models
 
 
         protected:
+          // The VPC name. Not returned if it cannot be obtained.
+          shared_ptr<string> name_ {};
           // The VPC ID.
           shared_ptr<string> vpcId_ {};
         };
@@ -536,17 +548,17 @@ namespace Models
           shared_ptr<string> endpointSecurityGroupId_ {};
           // The status of the private endpoint.
           shared_ptr<string> endpointStatus_ {};
-          // The error code of the most recent fault that occurred during the creation or delete procedure of the private network access. This parameter is not returned if no error message is available.
+          // The error code of the most recent error that occurred during the process to create or delete the private endpoint. This parameter is not returned if no error message is available.
           shared_ptr<string> lastErrorCode_ {};
-          // The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description together with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
+          // The description of the most recent error that occurred during the process to create or delete the private endpoint. You can use this description together with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
           shared_ptr<string> lastErrorMessage_ {};
           // The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This parameter is not returned if the status has not been obtained.
           shared_ptr<string> observedAt_ {};
-          // Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.
+          // Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that no charge prompt is currently available. The actual charges are subject to the bill.
           shared_ptr<bool> resourceMayBeCharged_ {};
-          // The current processing stage of the private access. A value of Ready indicates that the private access is ready.
+          // The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.
           shared_ptr<string> stage_ {};
-          // The zones.
+          // The zone names.
           shared_ptr<vector<PrivateLink::Zones>> zones_ {};
         };
 
@@ -588,9 +600,9 @@ namespace Models
 
 
         protected:
-          // The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
+          // The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is a non-managed security group.
           shared_ptr<string> endpointSecurityGroupId_ {};
-          // The access type of the gateway.
+          // The access endpoint type of the gateway.
           shared_ptr<string> type_ {};
         };
 
@@ -769,14 +781,14 @@ namespace Models
           // The load balancing address.
           shared_ptr<string> address_ {};
           // The IP version. Valid values:
-          // - ipv4: IPv4.
-          // - ipv6: IPv6.
+          // - ipv4: IPv4
+          // - ipv6: IPv6
           shared_ptr<string> addressIpVersion_ {};
           // The load balancing address type. Valid values:
           // - Internet: Internet.
           // - Intranet: Private network.
           shared_ptr<string> addressType_ {};
-          // Indicates whether this is the default entry address of the gateway.
+          // Specifies whether this is the default entry address for the gateway.
           shared_ptr<bool> gatewayDefault_ {};
           // The list of IPv4 addresses.
           shared_ptr<vector<string>> ipv4Addresses_ {};
@@ -784,17 +796,17 @@ namespace Models
           shared_ptr<vector<string>> ipv6Addresses_ {};
           // The load balancing ID.
           shared_ptr<string> loadBalancerId_ {};
-          // The load balancing provision pattern of the gateway. Valid values:
+          // The load balancing provisioning pattern of the gateway. Valid values:
           // - Managed: Managed by Cloud-native API Gateway.
           shared_ptr<string> mode_ {};
           // The list of listening ports.
           shared_ptr<vector<LoadBalancers::Ports>> ports_ {};
-          // The status of the load balancing. Valid values:
-          // - Ready: Active.
+          // The load balancing status. Valid values:
+          // - Ready: active.
           // - NotCreate: Not associated with an instance.
           shared_ptr<string> status_ {};
           // The load balancing type of the gateway. Valid values:
-          // - NLB: Network load balancing (NLB).
+          // - NLB: Network Load Balancer (NLB).
           // - CLB: Classic load balancing.
           shared_ptr<string> type_ {};
         };
@@ -1045,16 +1057,15 @@ namespace Models
 
       protected:
         // The billing method. Valid values:
-        // 
-        // - POSTPAY: pay-as-you-go.
-        // - PREPAY: subscription.
+        // - POSTPAY: pay-as-you-go
+        // - PREPAY: subscription
         shared_ptr<string> chargeType_ {};
         // The source from which the gateway was created. Valid values:
-        // - Console: Console.
+        // - Console: The console.
         shared_ptr<string> createFrom_ {};
         // The creation timestamp. Unit: milliseconds.
         shared_ptr<int64_t> createTimestamp_ {};
-        // Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This parameter is for query and display purposes only.
+        // Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or a missing value indicates that the status is unknown. This parameter is for query and display purposes only.
         shared_ptr<bool> elasticEnabled_ {};
         // The expiration timestamp for subscription resources. Unit: milliseconds.
         shared_ptr<int64_t> expireTimestamp_ {};
@@ -1066,23 +1077,23 @@ namespace Models
         shared_ptr<string> gatewayEdition_ {};
         // The gateway ID.
         shared_ptr<string> gatewayId_ {};
-        // The running mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.
+        // The AI MultiTenantServerless gateway mode. Valid values: ENTERPRISE (Enterprise Edition) or STANDARD (Standard Edition). Only returned for AI MultiTenantServerless gateways.
         shared_ptr<string> gatewayMode_ {};
         // The gateway type.
         shared_ptr<string> gatewayType_ {};
-        // Indicates whether the gateway instance was created before the AI gateway was launched.
+        // Specifies whether the gateway instance was created before the AI gateway was launched.
         shared_ptr<bool> legacy_ {};
         // The list of access addresses for the gateway.
         shared_ptr<vector<Items::LoadBalancers>> loadBalancers_ {};
-        // The default reference currency for new model cards. Valid values: CNY and USD. This parameter only affects subsequently created cards. This parameter is not returned when the currency cannot be determined.
+        // The default reference currency for new model cards. Valid values: CNY and USD. This parameter only affects cards created after the setting is applied. This parameter is not returned when the currency cannot be determined.
         shared_ptr<string> modelCardDefaultCurrency_ {};
-        // Indicates whether dual-currency model card pricing is enabled in the current region. When this parameter is set to true, the unit price for new cards is displayed in the reference currency of the instance, and the currency can be modified.
+        // Indicates whether dual-currency model card pricing is enabled in the current region. When this parameter is set to true, the unit price for new cards is displayed in the instance reference currency and the currency can be modified.
         shared_ptr<bool> modelCardDualCurrencyPricingEnabled_ {};
         // The gateway name.
         shared_ptr<string> name_ {};
-        // The network access configuration of the gateway, including the access type and the security group used by the private endpoint. This parameter is returned only when a private access type is configured for the gateway.
+        // The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This parameter is returned only when a private endpoint is configured for the gateway.
         shared_ptr<Items::NetworkAccessConfig> networkAccessConfig_ {};
-        // Indicates whether the current region and instance allow submitting new network access changes. If this parameter is null or set to false, new operations are not allowed. Accepted operations can still be queried and restored based on the original identity.
+        // Indicates whether new network access changes can be submitted for the current region and instance. If this parameter is not specified or is set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original state.
         shared_ptr<bool> networkAccessMutationEnabled_ {};
         // The summary of the current or most recent network access change. This parameter is not returned if no changes have been performed.
         shared_ptr<GatewayNetworkAccessOperation> networkAccessOperation_ {};
@@ -1095,7 +1106,7 @@ namespace Models
         // The security group information for the gateway.
         shared_ptr<Items::SecurityGroup> securityGroup_ {};
         // The gateway specifications. Valid values:
-        // - apigw.small.x1: Small.
+        // - apigw.small.x1: Small specifications.
         shared_ptr<string> spec_ {};
         // The gateway status. Valid values:
         // - Running: The gateway is running.
@@ -1204,7 +1215,7 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The gateway list query results.
+    // The gateway list query result.
     shared_ptr<ListGatewaysResponseBody::Data> data_ {};
     // The response message.
     shared_ptr<string> message_ {};

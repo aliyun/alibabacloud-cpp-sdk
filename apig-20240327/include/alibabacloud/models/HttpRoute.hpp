@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(backend, backend_);
       DARABONBA_PTR_TO_JSON(builtin, builtin_);
       DARABONBA_PTR_TO_JSON(createTimestamp, createTimestamp_);
+      DARABONBA_PTR_TO_JSON(deployErrorMessage, deployErrorMessage_);
       DARABONBA_PTR_TO_JSON(deployStatus, deployStatus_);
       DARABONBA_PTR_TO_JSON(description, description_);
       DARABONBA_PTR_TO_JSON(dfpConfig, dfpConfig_);
@@ -39,6 +40,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(backend, backend_);
       DARABONBA_PTR_FROM_JSON(builtin, builtin_);
       DARABONBA_PTR_FROM_JSON(createTimestamp, createTimestamp_);
+      DARABONBA_PTR_FROM_JSON(deployErrorMessage, deployErrorMessage_);
       DARABONBA_PTR_FROM_JSON(deployStatus, deployStatus_);
       DARABONBA_PTR_FROM_JSON(description, description_);
       DARABONBA_PTR_FROM_JSON(dfpConfig, dfpConfig_);
@@ -188,11 +190,11 @@ namespace Models
       shared_ptr<string> createFromType_ {};
       // The Nacos instance ID.
       shared_ptr<string> importInstanceId_ {};
-      // The Nacos MCP server identifier.
+      // The Nacos MCP server ID.
       shared_ptr<string> importMcpServerId_ {};
       // The Nacos namespace.
       shared_ptr<string> importNamespace_ {};
-      // The MCP routing information.
+      // The MCP route information.
       shared_ptr<McpServerInfo::McpRouteConfig> mcpRouteConfig_ {};
       // The MCP server metadata configuration.
       shared_ptr<string> mcpServerConfig_ {};
@@ -205,6 +207,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(environmentId, environmentId_);
         DARABONBA_PTR_TO_JSON(gatewayInfo, gatewayInfo_);
         DARABONBA_PTR_TO_JSON(name, name_);
+        DARABONBA_PTR_TO_JSON(publishedDomains, publishedDomains_);
         DARABONBA_PTR_TO_JSON(subDomains, subDomains_);
         DARABONBA_PTR_TO_JSON(subDomainsPublished, subDomainsPublished_);
       };
@@ -213,6 +216,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(environmentId, environmentId_);
         DARABONBA_PTR_FROM_JSON(gatewayInfo, gatewayInfo_);
         DARABONBA_PTR_FROM_JSON(name, name_);
+        DARABONBA_PTR_FROM_JSON(publishedDomains, publishedDomains_);
         DARABONBA_PTR_FROM_JSON(subDomains, subDomains_);
         DARABONBA_PTR_FROM_JSON(subDomainsPublished, subDomainsPublished_);
       };
@@ -293,6 +297,72 @@ namespace Models
         shared_ptr<string> protocol_ {};
       };
 
+      class PublishedDomains : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const PublishedDomains& obj) { 
+          DARABONBA_PTR_TO_JSON(domainId, domainId_);
+          DARABONBA_PTR_TO_JSON(name, name_);
+          DARABONBA_PTR_TO_JSON(networkType, networkType_);
+          DARABONBA_PTR_TO_JSON(protocol, protocol_);
+        };
+        friend void from_json(const Darabonba::Json& j, PublishedDomains& obj) { 
+          DARABONBA_PTR_FROM_JSON(domainId, domainId_);
+          DARABONBA_PTR_FROM_JSON(name, name_);
+          DARABONBA_PTR_FROM_JSON(networkType, networkType_);
+          DARABONBA_PTR_FROM_JSON(protocol, protocol_);
+        };
+        PublishedDomains() = default ;
+        PublishedDomains(const PublishedDomains &) = default ;
+        PublishedDomains(PublishedDomains &&) = default ;
+        PublishedDomains(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~PublishedDomains() = default ;
+        PublishedDomains& operator=(const PublishedDomains &) = default ;
+        PublishedDomains& operator=(PublishedDomains &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->domainId_ == nullptr
+        && this->name_ == nullptr && this->networkType_ == nullptr && this->protocol_ == nullptr; };
+        // domainId Field Functions 
+        bool hasDomainId() const { return this->domainId_ != nullptr;};
+        void deleteDomainId() { this->domainId_ = nullptr;};
+        inline string getDomainId() const { DARABONBA_PTR_GET_DEFAULT(domainId_, "") };
+        inline PublishedDomains& setDomainId(string domainId) { DARABONBA_PTR_SET_VALUE(domainId_, domainId) };
+
+
+        // name Field Functions 
+        bool hasName() const { return this->name_ != nullptr;};
+        void deleteName() { this->name_ = nullptr;};
+        inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+        inline PublishedDomains& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+        // networkType Field Functions 
+        bool hasNetworkType() const { return this->networkType_ != nullptr;};
+        void deleteNetworkType() { this->networkType_ = nullptr;};
+        inline string getNetworkType() const { DARABONBA_PTR_GET_DEFAULT(networkType_, "") };
+        inline PublishedDomains& setNetworkType(string networkType) { DARABONBA_PTR_SET_VALUE(networkType_, networkType) };
+
+
+        // protocol Field Functions 
+        bool hasProtocol() const { return this->protocol_ != nullptr;};
+        void deleteProtocol() { this->protocol_ = nullptr;};
+        inline string getProtocol() const { DARABONBA_PTR_GET_DEFAULT(protocol_, "") };
+        inline PublishedDomains& setProtocol(string protocol) { DARABONBA_PTR_SET_VALUE(protocol_, protocol) };
+
+
+      protected:
+        // The domain name ID. This field is not returned when it cannot be mapped to an existing domain name record.
+        shared_ptr<string> domainId_ {};
+        // The domain name.
+        shared_ptr<string> name_ {};
+        // The network type. Valid values: Internet and Intranet. This field is returned only for the default domain names of the environment.
+        shared_ptr<string> networkType_ {};
+        // The access protocol. Valid values: HTTP and HTTPS.
+        shared_ptr<string> protocol_ {};
+      };
+
       class GatewayInfo : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const GatewayInfo& obj) { 
@@ -349,7 +419,8 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->alias_ == nullptr
-        && this->environmentId_ == nullptr && this->gatewayInfo_ == nullptr && this->name_ == nullptr && this->subDomains_ == nullptr && this->subDomainsPublished_ == nullptr; };
+        && this->environmentId_ == nullptr && this->gatewayInfo_ == nullptr && this->name_ == nullptr && this->publishedDomains_ == nullptr && this->subDomains_ == nullptr
+        && this->subDomainsPublished_ == nullptr; };
       // alias Field Functions 
       bool hasAlias() const { return this->alias_ != nullptr;};
       void deleteAlias() { this->alias_ = nullptr;};
@@ -380,6 +451,15 @@ namespace Models
       inline EnvironmentInfo& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+      // publishedDomains Field Functions 
+      bool hasPublishedDomains() const { return this->publishedDomains_ != nullptr;};
+      void deletePublishedDomains() { this->publishedDomains_ = nullptr;};
+      inline const vector<EnvironmentInfo::PublishedDomains> & getPublishedDomains() const { DARABONBA_PTR_GET_CONST(publishedDomains_, vector<EnvironmentInfo::PublishedDomains>) };
+      inline vector<EnvironmentInfo::PublishedDomains> getPublishedDomains() { DARABONBA_PTR_GET(publishedDomains_, vector<EnvironmentInfo::PublishedDomains>) };
+      inline EnvironmentInfo& setPublishedDomains(const vector<EnvironmentInfo::PublishedDomains> & publishedDomains) { DARABONBA_PTR_SET_VALUE(publishedDomains_, publishedDomains) };
+      inline EnvironmentInfo& setPublishedDomains(vector<EnvironmentInfo::PublishedDomains> && publishedDomains) { DARABONBA_PTR_SET_RVALUE(publishedDomains_, publishedDomains) };
+
+
       // subDomains Field Functions 
       bool hasSubDomains() const { return this->subDomains_ != nullptr;};
       void deleteSubDomains() { this->subDomains_ = nullptr;};
@@ -405,9 +485,11 @@ namespace Models
       shared_ptr<EnvironmentInfo::GatewayInfo> gatewayInfo_ {};
       // The environment name.
       shared_ptr<string> name_ {};
-      // The list of default second-level domain names for the environment.
+      // The actually published domain names of the current route. This field is returned only for HTTP and WebSocket API routes. An empty array indicates that no domain names are published. If this field is not returned, it indicates that the information cannot be obtained.
+      shared_ptr<vector<EnvironmentInfo::PublishedDomains>> publishedDomains_ {};
+      // The list of default second-level domain names of the environment.
       shared_ptr<vector<EnvironmentInfo::SubDomains>> subDomains_ {};
-      // Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+      // Specifies whether to display only the successfully published default domain names of the environment. If set to true, the absence of a default domain name indicates that no default entry is currently published. If this field is not returned, the original semantics of environment candidate domain names apply.
       shared_ptr<bool> subDomainsPublished_ {};
     };
 
@@ -499,9 +581,10 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->backend_ == nullptr
-        && this->builtin_ == nullptr && this->createTimestamp_ == nullptr && this->deployStatus_ == nullptr && this->description_ == nullptr && this->dfpConfig_ == nullptr
-        && this->domainInfos_ == nullptr && this->environmentInfo_ == nullptr && this->gatewayStatus_ == nullptr && this->match_ == nullptr && this->mcpServerInfo_ == nullptr
-        && this->name_ == nullptr && this->policyConfigs_ == nullptr && this->policyRevision_ == nullptr && this->routeId_ == nullptr && this->updateTimestamp_ == nullptr; };
+        && this->builtin_ == nullptr && this->createTimestamp_ == nullptr && this->deployErrorMessage_ == nullptr && this->deployStatus_ == nullptr && this->description_ == nullptr
+        && this->dfpConfig_ == nullptr && this->domainInfos_ == nullptr && this->environmentInfo_ == nullptr && this->gatewayStatus_ == nullptr && this->match_ == nullptr
+        && this->mcpServerInfo_ == nullptr && this->name_ == nullptr && this->policyConfigs_ == nullptr && this->policyRevision_ == nullptr && this->routeId_ == nullptr
+        && this->updateTimestamp_ == nullptr; };
     // backend Field Functions 
     bool hasBackend() const { return this->backend_ != nullptr;};
     void deleteBackend() { this->backend_ = nullptr;};
@@ -523,6 +606,13 @@ namespace Models
     void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
     inline int64_t getCreateTimestamp() const { DARABONBA_PTR_GET_DEFAULT(createTimestamp_, 0L) };
     inline HttpRoute& setCreateTimestamp(int64_t createTimestamp) { DARABONBA_PTR_SET_VALUE(createTimestamp_, createTimestamp) };
+
+
+    // deployErrorMessage Field Functions 
+    bool hasDeployErrorMessage() const { return this->deployErrorMessage_ != nullptr;};
+    void deleteDeployErrorMessage() { this->deployErrorMessage_ = nullptr;};
+    inline string getDeployErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(deployErrorMessage_, "") };
+    inline HttpRoute& setDeployErrorMessage(string deployErrorMessage) { DARABONBA_PTR_SET_VALUE(deployErrorMessage_, deployErrorMessage) };
 
 
     // deployStatus Field Functions 
@@ -635,19 +725,21 @@ namespace Models
     shared_ptr<Backend> backend_ {};
     // Specifies whether the route is a built-in system route.
     shared_ptr<string> builtin_ {};
-    // The creation time. Unit: milliseconds.
+    // The creation time, in milliseconds.
     shared_ptr<int64_t> createTimestamp_ {};
+    // The reason for the last deployment failure.
+    shared_ptr<string> deployErrorMessage_ {};
     // The deployment status.
     shared_ptr<string> deployStatus_ {};
     // The route description.
     shared_ptr<string> description_ {};
-    // The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.
+    // The ExtProc service selection mounted to the fixed dynamic forwarding route. This field is not returned when there is no matching binding.
     shared_ptr<HttpRoute::DfpConfig> dfpConfig_ {};
     // The list of domain name information.
     shared_ptr<vector<HttpRoute::DomainInfos>> domainInfos_ {};
     // The environment context of the routing.
     shared_ptr<HttpRoute::EnvironmentInfo> environmentInfo_ {};
-    // The route publish status.
+    // The routing publish status.
     shared_ptr<map<string, string>> gatewayStatus_ {};
     // The matching rules for the route.
     shared_ptr<HttpRouteMatch> match_ {};
@@ -655,13 +747,13 @@ namespace Models
     shared_ptr<HttpRoute::McpServerInfo> mcpServerInfo_ {};
     // The route name.
     shared_ptr<string> name_ {};
-    // The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.
+    // The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect after the next successful publication.
     shared_ptr<vector<HttpApiPolicyConfigs>> policyConfigs_ {};
-    // The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.
+    // The version of the current policy list returned by GetHttpApiRoute. Pass this value to expectedPolicyRevision when updating.
     shared_ptr<string> policyRevision_ {};
     // The HTTP API route ID.
     shared_ptr<string> routeId_ {};
-    // The update time. Unit: milliseconds.
+    // The update time, in milliseconds.
     shared_ptr<int64_t> updateTimestamp_ {};
   };
 

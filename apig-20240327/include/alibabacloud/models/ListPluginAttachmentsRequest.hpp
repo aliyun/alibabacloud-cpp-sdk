@@ -114,9 +114,9 @@ namespace Models
   protected:
     // The ID of the mount resource.
     shared_ptr<string> attachResourceId_ {};
-    // The type of the plugin mount point. This parameter is not enabled.
+    // The plugin mount point type. This parameter is not enabled.
     shared_ptr<string> attachResourceType_ {};
-    // The types of mount points. Separate multiple values with commas.
+    // The mount point types. Separate multiple values with commas.
     shared_ptr<string> attachResourceTypes_ {};
     // The environment ID.
     shared_ptr<string> environmentId_ {};
@@ -124,11 +124,11 @@ namespace Models
     shared_ptr<string> gatewayId_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
     // The plugin ID.
     shared_ptr<string> pluginId_ {};
-    // Specifies whether to return parent resource mounts.>Notice: When this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice>
+    // Specifies whether to return parent resource mounts.>Notice: If this parameter is set to true, it must be used together with a single value of attachResourceTypes. The single value must be GatewayRoute or Operation.</notice>
     shared_ptr<bool> withParentResource_ {};
   };
 

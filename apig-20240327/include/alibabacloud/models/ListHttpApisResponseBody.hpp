@@ -99,9 +99,9 @@ namespace Models
       shared_ptr<vector<HttpApiInfoByName>> items_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total count.
       shared_ptr<int32_t> totalSize_ {};
     };
 
@@ -144,7 +144,7 @@ namespace Models
     shared_ptr<ListHttpApisResponseBody::Data> data_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

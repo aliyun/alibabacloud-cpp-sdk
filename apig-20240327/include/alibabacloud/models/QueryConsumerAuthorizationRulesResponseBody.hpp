@@ -313,7 +313,7 @@ namespace Models
 
 
       protected:
-        // The API details.
+        // The API information.
         shared_ptr<HttpApiApiInfo> apiInfo_ {};
         // The ID of the consumer authorization rule.
         shared_ptr<string> consumerAuthorizationRuleId_ {};
@@ -323,15 +323,15 @@ namespace Models
         shared_ptr<ConsumerGroupInfo> consumerGroupInfo_ {};
         // The consumer ID.
         shared_ptr<string> consumerId_ {};
-        // The consumer details.
+        // The consumer information.
         shared_ptr<ConsumerInfo> consumerInfo_ {};
         // The creation timestamp. Unit: milliseconds.
         shared_ptr<int64_t> createTimestamp_ {};
-        // The publication status of the API in the current environment.
+        // The publish status of the API in the current environment.
         shared_ptr<string> deployStatus_ {};
         // The environment context.
         shared_ptr<EnvironmentInfo> environmentInfo_ {};
-        // The expiration mode. Valid values: LongTerm and ShortTerm.
+        // The expiration mode. Valid values: LongTerm, ShortTerm.
         shared_ptr<string> expireMode_ {};
         // The expiration status.
         shared_ptr<string> expireStatus_ {};
@@ -339,11 +339,11 @@ namespace Models
         shared_ptr<int64_t> expireTimestamp_ {};
         // The gateway information.
         shared_ptr<GatewayInfo> gatewayInfo_ {};
-        // The principal type. Valid values: Consumer and ConsumerGroup.
+        // The principal type. Valid values: Consumer, ConsumerGroup.
         shared_ptr<string> principalType_ {};
         // The resource ID.
         shared_ptr<string> resourceId_ {};
-        // The resource details.
+        // The resource information.
         shared_ptr<Items::ResourceInfo> resourceInfo_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};
@@ -384,7 +384,7 @@ namespace Models
 
 
     protected:
-      // The list of consumer rules.
+      // The consumer rules.
       shared_ptr<vector<Data::Items>> items_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};

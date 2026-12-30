@@ -190,9 +190,9 @@ namespace Models
     shared_ptr<string> gatewayId_ {};
     // The type of the gateway associated with the HTTP API. Valid values: API (cloud-native API gateway) and AI (AI gateway).
     shared_ptr<string> gatewayType_ {};
-    // The search keyword. Fuzzy search by API name and exact search by API ID are supported.
+    // The search keyword. Fuzzy match by API name or exact match by API ID is supported.
     shared_ptr<string> keyword_ {};
-    // The API name for exact search.
+    // The name for exact search.
     shared_ptr<string> name_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
@@ -206,21 +206,21 @@ namespace Models
     // - Websocket
     // - HttpIngress
     shared_ptr<string> types_ {};
-    // Specifies whether to return the information of APIs published to the specified environment.
+    // Specifies whether to return the API information published to the specified environment.
     shared_ptr<bool> withAPIsPublishedToEnvironment_ {};
-    // The consumer authentication policy information under the specified environment ID is included in the information of each API in the response.
+    // **[Deprecated]** Use gatewayId instead. The server resolves the unique default environment of the gateway. Specifies whether the response includes the consumer authentication policy information under the specified environment ID for each API.
     shared_ptr<string> withAuthPolicyInEnvironmentId_ {};
     // Specifies whether the permission authentication policy is enabled.
     shared_ptr<bool> withAuthPolicyList_ {};
-    // The list of authorization rules for the specified consumer ID is included in the information of each API in the response.
+    // Specifies whether the response includes the list of authorization rules for the specified consumer ID for each API.
     shared_ptr<string> withConsumerInfoById_ {};
-    // The environment context.
+    // Specifies whether to include the environment context.
     shared_ptr<bool> withEnvironmentInfo_ {};
-    // The environment ID.
+    // The ID of the environment.
     shared_ptr<string> withEnvironmentInfoById_ {};
     // Specifies whether to include ingress information.
     shared_ptr<bool> withIngressInfo_ {};
-    // The plugin ID. The plugin release information is retrieved based on this plugin ID.
+    // The ID of the plugin used to retrieve the plugin publication information.
     shared_ptr<string> withPluginAttachmentByPluginId_ {};
     // Specifies whether to include policy information.
     shared_ptr<bool> withPolicyConfigs_ {};

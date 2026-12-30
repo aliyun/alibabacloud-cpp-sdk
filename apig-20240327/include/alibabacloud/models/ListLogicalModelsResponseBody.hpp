@@ -65,7 +65,9 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const Items& obj) { 
           DARABONBA_PTR_TO_JSON(availablePaths, availablePaths_);
+          DARABONBA_PTR_TO_JSON(billingMode, billingMode_);
           DARABONBA_PTR_TO_JSON(callStrategy, callStrategy_);
+          DARABONBA_PTR_TO_JSON(credit, credit_);
           DARABONBA_PTR_TO_JSON(deployment, deployment_);
           DARABONBA_PTR_TO_JSON(fallbackTargets, fallbackTargets_);
           DARABONBA_ANY_TO_JSON(features, features_);
@@ -83,7 +85,9 @@ namespace Models
         };
         friend void from_json(const Darabonba::Json& j, Items& obj) { 
           DARABONBA_PTR_FROM_JSON(availablePaths, availablePaths_);
+          DARABONBA_PTR_FROM_JSON(billingMode, billingMode_);
           DARABONBA_PTR_FROM_JSON(callStrategy, callStrategy_);
+          DARABONBA_PTR_FROM_JSON(credit, credit_);
           DARABONBA_PTR_FROM_JSON(deployment, deployment_);
           DARABONBA_PTR_FROM_JSON(fallbackTargets, fallbackTargets_);
           DARABONBA_ANY_FROM_JSON(features, features_);
@@ -148,11 +152,11 @@ namespace Models
 
 
         protected:
-          // The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
+          // The ID of the actual source model card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
           // 
           // This parameter is required.
           shared_ptr<string> modelCardId_ {};
-          // The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
+          // The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
           // 
           // This parameter is required.
           shared_ptr<int32_t> weight_ {};
@@ -209,7 +213,7 @@ namespace Models
 
 
           protected:
-            // The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+            // The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
             // 
             // This parameter is required.
             shared_ptr<string> modelCardId_ {};
@@ -243,7 +247,7 @@ namespace Models
 
 
           protected:
-            // The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+            // The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
             // 
             // This parameter is required.
             shared_ptr<string> modelCardId_ {};
@@ -277,7 +281,7 @@ namespace Models
 
 
           protected:
-            // The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+            // The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
             // 
             // This parameter is required.
             shared_ptr<string> modelCardId_ {};
@@ -396,11 +400,11 @@ namespace Models
 
 
         protected:
-          // The minimum input token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+          // The minimum input token limit when all primary targets declare it. This field is not returned if any target is unknown.
           shared_ptr<int64_t> maxInputTokens_ {};
-          // The minimum output token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+          // The minimum output token limit when all primary targets declare it. This field is not returned if any target is unknown.
           shared_ptr<int64_t> maxOutputTokens_ {};
-          // The minimum total token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+          // The minimum total token limit when all primary targets declare it. This field is not returned if any target is unknown.
           shared_ptr<int64_t> maxTokens_ {};
           // The input modalities commonly supported by all primary targets.
           shared_ptr<vector<string>> supportedInputModalities_ {};
@@ -491,10 +495,76 @@ namespace Models
         protected:
           // The ID of the current configuration delivery operation.
           shared_ptr<string> operationId_ {};
-          // The object configuration version.
+          // The configuration version of the object.
           shared_ptr<int64_t> revision_ {};
-          // The configuration delivery status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is independent of the API release status.
+          // The configuration deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is unrelated to the API release status.
           shared_ptr<string> status_ {};
+        };
+
+        class Credit : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Credit& obj) { 
+            DARABONBA_PTR_TO_JSON(cacheCost, cacheCost_);
+            DARABONBA_PTR_TO_JSON(inputCost, inputCost_);
+            DARABONBA_PTR_TO_JSON(outputCost, outputCost_);
+            DARABONBA_PTR_TO_JSON(type, type_);
+          };
+          friend void from_json(const Darabonba::Json& j, Credit& obj) { 
+            DARABONBA_PTR_FROM_JSON(cacheCost, cacheCost_);
+            DARABONBA_PTR_FROM_JSON(inputCost, inputCost_);
+            DARABONBA_PTR_FROM_JSON(outputCost, outputCost_);
+            DARABONBA_PTR_FROM_JSON(type, type_);
+          };
+          Credit() = default ;
+          Credit(const Credit &) = default ;
+          Credit(Credit &&) = default ;
+          Credit(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Credit() = default ;
+          Credit& operator=(const Credit &) = default ;
+          Credit& operator=(Credit &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->cacheCost_ == nullptr
+        && this->inputCost_ == nullptr && this->outputCost_ == nullptr && this->type_ == nullptr; };
+          // cacheCost Field Functions 
+          bool hasCacheCost() const { return this->cacheCost_ != nullptr;};
+          void deleteCacheCost() { this->cacheCost_ = nullptr;};
+          inline float getCacheCost() const { DARABONBA_PTR_GET_DEFAULT(cacheCost_, 0.0) };
+          inline Credit& setCacheCost(float cacheCost) { DARABONBA_PTR_SET_VALUE(cacheCost_, cacheCost) };
+
+
+          // inputCost Field Functions 
+          bool hasInputCost() const { return this->inputCost_ != nullptr;};
+          void deleteInputCost() { this->inputCost_ = nullptr;};
+          inline float getInputCost() const { DARABONBA_PTR_GET_DEFAULT(inputCost_, 0.0) };
+          inline Credit& setInputCost(float inputCost) { DARABONBA_PTR_SET_VALUE(inputCost_, inputCost) };
+
+
+          // outputCost Field Functions 
+          bool hasOutputCost() const { return this->outputCost_ != nullptr;};
+          void deleteOutputCost() { this->outputCost_ = nullptr;};
+          inline float getOutputCost() const { DARABONBA_PTR_GET_DEFAULT(outputCost_, 0.0) };
+          inline Credit& setOutputCost(float outputCost) { DARABONBA_PTR_SET_VALUE(outputCost_, outputCost) };
+
+
+          // type Field Functions 
+          bool hasType() const { return this->type_ != nullptr;};
+          void deleteType() { this->type_ = nullptr;};
+          inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+          inline Credit& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+        protected:
+          // The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+          shared_ptr<float> cacheCost_ {};
+          // The unit price per million input tokens, in credits. Cache hits are billed based on cacheCost. The value cannot be less than 0.
+          shared_ptr<float> inputCost_ {};
+          // The unit price per million output tokens, in credits. The value cannot be less than 0.
+          shared_ptr<float> outputCost_ {};
+          // The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.
+          shared_ptr<string> type_ {};
         };
 
         class AvailablePaths : public Darabonba::Model {
@@ -544,7 +614,7 @@ namespace Models
 
 
         protected:
-          // The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.
+          // The target path for conversion. This field is set to /v1/chat/completions only when the new Messages conversion is used.
           shared_ptr<string> convertTo_ {};
           // The call path.
           shared_ptr<string> path_ {};
@@ -553,9 +623,10 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->availablePaths_ == nullptr
-        && this->callStrategy_ == nullptr && this->deployment_ == nullptr && this->fallbackTargets_ == nullptr && this->features_ == nullptr && this->gatewayId_ == nullptr
-        && this->logicalModelId_ == nullptr && this->meta_ == nullptr && this->name_ == nullptr && this->requiresActivation_ == nullptr && this->responseModel_ == nullptr
-        && this->revision_ == nullptr && this->routingPolicy_ == nullptr && this->slots_ == nullptr && this->targets_ == nullptr && this->updateTime_ == nullptr; };
+        && this->billingMode_ == nullptr && this->callStrategy_ == nullptr && this->credit_ == nullptr && this->deployment_ == nullptr && this->fallbackTargets_ == nullptr
+        && this->features_ == nullptr && this->gatewayId_ == nullptr && this->logicalModelId_ == nullptr && this->meta_ == nullptr && this->name_ == nullptr
+        && this->requiresActivation_ == nullptr && this->responseModel_ == nullptr && this->revision_ == nullptr && this->routingPolicy_ == nullptr && this->slots_ == nullptr
+        && this->targets_ == nullptr && this->updateTime_ == nullptr; };
         // availablePaths Field Functions 
         bool hasAvailablePaths() const { return this->availablePaths_ != nullptr;};
         void deleteAvailablePaths() { this->availablePaths_ = nullptr;};
@@ -565,11 +636,27 @@ namespace Models
         inline Items& setAvailablePaths(vector<Items::AvailablePaths> && availablePaths) { DARABONBA_PTR_SET_RVALUE(availablePaths_, availablePaths) };
 
 
+        // billingMode Field Functions 
+        bool hasBillingMode() const { return this->billingMode_ != nullptr;};
+        void deleteBillingMode() { this->billingMode_ = nullptr;};
+        inline string getBillingMode() const { DARABONBA_PTR_GET_DEFAULT(billingMode_, "") };
+        inline Items& setBillingMode(string billingMode) { DARABONBA_PTR_SET_VALUE(billingMode_, billingMode) };
+
+
         // callStrategy Field Functions 
         bool hasCallStrategy() const { return this->callStrategy_ != nullptr;};
         void deleteCallStrategy() { this->callStrategy_ = nullptr;};
         inline string getCallStrategy() const { DARABONBA_PTR_GET_DEFAULT(callStrategy_, "") };
         inline Items& setCallStrategy(string callStrategy) { DARABONBA_PTR_SET_VALUE(callStrategy_, callStrategy) };
+
+
+        // credit Field Functions 
+        bool hasCredit() const { return this->credit_ != nullptr;};
+        void deleteCredit() { this->credit_ = nullptr;};
+        inline const Items::Credit & getCredit() const { DARABONBA_PTR_GET_CONST(credit_, Items::Credit) };
+        inline Items::Credit getCredit() { DARABONBA_PTR_GET(credit_, Items::Credit) };
+        inline Items& setCredit(const Items::Credit & credit) { DARABONBA_PTR_SET_VALUE(credit_, credit) };
+        inline Items& setCredit(Items::Credit && credit) { DARABONBA_PTR_SET_RVALUE(credit_, credit) };
 
 
         // deployment Field Functions 
@@ -685,35 +772,39 @@ namespace Models
       protected:
         // The list of call paths commonly supported by all primary targets.
         shared_ptr<vector<Items::AvailablePaths>> availablePaths_ {};
-        // The call strategy. This parameter is returned only for the Auto policy. Valid values: balanced, cheap, fast, and quality. This parameter can be omitted. If omitted, the default strategy is balanced. This parameter is not returned for the Mapping and Weighted policies.
+        // The billing basis for FinOps credits. Logical applies unified pricing based on the entry. Actual applies pricing based on the actual executed model. The default value for creation is Actual. If omitted during an update, the original configuration is retained.
+        shared_ptr<string> billingMode_ {};
+        // The call strategy returned only for Auto. Valid values: balanced, cheap, fast, and quality. This field can be omitted. If omitted, the default strategy is balanced. This field is not returned for Mapping or Weighted.
         shared_ptr<string> callStrategy_ {};
-        // The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.
+        // The credit configuration, which is provided only for Logical. It specifies the credits per million tokens for input, output, and cache hits. All three fields are required and can be zero.
+        shared_ptr<Items::Credit> credit_ {};
+        // The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.
         shared_ptr<Items::Deployment> deployment_ {};
-        // The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by the actual card ID. This parameter can be an empty array.
+        // The ordered fallback targets. A maximum of 5 targets are supported. They are deduplicated by the actual card ID and can be an empty array.
         shared_ptr<vector<Items::FallbackTargets>> fallbackTargets_ {};
         // The intersection of the Boolean capabilities of all primary targets.
         Darabonba::Json features_ {};
         // The ID of the gateway instance to which the logical model belongs.
         shared_ptr<string> gatewayId_ {};
-        // The logical model ID. The ID starts with vm-.
+        // The logical model ID, which starts with vm-.
         shared_ptr<string> logicalModelId_ {};
-        // The aggregated information about the capabilities of the primary targets.
+        // The aggregated information of the primary target capabilities.
         shared_ptr<Items::Meta> meta_ {};
-        // The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.
+        // The client logical call name. It supports up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.
         shared_ptr<string> name_ {};
-        // Specifies whether activation is required. This parameter is returned only for the Auto policy. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This parameter is omitted if the read operation fails or the status is unknown. This parameter is omitted for the Mapping and Weighted policies.
+        // Returned only for Auto. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This field is omitted if the read operation fails or the status is unknown. This field is also omitted for Mapping or Weighted.
         shared_ptr<bool> requiresActivation_ {};
-        // The response model type. If the value is Actual, the public name of the actual model is returned. If the value is Logical, the entry name of the logical model is returned.
+        // The response model type. Actual returns the public name of the actual model. Logical returns the entry name of the logical model.
         shared_ptr<string> responseModel_ {};
-        // The object version number. The initial value is 1 upon creation and increments with each successful update.
+        // The object version number. It is set to 1 upon creation and increments with each successful update.
         shared_ptr<int64_t> revision_ {};
-        // The routing policy. Valid values: Mapping, Weighted, and Auto. If the value is Auto, the targets parameter must be an empty array and the slots parameter is required.
+        // The routing policy. Valid values: Mapping, Weighted, or Auto. If Auto is specified, targets must be an empty array and slots is required.
         shared_ptr<string> routingPolicy_ {};
-        // The slots. This parameter is returned only for the Auto policy. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for the Mapping and Weighted policies.
+        // The slots. This field is returned only for Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This field is omitted for Mapping and Weighted.
         shared_ptr<Items::Slots> slots_ {};
-        // The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
+        // The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, it must be an empty array.
         shared_ptr<vector<Items::Targets>> targets_ {};
-        // The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.
+        // The last modification time in ISO 8601 (RFC 3339) format in the UTC time zone, such as 2026-05-15T10:00:00Z.
         shared_ptr<string> updateTime_ {};
       };
 
@@ -752,11 +843,11 @@ namespace Models
     protected:
       // The list of logical models.
       shared_ptr<vector<Data::Items>> items_ {};
-      // The maximum number of entries returned for the current request.
+      // The maximum number of entries returned in this request.
       shared_ptr<int32_t> maxResults_ {};
-      // The cursor token for querying the next page. This parameter is not returned if no more data is available.
+      // The cursor token for querying the next page. This field is not returned when no more data is available.
       shared_ptr<string> nextToken_ {};
-      // The total number of entries.
+      // The total number of items.
       shared_ptr<int64_t> totalCount_ {};
     };
 

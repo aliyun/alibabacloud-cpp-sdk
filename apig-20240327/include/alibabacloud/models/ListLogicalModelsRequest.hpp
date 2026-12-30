@@ -72,11 +72,11 @@ namespace Models
     shared_ptr<string> gatewayId_ {};
     // The keyword used to filter logical models.
     shared_ptr<string> keyword_ {};
-    // The maximum number of entries to return per page. Valid values: 1 to 100. This parameter is required. This operation uses token-based pagination with maxResults and nextToken instead of pageNumber and pageSize.
+    // The maximum number of entries to return per page. Valid values: 1 to 100. This parameter is required. This operation uses token-based pagination with maxResults and nextToken, and does not use pageNumber or pageSize.
     // 
     // This parameter is required.
     shared_ptr<int32_t> maxResults_ {};
-    // The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken value is not returned on the last page.
+    // The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken parameter is not returned on the last page.
     shared_ptr<string> nextToken_ {};
   };
 

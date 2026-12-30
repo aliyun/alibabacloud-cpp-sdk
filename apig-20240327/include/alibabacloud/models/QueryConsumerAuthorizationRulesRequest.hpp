@@ -169,11 +169,11 @@ namespace Models
   protected:
     // The API name.
     shared_ptr<string> apiNameLike_ {};
-    // The consumer group ID. If specified, the authorization rules of this consumer group are queried. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
+    // The consumer group ID. If specified, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
     shared_ptr<string> consumerGroupId_ {};
-    // The consumer group name for fuzzy match.
+    // The consumer group name for fuzzy search.
     shared_ptr<string> consumerGroupNameLike_ {};
-    // The consumer ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
+    // The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
     shared_ptr<string> consumerId_ {};
     // The consumer name.
     shared_ptr<string> consumerNameLike_ {};
@@ -181,21 +181,21 @@ namespace Models
     shared_ptr<string> environmentId_ {};
     // The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
     shared_ptr<string> gatewayId_ {};
-    // Specifies whether to group by API.
+    // Specifies whether to group the results by API.
     shared_ptr<bool> groupByApi_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The parent resource ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
+    // The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
     shared_ptr<string> parentResourceId_ {};
-    // The principal type. Valid values: Consumer and ConsumerGroup.
+    // The principal type. Valid values: Consumer, ConsumerGroup.
     shared_ptr<string> principalType_ {};
-    // The resource ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
+    // The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
     shared_ptr<string> resourceId_ {};
     // The resource type.
     shared_ptr<string> resourceType_ {};
-    // The service source type.
+    // The service source types.
     shared_ptr<string> resourceTypes_ {};
   };
 

@@ -14,7 +14,9 @@ namespace Models
   class CreateLogicalModelRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateLogicalModelRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(billingMode, billingMode_);
       DARABONBA_PTR_TO_JSON(callStrategy, callStrategy_);
+      DARABONBA_PTR_TO_JSON(credit, credit_);
       DARABONBA_PTR_TO_JSON(fallbackTargets, fallbackTargets_);
       DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
       DARABONBA_PTR_TO_JSON(name, name_);
@@ -25,7 +27,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
     };
     friend void from_json(const Darabonba::Json& j, CreateLogicalModelRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(billingMode, billingMode_);
       DARABONBA_PTR_FROM_JSON(callStrategy, callStrategy_);
+      DARABONBA_PTR_FROM_JSON(credit, credit_);
       DARABONBA_PTR_FROM_JSON(fallbackTargets, fallbackTargets_);
       DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
       DARABONBA_PTR_FROM_JSON(name, name_);
@@ -84,11 +88,11 @@ namespace Models
 
 
     protected:
-      // The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+      // The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
       // 
       // This parameter is required.
       shared_ptr<string> modelCardId_ {};
-      // The weight. Valid values: integers from 0 to 10000. The original value is retained. For Mapping, 0 is allowed.
+      // The weight. The value must be an integer from 0 to 10000 and is saved as is. For the Mapping policy, 0 is allowed.
       // 
       // This parameter is required.
       shared_ptr<int32_t> weight_ {};
@@ -145,7 +149,7 @@ namespace Models
 
 
       protected:
-        // The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+        // The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -179,7 +183,7 @@ namespace Models
 
 
       protected:
-        // The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+        // The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -213,7 +217,7 @@ namespace Models
 
 
       protected:
-        // The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+        // The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
         // 
         // This parameter is required.
         shared_ptr<string> modelCardId_ {};
@@ -249,15 +253,15 @@ namespace Models
 
 
     protected:
-      // The complex slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The complex slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Complex>> complex_ {};
-      // The simple slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The simple slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Simple>> simple_ {};
-      // The standard slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+      // The standard slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
       // 
       // This parameter is required.
       shared_ptr<vector<Slots::Standard>> standard_ {};
@@ -297,14 +301,96 @@ namespace Models
       shared_ptr<string> modelCardId_ {};
     };
 
-    virtual bool empty() const override { return this->callStrategy_ == nullptr
-        && this->fallbackTargets_ == nullptr && this->gatewayId_ == nullptr && this->name_ == nullptr && this->responseModel_ == nullptr && this->routingPolicy_ == nullptr
-        && this->slots_ == nullptr && this->targets_ == nullptr && this->clientToken_ == nullptr; };
+    class Credit : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const Credit& obj) { 
+        DARABONBA_PTR_TO_JSON(cacheCost, cacheCost_);
+        DARABONBA_PTR_TO_JSON(inputCost, inputCost_);
+        DARABONBA_PTR_TO_JSON(outputCost, outputCost_);
+        DARABONBA_PTR_TO_JSON(type, type_);
+      };
+      friend void from_json(const Darabonba::Json& j, Credit& obj) { 
+        DARABONBA_PTR_FROM_JSON(cacheCost, cacheCost_);
+        DARABONBA_PTR_FROM_JSON(inputCost, inputCost_);
+        DARABONBA_PTR_FROM_JSON(outputCost, outputCost_);
+        DARABONBA_PTR_FROM_JSON(type, type_);
+      };
+      Credit() = default ;
+      Credit(const Credit &) = default ;
+      Credit(Credit &&) = default ;
+      Credit(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~Credit() = default ;
+      Credit& operator=(const Credit &) = default ;
+      Credit& operator=(Credit &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->cacheCost_ == nullptr
+        && this->inputCost_ == nullptr && this->outputCost_ == nullptr && this->type_ == nullptr; };
+      // cacheCost Field Functions 
+      bool hasCacheCost() const { return this->cacheCost_ != nullptr;};
+      void deleteCacheCost() { this->cacheCost_ = nullptr;};
+      inline float getCacheCost() const { DARABONBA_PTR_GET_DEFAULT(cacheCost_, 0.0) };
+      inline Credit& setCacheCost(float cacheCost) { DARABONBA_PTR_SET_VALUE(cacheCost_, cacheCost) };
+
+
+      // inputCost Field Functions 
+      bool hasInputCost() const { return this->inputCost_ != nullptr;};
+      void deleteInputCost() { this->inputCost_ = nullptr;};
+      inline float getInputCost() const { DARABONBA_PTR_GET_DEFAULT(inputCost_, 0.0) };
+      inline Credit& setInputCost(float inputCost) { DARABONBA_PTR_SET_VALUE(inputCost_, inputCost) };
+
+
+      // outputCost Field Functions 
+      bool hasOutputCost() const { return this->outputCost_ != nullptr;};
+      void deleteOutputCost() { this->outputCost_ = nullptr;};
+      inline float getOutputCost() const { DARABONBA_PTR_GET_DEFAULT(outputCost_, 0.0) };
+      inline Credit& setOutputCost(float outputCost) { DARABONBA_PTR_SET_VALUE(outputCost_, outputCost) };
+
+
+      // type Field Functions 
+      bool hasType() const { return this->type_ != nullptr;};
+      void deleteType() { this->type_ = nullptr;};
+      inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+      inline Credit& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+    protected:
+      // The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+      shared_ptr<float> cacheCost_ {};
+      // The unit price per million input tokens, in credits. The cached portion is billed based on the cacheCost parameter. The value cannot be less than 0.
+      shared_ptr<float> inputCost_ {};
+      // The unit price per million output tokens, in credits. The value cannot be less than 0.
+      shared_ptr<float> outputCost_ {};
+      // The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.
+      shared_ptr<string> type_ {};
+    };
+
+    virtual bool empty() const override { return this->billingMode_ == nullptr
+        && this->callStrategy_ == nullptr && this->credit_ == nullptr && this->fallbackTargets_ == nullptr && this->gatewayId_ == nullptr && this->name_ == nullptr
+        && this->responseModel_ == nullptr && this->routingPolicy_ == nullptr && this->slots_ == nullptr && this->targets_ == nullptr && this->clientToken_ == nullptr; };
+    // billingMode Field Functions 
+    bool hasBillingMode() const { return this->billingMode_ != nullptr;};
+    void deleteBillingMode() { this->billingMode_ = nullptr;};
+    inline string getBillingMode() const { DARABONBA_PTR_GET_DEFAULT(billingMode_, "") };
+    inline CreateLogicalModelRequest& setBillingMode(string billingMode) { DARABONBA_PTR_SET_VALUE(billingMode_, billingMode) };
+
+
     // callStrategy Field Functions 
     bool hasCallStrategy() const { return this->callStrategy_ != nullptr;};
     void deleteCallStrategy() { this->callStrategy_ = nullptr;};
     inline string getCallStrategy() const { DARABONBA_PTR_GET_DEFAULT(callStrategy_, "") };
     inline CreateLogicalModelRequest& setCallStrategy(string callStrategy) { DARABONBA_PTR_SET_VALUE(callStrategy_, callStrategy) };
+
+
+    // credit Field Functions 
+    bool hasCredit() const { return this->credit_ != nullptr;};
+    void deleteCredit() { this->credit_ = nullptr;};
+    inline const CreateLogicalModelRequest::Credit & getCredit() const { DARABONBA_PTR_GET_CONST(credit_, CreateLogicalModelRequest::Credit) };
+    inline CreateLogicalModelRequest::Credit getCredit() { DARABONBA_PTR_GET(credit_, CreateLogicalModelRequest::Credit) };
+    inline CreateLogicalModelRequest& setCredit(const CreateLogicalModelRequest::Credit & credit) { DARABONBA_PTR_SET_VALUE(credit_, credit) };
+    inline CreateLogicalModelRequest& setCredit(CreateLogicalModelRequest::Credit && credit) { DARABONBA_PTR_SET_RVALUE(credit_, credit) };
 
 
     // fallbackTargets Field Functions 
@@ -370,35 +456,39 @@ namespace Models
 
 
   protected:
-    // The call strategy. Required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.
+    // The billing basis for FinOps credits. If you set this parameter to Logical, unified pricing is applied based on the entry. If you set this parameter to Actual, pricing is applied based on the actual executed model. The default value for creation is Actual. If this parameter is omitted during an update, the original configuration is retained.
+    shared_ptr<string> billingMode_ {};
+    // The call strategy. This parameter is required for new write requests using the Auto policy. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for the Mapping and Weighted policies. The server performs conditional validation.
     shared_ptr<string> callStrategy_ {};
-    // The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.
+    // The credit configuration. This parameter is provided only when the billingMode parameter is set to Logical. You must specify the credits per million tokens for input, output, and cache hits. The value 0 is allowed.
+    shared_ptr<CreateLogicalModelRequest::Credit> credit_ {};
+    // The ordered fallback targets. You can specify up to 5 fallback targets. They are deduplicated by the actual card ID and can be an empty array.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateLogicalModelRequest::FallbackTargets>> fallbackTargets_ {};
-    // The associated AI gateway.
+    // The AI gateway to which the logical model belongs.
     // 
     // This parameter is required.
     shared_ptr<string> gatewayId_ {};
-    // The client logical call name. The name can be up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.
+    // The client logical call name. The name can be up to 256 bytes in UTF-8 encoding, and cannot contain spaces or slashes or start with auto.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The response model. Actual returns the public name of the actual model. Logical returns the entry name, including SSE.
+    // The response model. If you set this parameter to Actual, the public name of the actual model is returned. If you set this parameter to Logical, the entry name is returned, including Server-Sent Events (SSE).
     // 
     // This parameter is required.
     shared_ptr<string> responseModel_ {};
-    // The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.
+    // The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, the targets parameter must be an empty array and the slots parameter is required.
     // 
     // This parameter is required.
     shared_ptr<string> routingPolicy_ {};
-    // The slots. Submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.
+    // The slots. This parameter is submitted only for the Auto policy. Each of the simple, standard, and complex slots can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for the Mapping and Weighted policies.
     shared_ptr<CreateLogicalModelRequest::Slots> slots_ {};
-    // The primary targets. For Mapping, exactly one item is required. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, it must be an empty array.
+    // The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this parameter must be an empty array.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateLogicalModelRequest::Targets>> targets_ {};
-    // The client token generated by the caller to ensure idempotence. It is used to identify the same creation or retry operation.
+    // The idempotency token generated by the caller to identify the same creation or retry operation.
     shared_ptr<string> clientToken_ {};
   };
 

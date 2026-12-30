@@ -69,13 +69,13 @@ namespace Models
 
 
   protected:
-    // The response status code. Ok is returned if the request is successful.
+    // The response status code. Ok is returned when the request is successful.
     shared_ptr<string> code_ {};
     // The details of the HTTP API.
     shared_ptr<HttpApiApiInfo> data_ {};
-    // The response message that indicates the request processing result.
+    // The response message that describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID used to track this call.
+    // The request ID used to track the call.
     shared_ptr<string> requestId_ {};
   };
 

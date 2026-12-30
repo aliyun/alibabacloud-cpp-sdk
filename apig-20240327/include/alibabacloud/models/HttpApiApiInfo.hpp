@@ -215,7 +215,7 @@ namespace Models
     protected:
       // The environment context.
       shared_ptr<IngressInfo::EnvironmentInfo> environmentInfo_ {};
-      // The Ingress class to listen to.
+      // The Ingress class to listen on.
       shared_ptr<string> ingressClass_ {};
       // The Kubernetes cluster information.
       shared_ptr<IngressInfo::K8sClusterInfo> k8sClusterInfo_ {};
@@ -223,7 +223,7 @@ namespace Models
       shared_ptr<bool> overrideIngressIp_ {};
       // The source ID.
       shared_ptr<string> sourceId_ {};
-      // The watched namespace.
+      // The namespace to watch.
       shared_ptr<string> watchNamespace_ {};
     };
 
@@ -231,26 +231,34 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Environments& obj) { 
         DARABONBA_PTR_TO_JSON(alias, alias_);
+        DARABONBA_PTR_TO_JSON(apiInstanceId, apiInstanceId_);
         DARABONBA_PTR_TO_JSON(backendScene, backendScene_);
         DARABONBA_PTR_TO_JSON(backendType, backendType_);
+        DARABONBA_PTR_TO_JSON(currentRevisionId, currentRevisionId_);
         DARABONBA_PTR_TO_JSON(customDomains, customDomains_);
+        DARABONBA_PTR_TO_JSON(deployErrorMessage, deployErrorMessage_);
         DARABONBA_PTR_TO_JSON(deployStatus, deployStatus_);
         DARABONBA_PTR_TO_JSON(environmentId, environmentId_);
         DARABONBA_PTR_TO_JSON(gatewayInfo, gatewayInfo_);
         DARABONBA_PTR_TO_JSON(name, name_);
+        DARABONBA_PTR_TO_JSON(publishedDomains, publishedDomains_);
         DARABONBA_PTR_TO_JSON(serviceConfigs, serviceConfigs_);
         DARABONBA_PTR_TO_JSON(subDomains, subDomains_);
         DARABONBA_PTR_TO_JSON(subDomainsPublished, subDomainsPublished_);
       };
       friend void from_json(const Darabonba::Json& j, Environments& obj) { 
         DARABONBA_PTR_FROM_JSON(alias, alias_);
+        DARABONBA_PTR_FROM_JSON(apiInstanceId, apiInstanceId_);
         DARABONBA_PTR_FROM_JSON(backendScene, backendScene_);
         DARABONBA_PTR_FROM_JSON(backendType, backendType_);
+        DARABONBA_PTR_FROM_JSON(currentRevisionId, currentRevisionId_);
         DARABONBA_PTR_FROM_JSON(customDomains, customDomains_);
+        DARABONBA_PTR_FROM_JSON(deployErrorMessage, deployErrorMessage_);
         DARABONBA_PTR_FROM_JSON(deployStatus, deployStatus_);
         DARABONBA_PTR_FROM_JSON(environmentId, environmentId_);
         DARABONBA_PTR_FROM_JSON(gatewayInfo, gatewayInfo_);
         DARABONBA_PTR_FROM_JSON(name, name_);
+        DARABONBA_PTR_FROM_JSON(publishedDomains, publishedDomains_);
         DARABONBA_PTR_FROM_JSON(serviceConfigs, serviceConfigs_);
         DARABONBA_PTR_FROM_JSON(subDomains, subDomains_);
         DARABONBA_PTR_FROM_JSON(subDomainsPublished, subDomainsPublished_);
@@ -429,7 +437,7 @@ namespace Models
       protected:
         // The service ID.
         shared_ptr<string> gatewayServiceId_ {};
-        // The match condition.
+        // The matching condition.
         shared_ptr<HttpApiBackendMatchConditions> match_ {};
         // The service name.
         shared_ptr<string> name_ {};
@@ -443,6 +451,72 @@ namespace Models
         shared_ptr<string> version_ {};
         // The weight.
         shared_ptr<int32_t> weight_ {};
+      };
+
+      class PublishedDomains : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const PublishedDomains& obj) { 
+          DARABONBA_PTR_TO_JSON(domainId, domainId_);
+          DARABONBA_PTR_TO_JSON(name, name_);
+          DARABONBA_PTR_TO_JSON(networkType, networkType_);
+          DARABONBA_PTR_TO_JSON(protocol, protocol_);
+        };
+        friend void from_json(const Darabonba::Json& j, PublishedDomains& obj) { 
+          DARABONBA_PTR_FROM_JSON(domainId, domainId_);
+          DARABONBA_PTR_FROM_JSON(name, name_);
+          DARABONBA_PTR_FROM_JSON(networkType, networkType_);
+          DARABONBA_PTR_FROM_JSON(protocol, protocol_);
+        };
+        PublishedDomains() = default ;
+        PublishedDomains(const PublishedDomains &) = default ;
+        PublishedDomains(PublishedDomains &&) = default ;
+        PublishedDomains(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~PublishedDomains() = default ;
+        PublishedDomains& operator=(const PublishedDomains &) = default ;
+        PublishedDomains& operator=(PublishedDomains &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->domainId_ == nullptr
+        && this->name_ == nullptr && this->networkType_ == nullptr && this->protocol_ == nullptr; };
+        // domainId Field Functions 
+        bool hasDomainId() const { return this->domainId_ != nullptr;};
+        void deleteDomainId() { this->domainId_ = nullptr;};
+        inline string getDomainId() const { DARABONBA_PTR_GET_DEFAULT(domainId_, "") };
+        inline PublishedDomains& setDomainId(string domainId) { DARABONBA_PTR_SET_VALUE(domainId_, domainId) };
+
+
+        // name Field Functions 
+        bool hasName() const { return this->name_ != nullptr;};
+        void deleteName() { this->name_ = nullptr;};
+        inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+        inline PublishedDomains& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+        // networkType Field Functions 
+        bool hasNetworkType() const { return this->networkType_ != nullptr;};
+        void deleteNetworkType() { this->networkType_ = nullptr;};
+        inline string getNetworkType() const { DARABONBA_PTR_GET_DEFAULT(networkType_, "") };
+        inline PublishedDomains& setNetworkType(string networkType) { DARABONBA_PTR_SET_VALUE(networkType_, networkType) };
+
+
+        // protocol Field Functions 
+        bool hasProtocol() const { return this->protocol_ != nullptr;};
+        void deleteProtocol() { this->protocol_ = nullptr;};
+        inline string getProtocol() const { DARABONBA_PTR_GET_DEFAULT(protocol_, "") };
+        inline PublishedDomains& setProtocol(string protocol) { DARABONBA_PTR_SET_VALUE(protocol_, protocol) };
+
+
+      protected:
+        // The domain name ID. This parameter is not returned if it cannot be mapped to an existing domain name record.
+        shared_ptr<string> domainId_ {};
+        // The domain name.
+        shared_ptr<string> name_ {};
+        // The network type. Valid values: Internet and Intranet. This parameter is returned only for the default domain name of the environment.
+        shared_ptr<string> networkType_ {};
+        // The access protocol. Valid values: HTTP and HTTPS.
+        shared_ptr<string> protocol_ {};
       };
 
       class GatewayInfo : public Darabonba::Model {
@@ -501,13 +575,21 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->alias_ == nullptr
-        && this->backendScene_ == nullptr && this->backendType_ == nullptr && this->customDomains_ == nullptr && this->deployStatus_ == nullptr && this->environmentId_ == nullptr
-        && this->gatewayInfo_ == nullptr && this->name_ == nullptr && this->serviceConfigs_ == nullptr && this->subDomains_ == nullptr && this->subDomainsPublished_ == nullptr; };
+        && this->apiInstanceId_ == nullptr && this->backendScene_ == nullptr && this->backendType_ == nullptr && this->currentRevisionId_ == nullptr && this->customDomains_ == nullptr
+        && this->deployErrorMessage_ == nullptr && this->deployStatus_ == nullptr && this->environmentId_ == nullptr && this->gatewayInfo_ == nullptr && this->name_ == nullptr
+        && this->publishedDomains_ == nullptr && this->serviceConfigs_ == nullptr && this->subDomains_ == nullptr && this->subDomainsPublished_ == nullptr; };
       // alias Field Functions 
       bool hasAlias() const { return this->alias_ != nullptr;};
       void deleteAlias() { this->alias_ = nullptr;};
       inline string getAlias() const { DARABONBA_PTR_GET_DEFAULT(alias_, "") };
       inline Environments& setAlias(string alias) { DARABONBA_PTR_SET_VALUE(alias_, alias) };
+
+
+      // apiInstanceId Field Functions 
+      bool hasApiInstanceId() const { return this->apiInstanceId_ != nullptr;};
+      void deleteApiInstanceId() { this->apiInstanceId_ = nullptr;};
+      inline string getApiInstanceId() const { DARABONBA_PTR_GET_DEFAULT(apiInstanceId_, "") };
+      inline Environments& setApiInstanceId(string apiInstanceId) { DARABONBA_PTR_SET_VALUE(apiInstanceId_, apiInstanceId) };
 
 
       // backendScene Field Functions 
@@ -524,6 +606,13 @@ namespace Models
       inline Environments& setBackendType(string backendType) { DARABONBA_PTR_SET_VALUE(backendType_, backendType) };
 
 
+      // currentRevisionId Field Functions 
+      bool hasCurrentRevisionId() const { return this->currentRevisionId_ != nullptr;};
+      void deleteCurrentRevisionId() { this->currentRevisionId_ = nullptr;};
+      inline string getCurrentRevisionId() const { DARABONBA_PTR_GET_DEFAULT(currentRevisionId_, "") };
+      inline Environments& setCurrentRevisionId(string currentRevisionId) { DARABONBA_PTR_SET_VALUE(currentRevisionId_, currentRevisionId) };
+
+
       // customDomains Field Functions 
       bool hasCustomDomains() const { return this->customDomains_ != nullptr;};
       void deleteCustomDomains() { this->customDomains_ = nullptr;};
@@ -531,6 +620,13 @@ namespace Models
       inline vector<HttpApiDomainInfo> getCustomDomains() { DARABONBA_PTR_GET(customDomains_, vector<HttpApiDomainInfo>) };
       inline Environments& setCustomDomains(const vector<HttpApiDomainInfo> & customDomains) { DARABONBA_PTR_SET_VALUE(customDomains_, customDomains) };
       inline Environments& setCustomDomains(vector<HttpApiDomainInfo> && customDomains) { DARABONBA_PTR_SET_RVALUE(customDomains_, customDomains) };
+
+
+      // deployErrorMessage Field Functions 
+      bool hasDeployErrorMessage() const { return this->deployErrorMessage_ != nullptr;};
+      void deleteDeployErrorMessage() { this->deployErrorMessage_ = nullptr;};
+      inline string getDeployErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(deployErrorMessage_, "") };
+      inline Environments& setDeployErrorMessage(string deployErrorMessage) { DARABONBA_PTR_SET_VALUE(deployErrorMessage_, deployErrorMessage) };
 
 
       // deployStatus Field Functions 
@@ -563,6 +659,15 @@ namespace Models
       inline Environments& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+      // publishedDomains Field Functions 
+      bool hasPublishedDomains() const { return this->publishedDomains_ != nullptr;};
+      void deletePublishedDomains() { this->publishedDomains_ = nullptr;};
+      inline const vector<Environments::PublishedDomains> & getPublishedDomains() const { DARABONBA_PTR_GET_CONST(publishedDomains_, vector<Environments::PublishedDomains>) };
+      inline vector<Environments::PublishedDomains> getPublishedDomains() { DARABONBA_PTR_GET(publishedDomains_, vector<Environments::PublishedDomains>) };
+      inline Environments& setPublishedDomains(const vector<Environments::PublishedDomains> & publishedDomains) { DARABONBA_PTR_SET_VALUE(publishedDomains_, publishedDomains) };
+      inline Environments& setPublishedDomains(vector<Environments::PublishedDomains> && publishedDomains) { DARABONBA_PTR_SET_RVALUE(publishedDomains_, publishedDomains) };
+
+
       // serviceConfigs Field Functions 
       bool hasServiceConfigs() const { return this->serviceConfigs_ != nullptr;};
       void deleteServiceConfigs() { this->serviceConfigs_ = nullptr;};
@@ -591,25 +696,33 @@ namespace Models
     protected:
       // The environment alias.
       shared_ptr<string> alias_ {};
+      // The API deployment instance ID. This is returned only for REST APIs. Each deployment within the same gateway has a unique ID.
+      shared_ptr<string> apiInstanceId_ {};
       // The deployment scenario.
       shared_ptr<string> backendScene_ {};
       // The backend type.
       shared_ptr<string> backendType_ {};
+      // The ID of the API revision used in the current deployment. This parameter is not returned if no revision exists.
+      shared_ptr<string> currentRevisionId_ {};
       // The custom domain name information.
       shared_ptr<vector<HttpApiDomainInfo>> customDomains_ {};
+      // The cause of the most recent deployment failure.
+      shared_ptr<string> deployErrorMessage_ {};
       // The deployment status of the API in the current environment.
       shared_ptr<string> deployStatus_ {};
       // The environment ID.
       shared_ptr<string> environmentId_ {};
-      // The information about the gateway instance to which the current environment belongs.
+      // The gateway instance information for the current environment.
       shared_ptr<Environments::GatewayInfo> gatewayInfo_ {};
       // The environment name.
       shared_ptr<string> name_ {};
-      // The existing service configurations.
+      // The domain names actually published in the current deployment. An empty array indicates that no domain names are published. If this parameter is not returned, the domain names cannot be obtained.
+      shared_ptr<vector<Environments::PublishedDomains>> publishedDomains_ {};
+      // The existing service configuration.
       shared_ptr<vector<Environments::ServiceConfigs>> serviceConfigs_ {};
       // The list of default domain names for the environment.
       shared_ptr<vector<Environments::SubDomains>> subDomains_ {};
-      // Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+      // Specifies whether to display only the default domain names of the environment that are successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry is published. If this parameter is not returned, the original semantics of candidate domain names for the environment apply.
       shared_ptr<bool> subDomainsPublished_ {};
     };
 
@@ -769,15 +882,15 @@ namespace Models
     shared_ptr<vector<string>> aiProtocols_ {};
     // The authentication configuration.
     shared_ptr<AuthConfig> authConfig_ {};
-    // The API base path.
+    // The base path of the API.
     shared_ptr<string> basePath_ {};
-    // The deployment status of API operations.
+    // The publishing status of API operations.
     shared_ptr<map<string, HttpApiApiInfoDeployCntMapValue>> deployCntMap_ {};
     // The list of API deployment configurations.
     shared_ptr<vector<HttpApiDeployConfig>> deployConfigs_ {};
-    // The API description.
+    // The description of the API.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable authentication.
+    // Specifies whether authentication is enabled.
     shared_ptr<bool> enableAuth_ {};
     // The publish environment context of the API.
     shared_ptr<vector<HttpApiApiInfo::Environments>> environments_ {};
@@ -785,7 +898,7 @@ namespace Models
     shared_ptr<string> gatewayId_ {};
     // The ID of the HTTP API.
     shared_ptr<string> httpApiId_ {};
-    // The HTTP Ingress API information.
+    // The information about the HTTP Ingress API.
     shared_ptr<HttpApiApiInfo::IngressInfo> ingressInfo_ {};
     // The model category.
     shared_ptr<string> modelCategory_ {};
@@ -797,7 +910,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The API type.
     shared_ptr<string> type_ {};
-    // The API versioning information.
+    // The versioning information of the API.
     shared_ptr<HttpApiVersionInfo> versionInfo_ {};
   };
 

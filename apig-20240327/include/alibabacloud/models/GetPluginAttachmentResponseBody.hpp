@@ -153,7 +153,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether the plugin is enabled.
+      // Indicates whether the plug-in is enabled.
       shared_ptr<bool> enable_ {};
       // The environment context.
       shared_ptr<EnvironmentInfo> environmentInfo_ {};
@@ -161,13 +161,13 @@ namespace Models
       shared_ptr<GatewayInfo> gatewayInfo_ {};
       // The parent mounted resource information.
       shared_ptr<ParentResourceInfo> parentResourceInfo_ {};
-      // The ID of the plugin attachment.
+      // The ID of the plug-in attachment.
       shared_ptr<string> pluginAttachmentId_ {};
-      // The plugin class information.
+      // The plug-in class information.
       shared_ptr<PluginClassInfo> pluginClassInfo_ {};
-      // The Base64-encoded content of the original plugin configuration.
+      // The Base64-encoded content of the original plug-in configuration.
       shared_ptr<string> pluginConfig_ {};
-      // The ID of the plugin.
+      // The ID of the plug-in.
       shared_ptr<string> pluginId_ {};
       // The list of mounted resource information.
       shared_ptr<vector<ResourceInfo>> resourceInfos_ {};

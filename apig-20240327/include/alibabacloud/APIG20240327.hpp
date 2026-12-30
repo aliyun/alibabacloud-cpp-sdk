@@ -2071,7 +2071,7 @@ namespace APIG20240327
        *
        * @summary Retrieves a consumer authorization rule.
        *
-       * @description This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+       * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2084,7 +2084,7 @@ namespace APIG20240327
        *
        * @summary Retrieves a consumer authorization rule.
        *
-       * @description This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+       * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
        *
        * @return GetConsumerAuthorizationRuleResponse
        */
@@ -2441,7 +2441,7 @@ namespace APIG20240327
       Models::GetHiMarketConsumerCredentialResponse getHiMarketConsumerCredential(const string &consumerId, const Models::GetHiMarketConsumerCredentialRequest &request);
 
       /**
-       * @summary Retrieves the HTTP API information.
+       * @summary Retrieves HTTP API information.
        *
        * @description Retrieves the details of a specified HTTP API, including basic information and configurations.
        *
@@ -2453,7 +2453,7 @@ namespace APIG20240327
       Models::GetHttpApiResponse getHttpApiWithOptions(const string &httpApiId, const Models::GetHttpApiRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the HTTP API information.
+       * @summary Retrieves HTTP API information.
        *
        * @description Retrieves the details of a specified HTTP API, including basic information and configurations.
        *
@@ -2681,7 +2681,7 @@ namespace APIG20240327
       Models::GetModelTokenRateLimitResponse getModelTokenRateLimit(const string &gatewayId, const string &modelId, const Models::GetModelTokenRateLimitRequest &request);
 
       /**
-       * @summary Queries a plugin attachment.
+       * @summary Queries a plug-in attachment.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2690,7 +2690,7 @@ namespace APIG20240327
       Models::GetPluginAttachmentResponse getPluginAttachmentWithOptions(const string &pluginAttachmentId, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a plugin attachment.
+       * @summary Queries a plug-in attachment.
        *
        * @return GetPluginAttachmentResponse
        */
@@ -3219,7 +3219,7 @@ namespace APIG20240327
        *
        * @summary Retrieves a list of consumer authorization rules.
        *
-       * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+       * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
        *
        * @param request ListConsumerAuthorizationRulesRequest
        * @param headers map
@@ -3233,7 +3233,7 @@ namespace APIG20240327
        *
        * @summary Retrieves a list of consumer authorization rules.
        *
-       * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+       * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
        *
        * @param request ListConsumerAuthorizationRulesRequest
        * @return ListConsumerAuthorizationRulesResponse
@@ -3775,7 +3775,7 @@ namespace APIG20240327
       Models::ListK8sClusterSourcesResponse listK8sClusterSources(const string &gatewayId, const Models::ListK8sClusterSourcesRequest &request);
 
       /**
-       * @summary Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+       * @summary Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
        *
        * @param request ListLogicalModelsRequest
        * @param headers map
@@ -3785,7 +3785,7 @@ namespace APIG20240327
       Models::ListLogicalModelsResponse listLogicalModelsWithOptions(const Models::ListLogicalModelsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+       * @summary Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
        *
        * @param request ListLogicalModelsRequest
        * @return ListLogicalModelsResponse
@@ -4441,7 +4441,7 @@ namespace APIG20240327
       Models::PreviewAiModelSourceModelEndpointsResponse previewAiModelSourceModelEndpoints(const Models::PreviewAiModelSourceModelEndpointsRequest &request);
 
       /**
-       * @summary Previews the impact of modifying a logical model.
+       * @summary Simulates the impact of modifying a logical model.
        *
        * @param request PreviewLogicalModelUpdateRequest
        * @param headers map
@@ -4451,7 +4451,7 @@ namespace APIG20240327
       Models::PreviewLogicalModelUpdateResponse previewLogicalModelUpdateWithOptions(const string &logicalModelId, const Models::PreviewLogicalModelUpdateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Previews the impact of modifying a logical model.
+       * @summary Simulates the impact of modifying a logical model.
        *
        * @param request PreviewLogicalModelUpdateRequest
        * @return PreviewLogicalModelUpdateResponse
@@ -4477,7 +4477,7 @@ namespace APIG20240327
       Models::PublishProductResponse publishProduct(const string &productId, const Models::PublishProductRequest &request);
 
       /**
-       * @summary Queries consumer authorization rules.
+       * @summary Queries the consumer authorization rules.
        *
        * @param request QueryConsumerAuthorizationRulesRequest
        * @param headers map
@@ -4487,7 +4487,7 @@ namespace APIG20240327
       Models::QueryConsumerAuthorizationRulesResponse queryConsumerAuthorizationRulesWithOptions(const Models::QueryConsumerAuthorizationRulesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries consumer authorization rules.
+       * @summary Queries the consumer authorization rules.
        *
        * @param request QueryConsumerAuthorizationRulesRequest
        * @return QueryConsumerAuthorizationRulesResponse

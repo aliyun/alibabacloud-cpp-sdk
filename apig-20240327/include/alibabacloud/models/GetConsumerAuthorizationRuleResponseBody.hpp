@@ -160,13 +160,13 @@ namespace Models
   protected:
     // The API information.
     shared_ptr<HttpApiApiInfo> apiInfo_ {};
-    // Filters the API list by a specific consumer authorization rule ID. The API list in the response contains only authorized APIs.
+    // Filters the list of API operations by a specific consumer authorization rule ID. The list of API operations in the response includes only authorized API operations.
     shared_ptr<string> consumerAuthorizationRuleId_ {};
     // The consumer ID.
     shared_ptr<string> consumerId_ {};
     // The creation timestamp. Unit: milliseconds.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The publish status of the API in the current environment.
+    // The publish status of the API operation in the current environment.
     shared_ptr<string> deployStatus_ {};
     // The environment context.
     shared_ptr<EnvironmentInfo> environmentInfo_ {};

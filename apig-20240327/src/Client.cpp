@@ -2377,8 +2377,16 @@ CreateLogicalModelResponse Client::createLogicalModelWithOptions(const CreateLog
   }
 
   json body = {};
+  if (!!request.hasBillingMode()) {
+    body["billingMode"] = request.getBillingMode();
+  }
+
   if (!!request.hasCallStrategy()) {
     body["callStrategy"] = request.getCallStrategy();
+  }
+
+  if (!!request.hasCredit()) {
+    body["credit"] = request.getCredit();
   }
 
   if (!!request.hasFallbackTargets()) {
@@ -5748,7 +5756,7 @@ GetConsumerAccessOverviewResponse Client::getConsumerAccessOverview(const string
  *
  * @summary Retrieves a consumer authorization rule.
  *
- * @description This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+ * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -5777,7 +5785,7 @@ GetConsumerAuthorizationRuleResponse Client::getConsumerAuthorizationRuleWithOpt
  *
  * @summary Retrieves a consumer authorization rule.
  *
- * @description This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+ * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
  *
  * @return GetConsumerAuthorizationRuleResponse
  */
@@ -6579,7 +6587,7 @@ GetHiMarketConsumerCredentialResponse Client::getHiMarketConsumerCredential(cons
 }
 
 /**
- * @summary Retrieves the HTTP API information.
+ * @summary Retrieves HTTP API information.
  *
  * @description Retrieves the details of a specified HTTP API, including basic information and configurations.
  *
@@ -6614,7 +6622,7 @@ GetHttpApiResponse Client::getHttpApiWithOptions(const string &httpApiId, const 
 }
 
 /**
- * @summary Retrieves the HTTP API information.
+ * @summary Retrieves HTTP API information.
  *
  * @description Retrieves the details of a specified HTTP API, including basic information and configurations.
  *
@@ -7095,7 +7103,7 @@ GetModelTokenRateLimitResponse Client::getModelTokenRateLimit(const string &gate
 }
 
 /**
- * @summary Queries a plugin attachment.
+ * @summary Queries a plug-in attachment.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -7120,7 +7128,7 @@ GetPluginAttachmentResponse Client::getPluginAttachmentWithOptions(const string 
 }
 
 /**
- * @summary Queries a plugin attachment.
+ * @summary Queries a plug-in attachment.
  *
  * @return GetPluginAttachmentResponse
  */
@@ -8592,7 +8600,7 @@ ListChatSessionsResponse Client::listChatSessions(const ListChatSessionsRequest 
  *
  * @summary Retrieves a list of consumer authorization rules.
  *
- * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+ * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
  *
  * @param request ListConsumerAuthorizationRulesRequest
  * @param headers map
@@ -8637,7 +8645,7 @@ ListConsumerAuthorizationRulesResponse Client::listConsumerAuthorizationRulesWit
  *
  * @summary Retrieves a list of consumer authorization rules.
  *
- * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+ * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
  *
  * @param request ListConsumerAuthorizationRulesRequest
  * @return ListConsumerAuthorizationRulesResponse
@@ -10536,7 +10544,7 @@ ListK8sClusterSourcesResponse Client::listK8sClusterSources(const string &gatewa
 }
 
 /**
- * @summary Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+ * @summary Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
  *
  * @param request ListLogicalModelsRequest
  * @param headers map
@@ -10581,7 +10589,7 @@ ListLogicalModelsResponse Client::listLogicalModelsWithOptions(const ListLogical
 }
 
 /**
- * @summary Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+ * @summary Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
  *
  * @param request ListLogicalModelsRequest
  * @return ListLogicalModelsResponse
@@ -12601,7 +12609,7 @@ PreviewAiModelSourceModelEndpointsResponse Client::previewAiModelSourceModelEndp
 }
 
 /**
- * @summary Previews the impact of modifying a logical model.
+ * @summary Simulates the impact of modifying a logical model.
  *
  * @param request PreviewLogicalModelUpdateRequest
  * @param headers map
@@ -12611,8 +12619,16 @@ PreviewAiModelSourceModelEndpointsResponse Client::previewAiModelSourceModelEndp
 PreviewLogicalModelUpdateResponse Client::previewLogicalModelUpdateWithOptions(const string &logicalModelId, const PreviewLogicalModelUpdateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json body = {};
+  if (!!request.hasBillingMode()) {
+    body["billingMode"] = request.getBillingMode();
+  }
+
   if (!!request.hasCallStrategy()) {
     body["callStrategy"] = request.getCallStrategy();
+  }
+
+  if (!!request.hasCredit()) {
+    body["credit"] = request.getCredit();
   }
 
   if (!!request.hasFallbackTargets()) {
@@ -12658,7 +12674,7 @@ PreviewLogicalModelUpdateResponse Client::previewLogicalModelUpdateWithOptions(c
 }
 
 /**
- * @summary Previews the impact of modifying a logical model.
+ * @summary Simulates the impact of modifying a logical model.
  *
  * @param request PreviewLogicalModelUpdateRequest
  * @return PreviewLogicalModelUpdateResponse
@@ -12715,7 +12731,7 @@ PublishProductResponse Client::publishProduct(const string &productId, const Pub
 }
 
 /**
- * @summary Queries consumer authorization rules.
+ * @summary Queries the consumer authorization rules.
  *
  * @param request QueryConsumerAuthorizationRulesRequest
  * @param headers map
@@ -12804,7 +12820,7 @@ QueryConsumerAuthorizationRulesResponse Client::queryConsumerAuthorizationRulesW
 }
 
 /**
- * @summary Queries consumer authorization rules.
+ * @summary Queries the consumer authorization rules.
  *
  * @param request QueryConsumerAuthorizationRulesRequest
  * @return QueryConsumerAuthorizationRulesResponse
@@ -15125,8 +15141,16 @@ UpdateLogicalModelResponse Client::updateLogicalModelWithOptions(const string &l
   }
 
   json body = {};
+  if (!!request.hasBillingMode()) {
+    body["billingMode"] = request.getBillingMode();
+  }
+
   if (!!request.hasCallStrategy()) {
     body["callStrategy"] = request.getCallStrategy();
+  }
+
+  if (!!request.hasCredit()) {
+    body["credit"] = request.getCredit();
   }
 
   if (!!request.hasFallbackTargets()) {
