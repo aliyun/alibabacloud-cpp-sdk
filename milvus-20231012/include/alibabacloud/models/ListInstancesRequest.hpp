@@ -21,6 +21,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(Tag, tag_);
+      DARABONBA_PTR_TO_JSON(dbVersion, dbVersion_);
+      DARABONBA_PTR_TO_JSON(excludeDbVersion, excludeDbVersion_);
     };
     friend void from_json(const Darabonba::Json& j, ListInstancesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClusterId, clusterId_);
@@ -30,6 +32,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(Tag, tag_);
+      DARABONBA_PTR_FROM_JSON(dbVersion, dbVersion_);
+      DARABONBA_PTR_FROM_JSON(excludeDbVersion, excludeDbVersion_);
     };
     ListInstancesRequest() = default ;
     ListInstancesRequest(const ListInstancesRequest &) = default ;
@@ -88,7 +92,7 @@ namespace Models
 
     virtual bool empty() const override { return this->clusterId_ == nullptr
         && this->clusterName_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->tag_ == nullptr; };
+        && this->tag_ == nullptr && this->dbVersion_ == nullptr && this->excludeDbVersion_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -140,6 +144,20 @@ namespace Models
     inline ListInstancesRequest& setTag(vector<ListInstancesRequest::Tag> && tag) { DARABONBA_PTR_SET_RVALUE(tag_, tag) };
 
 
+    // dbVersion Field Functions 
+    bool hasDbVersion() const { return this->dbVersion_ != nullptr;};
+    void deleteDbVersion() { this->dbVersion_ = nullptr;};
+    inline string getDbVersion() const { DARABONBA_PTR_GET_DEFAULT(dbVersion_, "") };
+    inline ListInstancesRequest& setDbVersion(string dbVersion) { DARABONBA_PTR_SET_VALUE(dbVersion_, dbVersion) };
+
+
+    // excludeDbVersion Field Functions 
+    bool hasExcludeDbVersion() const { return this->excludeDbVersion_ != nullptr;};
+    void deleteExcludeDbVersion() { this->excludeDbVersion_ = nullptr;};
+    inline string getExcludeDbVersion() const { DARABONBA_PTR_GET_DEFAULT(excludeDbVersion_, "") };
+    inline ListInstancesRequest& setExcludeDbVersion(string excludeDbVersion) { DARABONBA_PTR_SET_VALUE(excludeDbVersion_, excludeDbVersion) };
+
+
   protected:
     // The instance ID.
     shared_ptr<string> clusterId_ {};
@@ -147,7 +165,7 @@ namespace Models
     shared_ptr<string> clusterName_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
@@ -155,6 +173,10 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The tag information.
     shared_ptr<vector<ListInstancesRequest::Tag>> tag_ {};
+    // The Milvus version.
+    shared_ptr<string> dbVersion_ {};
+    // The Milvus versions to exclude.
+    shared_ptr<string> excludeDbVersion_ {};
   };
 
   } // namespace Models

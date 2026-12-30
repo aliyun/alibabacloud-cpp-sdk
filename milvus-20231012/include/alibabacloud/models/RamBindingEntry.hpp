@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The bound Alibaba Cloud UID.
     shared_ptr<string> boundUid_ {};
-    // The name of the bound RAM user.
     shared_ptr<string> boundUserName_ {};
-    // The Milvus database username.
     shared_ptr<string> milvusUsername_ {};
   };
 

@@ -64,7 +64,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The instance details.
     shared_ptr<InstanceDetail> instance_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

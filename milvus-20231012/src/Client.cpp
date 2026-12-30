@@ -2,11 +2,13 @@
 #include <alibabacloud/Milvus20231012.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,9 +19,22 @@ namespace Milvus20231012
 {
 
 AlibabaCloud::Milvus20231012::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
+  this->_productId = "milvus";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("milvus", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -36,7 +51,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Changes the resource group of a resource.
+ * @summary Transfers a resource to another resource group.
  *
  * @param request ChangeResourceGroupRequest
  * @param headers map
@@ -85,7 +100,7 @@ ChangeResourceGroupResponse Client::changeResourceGroupWithOptions(const ChangeR
 }
 
 /**
- * @summary Changes the resource group of a resource.
+ * @summary Transfers a resource to another resource group.
  *
  * @param request ChangeResourceGroupRequest
  * @return ChangeResourceGroupResponse
@@ -97,7 +112,7 @@ ChangeResourceGroupResponse Client::changeResourceGroup(const ChangeResourceGrou
 }
 
 /**
- * @summary Creates an ACL group.
+ * @summary Creates an access control list (ACL) group.
  *
  * @param request CreateAclGroupRequest
  * @param headers map
@@ -142,7 +157,7 @@ CreateAclGroupResponse Client::createAclGroupWithOptions(const CreateAclGroupReq
 }
 
 /**
- * @summary Creates an ACL group.
+ * @summary Creates an access control list (ACL) group.
  *
  * @param request CreateAclGroupRequest
  * @return CreateAclGroupResponse
@@ -154,7 +169,7 @@ CreateAclGroupResponse Client::createAclGroup(const CreateAclGroupRequest &reque
 }
 
 /**
- * @summary Creates the service role required by Milvus to access other cloud products.
+ * @summary Creates the service role required for Milvus to access other Alibaba Cloud services.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -179,7 +194,7 @@ CreateDefaultRoleResponse Client::createDefaultRoleWithOptions(const map<string,
 }
 
 /**
- * @summary Creates the service role required by Milvus to access other cloud products.
+ * @summary Creates the service role required for Milvus to access other Alibaba Cloud services.
  *
  * @return CreateDefaultRoleResponse
  */
@@ -200,6 +215,10 @@ CreateDefaultRoleResponse Client::createDefaultRole() {
 CreateInstanceResponse Client::createInstanceWithOptions(const CreateInstanceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
   }
@@ -394,7 +413,7 @@ DeleteInstanceResponse Client::deleteInstance(const DeleteInstanceRequest &reque
 }
 
 /**
- * @summary Get the public IP address whitelist of a Milvus instance.
+ * @summary Retrieves the public network access IP whitelist for a Milvus instance.
  *
  * @param request DescribeAccessControlListRequest
  * @param headers map
@@ -427,7 +446,7 @@ DescribeAccessControlListResponse Client::describeAccessControlListWithOptions(c
 }
 
 /**
- * @summary Get the public IP address whitelist of a Milvus instance.
+ * @summary Retrieves the public network access IP whitelist for a Milvus instance.
  *
  * @param request DescribeAccessControlListRequest
  * @return DescribeAccessControlListResponse
@@ -627,7 +646,7 @@ ListAclGroupsResponse Client::listAclGroups(const ListAclGroupsRequest &request)
 }
 
 /**
- * @summary Retrieves a list of Milvus instances under the current account.
+ * @summary Queries the Milvus instances under the current account.
  *
  * @param tmpReq ListInstancesRequest
  * @param headers map
@@ -671,6 +690,14 @@ ListInstancesResponse Client::listInstancesWithOptions(const ListInstancesReques
     query["Tag"] = request.getTagShrink();
   }
 
+  if (!!request.hasDbVersion()) {
+    query["dbVersion"] = request.getDbVersion();
+  }
+
+  if (!!request.hasExcludeDbVersion()) {
+    query["excludeDbVersion"] = request.getExcludeDbVersion();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers},
     {"query" , Utils::Utils::query(query)}
@@ -690,7 +717,7 @@ ListInstancesResponse Client::listInstancesWithOptions(const ListInstancesReques
 }
 
 /**
- * @summary Retrieves a list of Milvus instances under the current account.
+ * @summary Queries the Milvus instances under the current account.
  *
  * @param request ListInstancesRequest
  * @return ListInstancesResponse
@@ -702,7 +729,7 @@ ListInstancesResponse Client::listInstances(const ListInstancesRequest &request)
 }
 
 /**
- * @summary Searches for clusters by cluster ID or name.
+ * @summary Queries clusters by cluster ID or name.
  *
  * @param tmpReq ListInstancesV2Request
  * @param headers map
@@ -773,7 +800,7 @@ ListInstancesV2Response Client::listInstancesV2WithOptions(const ListInstancesV2
 }
 
 /**
- * @summary Searches for clusters by cluster ID or name.
+ * @summary Queries clusters by cluster ID or name.
  *
  * @param request ListInstancesV2Request
  * @return ListInstancesV2Response
@@ -850,7 +877,7 @@ ModifyInstanceConfigResponse Client::modifyInstanceConfig(const ModifyInstanceCo
 }
 
 /**
- * @summary Adds tags to resources.
+ * @summary Tags specified resources.
  *
  * @param request TagResourcesRequest
  * @param headers map
@@ -895,7 +922,7 @@ TagResourcesResponse Client::tagResourcesWithOptions(const TagResourcesRequest &
 }
 
 /**
- * @summary Adds tags to resources.
+ * @summary Tags specified resources.
  *
  * @param request TagResourcesRequest
  * @return TagResourcesResponse
@@ -907,7 +934,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Remove resource tags.
+ * @summary Deletes tags.
  *
  * @param tmpReq UnTagResourcesRequest
  * @param headers map
@@ -966,7 +993,7 @@ UnTagResourcesResponse Client::unTagResourcesWithOptions(const UnTagResourcesReq
 }
 
 /**
- * @summary Remove resource tags.
+ * @summary Deletes tags.
  *
  * @param request UnTagResourcesRequest
  * @return UnTagResourcesResponse
@@ -978,7 +1005,7 @@ UnTagResourcesResponse Client::unTagResources(const UnTagResourcesRequest &reque
 }
 
 /**
- * @summary Sets the IP address whitelist for public access to a Milvus instance.
+ * @summary Configures the IP address whitelist for public network access to Milvus.
  *
  * @param request UpdateAccessControlListRequest
  * @param headers map
@@ -1019,7 +1046,7 @@ UpdateAccessControlListResponse Client::updateAccessControlListWithOptions(const
 }
 
 /**
- * @summary Sets the IP address whitelist for public access to a Milvus instance.
+ * @summary Configures the IP address whitelist for public network access to Milvus.
  *
  * @param request UpdateAccessControlListRequest
  * @return UpdateAccessControlListResponse
@@ -1031,7 +1058,7 @@ UpdateAccessControlListResponse Client::updateAccessControlList(const UpdateAcce
 }
 
 /**
- * @summary Modifies the CIDR blocks in a specified allow list group.
+ * @summary Modifies the whitelist in a group.
  *
  * @param request UpdateAclGroupCidrsRequest
  * @param headers map
@@ -1072,7 +1099,7 @@ UpdateAclGroupCidrsResponse Client::updateAclGroupCidrsWithOptions(const UpdateA
 }
 
 /**
- * @summary Modifies the CIDR blocks in a specified allow list group.
+ * @summary Modifies the whitelist in a group.
  *
  * @param request UpdateAclGroupCidrsRequest
  * @return UpdateAclGroupCidrsResponse
@@ -1131,6 +1158,10 @@ UpdateInstanceResponse Client::updateInstanceWithOptions(const UpdateInstanceReq
     body["instanceName"] = request.getInstanceName();
   }
 
+  if (!!request.hasResizePreviewId()) {
+    body["resizePreviewId"] = request.getResizePreviewId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"headers" , headers},
     {"query" , Utils::Utils::query(query)},
@@ -1163,7 +1194,7 @@ UpdateInstanceResponse Client::updateInstance(const UpdateInstanceRequest &reque
 }
 
 /**
- * @summary Changes the name of an instance.
+ * @summary Modifies the name of an instance.
  *
  * @param request UpdateInstanceNameRequest
  * @param headers map
@@ -1200,7 +1231,7 @@ UpdateInstanceNameResponse Client::updateInstanceNameWithOptions(const UpdateIns
 }
 
 /**
- * @summary Changes the name of an instance.
+ * @summary Modifies the name of an instance.
  *
  * @param request UpdateInstanceNameRequest
  * @return UpdateInstanceNameResponse

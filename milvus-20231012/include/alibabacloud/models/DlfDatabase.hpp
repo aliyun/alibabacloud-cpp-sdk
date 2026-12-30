@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The database name.
     shared_ptr<string> databaseName_ {};
-    // The database description.
     shared_ptr<string> description_ {};
-    // The number of tables.
     shared_ptr<int32_t> tableCount_ {};
   };
 

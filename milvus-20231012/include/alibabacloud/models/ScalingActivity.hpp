@@ -149,31 +149,18 @@ namespace Models
 
 
   protected:
-    // The types of components involved in the auto scaling activity.
     shared_ptr<string> componentTypes_ {};
-    // The detailed description of the auto scaling activity, which can be used to identify the cause when the activity fails.
     shared_ptr<string> description_ {};
-    // The end time of the auto scaling activity.
     shared_ptr<string> endTime_ {};
-    // The ID of the Milvus instance.
     shared_ptr<string> instanceId_ {};
-    // The type of the elastic scaling policy.
     shared_ptr<string> policyType_ {};
-    // The ID of the elastic scaling activity.
     shared_ptr<string> scalingActivityId_ {};
-    // The execution status of the auto scaling activity.
     shared_ptr<string> scalingActivityState_ {};
-    // The ID of the elastic scaling policy.
     shared_ptr<string> scalingPolicyId_ {};
-    // The details of the elastic scaling rule.
     shared_ptr<string> scalingRuleDetail_ {};
-    // The ID of the elastic scaling rule.
     shared_ptr<string> scalingRuleId_ {};
-    // The name of the rule that triggered the auto scaling activity.
     shared_ptr<string> scalingRuleName_ {};
-    // The start time of the auto scaling activity.
     shared_ptr<string> startTime_ {};
-    // The time zone used by the elastic scaling rule.
     shared_ptr<string> timeZone_ {};
   };
 

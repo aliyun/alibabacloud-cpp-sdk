@@ -14,12 +14,14 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const OpenStructDlfTagDto& obj) { 
       DARABONBA_PTR_TO_JSON(snapshotId, snapshotId_);
+      DARABONBA_PTR_TO_JSON(snapshotIdString, snapshotIdString_);
       DARABONBA_PTR_TO_JSON(tagName, tagName_);
       DARABONBA_PTR_TO_JSON(timeMillis, timeMillis_);
       DARABONBA_PTR_TO_JSON(totalRecordCount, totalRecordCount_);
     };
     friend void from_json(const Darabonba::Json& j, OpenStructDlfTagDto& obj) { 
       DARABONBA_PTR_FROM_JSON(snapshotId, snapshotId_);
+      DARABONBA_PTR_FROM_JSON(snapshotIdString, snapshotIdString_);
       DARABONBA_PTR_FROM_JSON(tagName, tagName_);
       DARABONBA_PTR_FROM_JSON(timeMillis, timeMillis_);
       DARABONBA_PTR_FROM_JSON(totalRecordCount, totalRecordCount_);
@@ -36,12 +38,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->snapshotId_ == nullptr
-        && this->tagName_ == nullptr && this->timeMillis_ == nullptr && this->totalRecordCount_ == nullptr; };
+        && this->snapshotIdString_ == nullptr && this->tagName_ == nullptr && this->timeMillis_ == nullptr && this->totalRecordCount_ == nullptr; };
     // snapshotId Field Functions 
     bool hasSnapshotId() const { return this->snapshotId_ != nullptr;};
     void deleteSnapshotId() { this->snapshotId_ = nullptr;};
     inline int64_t getSnapshotId() const { DARABONBA_PTR_GET_DEFAULT(snapshotId_, 0L) };
     inline OpenStructDlfTagDto& setSnapshotId(int64_t snapshotId) { DARABONBA_PTR_SET_VALUE(snapshotId_, snapshotId) };
+
+
+    // snapshotIdString Field Functions 
+    bool hasSnapshotIdString() const { return this->snapshotIdString_ != nullptr;};
+    void deleteSnapshotIdString() { this->snapshotIdString_ = nullptr;};
+    inline string getSnapshotIdString() const { DARABONBA_PTR_GET_DEFAULT(snapshotIdString_, "") };
+    inline OpenStructDlfTagDto& setSnapshotIdString(string snapshotIdString) { DARABONBA_PTR_SET_VALUE(snapshotIdString_, snapshotIdString) };
 
 
     // tagName Field Functions 
@@ -67,6 +76,7 @@ namespace Models
 
   protected:
     shared_ptr<int64_t> snapshotId_ {};
+    shared_ptr<string> snapshotIdString_ {};
     shared_ptr<string> tagName_ {};
     shared_ptr<int64_t> timeMillis_ {};
     shared_ptr<int64_t> totalRecordCount_ {};

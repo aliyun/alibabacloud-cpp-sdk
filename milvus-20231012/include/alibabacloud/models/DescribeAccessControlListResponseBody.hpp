@@ -82,9 +82,9 @@ namespace Models
 
 
     protected:
-      // AclId for public network access control.
+      // The ACL ID for public network access control.
       shared_ptr<string> aclId_ {};
-      // The CIDR blocks.
+      // The CIDR block.
       shared_ptr<vector<string>> cidr_ {};
     };
 
@@ -143,19 +143,19 @@ namespace Models
 
 
   protected:
-    // The detailed information about the failed permission verification.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The returned result.
+    // The response data.
     shared_ptr<DescribeAccessControlListResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> errMessage_ {};
-    // The error code returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The HTTP status code.
+    // The HTTP request status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

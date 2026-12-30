@@ -75,15 +75,10 @@ namespace Models
 
 
   protected:
-    // The DLF instance ID.
     shared_ptr<string> instanceId_ {};
-    // The DLF instance name.
     shared_ptr<string> instanceName_ {};
-    // The instance type.
     shared_ptr<string> instanceType_ {};
-    // The region ID.
     shared_ptr<string> regionId_ {};
-    // The instance status.
     shared_ptr<string> status_ {};
   };
 

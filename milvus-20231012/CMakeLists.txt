@@ -170,3 +170,14 @@ install(FILES
     "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
     DESTINATION ${INSTALL_CMAKEDIR}
 )
+
+# Version of this SDK, scoped to this target only.
+set(_sdk_version_file "${CMAKE_CURRENT_SOURCE_DIR}/sdk-version.txt")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_sdk_version_file}")
+if(EXISTS "${_sdk_version_file}")
+  file(READ "${_sdk_version_file}" _sdk_version LIMIT 256)
+  string(STRIP "${_sdk_version}" _sdk_version)
+  if(_sdk_version MATCHES "^v?([0-9]+[.][0-9]+[.][0-9]+(-[0-9A-Za-z.-]+)?([+][0-9A-Za-z.-]+)?)$")
+    target_compile_definitions(${PROJECT_NAME} PRIVATE DARABONBA_PRODUCT_VERSION="${CMAKE_MATCH_1}")
+  endif()
+endif()

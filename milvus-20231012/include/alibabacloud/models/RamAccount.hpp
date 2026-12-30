@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // Indicates whether the RAM user can be bound.
     shared_ptr<bool> bindable_ {};
-    // The display name.
     shared_ptr<string> displayName_ {};
-    // The Alibaba Cloud UID.
     shared_ptr<string> uid_ {};
-    // The RAM username.
     shared_ptr<string> userName_ {};
   };
 

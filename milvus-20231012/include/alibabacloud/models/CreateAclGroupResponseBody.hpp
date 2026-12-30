@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // Details about the access denial. This parameter is returned only if a request is denied due to insufficient RAM permissions.
+    // The access denial details. This field is returned only when access is denied due to insufficient RAM permissions.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The data returned for the request.
+    // The returned result.
     shared_ptr<bool> data_ {};
-    // The error code returned if the request fails.
+    // The error code.
     shared_ptr<string> errCode_ {};
-    // The error message returned if the request fails.
+    // The error message.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The unique ID generated for the request. Use this ID for troubleshooting.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates if the request succeeded, where a value of `true` means success.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

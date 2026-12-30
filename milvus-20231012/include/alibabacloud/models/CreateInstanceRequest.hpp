@@ -14,6 +14,7 @@ namespace Models
   class CreateInstanceRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateInstanceRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(aiFunction, aiFunction_);
       DARABONBA_PTR_TO_JSON(autoBackup, autoBackup_);
@@ -44,6 +45,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
     };
     friend void from_json(const Darabonba::Json& j, CreateInstanceRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(aiFunction, aiFunction_);
       DARABONBA_PTR_FROM_JSON(autoBackup, autoBackup_);
@@ -122,7 +124,7 @@ namespace Models
 
 
     protected:
-      // The vSwitch ID configuration in a zone.
+      // The ID of the vSwitch in the zone.
       shared_ptr<string> vswId_ {};
       // The zone.
       shared_ptr<string> zoneId_ {};
@@ -257,13 +259,13 @@ namespace Models
 
 
       protected:
-        // Specifies whether to enable the data cloud disk for QueryNode.
+        // Specifies whether to enable the QueryNode data disk.
         shared_ptr<bool> enabled_ {};
-        // The performance level of the ESSD. Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is used.
+        // The performance level (PL) of the ESSD. Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is parsed.
         shared_ptr<string> performanceLevel_ {};
-        // The capacity of the data cloud disk, in GiB.
+        // The size of the data disk. Unit: GiB.
         shared_ptr<int32_t> size_ {};
-        // The storage class of the data cloud disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.
+        // The storage class of the data disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.
         shared_ptr<string> storageClass_ {};
       };
 
@@ -320,9 +322,9 @@ namespace Models
       shared_ptr<int32_t> cuNum_ {};
       // The CU type.
       shared_ptr<string> cuType_ {};
-      // The data cloud disk configuration for QueryNode. This parameter is supported only when type is set to query.
+      // The QueryNode data disk configuration. This parameter is supported only when type is set to query.
       shared_ptr<Components::DataDisk> dataDisk_ {};
-      // The disk size type of the Query node. Set to Large for storage-optimized configurations and Normal for other configurations.
+      // The QueryNode configuration. Set to Large for storage-optimized configurations and Normal for other configurations.
       shared_ptr<string> diskSizeType_ {};
       // The number of replicas.
       // 
@@ -385,17 +387,24 @@ namespace Models
       shared_ptr<string> backupId_ {};
       // The backup name.
       shared_ptr<string> backupName_ {};
-      // The ID of the source cluster.
+      // The source cluster ID.
       shared_ptr<string> sourceClusterId_ {};
     };
 
-    virtual bool empty() const override { return this->regionId_ == nullptr
-        && this->aiFunction_ == nullptr && this->autoBackup_ == nullptr && this->autoPay_ == nullptr && this->autoRenew_ == nullptr && this->backupRestoreInfo_ == nullptr
-        && this->components_ == nullptr && this->configuration_ == nullptr && this->dbAdminPassword_ == nullptr && this->dbVersion_ == nullptr && this->encrypted_ == nullptr
-        && this->ha_ == nullptr && this->instanceName_ == nullptr && this->isMultiAzStorage_ == nullptr && this->kmsKeyId_ == nullptr && this->loadReplicas_ == nullptr
-        && this->multiZoneMode_ == nullptr && this->nodeType_ == nullptr && this->paymentDuration_ == nullptr && this->paymentDurationUnit_ == nullptr && this->paymentType_ == nullptr
-        && this->promotionNo_ == nullptr && this->resourceGroupId_ == nullptr && this->tags_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr
-        && this->zoneId_ == nullptr && this->clientToken_ == nullptr; };
+    virtual bool empty() const override { return this->dryRun_ == nullptr
+        && this->regionId_ == nullptr && this->aiFunction_ == nullptr && this->autoBackup_ == nullptr && this->autoPay_ == nullptr && this->autoRenew_ == nullptr
+        && this->backupRestoreInfo_ == nullptr && this->components_ == nullptr && this->configuration_ == nullptr && this->dbAdminPassword_ == nullptr && this->dbVersion_ == nullptr
+        && this->encrypted_ == nullptr && this->ha_ == nullptr && this->instanceName_ == nullptr && this->isMultiAzStorage_ == nullptr && this->kmsKeyId_ == nullptr
+        && this->loadReplicas_ == nullptr && this->multiZoneMode_ == nullptr && this->nodeType_ == nullptr && this->paymentDuration_ == nullptr && this->paymentDurationUnit_ == nullptr
+        && this->paymentType_ == nullptr && this->promotionNo_ == nullptr && this->resourceGroupId_ == nullptr && this->tags_ == nullptr && this->vSwitchIds_ == nullptr
+        && this->vpcId_ == nullptr && this->zoneId_ == nullptr && this->clientToken_ == nullptr; };
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline CreateInstanceRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
     // regionId Field Functions 
     bool hasRegionId() const { return this->regionId_ != nullptr;};
     void deleteRegionId() { this->regionId_ = nullptr;};
@@ -601,6 +610,8 @@ namespace Models
 
 
   protected:
+    // Specifies whether to only validate the creation request. If you set this parameter to true, only the creation parameters and purchasing conditions are validated. If the validation succeeds, the system returns HTTP 200 and success is set to true. No instance or order is created, and the ClientToken is not consumed. If you set this parameter to false or do not specify this parameter, the instance is created normally.
+    shared_ptr<bool> dryRun_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
     // Specifies whether to enable the AI function.
@@ -608,16 +619,16 @@ namespace Models
     // Specifies whether to enable automatic backup.
     shared_ptr<bool> autoBackup_ {};
     // Specifies whether to enable automatic payment. Default value: true. Valid values:
-    // - true: Enables automatic payment.
-    // - false: Generates an order without payment.
+    // - true: Automatic payment.
+    // - false: Only generates an order without payment.
     shared_ptr<bool> autoPay_ {};
-    // Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is Subscription.
+    // Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is set to Subscription.
     shared_ptr<bool> autoRenew_ {};
     // The backup and restoration information.
     shared_ptr<CreateInstanceRequest::BackupRestoreInfo> backupRestoreInfo_ {};
     // The component information.
     shared_ptr<vector<CreateInstanceRequest::Components>> components_ {};
-    // The configuration items.
+    // The configuration item.
     shared_ptr<string> configuration_ {};
     // The database password.
     shared_ptr<string> dbAdminPassword_ {};
@@ -627,7 +638,7 @@ namespace Models
     shared_ptr<string> dbVersion_ {};
     // Specifies whether to enable OSS encryption.
     shared_ptr<bool> encrypted_ {};
-    // Specifies whether to enable high availability (HA).
+    // Specifies whether to enable high availability.
     shared_ptr<bool> ha_ {};
     // The instance name.
     shared_ptr<string> instanceName_ {};
@@ -639,11 +650,11 @@ namespace Models
     shared_ptr<int32_t> loadReplicas_ {};
     // The zone configuration.
     shared_ptr<string> multiZoneMode_ {};
-    // The node type. Valid values for standalone instances: perf, enhanced, and cap. Default value: perf.
+    // The QueryNode type.
     shared_ptr<string> nodeType_ {};
     // The subscription duration.
     shared_ptr<int32_t> paymentDuration_ {};
-    // The unit of the subscription duration.
+    // The billing unit.
     shared_ptr<string> paymentDurationUnit_ {};
     // The billing method.
     // 
@@ -665,7 +676,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> zoneId_ {};
-    // Ensures the idempotence of the request. The value is generated by the client and must be unique across requests. The value can be up to 64 ASCII characters in length.
+    // The client token that is used to ensure the idempotence of the request. The client generates the token and ensures that it is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
   };
 

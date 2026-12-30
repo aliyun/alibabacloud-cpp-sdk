@@ -233,7 +233,7 @@ namespace Models
 
 
       protected:
-        // The Pod ID.
+        // The pod ID.
         shared_ptr<string> podId_ {};
         // The pod name.
         shared_ptr<string> podName_ {};
@@ -295,7 +295,7 @@ namespace Models
 
 
       protected:
-        // Specifies whether to enable the data cloud disk for the query node.
+        // Specifies whether the data cloud disk of the query node is enabled.
         shared_ptr<bool> enabled_ {};
         // The performance level of the ESSD.
         shared_ptr<string> performanceLevel_ {};
@@ -373,13 +373,13 @@ namespace Models
       shared_ptr<int32_t> cuNum_ {};
       // The CU type.
       shared_ptr<string> cuType_ {};
-      // The query node data cloud disk configuration.
+      // The data cloud disk configuration of the query node.
       shared_ptr<Components::DataDisk> dataDisk_ {};
-      // The disk size type of the query node. The value is Large for storage-optimized configurations, and Normal for other configurations.
+      // The disk size type of the query node. The value is Large for storage-optimized configurations and Normal for other configurations.
       shared_ptr<string> diskSizeType_ {};
       // The billing method of the component.
       shared_ptr<string> payType_ {};
-      // The pod list of the component.
+      // The list of pods for the component.
       shared_ptr<vector<Components::PodsList>> podsList_ {};
       // The number of replicas.
       shared_ptr<int32_t> replica_ {};
@@ -594,8 +594,8 @@ namespace Models
     // The order ID.
     shared_ptr<string> orderId_ {};
     // The billing method. Valid values:
-    // - PayAsYouGo: pay-as-you-go billing method.
-    // - Subscription: subscription.
+    // - PayAsYouGo: pay-as-you-go billing method
+    // - Subscription: subscription
     shared_ptr<string> paymentType_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
@@ -608,8 +608,8 @@ namespace Models
     // The instance status. Valid values:
     // - creating: The instance is being created.
     // - running: The instance is running.
-    // - updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.
-    // - disable: The instance is unavailable. The cluster has expired and must be renewed for activation.
+    // - updating: The instance is being updated, such as cluster scaling, configuration changes, and enabling or disabling public network access.
+    // - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
     // - deleting: The instance is being deleted.
     // - deleted: The instance is deleted.
     shared_ptr<string> status_ {};
@@ -619,7 +619,7 @@ namespace Models
     shared_ptr<vector<InstanceDetail::VSwitchIds>> vSwitchIds_ {};
     // The VPC ID.
     shared_ptr<string> vpcId_ {};
-    // The zone ID of the instance.
+    // The ID of the zone where the instance is located.
     shared_ptr<string> zoneId_ {};
   };
 

@@ -94,9 +94,9 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // AccessDeniedDetail
     shared_ptr<string> accessDeniedDetail_ {};
-    // The data returned.
+    // The returned data.
     shared_ptr<bool> data_ {};
     // The error code.
     shared_ptr<string> errCode_ {};

@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The public access control ID.
+    // The public network access control ID.
     shared_ptr<string> aclId_ {};
     // The CIDR block.
     shared_ptr<string> cidr_ {};

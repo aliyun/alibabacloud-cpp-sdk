@@ -75,15 +75,10 @@ namespace Models
 
 
   protected:
-    // The table description.
     shared_ptr<string> description_ {};
-    // The table storage location.
     shared_ptr<string> location_ {};
-    // The table format.
     shared_ptr<string> tableFormat_ {};
-    // The table name.
     shared_ptr<string> tableName_ {};
-    // The table type.
     shared_ptr<string> tableType_ {};
   };
 

@@ -147,19 +147,12 @@ namespace Models
 
 
       protected:
-        // The default number of replicas for the component.
         shared_ptr<int32_t> defaultReplicas_ {};
-        // The maximum number of replicas allowed for the component.
         shared_ptr<int32_t> maxReplicas_ {};
-        // The minimum number of replicas allowed for the component.
         shared_ptr<int32_t> minReplicas_ {};
-        // The name of the component.
         shared_ptr<string> name_ {};
-        // The list of specifications supported by the component.
         shared_ptr<vector<string>> specs_ {};
-        // The step size for adjusting the number of replicas for the component.
         shared_ptr<int32_t> step_ {};
-        // The type of the component.
         shared_ptr<string> type_ {};
       };
 
@@ -203,15 +196,10 @@ namespace Models
 
 
     protected:
-      // The list of component specification configurations.
       shared_ptr<vector<Specs::ComponentSpecs>> componentSpecs_ {};
-      // Specifies whether high-availability deployment is supported.
       shared_ptr<bool> isHA_ {};
-      // Specifies whether standalone deployment is supported.
       shared_ptr<bool> isStandalone_ {};
-      // Specifies whether Standalone Pro deployment is supported.
       shared_ptr<bool> isStandalonePro_ {};
-      // The zone deployment mode supported by the specification.
       shared_ptr<string> zoneMode_ {};
     };
 
@@ -241,11 +229,8 @@ namespace Models
 
 
   protected:
-    // The list of specifications supported by the database version.
     shared_ptr<vector<DBVersionDetail::Specs>> specs_ {};
-    // The status of the database version.
     shared_ptr<string> status_ {};
-    // The database version.
     shared_ptr<string> version_ {};
   };
 

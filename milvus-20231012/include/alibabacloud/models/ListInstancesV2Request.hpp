@@ -165,9 +165,9 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The cluster name.
     shared_ptr<string> instanceName_ {};
-    // The maximum number of records to retrieve in a single request.
+    // The maximum number of records to return in a single request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next request (not currently enabled).
+    // The pagination token for the next request. This parameter is currently not enabled.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};

@@ -329,11 +329,11 @@ namespace Models
 
 
       protected:
-        // The port of the Attu component.
+        // The Attu component port.
         shared_ptr<int32_t> attuPort_ {};
-        // The public endpoint.
+        // The public network address.
         shared_ptr<string> internetUrl_ {};
-        // The internal endpoint.
+        // The internal network address.
         shared_ptr<string> intranetUrl_ {};
         // The resource details.
         shared_ptr<vector<ClusterInfo::MilvusResourceInfoList>> milvusResourceInfoList_ {};
@@ -534,22 +534,22 @@ namespace Models
       // The instance status. Valid values:
       // - creating: The instance is being created.
       // - running: The instance is running.
-      // - updating: The instance is being upgraded, such as cluster specification changes, configuration modifications, and public endpoint toggling.
-      // - disable: The instance is unavailable because the cluster has expired and requires renewal.
+      // - updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.
+      // - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
       // - deleting: The instance is being deleted.
       // - deleted: The instance is deleted.
       shared_ptr<string> instanceStatus_ {};
       // The node type.
       shared_ptr<string> nodeType_ {};
-      // Indicates whether the public endpoint is enabled.
+      // Indicates whether public network access is enabled.
       shared_ptr<bool> openPublicNet_ {};
       // The edition details. Valid values:
-      // - trial: trial edition
-      // - standard: standard edition
+      // - trial: Starter Edition.
+      // - standard: Standard Edition.
       shared_ptr<string> packageType_ {};
       // The billing method. Valid values:
-      // - 0: pay-as-you-go
-      // - 1: subscription
+      // - 0: Pay-as-you-go.
+      // - 1: Subscription.
       shared_ptr<int32_t> payType_ {};
       // The commodity code.
       shared_ptr<string> productCode_ {};
@@ -559,7 +559,7 @@ namespace Models
       shared_ptr<string> resourceGroupId_ {};
       // The account ID of the resource owner.
       shared_ptr<string> resourceOwnerId_ {};
-      // The running duration of the instance, in seconds.
+      // The runtime of the instance, in seconds.
       shared_ptr<int32_t> runningTime_ {};
       // The security group ID.
       shared_ptr<string> sgId_ {};
@@ -573,7 +573,7 @@ namespace Models
       shared_ptr<string> vpcId_ {};
       // The vSwitch ID.
       shared_ptr<string> vswId_ {};
-      // The zone.
+      // The zone ID.
       shared_ptr<string> zoneId_ {};
     };
 

@@ -79,6 +79,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(VswId, vswId_);
         DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
         DARABONBA_PTR_TO_JSON(maintainablePeriodTimeZone, maintainablePeriodTimeZone_);
+        DARABONBA_PTR_TO_JSON(resourceOwnerId, resourceOwnerId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(AclId, aclId_);
@@ -115,6 +116,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(VswId, vswId_);
         DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
         DARABONBA_PTR_FROM_JSON(maintainablePeriodTimeZone, maintainablePeriodTimeZone_);
+        DARABONBA_PTR_FROM_JSON(resourceOwnerId, resourceOwnerId_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -326,23 +328,23 @@ namespace Models
 
 
       protected:
-        // The number of compute units (CUs) for data nodes.
+        // The number of CUs for data nodes.
         shared_ptr<int32_t> dataNodeCuNum_ {};
         // The number of replicas for data nodes.
         shared_ptr<int32_t> dataNodeReplica_ {};
-        // The number of compute units (CUs) for index nodes.
+        // The number of CUs for index nodes.
         shared_ptr<int32_t> indexNodeCuNum_ {};
         // The number of replicas for index nodes.
         shared_ptr<int32_t> indexNodeReplica_ {};
-        // The number of compute units (CUs) for MixCoordinator nodes.
+        // The number of CUs for mix coordinator nodes.
         shared_ptr<int32_t> mixCoodinatorNodeCuNum_ {};
-        // The number of replicas for MixCoordinator nodes.
+        // The number of replicas for mix coordinator nodes.
         shared_ptr<int32_t> mixCoodinatorNodeReplica_ {};
-        // The number of compute units (CUs) for proxy nodes.
+        // The number of CUs for proxy nodes.
         shared_ptr<int32_t> proxyNodeCuNum_ {};
         // The number of replicas for proxy nodes.
         shared_ptr<int32_t> proxyNodeReplica_ {};
-        // The number of compute units (CUs) for query nodes.
+        // The number of CUs for query nodes.
         shared_ptr<int32_t> queryNodeCuNum_ {};
         // The number of replicas for query nodes.
         shared_ptr<int32_t> queryNodeReplica_ {};
@@ -406,11 +408,11 @@ namespace Models
       protected:
         // The current active zone.
         shared_ptr<string> currentActiveAZ_ {};
-        // The high availability pattern.
+        // The high-availability mode.
         shared_ptr<string> mode_ {};
-        // The ID of the primary zone in the high availability deployment.
+        // The primary zone ID in the high-availability deployment.
         shared_ptr<string> primaryZoneId_ {};
-        // The ID of the secondary zone in the high availability deployment.
+        // The secondary zone ID in the high-availability deployment.
         shared_ptr<string> secondaryZoneId_ {};
       };
 
@@ -474,6 +476,7 @@ namespace Models
             DARABONBA_PTR_TO_JSON(dataDiskSize, dataDiskSize_);
             DARABONBA_PTR_TO_JSON(dataDiskStorageClass, dataDiskStorageClass_);
             DARABONBA_PTR_TO_JSON(podsList, podsList_);
+            DARABONBA_PTR_TO_JSON(serviceLocalDisk, serviceLocalDisk_);
           };
           friend void from_json(const Darabonba::Json& j, MilvusResourceInfoList& obj) { 
             DARABONBA_PTR_FROM_JSON(ComponentType, componentType_);
@@ -488,6 +491,7 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(dataDiskSize, dataDiskSize_);
             DARABONBA_PTR_FROM_JSON(dataDiskStorageClass, dataDiskStorageClass_);
             DARABONBA_PTR_FROM_JSON(podsList, podsList_);
+            DARABONBA_PTR_FROM_JSON(serviceLocalDisk, serviceLocalDisk_);
           };
           MilvusResourceInfoList() = default ;
           MilvusResourceInfoList(const MilvusResourceInfoList &) = default ;
@@ -547,7 +551,7 @@ namespace Models
           virtual bool empty() const override { return this->componentType_ == nullptr
         && this->cuNum_ == nullptr && this->cuRatio_ == nullptr && this->diskSize_ == nullptr && this->diskType_ == nullptr && this->payType_ == nullptr
         && this->replica_ == nullptr && this->zoneId_ == nullptr && this->dataDiskEnabled_ == nullptr && this->dataDiskSize_ == nullptr && this->dataDiskStorageClass_ == nullptr
-        && this->podsList_ == nullptr; };
+        && this->podsList_ == nullptr && this->serviceLocalDisk_ == nullptr; };
           // componentType Field Functions 
           bool hasComponentType() const { return this->componentType_ != nullptr;};
           void deleteComponentType() { this->componentType_ = nullptr;};
@@ -634,6 +638,13 @@ namespace Models
           inline MilvusResourceInfoList& setPodsList(vector<MilvusResourceInfoList::PodsList> && podsList) { DARABONBA_PTR_SET_RVALUE(podsList_, podsList) };
 
 
+          // serviceLocalDisk Field Functions 
+          bool hasServiceLocalDisk() const { return this->serviceLocalDisk_ != nullptr;};
+          void deleteServiceLocalDisk() { this->serviceLocalDisk_ = nullptr;};
+          inline bool getServiceLocalDisk() const { DARABONBA_PTR_GET_DEFAULT(serviceLocalDisk_, false) };
+          inline MilvusResourceInfoList& setServiceLocalDisk(bool serviceLocalDisk) { DARABONBA_PTR_SET_VALUE(serviceLocalDisk_, serviceLocalDisk) };
+
+
         protected:
           // The component type. Valid values:
           // - standalone
@@ -643,11 +654,11 @@ namespace Models
           // - index
           // - data
           shared_ptr<string> componentType_ {};
-          // The number of compute units (CUs).
+          // The number of CUs.
           shared_ptr<int32_t> cuNum_ {};
           // The CU specification. Valid values:
-          // - 4: 1 core corresponds to 4 GB.
-          // - 8: 1 core corresponds to 8 GB.
+          // * 4: 1 core corresponds to 4 GB.
+          // * 8: 1 core corresponds to 8 GB.
           shared_ptr<int32_t> cuRatio_ {};
           // The disk size.
           shared_ptr<int32_t> diskSize_ {};
@@ -659,14 +670,16 @@ namespace Models
           shared_ptr<int32_t> replica_ {};
           // The ID of the zone where the component is deployed.
           shared_ptr<string> zoneId_ {};
-          // Indicates whether the data cloud disk is enabled.
+          // Specifies whether the data disk is enabled.
           shared_ptr<bool> dataDiskEnabled_ {};
-          // The capacity of the data cloud disk. Unit: GiB.
+          // The capacity of the data disk, in GiB.
           shared_ptr<int32_t> dataDiskSize_ {};
-          // The storage class of the data cloud disk.
+          // The storage class of the data disk.
           shared_ptr<string> dataDiskStorageClass_ {};
           // The list of pods for the component.
           shared_ptr<vector<MilvusResourceInfoList::PodsList>> podsList_ {};
+          // Specifies whether the DN/SN uses a local disk. If this parameter is not returned, the legacy storage policy is used.
+          shared_ptr<bool> serviceLocalDisk_ {};
         };
 
         virtual bool empty() const override { return this->attuPort_ == nullptr
@@ -788,9 +801,9 @@ namespace Models
         shared_ptr<vector<ClusterInfo::MilvusResourceInfoList>> milvusResourceInfoList_ {};
         // The size of data stored in OSS.
         shared_ptr<string> ossStorageSize_ {};
-        // The time when the OSS storage metric is collected.
+        // The timestamp for OSS storage metrics.
         shared_ptr<int64_t> ossStorageTimestamp_ {};
-        // The port of the proxy.
+        // The proxy port.
         shared_ptr<int32_t> proxyPort_ {};
         // The TLS public domain name.
         shared_ptr<string> secureInternetUrl_ {};
@@ -800,7 +813,7 @@ namespace Models
         shared_ptr<int32_t> secureProxyPort_ {};
         // The total number of CUs.
         shared_ptr<int32_t> totalCuNum_ {};
-        // The total disk size.
+        // The total number of disks.
         shared_ptr<int32_t> totalDiskSize_ {};
       };
 
@@ -811,7 +824,7 @@ namespace Models
         && this->nodeType_ == nullptr && this->openPublicNet_ == nullptr && this->packageType_ == nullptr && this->payType_ == nullptr && this->productCode_ == nullptr
         && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->runningTime_ == nullptr && this->sgId_ == nullptr && this->tags_ == nullptr
         && this->templateVersion_ == nullptr && this->userConfig_ == nullptr && this->vSwitches_ == nullptr && this->version_ == nullptr && this->vpcId_ == nullptr
-        && this->vswId_ == nullptr && this->zoneId_ == nullptr && this->maintainablePeriodTimeZone_ == nullptr; };
+        && this->vswId_ == nullptr && this->zoneId_ == nullptr && this->maintainablePeriodTimeZone_ == nullptr && this->resourceOwnerId_ == nullptr; };
       // aclId Field Functions 
       bool hasAclId() const { return this->aclId_ != nullptr;};
       void deleteAclId() { this->aclId_ = nullptr;};
@@ -1060,10 +1073,17 @@ namespace Models
       inline Data& setMaintainablePeriodTimeZone(string maintainablePeriodTimeZone) { DARABONBA_PTR_SET_VALUE(maintainablePeriodTimeZone_, maintainablePeriodTimeZone) };
 
 
+      // resourceOwnerId Field Functions 
+      bool hasResourceOwnerId() const { return this->resourceOwnerId_ != nullptr;};
+      void deleteResourceOwnerId() { this->resourceOwnerId_ = nullptr;};
+      inline int64_t getResourceOwnerId() const { DARABONBA_PTR_GET_DEFAULT(resourceOwnerId_, 0L) };
+      inline Data& setResourceOwnerId(int64_t resourceOwnerId) { DARABONBA_PTR_SET_VALUE(resourceOwnerId_, resourceOwnerId) };
+
+
     protected:
-      // The ID of the public network access control list (ACL).
+      // The ACL ID for public network access control.
       shared_ptr<string> aclId_ {};
-      // The start time. It is a UNIX timestamp in milliseconds.
+      // The start time, which is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> beginTime_ {};
       // The bucket name.
       shared_ptr<string> bucketName_ {};
@@ -1077,16 +1097,16 @@ namespace Models
       shared_ptr<bool> enableHa_ {};
       // The encryption information of the instance.
       shared_ptr<string> encrypted_ {};
-      // The expiration time. It is a UNIX timestamp in milliseconds.
+      // The expiration time, which is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> expireTime_ {};
-      // The high availability configuration information of the instance.
+      // The high-availability configuration information of the instance.
       shared_ptr<Data::HighAvailability> highAvailability_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
       // The instance status. Valid values:
       // - creating: The instance is being created.
       // - running: The instance is running.
-      // - updating: The instance is being updated. This includes specification changes, configuration changes, and enabling or disabling public network access.
+      // - updating: The instance is being upgraded. This includes cluster specification upgrades and downgrades, configuration changes, and enabling or disabling public network access.
       // - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
       // - deleting: The instance is being deleted.
       // - deleted: The instance is deleted.
@@ -1100,19 +1120,18 @@ namespace Models
       // The zone deployment mode of the instance.
       shared_ptr<string> multiZoneMode_ {};
       // The node type. Valid values:
-      // * perf: compute-optimized
-      // * cap: storage-optimized
+      // * perf: Compute-optimized instance.
+      // * cap: Storage-optimized.
       shared_ptr<string> nodeType_ {};
       // Indicates whether public network access is enabled.
       shared_ptr<bool> openPublicNet_ {};
       // The edition details. Valid values:
-      // 
-      // - trial: starter edition
-      // - standard: standard edition
+      // - trial: Starter Edition.
+      // - standard: Standard Edition.
       shared_ptr<string> packageType_ {};
       // The billing method. Valid values:
-      // - 0: pay-as-you-go
-      // - 1: subscription
+      // - 0: Pay-as-you-go.
+      // - 1: Subscription.
       shared_ptr<int32_t> payType_ {};
       // The commodity code.
       shared_ptr<string> productCode_ {};
@@ -1140,7 +1159,10 @@ namespace Models
       shared_ptr<string> vswId_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
+      // The time zone used for the instance maintenance time window.
       shared_ptr<string> maintainablePeriodTimeZone_ {};
+      // The Alibaba Cloud account ID of the resource owner.
+      shared_ptr<int64_t> resourceOwnerId_ {};
     };
 
     virtual bool empty() const override { return this->accessDeniedDetail_ == nullptr
@@ -1198,7 +1220,7 @@ namespace Models
 
 
   protected:
-    // The access denied details.
+    // The access denial details.
     shared_ptr<string> accessDeniedDetail_ {};
     // The response data.
     shared_ptr<GetInstanceDetailResponseBody::Data> data_ {};

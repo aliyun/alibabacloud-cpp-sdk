@@ -21,7 +21,7 @@ namespace Milvus20231012
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Changes the resource group of a resource.
+       * @summary Transfers a resource to another resource group.
        *
        * @param request ChangeResourceGroupRequest
        * @param headers map
@@ -31,7 +31,7 @@ namespace Milvus20231012
       Models::ChangeResourceGroupResponse changeResourceGroupWithOptions(const Models::ChangeResourceGroupRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the resource group of a resource.
+       * @summary Transfers a resource to another resource group.
        *
        * @param request ChangeResourceGroupRequest
        * @return ChangeResourceGroupResponse
@@ -39,7 +39,7 @@ namespace Milvus20231012
       Models::ChangeResourceGroupResponse changeResourceGroup(const Models::ChangeResourceGroupRequest &request);
 
       /**
-       * @summary Creates an ACL group.
+       * @summary Creates an access control list (ACL) group.
        *
        * @param request CreateAclGroupRequest
        * @param headers map
@@ -49,7 +49,7 @@ namespace Milvus20231012
       Models::CreateAclGroupResponse createAclGroupWithOptions(const Models::CreateAclGroupRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an ACL group.
+       * @summary Creates an access control list (ACL) group.
        *
        * @param request CreateAclGroupRequest
        * @return CreateAclGroupResponse
@@ -57,7 +57,7 @@ namespace Milvus20231012
       Models::CreateAclGroupResponse createAclGroup(const Models::CreateAclGroupRequest &request);
 
       /**
-       * @summary Creates the service role required by Milvus to access other cloud products.
+       * @summary Creates the service role required for Milvus to access other Alibaba Cloud services.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -66,7 +66,7 @@ namespace Milvus20231012
       Models::CreateDefaultRoleResponse createDefaultRoleWithOptions(const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates the service role required by Milvus to access other cloud products.
+       * @summary Creates the service role required for Milvus to access other Alibaba Cloud services.
        *
        * @return CreateDefaultRoleResponse
        */
@@ -109,7 +109,7 @@ namespace Milvus20231012
       Models::DeleteInstanceResponse deleteInstance(const Models::DeleteInstanceRequest &request);
 
       /**
-       * @summary Get the public IP address whitelist of a Milvus instance.
+       * @summary Retrieves the public network access IP whitelist for a Milvus instance.
        *
        * @param request DescribeAccessControlListRequest
        * @param headers map
@@ -119,7 +119,7 @@ namespace Milvus20231012
       Models::DescribeAccessControlListResponse describeAccessControlListWithOptions(const Models::DescribeAccessControlListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Get the public IP address whitelist of a Milvus instance.
+       * @summary Retrieves the public network access IP whitelist for a Milvus instance.
        *
        * @param request DescribeAccessControlListRequest
        * @return DescribeAccessControlListResponse
@@ -199,7 +199,7 @@ namespace Milvus20231012
       Models::ListAclGroupsResponse listAclGroups(const Models::ListAclGroupsRequest &request);
 
       /**
-       * @summary Retrieves a list of Milvus instances under the current account.
+       * @summary Queries the Milvus instances under the current account.
        *
        * @param tmpReq ListInstancesRequest
        * @param headers map
@@ -209,7 +209,7 @@ namespace Milvus20231012
       Models::ListInstancesResponse listInstancesWithOptions(const Models::ListInstancesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of Milvus instances under the current account.
+       * @summary Queries the Milvus instances under the current account.
        *
        * @param request ListInstancesRequest
        * @return ListInstancesResponse
@@ -217,7 +217,7 @@ namespace Milvus20231012
       Models::ListInstancesResponse listInstances(const Models::ListInstancesRequest &request);
 
       /**
-       * @summary Searches for clusters by cluster ID or name.
+       * @summary Queries clusters by cluster ID or name.
        *
        * @param tmpReq ListInstancesV2Request
        * @param headers map
@@ -227,7 +227,7 @@ namespace Milvus20231012
       Models::ListInstancesV2Response listInstancesV2WithOptions(const Models::ListInstancesV2Request &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Searches for clusters by cluster ID or name.
+       * @summary Queries clusters by cluster ID or name.
        *
        * @param request ListInstancesV2Request
        * @return ListInstancesV2Response
@@ -253,7 +253,7 @@ namespace Milvus20231012
       Models::ModifyInstanceConfigResponse modifyInstanceConfig(const Models::ModifyInstanceConfigRequest &request);
 
       /**
-       * @summary Adds tags to resources.
+       * @summary Tags specified resources.
        *
        * @param request TagResourcesRequest
        * @param headers map
@@ -263,7 +263,7 @@ namespace Milvus20231012
       Models::TagResourcesResponse tagResourcesWithOptions(const Models::TagResourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds tags to resources.
+       * @summary Tags specified resources.
        *
        * @param request TagResourcesRequest
        * @return TagResourcesResponse
@@ -271,7 +271,7 @@ namespace Milvus20231012
       Models::TagResourcesResponse tagResources(const Models::TagResourcesRequest &request);
 
       /**
-       * @summary Remove resource tags.
+       * @summary Deletes tags.
        *
        * @param tmpReq UnTagResourcesRequest
        * @param headers map
@@ -281,7 +281,7 @@ namespace Milvus20231012
       Models::UnTagResourcesResponse unTagResourcesWithOptions(const Models::UnTagResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Remove resource tags.
+       * @summary Deletes tags.
        *
        * @param request UnTagResourcesRequest
        * @return UnTagResourcesResponse
@@ -289,7 +289,7 @@ namespace Milvus20231012
       Models::UnTagResourcesResponse unTagResources(const Models::UnTagResourcesRequest &request);
 
       /**
-       * @summary Sets the IP address whitelist for public access to a Milvus instance.
+       * @summary Configures the IP address whitelist for public network access to Milvus.
        *
        * @param request UpdateAccessControlListRequest
        * @param headers map
@@ -299,7 +299,7 @@ namespace Milvus20231012
       Models::UpdateAccessControlListResponse updateAccessControlListWithOptions(const Models::UpdateAccessControlListRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets the IP address whitelist for public access to a Milvus instance.
+       * @summary Configures the IP address whitelist for public network access to Milvus.
        *
        * @param request UpdateAccessControlListRequest
        * @return UpdateAccessControlListResponse
@@ -307,7 +307,7 @@ namespace Milvus20231012
       Models::UpdateAccessControlListResponse updateAccessControlList(const Models::UpdateAccessControlListRequest &request);
 
       /**
-       * @summary Modifies the CIDR blocks in a specified allow list group.
+       * @summary Modifies the whitelist in a group.
        *
        * @param request UpdateAclGroupCidrsRequest
        * @param headers map
@@ -317,7 +317,7 @@ namespace Milvus20231012
       Models::UpdateAclGroupCidrsResponse updateAclGroupCidrsWithOptions(const Models::UpdateAclGroupCidrsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the CIDR blocks in a specified allow list group.
+       * @summary Modifies the whitelist in a group.
        *
        * @param request UpdateAclGroupCidrsRequest
        * @return UpdateAclGroupCidrsResponse
@@ -343,7 +343,7 @@ namespace Milvus20231012
       Models::UpdateInstanceResponse updateInstance(const Models::UpdateInstanceRequest &request);
 
       /**
-       * @summary Changes the name of an instance.
+       * @summary Modifies the name of an instance.
        *
        * @param request UpdateInstanceNameRequest
        * @param headers map
@@ -353,7 +353,7 @@ namespace Milvus20231012
       Models::UpdateInstanceNameResponse updateInstanceNameWithOptions(const Models::UpdateInstanceNameRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the name of an instance.
+       * @summary Modifies the name of an instance.
        *
        * @param request UpdateInstanceNameRequest
        * @return UpdateInstanceNameResponse

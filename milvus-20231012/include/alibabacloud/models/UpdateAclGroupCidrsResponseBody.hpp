@@ -94,9 +94,9 @@ namespace Models
 
 
   protected:
-    // Details about why access was denied. Returned only when RAM denies access due to insufficient permissions.
+    // The details of the access denial. This parameter is returned only when access is denied due to insufficient RAM permissions.
     shared_ptr<string> accessDeniedDetail_ {};
-    // A value of `true` indicates that the operation was successful.
+    // The operation result.
     shared_ptr<bool> data_ {};
     // The error code.
     shared_ptr<string> errCode_ {};

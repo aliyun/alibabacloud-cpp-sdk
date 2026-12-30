@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // Specify one or more CIDR blocks, separated by commas.
+    // A comma-separated list of CIDR blocks.
     shared_ptr<string> cidrs_ {};
-    // The name of the ACL group.
+    // The ACL group name.
     shared_ptr<string> groupName_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};

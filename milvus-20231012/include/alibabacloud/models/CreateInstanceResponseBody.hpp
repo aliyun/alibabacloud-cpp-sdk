@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The returned result.
     shared_ptr<CreateInstanceResponseBody::Data> data_ {};

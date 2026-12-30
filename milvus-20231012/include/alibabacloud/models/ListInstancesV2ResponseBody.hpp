@@ -92,13 +92,13 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The list of instances.
     shared_ptr<vector<InstanceDetail>> instances_ {};
-    // The maximum number of records to retrieve in a single request.
+    // The maximum number of records to return in a single request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token (not currently enabled).
+    // The pagination token. This parameter is currently not enabled.
     shared_ptr<string> nextToken_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int32_t> total_ {};
   };
 

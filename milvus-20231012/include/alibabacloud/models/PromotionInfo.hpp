@@ -94,19 +94,12 @@ namespace Models
 
 
   protected:
-    // The available discount amount.
     shared_ptr<string> canPromFee_ {};
-    // Specifies whether the promotion is selected.
     shared_ptr<bool> isSelected_ {};
-    // The promotion description.
     shared_ptr<string> promotionDesc_ {};
-    // The promotion name.
     shared_ptr<string> promotionName_ {};
-    // The promotion option code.
     shared_ptr<string> promotionOptionCode_ {};
-    // The promotion option number.
     shared_ptr<string> promotionOptionNo_ {};
-    // Indicates whether the promotion is selected.
     shared_ptr<bool> selected_ {};
   };
 

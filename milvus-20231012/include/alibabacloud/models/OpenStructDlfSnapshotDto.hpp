@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(deltaRecordCount, deltaRecordCount_);
       DARABONBA_PTR_TO_JSON(schemaId, schemaId_);
       DARABONBA_PTR_TO_JSON(snapshotId, snapshotId_);
+      DARABONBA_PTR_TO_JSON(snapshotIdString, snapshotIdString_);
       DARABONBA_PTR_TO_JSON(timeMillis, timeMillis_);
       DARABONBA_PTR_TO_JSON(totalRecordCount, totalRecordCount_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(deltaRecordCount, deltaRecordCount_);
       DARABONBA_PTR_FROM_JSON(schemaId, schemaId_);
       DARABONBA_PTR_FROM_JSON(snapshotId, snapshotId_);
+      DARABONBA_PTR_FROM_JSON(snapshotIdString, snapshotIdString_);
       DARABONBA_PTR_FROM_JSON(timeMillis, timeMillis_);
       DARABONBA_PTR_FROM_JSON(totalRecordCount, totalRecordCount_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->changelogRecordCount_ == nullptr
-        && this->commitKind_ == nullptr && this->deltaRecordCount_ == nullptr && this->schemaId_ == nullptr && this->snapshotId_ == nullptr && this->timeMillis_ == nullptr
-        && this->totalRecordCount_ == nullptr; };
+        && this->commitKind_ == nullptr && this->deltaRecordCount_ == nullptr && this->schemaId_ == nullptr && this->snapshotId_ == nullptr && this->snapshotIdString_ == nullptr
+        && this->timeMillis_ == nullptr && this->totalRecordCount_ == nullptr; };
     // changelogRecordCount Field Functions 
     bool hasChangelogRecordCount() const { return this->changelogRecordCount_ != nullptr;};
     void deleteChangelogRecordCount() { this->changelogRecordCount_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
     inline OpenStructDlfSnapshotDto& setSnapshotId(int64_t snapshotId) { DARABONBA_PTR_SET_VALUE(snapshotId_, snapshotId) };
 
 
+    // snapshotIdString Field Functions 
+    bool hasSnapshotIdString() const { return this->snapshotIdString_ != nullptr;};
+    void deleteSnapshotIdString() { this->snapshotIdString_ = nullptr;};
+    inline string getSnapshotIdString() const { DARABONBA_PTR_GET_DEFAULT(snapshotIdString_, "") };
+    inline OpenStructDlfSnapshotDto& setSnapshotIdString(string snapshotIdString) { DARABONBA_PTR_SET_VALUE(snapshotIdString_, snapshotIdString) };
+
+
     // timeMillis Field Functions 
     bool hasTimeMillis() const { return this->timeMillis_ != nullptr;};
     void deleteTimeMillis() { this->timeMillis_ = nullptr;};
@@ -99,6 +108,7 @@ namespace Models
     shared_ptr<int64_t> deltaRecordCount_ {};
     shared_ptr<int64_t> schemaId_ {};
     shared_ptr<int64_t> snapshotId_ {};
+    shared_ptr<string> snapshotIdString_ {};
     shared_ptr<int64_t> timeMillis_ {};
     shared_ptr<int64_t> totalRecordCount_ {};
   };

@@ -127,7 +127,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tags to add to the resources. You can add up to 20 tags.
+    // The list of tags to add. You can specify up to 20 tags.
     // 
     // This parameter is required.
     shared_ptr<vector<TagResourcesRequest::Tag>> tag_ {};
