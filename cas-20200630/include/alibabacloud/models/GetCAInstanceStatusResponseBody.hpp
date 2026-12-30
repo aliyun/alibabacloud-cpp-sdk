@@ -41,6 +41,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CertTotalCount, certTotalCount_);
         DARABONBA_PTR_TO_JSON(Identifier, identifier_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(Type, type_);
         DARABONBA_PTR_TO_JSON(UseExpireTime, useExpireTime_);
@@ -52,6 +53,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CertTotalCount, certTotalCount_);
         DARABONBA_PTR_FROM_JSON(Identifier, identifier_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(Type, type_);
         DARABONBA_PTR_FROM_JSON(UseExpireTime, useExpireTime_);
@@ -69,7 +71,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->afterTime_ == nullptr
         && this->beforeTime_ == nullptr && this->certIssuedCount_ == nullptr && this->certTotalCount_ == nullptr && this->identifier_ == nullptr && this->instanceId_ == nullptr
-        && this->status_ == nullptr && this->type_ == nullptr && this->useExpireTime_ == nullptr; };
+        && this->ownerUserId_ == nullptr && this->status_ == nullptr && this->type_ == nullptr && this->useExpireTime_ == nullptr; };
       // afterTime Field Functions 
       bool hasAfterTime() const { return this->afterTime_ != nullptr;};
       void deleteAfterTime() { this->afterTime_ = nullptr;};
@@ -112,6 +114,13 @@ namespace Models
       inline InstanceStatusList& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
+      // ownerUserId Field Functions 
+      bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+      void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+      inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+      inline InstanceStatusList& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -134,45 +143,44 @@ namespace Models
 
 
     protected:
-      // The expiration date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.
+      // The expiration date of the private CA certificate. The value is a UNIX timestamp in milliseconds.
       // 
-      // > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+      // > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
       shared_ptr<int64_t> afterTime_ {};
-      // The issuance date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.
+      // The issuance date of the private CA certificate. The value is a UNIX timestamp in milliseconds.
       // 
-      // > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+      // > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
       shared_ptr<int64_t> beforeTime_ {};
-      // The number of certificates that the private CA instance has issued.
+      // The number of certificates that have been issued by the private CA instance.
       shared_ptr<int32_t> certIssuedCount_ {};
-      // The number of certificates that the private CA instance can issue.
+      // The total number of certificates that the private CA instance can issue.
       // 
-      // If the private CA is a root CA (**Type** is **ROOT**), this parameter indicates the number of intermediate CA certificates that can be issued. If the private CA is an intermediate CA (**Type** is **SUB_ROOT**), this parameter indicates the total number of client certificates and server-side certificates that can be issued.
+      // For a private root CA instance whose **Type** is **ROOT**, this parameter indicates the number of subordinate CA certificates that can be issued.
+      // For a private subordinate CA instance whose **Type** is **SUB_ROOT**, this parameter indicates the total number of client certificates and server certificates that can be issued.
       shared_ptr<int32_t> certTotalCount_ {};
       // The unique identifier of the private CA certificate.
       // 
-      // > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+      // > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
       shared_ptr<string> identifier_ {};
       // The ID of the private CA instance.
       shared_ptr<string> instanceId_ {};
+      // The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+      shared_ptr<int64_t> ownerUserId_ {};
       // The status of the private CA instance. Valid values:
       // 
-      // - **BUY**: The instance is purchased but not enabled.
-      // 
-      // - **USED**: The instance is enabled.
-      // 
-      // - **REFUND**: A refund has been issued for the instance.
-      // 
-      // - **REVOKE**: The instance is revoked.
+      // - **BUY**: Purchased but not enabled.
+      // - **USED**: Enabled.
+      // - **REFUND**: Refunded.
+      // - **REVOKE**: Revoked.
       shared_ptr<string> status_ {};
       // The type of the private CA instance. Valid values:
       // 
       // - **ROOT**: Root CA instance.
-      // 
-      // - **SUB_ROOT**: Intermediate CA instance.
+      // - **SUB_ROOT**: Subordinate CA instance.
       shared_ptr<string> type_ {};
-      // The expiration date of the private CA instance. This value is a UNIX timestamp. Unit: milliseconds.
+      // The expiration date of the private CA instance. The value is a UNIX timestamp in milliseconds.
       // 
-      // > This parameter corresponds to the subscription duration that you selected for the Private Certificate Authority (PCA) service when you purchased the instance.
+      // > This parameter corresponds to the subscription duration that you selected when you purchased the private CA instance, which is the validity period of the Private Certificate Authority.
       shared_ptr<int64_t> useExpireTime_ {};
     };
 

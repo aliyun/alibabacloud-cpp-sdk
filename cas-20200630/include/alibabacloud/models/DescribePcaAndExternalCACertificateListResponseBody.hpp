@@ -55,6 +55,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Md5, md5_);
         DARABONBA_PTR_TO_JSON(Organization, organization_);
         DARABONBA_PTR_TO_JSON(OrganizationUnit, organizationUnit_);
+        DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_TO_JSON(ParentIdentifier, parentIdentifier_);
         DARABONBA_PTR_TO_JSON(Sans, sans_);
         DARABONBA_PTR_TO_JSON(SerialNumber, serialNumber_);
@@ -79,6 +80,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Md5, md5_);
         DARABONBA_PTR_FROM_JSON(Organization, organization_);
         DARABONBA_PTR_FROM_JSON(OrganizationUnit, organizationUnit_);
+        DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_FROM_JSON(ParentIdentifier, parentIdentifier_);
         DARABONBA_PTR_FROM_JSON(Sans, sans_);
         DARABONBA_PTR_FROM_JSON(SerialNumber, serialNumber_);
@@ -104,9 +106,9 @@ namespace Models
       virtual bool empty() const override { return this->afterDate_ == nullptr
         && this->algorithm_ == nullptr && this->beforeDate_ == nullptr && this->certificateType_ == nullptr && this->commonName_ == nullptr && this->countryCode_ == nullptr
         && this->identifier_ == nullptr && this->keySize_ == nullptr && this->locality_ == nullptr && this->md5_ == nullptr && this->organization_ == nullptr
-        && this->organizationUnit_ == nullptr && this->parentIdentifier_ == nullptr && this->sans_ == nullptr && this->serialNumber_ == nullptr && this->sha2_ == nullptr
-        && this->signAlgorithm_ == nullptr && this->state_ == nullptr && this->status_ == nullptr && this->subjectDN_ == nullptr && this->x509Certificate_ == nullptr
-        && this->years_ == nullptr; };
+        && this->organizationUnit_ == nullptr && this->ownerUserId_ == nullptr && this->parentIdentifier_ == nullptr && this->sans_ == nullptr && this->serialNumber_ == nullptr
+        && this->sha2_ == nullptr && this->signAlgorithm_ == nullptr && this->state_ == nullptr && this->status_ == nullptr && this->subjectDN_ == nullptr
+        && this->x509Certificate_ == nullptr && this->years_ == nullptr; };
       // afterDate Field Functions 
       bool hasAfterDate() const { return this->afterDate_ != nullptr;};
       void deleteAfterDate() { this->afterDate_ = nullptr;};
@@ -191,6 +193,13 @@ namespace Models
       inline CertificateList& setOrganizationUnit(string organizationUnit) { DARABONBA_PTR_SET_VALUE(organizationUnit_, organizationUnit) };
 
 
+      // ownerUserId Field Functions 
+      bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+      void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+      inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+      inline CertificateList& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
       // parentIdentifier Field Functions 
       bool hasParentIdentifier() const { return this->parentIdentifier_ != nullptr;};
       void deleteParentIdentifier() { this->parentIdentifier_ = nullptr;};
@@ -262,31 +271,33 @@ namespace Models
 
 
     protected:
-      // The certificate expiration time. The value is a timestamp in milliseconds.
+      // The expiration time of the certificate. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> afterDate_ {};
-      // The certificate ID.
+      // The ID of the certificate.
       shared_ptr<string> algorithm_ {};
-      // The certificate issuance time. The value is a timestamp in milliseconds.
+      // The issuance time of the certificate. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> beforeDate_ {};
-      // The certificate type.
+      // The type of the certificate.
       shared_ptr<string> certificateType_ {};
       // The primary domain name bound to the certificate.
       shared_ptr<string> commonName_ {};
       // The country code of the certificate.
       shared_ptr<string> countryCode_ {};
-      // The certificate ID.
+      // The ID of the certificate.
       shared_ptr<string> identifier_ {};
-      // The size of the certificate key. Unit: GB.
+      // The size of the certificate key, in GB.
       shared_ptr<int32_t> keySize_ {};
       // The primary domain name bound to the certificate.
       shared_ptr<string> locality_ {};
       // The MD5 value bound to the certificate.
       shared_ptr<string> md5_ {};
-      // The certificate organization.
+      // The organization of the certificate.
       shared_ptr<string> organization_ {};
-      // The certification authority that issued the certificate.
+      // The certificate issuer.
       shared_ptr<string> organizationUnit_ {};
-      // The parent certificate ID.
+      // The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+      shared_ptr<int64_t> ownerUserId_ {};
+      // The ID of the parent certificate.
       shared_ptr<string> parentIdentifier_ {};
       // All domain names bound to the certificate.
       shared_ptr<string> sans_ {};
@@ -294,30 +305,30 @@ namespace Models
       shared_ptr<string> serialNumber_ {};
       // The primary domain name bound to the certificate.
       shared_ptr<string> sha2_ {};
-      // The certificate signature algorithm. Valid values:
+      // The signature algorithm of the certificate. Valid values:
       // - **prefix**: Prefix match.
       // - **match**: Exact match.
       // - **any**: Match all.
       shared_ptr<string> signAlgorithm_ {};
       // The certificate state. Valid values:
       // - **success**: Effective.
-      // - **checking**: Checking whether the domain name is on Alibaba Cloud Dynamic Route for CDN.
-      // - **cname_error**: The domain name is not pointed to an Alibaba Cloud Global Accelerator (GA) instance.
+      // - **checking**: Checking whether the domain name is added to Alibaba Cloud DCDN.
+      // - **cname_error**: The domain name is not switched to a Global Accelerator instance.
       // - **domain_invalid**: The domain name contains invalid characters.
       // - **unsupport_wildcard**: Wildcard domain names are not supported.
       shared_ptr<string> state_ {};
       // The certificate status. Valid values:
       // - **payed**: Paid.
-      // - **checking**: Being reviewed.
+      // - **checking**: Under review.
       // - **issued**: Issued.
       // - **revoked**: Revoked.
       // - **checked_fail**: Review failed.
       shared_ptr<string> status_ {};
-      // The certificate subject (owner), represented in DN format.
+      // The subject (owner) of the certificate, represented by a distinguished name (DN).
       shared_ptr<string> subjectDN_ {};
       // The x.509 certificate.
       shared_ptr<string> x509Certificate_ {};
-      // The number of years for which the certificate was purchased.
+      // The purchase duration of the certificate in years.
       shared_ptr<int32_t> years_ {};
     };
 
@@ -376,7 +387,7 @@ namespace Models
     shared_ptr<int32_t> pageCount_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The number of records to display per page. Default value: 50.
+    // Specifies the number of records to display on each page. Default value: 50.
     shared_ptr<int32_t> showSize_ {};
     // The total number of records.
     shared_ptr<int32_t> totalCount_ {};

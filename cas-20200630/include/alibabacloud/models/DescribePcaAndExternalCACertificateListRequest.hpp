@@ -70,9 +70,9 @@ namespace Models
     shared_ptr<int32_t> currentPage_ {};
     // The certificate identifiers. Separate multiple identifiers with commas (,).
     shared_ptr<string> identifiers_ {};
-    // The search keyword. Fuzzy search by name, domain name, or SANs is supported.
+    // The query keyword. Fuzzy search is supported by name, domain name, and SANs.
     shared_ptr<string> keyWord_ {};
-    // The number of records to display per page. Default value: 50.
+    // Specifies the number of records to display on each page. Default value: 50.
     shared_ptr<int32_t> showSize_ {};
   };
 

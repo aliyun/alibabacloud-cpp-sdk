@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CrlUrl, crlUrl_);
       DARABONBA_PTR_TO_JSON(HashCode, hashCode_);
       DARABONBA_PTR_TO_JSON(NextUpdateTime, nextUpdateTime_);
+      DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
     };
     friend void from_json(const Darabonba::Json& j, GetCaInstanceCrlAddressResponseBody& obj) { 
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CrlUrl, crlUrl_);
       DARABONBA_PTR_FROM_JSON(HashCode, hashCode_);
       DARABONBA_PTR_FROM_JSON(NextUpdateTime, nextUpdateTime_);
+      DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
     };
     GetCaInstanceCrlAddressResponseBody() = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->caInstanceStatus_ == nullptr
-        && this->caType_ == nullptr && this->crlUrl_ == nullptr && this->hashCode_ == nullptr && this->nextUpdateTime_ == nullptr && this->requestId_ == nullptr; };
+        && this->caType_ == nullptr && this->crlUrl_ == nullptr && this->hashCode_ == nullptr && this->nextUpdateTime_ == nullptr && this->ownerUserId_ == nullptr
+        && this->requestId_ == nullptr; };
     // caInstanceStatus Field Functions 
     bool hasCaInstanceStatus() const { return this->caInstanceStatus_ != nullptr;};
     void deleteCaInstanceStatus() { this->caInstanceStatus_ = nullptr;};
@@ -76,6 +79,13 @@ namespace Models
     inline GetCaInstanceCrlAddressResponseBody& setNextUpdateTime(string nextUpdateTime) { DARABONBA_PTR_SET_VALUE(nextUpdateTime_, nextUpdateTime) };
 
 
+    // ownerUserId Field Functions 
+    bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+    void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+    inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+    inline GetCaInstanceCrlAddressResponseBody& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
@@ -86,14 +96,16 @@ namespace Models
   protected:
     // The status of the CA instance.
     shared_ptr<string> caInstanceStatus_ {};
-    // The CA type.
+    // The type of the CA.
     shared_ptr<string> caType_ {};
     // The CRL URL.
     shared_ptr<string> crlUrl_ {};
-    // The hash code used to identify whether new revoked certificates exist in the CRL.
+    // Indicates whether the CRL contains newly revoked certificates.
     shared_ptr<string> hashCode_ {};
-    // The next update time of the CRL. The value is a UNIX timestamp in milliseconds.
+    // The next update time of the CRL. The value is a timestamp in milliseconds.
     shared_ptr<string> nextUpdateTime_ {};
+    // The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+    shared_ptr<int64_t> ownerUserId_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
   };

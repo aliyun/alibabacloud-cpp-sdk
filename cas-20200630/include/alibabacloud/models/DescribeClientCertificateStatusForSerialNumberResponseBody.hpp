@@ -79,16 +79,16 @@ namespace Models
 
 
     protected:
-      // The date when the certificate was revoked. This value is a UNIX timestamp in milliseconds.
+      // The date when the certificate was revoked. The value is a timestamp in milliseconds.
       // 
-      // > This parameter is returned only when **Status** is **revoked** (indicating that the certificate has been revoked).
+      // > This parameter is returned only when **Status** is set to **revoked**, which indicates that the certificate is revoked.
       shared_ptr<int64_t> revokeTime_ {};
       // The serial number of the certificate.
       shared_ptr<string> serialNumber_ {};
       // The current status of the certificate. Valid values:
       // 
-      // - **good**: The certificate has not been revoked.
-      // - **revoked**: The certificate has been revoked.
+      // - **good**: The certificate is not revoked.
+      // - **revoked**: The certificate is revoked.
       // - **unknown**: The server cannot determine the status of the certificate.
       shared_ptr<string> status_ {};
     };
@@ -112,9 +112,9 @@ namespace Models
 
 
   protected:
-    // The certificate status details.
+    // The detailed information about the certificate status.
     shared_ptr<vector<DescribeClientCertificateStatusForSerialNumberResponseBody::CertificateStatus>> certificateStatus_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

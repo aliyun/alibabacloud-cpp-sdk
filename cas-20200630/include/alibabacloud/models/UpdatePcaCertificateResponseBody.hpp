@@ -115,25 +115,24 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that you attempted to perform.
+      // The unauthorized action that is attempted.
       shared_ptr<string> authAction_ {};
-      // The identity that is used for authorization in the request. Valid values:
-      // 
-      // - RAM user: UID of the RAM user
-      // 
+      // The identity used for authentication in the request. Valid values:
+      // - RAM user: the UID of the RAM user
       // - RAM role: RoleName:RoleSessionName
-      // 
-      // - Federated user: ProviderType/ProviderName
+      // - Federated: ProviderType/ProviderName
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The ID of the Alibaba Cloud account to which the authorized principal belongs.
+      // AuthPrincipalOwnerId
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // The type of the identity.
+      // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The complete diagnostic information that is encrypted.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason why the authorization failed. Valid values: ExplicitDeny: The authorization is explicitly denied. ImplicitDeny: The authorization is implicitly denied.
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: explicit denial
+      // - ImplicitDeny: implicit denial
       shared_ptr<string> noPermissionType_ {};
-      // The type of the policy.
+      // The policy type.
       shared_ptr<string> policyType_ {};
     };
 
@@ -156,9 +155,9 @@ namespace Models
 
 
   protected:
-    // The error details of the authorization.
+    // The authentication error details.
     shared_ptr<UpdatePcaCertificateResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

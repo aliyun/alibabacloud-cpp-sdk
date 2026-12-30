@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of your CA certificates, including root and subordinate CA certificates.
+    // The number of CA certificates that have been created, including root CA certificates and subordinate CA certificates.
     shared_ptr<int32_t> totalCount_ {};
   };
 

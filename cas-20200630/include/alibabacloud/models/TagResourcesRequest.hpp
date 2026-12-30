@@ -74,9 +74,9 @@ namespace Models
 
 
     protected:
-      // The key of the tag.
+      // The tag key. Valid values of N: 1 to 20. You can specify up to 20 tag keys. Examples: tag.1.key, tag.2.key, ..., tag.20.key.
       shared_ptr<string> key_ {};
-      // The value of the tag.
+      // The tag value. Valid values of N: 1 to 20.
       shared_ptr<string> value_ {};
     };
 
@@ -115,19 +115,19 @@ namespace Models
 
 
   protected:
-    // The ID of the region.
+    // The region of the organization to which the certificate owner belongs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The IDs of the resources.
+    // The resource ID.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};
-    // The type of the resource. Set the value to **instance**.
+    // The resource type. Default value: **instance**.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tags to add to the resources. You can specify up to 20 tags.
+    // The tags of the resource.
     shared_ptr<vector<TagResourcesRequest::Tag>> tag_ {};
   };
 

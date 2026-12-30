@@ -72,7 +72,7 @@ namespace Models
     shared_ptr<string> certificateChain_ {};
     // The unique identifier of the certificate.
     shared_ptr<string> identifier_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The CA certificate identifier.
+    // The identifier of the CA certificate.
     shared_ptr<string> caIdentifier_ {};
-    // The zone ID of the China Application Security (CAS) instance.
+    // The ID of the zone where the CAS instance resides.
     shared_ptr<string> uuid_ {};
   };
 

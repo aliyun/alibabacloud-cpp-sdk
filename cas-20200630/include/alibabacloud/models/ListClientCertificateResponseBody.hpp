@@ -300,31 +300,28 @@ namespace Models
 
 
     protected:
-      // The expiration date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.
+      // The expiration date of the certificate. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> afterDate_ {};
-      // The type of the encryption algorithm of the certificate. Valid values:
+      // The type of the encryption algorithm used for the certificate. Valid values:
       // 
-      // - **RSA**: RSA algorithm.
-      // 
-      // - **ECC**: ECC algorithm.
-      // 
-      // - **SM2**: SM2 algorithm.
+      // - **RSA**: RSA algorithm
+      // - **ECC**: ECC algorithm
+      // - **SM2**: SM2 algorithm
       shared_ptr<string> algorithm_ {};
-      // The name of the issued certificate.
+      // The name set for the issued certificate.
       shared_ptr<string> aliasName_ {};
-      // The issuance date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.
+      // The issuance date of the certificate. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> beforeDate_ {};
       // The type of the certificate. Valid values:
       // 
-      // - **CLIENT**: a client certificate.
-      // 
-      // - **SERVER**: a server-side certificate.
+      // - **CLIENT**: client certificate
+      // - **SERVER**: server certificate
       shared_ptr<string> certificateType_ {};
       // The common name of the certificate.
       shared_ptr<string> commonName_ {};
-      // The country code of the country where the organization associated with the issuing subordinate CA certificate is located.
+      // The country code of the organization associated with the intermediate CA certificate that issued the certificate.
       // 
-      // For more information about country codes, see the **Country codes** section of [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+      // For more information about country codes, see the **Country code** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
       shared_ptr<string> countryCode_ {};
       // The custom identifier, which is a unique key.
       shared_ptr<string> customIdentifier_ {};
@@ -336,33 +333,29 @@ namespace Models
       shared_ptr<string> identifier_ {};
       // The key length of the certificate.
       shared_ptr<int32_t> keySize_ {};
-      // The city where the organization associated with the issuing subordinate CA certificate is located.
+      // The name of the city where the organization associated with the intermediate CA certificate that issued the certificate is located.
       shared_ptr<string> locality_ {};
       // The MD5 fingerprint of the certificate.
       shared_ptr<string> md5_ {};
-      // The name of the organization that is associated with the issuing subordinate CA certificate.
+      // The name of the organization associated with the intermediate CA certificate that issued the certificate.
       shared_ptr<string> organization_ {};
-      // The name of the department of the organization that is associated with the issuing subordinate certificate authority (CA) certificate.
+      // The name of the department under the organization associated with the intermediate CA certificate that issued the certificate.
       shared_ptr<string> organizationUnit_ {};
-      // The unique identifier of the subordinate CA certificate that issued this certificate.
+      // The unique identifier of the intermediate CA certificate that issued the certificate.
       shared_ptr<string> parentIdentifier_ {};
       // The ID of the resource group to which the certificate belongs.
       shared_ptr<string> resourceGroupId_ {};
-      // The Subject Alternative Name (SAN) extension of the certificate. This extension indicates other domain names, IP addresses, and so on that are associated with the certificate.
+      // The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses associated with the certificate.
       // 
-      // This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:
+      // This parameter is represented as a string converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
+      // Each SAN extension struct includes the following parameters:
       // 
-      // - **Type**: The type of the extension. This parameter is of the Integer type. Valid values:
-      // 
-      //   - **1**: an email address.
-      // 
-      //   - **2**: a domain name.
-      // 
-      //   - **6**: a Uniform Resource Identifier (URI).
-      // 
-      //   - **7**: an IP address.
-      // 
-      // - **Value**: The content of the extension. This parameter is of the String type.
+      // - **Type**: the type of the extension. This parameter is of the INTEGER type. Valid values:
+      // 	- **1**: email address
+      // 	- **2**: domain name
+      // 	- **6**: Uniform Resource Identifier (URI)
+      // 	- **7**: IP address
+      // - **Value**: the content of the extension. This parameter is of the STRING type.
       shared_ptr<string> sans_ {};
       // The serial number of the certificate.
       shared_ptr<string> serialNumber_ {};
@@ -370,40 +363,23 @@ namespace Models
       shared_ptr<string> sha2_ {};
       // The signature algorithm of the certificate.
       shared_ptr<string> signAlgorithm_ {};
-      // <props="china">The name of the province, municipality, or autonomous region where the organization associated with the issuing subordinate CA certificate is located.
-      // <props="intl">The name of the province or state where the organization associated with the issuing subordinate CA certificate is located.
+      // <props="china">The name of the province, municipality, or autonomous region where the organization associated with the intermediate CA certificate that issued the certificate is located.
+      // <props="intl">The name of the province or state where the organization associated with the intermediate CA certificate that issued the certificate is located.
       shared_ptr<string> state_ {};
       // The status of the certificate. Valid values:
       // 
       // - **ISSUE**: The certificate is issued.
-      // 
       // - **REVOKE**: The certificate is revoked.
       shared_ptr<string> status_ {};
-      // The Distinguished Name (DN) of the certificate. The DN indicates the user of the certificate and contains the following information:
+      // The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
       // 
-      // - **C**: The country.
-      // 
-      // - **O**: The organization.
-      // 
-      // - **OU**: The department.
-      // 
-      // - **L**: The city.
-      // 
-      // <props="china">
-      // 
-      // - **ST**: The province, municipality, or autonomous region.
-      // 
-      // 
-      // 
-      // 
-      // <props="intl">
-      // 
-      // - **ST**: The province or state.
-      // 
-      // 
-      // 
-      // 
-      // - **CN**: The common name.
+      // - **C**: the country.
+      // - **O**: the organization.
+      // - **OU**: the organizational unit.
+      // - **L**: the locality.
+      // <props="china">- **ST**: the province, municipality, or autonomous region.
+      // <props="intl">- **ST**: the province or state.
+      // - **CN**: the common name.
       shared_ptr<string> subjectDN_ {};
       // The content of the certificate.
       shared_ptr<string> x509Certificate_ {};
@@ -464,11 +440,11 @@ namespace Models
 
 
   protected:
-    // A list of details about the client or server-side certificates.
+    // The list of details about client certificates or server certificates.
     shared_ptr<vector<ListClientCertificateResponseBody::CertificateList>> certificateList_ {};
-    // The page number of the returned page.
+    // The page number of the current page.
     shared_ptr<int32_t> currentPage_ {};
-    // Paging parameter: the maximum number of entries in the result set.
+    // The maximum number of results returned for a paginated query.
     shared_ptr<int32_t> maxResults_ {};
     // The total number of pages.
     shared_ptr<int32_t> pageCount_ {};
@@ -476,7 +452,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The number of certificates returned per page.
     shared_ptr<int32_t> showSize_ {};
-    // The total number of client and server-side certificates that are queried.
+    // The total number of client certificates and server certificates queried.
     shared_ptr<int64_t> totalCount_ {};
   };
 

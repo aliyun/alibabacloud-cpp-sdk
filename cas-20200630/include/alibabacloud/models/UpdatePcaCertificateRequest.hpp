@@ -122,17 +122,17 @@ namespace Models
 
 
   protected:
-    // The alias of the certificate.
+    // The name of the issued certificate.
     shared_ptr<string> aliasName_ {};
-    // A client token used to ensure the idempotence of the request. The client generates this value to make sure that it is unique among different requests. The token can be a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
+    // Ensures the idempotence of the request. The client generates the value of this parameter. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
     shared_ptr<string> clientToken_ {};
-    // The unique identifier of the CA certificate.
+    // The unique identifier of the CA certificate to be queried.
     // 
-    // > Call [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) to query the unique identifiers of all CA certificates.
+    // > You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) to query the unique identifiers of all CA certificates.
     shared_ptr<string> identifier_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // A list of tags.
+    // The list of tags.
     shared_ptr<vector<UpdatePcaCertificateRequest::Tags>> tags_ {};
   };
 

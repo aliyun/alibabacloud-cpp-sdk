@@ -68,15 +68,15 @@ namespace Models
   protected:
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The ID of the destination resource group.
+    // The ID of the resource group.
     // 
     // This parameter is required.
     shared_ptr<string> resourceGroupId_ {};
-    // The ID of the resource to move.
+    // The ID of the resource whose resource group is to be changed.
     // 
     // This parameter is required.
     shared_ptr<string> resourceId_ {};
-    // The type of the resource. Set the value to **instance**.
+    // The resource type. Valid values: **instance**.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

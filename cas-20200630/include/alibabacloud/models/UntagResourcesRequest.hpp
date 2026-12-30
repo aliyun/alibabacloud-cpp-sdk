@@ -80,7 +80,10 @@ namespace Models
 
 
   protected:
-    // Specifies whether to remove all tags. This parameter takes effect only when TagKey.N is empty. Valid values: true and false. Default value: false.
+    // Specifies whether to remove all tags. This parameter takes effect only when TagKey.N is empty. Valid values:
+    // - true
+    // - false
+    // Default value: false.
     shared_ptr<bool> all_ {};
     // The region ID.
     // 
@@ -90,7 +93,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};
-    // The type of the resource. Set the value to **instance**.
+    // The resource type. Set the value to **instance**.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

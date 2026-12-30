@@ -176,11 +176,10 @@ namespace Models
 
 
     protected:
-      // The maximum number of entries returned for this call.
+      // The maximum number of entries to return for the current request.
       shared_ptr<int32_t> maxResults_ {};
-      // The token that is used to start the next query. If this parameter is empty, no more results exist.
+      // The token for the next query. An empty value indicates that no more results are available.
       shared_ptr<string> nextToken_ {};
-      // The tag resources.
       shared_ptr<Data::TagResources> tagResources_ {};
     };
 
@@ -203,9 +202,9 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The data returned by the API operation.
     shared_ptr<ListTagResourcesResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

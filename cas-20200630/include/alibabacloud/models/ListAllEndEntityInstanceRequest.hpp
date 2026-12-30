@@ -84,17 +84,23 @@ namespace Models
 
 
   protected:
-    // The page number. Default value: 1.
+    // The page number of the instance list.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries to return for this call.
+    // The maximum number of entries to return in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to retrieve the next page of results. You can get this token from the \\`NextToken\\` response parameter of the previous query.
+    // The token used to start the next query. If NextToken is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // The ID of the parent instance.
+    // 
+    // This parameter is actually required. If it is not provided, the API returns MissingParameter.ParentId (400).
+    // 
+    // The resource type and acquisition method (console list) corresponding to this integer ID.
     shared_ptr<int64_t> parentId_ {};
-    // Specifies whether to return information about the billing type in the response. Valid values: -**0**: The information is not returned. -**1**: The information is returned.
+    // Specifies whether to include billing type information in the response. Valid values:
+    // - **0**: Do not include.
+    // - **1**: Include.
     shared_ptr<int32_t> recursiveChildren_ {};
-    // The number of entries to return on each page. Default value: 20.
+    // The maximum number of entries to return on each page during a paged query.
     shared_ptr<int32_t> showSize_ {};
   };
 

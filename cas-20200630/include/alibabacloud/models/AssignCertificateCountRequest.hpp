@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The identifier of the CA certificate.
+    // The identifier of the CA certificate. Only end-entity (SUB_ROOT) CA instances are accepted. You can call the ListPcaCaCertificate operation to obtain a list of valid CAs that contain IssuerIdentifier. Required: You must specify at least one of Id and CaIdentifier. If neither is specified, the API returns MissingParameter.Id/CaIdentifier (400).
     shared_ptr<string> caIdentifier_ {};
-    // The total number of certificate records.
+    // The total number of certificate records. If this parameter is not specified, the API returns MissingParameter.CertTotalCount (400).
     shared_ptr<int32_t> certTotalCount_ {};
-    // The ID of the data source to which the certificate belongs.
+    // The ID of the data source to which the certificate belongs. Required: You must specify at least one of Id and CaIdentifier. If neither is specified, the API returns MissingParameter.Id/CaIdentifier (400).
     shared_ptr<int64_t> id_ {};
   };
 

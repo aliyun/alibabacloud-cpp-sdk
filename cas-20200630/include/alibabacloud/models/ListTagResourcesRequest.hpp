@@ -78,9 +78,9 @@ namespace Models
 
 
     protected:
-      // The key of the tag to query. You can specify multiple tag keys. n is a positive integer.
+      // The key of the tag to query. You can specify multiple tag keys. N is a positive integer.
       shared_ptr<string> key_ {};
-      // The tag value. The value of n can be from 1 to 20.
+      // The tag value. Valid values of N: 1 to 20.
       shared_ptr<string> value_ {};
     };
 
@@ -133,9 +133,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return for this call.
+    // The maximum number of entries to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to start the next query. If this parameter is empty, no more results exist.
+    // The token for the next query. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 
@@ -143,11 +143,11 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The resource ID.
     shared_ptr<vector<string>> resourceId_ {};
-    // The resource type. Set the value to **instance**.
+    // The resource type. Default value: **instance**.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The information about the instances and tags that are queried.
+    // The information about the queried instances and tags.
     shared_ptr<vector<ListTagResourcesRequest::Tag>> tag_ {};
   };
 

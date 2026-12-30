@@ -61,6 +61,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Md5, md5_);
         DARABONBA_PTR_TO_JSON(Organization, organization_);
         DARABONBA_PTR_TO_JSON(OrganizationUnit, organizationUnit_);
+        DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_TO_JSON(ParentIdentifier, parentIdentifier_);
         DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
         DARABONBA_PTR_TO_JSON(Sans, sans_);
@@ -99,6 +100,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Md5, md5_);
         DARABONBA_PTR_FROM_JSON(Organization, organization_);
         DARABONBA_PTR_FROM_JSON(OrganizationUnit, organizationUnit_);
+        DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
         DARABONBA_PTR_FROM_JSON(ParentIdentifier, parentIdentifier_);
         DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
         DARABONBA_PTR_FROM_JSON(Sans, sans_);
@@ -163,7 +165,7 @@ namespace Models
       protected:
         // The tag key.
         shared_ptr<string> tagKey_ {};
-        // The tag value.
+        // The tag.
         shared_ptr<string> tagValue_ {};
       };
 
@@ -172,9 +174,10 @@ namespace Models
         && this->certRemainingCount_ == nullptr && this->certTotalCount_ == nullptr && this->certificateType_ == nullptr && this->clusterId_ == nullptr && this->commonName_ == nullptr
         && this->countryCode_ == nullptr && this->crlDay_ == nullptr && this->crlStatus_ == nullptr && this->crlUrl_ == nullptr && this->fullAlgorithm_ == nullptr
         && this->identifier_ == nullptr && this->issuerType_ == nullptr && this->keyIndex_ == nullptr && this->keySize_ == nullptr && this->locality_ == nullptr
-        && this->md5_ == nullptr && this->organization_ == nullptr && this->organizationUnit_ == nullptr && this->parentIdentifier_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->sans_ == nullptr && this->serialNumber_ == nullptr && this->sha2_ == nullptr && this->signAlgorithm_ == nullptr && this->state_ == nullptr
-        && this->status_ == nullptr && this->subjectDN_ == nullptr && this->tags_ == nullptr && this->x509Certificate_ == nullptr && this->years_ == nullptr; };
+        && this->md5_ == nullptr && this->organization_ == nullptr && this->organizationUnit_ == nullptr && this->ownerUserId_ == nullptr && this->parentIdentifier_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->sans_ == nullptr && this->serialNumber_ == nullptr && this->sha2_ == nullptr && this->signAlgorithm_ == nullptr
+        && this->state_ == nullptr && this->status_ == nullptr && this->subjectDN_ == nullptr && this->tags_ == nullptr && this->x509Certificate_ == nullptr
+        && this->years_ == nullptr; };
       // afterDate Field Functions 
       bool hasAfterDate() const { return this->afterDate_ != nullptr;};
       void deleteAfterDate() { this->afterDate_ = nullptr;};
@@ -343,6 +346,13 @@ namespace Models
       inline Certificate& setOrganizationUnit(string organizationUnit) { DARABONBA_PTR_SET_VALUE(organizationUnit_, organizationUnit) };
 
 
+      // ownerUserId Field Functions 
+      bool hasOwnerUserId() const { return this->ownerUserId_ != nullptr;};
+      void deleteOwnerUserId() { this->ownerUserId_ = nullptr;};
+      inline int64_t getOwnerUserId() const { DARABONBA_PTR_GET_DEFAULT(ownerUserId_, 0L) };
+      inline Certificate& setOwnerUserId(int64_t ownerUserId) { DARABONBA_PTR_SET_VALUE(ownerUserId_, ownerUserId) };
+
+
       // parentIdentifier Field Functions 
       bool hasParentIdentifier() const { return this->parentIdentifier_ != nullptr;};
       void deleteParentIdentifier() { this->parentIdentifier_ = nullptr;};
@@ -436,54 +446,54 @@ namespace Models
       // 
       // - **RSA**: RSA algorithm.
       // - **ECC**: ECC algorithm.
-      // - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+      // - **SM2**: SM2 algorithm.
       shared_ptr<string> algorithm_ {};
       // The issuance date of the CA certificate. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> beforeDate_ {};
       // The complete certificate chain.
       shared_ptr<string> caCertChain_ {};
-      // The number of certificates issued by the private CA instance.
+      // The number of certificates that have been issued by the private CA instance.
       shared_ptr<int64_t> certIssuedCount_ {};
-      // The maximum validity period for certificates issued by the CA, specified by certMaxTime. Unit: days.
+      // The maximum validity period of an issued certificate, which is specified by the certMaxTime parameter of the CA. Unit: days.
       shared_ptr<int32_t> certMaxTime_ {};
-      // The number of remaining certificate quotas available for allocation.
+      // The number of remaining certificate quotas that can be allocated.
       shared_ptr<int64_t> certRemainingCount_ {};
       // The total number of purchased certificate quotas.
       shared_ptr<int64_t> certTotalCount_ {};
       // The type of the CA certificate. Valid values:
       // 
       // - **ROOT**: root CA certificate.
-      // - **SUB_ROOT**: sub-CA certificate.
+      // - **SUB_ROOT**: subordinate CA certificate.
       shared_ptr<string> certificateType_ {};
-      // The identifier of the hardware security module (HSM) cluster. (The CA is enabled by using an HSM.)
+      // The identifier of the hardware security module (HSM) cluster. This parameter is returned when the CA is enabled by using an HSM.
       shared_ptr<string> clusterId_ {};
       // The common name or abbreviation of the organization associated with the CA certificate.
       shared_ptr<string> commonName_ {};
       // The country code of the organization associated with the CA certificate.
       // 
-      // For more information about country codes, see the **International codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+      // For more information about country codes, see the **Country codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
       shared_ptr<string> countryCode_ {};
-      // The CRL validity period, ranging from 1 to 365 days.
+      // The validity period of the CRL. Valid values: 1 to 365. Unit: days.
       shared_ptr<int32_t> crlDay_ {};
-      // The certificate revocation list (CRL) status (enabling status).
+      // The status of the certificate revocation list (CRL).
       shared_ptr<string> crlStatus_ {};
-      // The CRL URL.
+      // The URL of the CRL.
       shared_ptr<string> crlUrl_ {};
-      // The algorithm with key length.
+      // The algorithm that includes the key length.
       shared_ptr<string> fullAlgorithm_ {};
       // The unique identifier of the CA certificate.
       shared_ptr<string> identifier_ {};
-      // The issuing CA authority. Valid values:
+      // The authority that issued the CA. Valid values:
       // 
       // - local: private certificate.
       // - iTrusChina: compliant CA.
       // - external: externally imported.
       shared_ptr<string> issuerType_ {};
-      // The key index position in the HSM. (The CA is enabled by using an HSM.)
+      // The index of the HSM key. This parameter is returned when the CA is enabled by using an HSM.
       shared_ptr<int32_t> keyIndex_ {};
       // The key length of the CA certificate.
       shared_ptr<int32_t> keySize_ {};
-      // The city where the organization associated with the CA certificate is located.
+      // The name of the city where the organization associated with the CA certificate is located.
       shared_ptr<string> locality_ {};
       // The MD5 fingerprint of the CA certificate.
       shared_ptr<string> md5_ {};
@@ -491,13 +501,15 @@ namespace Models
       shared_ptr<string> organization_ {};
       // The name of the department in the organization associated with the CA certificate.
       shared_ptr<string> organizationUnit_ {};
-      // The unique identifier of the root CA certificate that issued this CA certificate.
+      // The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+      shared_ptr<int64_t> ownerUserId_ {};
+      // The unique identifier of the root CA certificate that issued the CA certificate.
       // 
-      // > This parameter is returned only when **CertificateType** is **SUB_ROOT** (sub-CA certificate).
+      // > This parameter is returned only when **CertificateType** is set to **SUB_ROOT**, which indicates a subordinate CA certificate.
       shared_ptr<string> parentIdentifier_ {};
       // The ID of the resource group to which the certificate belongs.
       shared_ptr<string> resourceGroupId_ {};
-      // **[Deprecated]** This parameter is deprecated.
+      // The subject alternative names (SANs) of the certificate.
       shared_ptr<string> sans_ {};
       // The serial number of the CA certificate.
       shared_ptr<string> serialNumber_ {};
@@ -505,23 +517,23 @@ namespace Models
       shared_ptr<string> sha2_ {};
       // The signature algorithm of the CA certificate.
       shared_ptr<string> signAlgorithm_ {};
-      // <props="china">The province, municipality, or autonomous region where the organization associated with the CA certificate is located.
-      // <props="intl">The province or state where the organization associated with the CA certificate is located.
+      // <props="china">The name of the province, municipality, or autonomous region where the organization associated with the CA certificate is located.
+      // <props="intl">The name of the province or state where the organization associated with the CA certificate is located.
       shared_ptr<string> state_ {};
       // The status of the CA certificate. Valid values:
       // 
-      // - **ISSUE**: issued.
-      // - **REVOKE**: revoked.
+      // - **ISSUE**: The certificate is issued.
+      // - **REVOKE**: The certificate is revoked.
       shared_ptr<string> status_ {};
-      // The subject attributes of the CA certificate, which include the following information:
+      // The subject attributes of the CA certificate. The attributes include the following information:
       // 
-      // - **C**: The country code of the organization.
-      // - **O**: The name of the organization.
-      // - **OU**: The department of the organization.
-      // - **L**: The city where the organization is located.
-      // <props="china">- **ST**: The province, municipality, or autonomous region where the organization is located.
-      // <props="intl">- **ST**: The province or state where the organization is located.
-      // - **CN**: The common name or abbreviation of the organization.
+      // - **C**: the country code of the organization.
+      // - **O**: the name of the organization.
+      // - **OU**: the department in the organization.
+      // - **L**: the city where the organization is located.
+      // <props="china">- **ST**: the province, municipality, or autonomous region where the organization is located.
+      // <props="intl">- **ST**: the province or state where the organization is located.
+      // - **CN**: the common name or abbreviation of the organization.
       shared_ptr<string> subjectDN_ {};
       // The list of tags.
       shared_ptr<vector<Certificate::Tags>> tags_ {};
@@ -559,7 +571,7 @@ namespace Models
   protected:
     // The details of the CA certificate.
     shared_ptr<DescribeCACertificateResponseBody::Certificate> certificate_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The validity period of the CA certificate. Unit: years.
     shared_ptr<int32_t> years_ {};

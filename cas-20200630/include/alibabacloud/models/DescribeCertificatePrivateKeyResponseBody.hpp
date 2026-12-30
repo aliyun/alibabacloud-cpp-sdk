@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The encrypted content of the private key.
+    // The content of the encrypted private key.
     shared_ptr<string> encryptedData_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

@@ -240,54 +240,54 @@ namespace Models
 
 
     protected:
-      // The expiration time of the certificate in UTC/GMT.
+      // The expiration time of the certificate (UTC/GMT).
       shared_ptr<string> afterDate_ {};
-      // The service expiration time of the client certificate, in timestamp format. Unit: milliseconds.
-      // >The **BeforeTime** and **AfterTime** parameters must both be empty or both be specified.
+      // The service expiration time of the client certificate. The value is a timestamp. Unit: milliseconds.
+      // >**BeforeTime** and **AfterTime** must be both empty or both specified.
       shared_ptr<int64_t> afterTime_ {};
       // The algorithm type.
       shared_ptr<string> algorithm_ {};
-      // The name of the issued certificate.
+      // The name set for the issued certificate.
       shared_ptr<string> aliasName_ {};
-      // The issuance time of the certificate in UTC/GMT.
+      // The issuance time of the certificate (UTC/GMT).
       shared_ptr<string> beforeDate_ {};
-      // The issuance time of the client certificate, in timestamp format. The default value is the time when you call this operation. Unit: milliseconds.
+      // The issuance time of the client certificate. The value is a timestamp. Default value: the time when you call this operation. Unit: milliseconds.
       // 
-      // >The **BeforeTime** and **AfterTime** parameters must both be empty or both be specified.
+      // >**BeforeTime** and **AfterTime** must be both empty or both specified.
       shared_ptr<int64_t> beforeTime_ {};
-      // The certificate type. Valid values:
+      // The type of the certificate. Valid values:
       // 
-      // - free: free certificate.
-      // - cas: China Security certificate.
-      // - upload: custom upload.
+      // - free: Free certificate.
+      // - cas: Cloud Shield certificate.
+      // - upload: Custom upload.
       shared_ptr<string> certificateType_ {};
       // The primary domain name bound to the certificate.
       shared_ptr<string> commonName_ {};
-      // The user-defined identifier, which serves as a unique key.
+      // The custom identifier of the user, which is a unique key.
       shared_ptr<string> customIdentifier_ {};
       // The extended field.
       shared_ptr<string> extra_ {};
-      // The data source ID of the certificate order.
+      // The ID of the data source to which the certificate order belongs.
       shared_ptr<int64_t> id_ {};
       // The certificate identifier.
       shared_ptr<string> identifier_ {};
-      // Indicates whether the certificate can be used. Valid values:
+      // Specifies whether the certificate can be used. Valid values:
       // 
       // - true: The certificate can be used.
       // - false: The certificate cannot be used.
       shared_ptr<bool> keyExportable_ {};
       // The organization of the certificate.
       shared_ptr<string> organization_ {};
-      // The name of the company or organization to which the certificate purchaser belongs.
+      // The name of the company or organization to which the user who purchased the certificate belongs.
       shared_ptr<string> organizationUnit_ {};
       // The certificate serial number.
       shared_ptr<string> serialNumber_ {};
-      // The certificate status. Valid values:
+      // The status of the certificate. Valid values:
       // 
       // - ISSUE: Normal.
       // - REVOKE: Revoked.
       shared_ptr<string> status_ {};
-      // The subscription relationship ID.
+      // The ID of the subscription relationship.
       shared_ptr<string> subjectDn_ {};
       // The certificate tags.
       shared_ptr<vector<string>> tags_ {};
@@ -357,11 +357,11 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> currentPage_ {};
-    // The data source ID to which the certificates belong.
+    // The ID of the data source to which the certificate belongs.
     shared_ptr<vector<ListCertResponseBody::List>> list_ {};
-    // The maximum number of entries to return.
+    // The maximum number of entries to return in this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. If this parameter is empty, no more results exist.
+    // The token used to start the next query. If NextToken is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // The total number of pages.
     shared_ptr<int32_t> pageCount_ {};
