@@ -140,7 +140,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned for the current request.
+    // The maximum number of entries returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next query. Valid values:
     // 

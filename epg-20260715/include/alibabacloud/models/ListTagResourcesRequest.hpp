@@ -124,7 +124,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return per page when paging through a paged query. Valid values: 1 to 1000. Default value: 20.
+    // The maximum number of entries to return per page in a paging query. Valid values: 1 to 1000. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next query. Valid values:
     // 

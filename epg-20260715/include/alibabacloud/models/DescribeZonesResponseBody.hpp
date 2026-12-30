@@ -70,7 +70,7 @@ namespace Models
 
 
     protected:
-      // The zone name.
+      // The name of the zone.
       shared_ptr<string> localName_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};

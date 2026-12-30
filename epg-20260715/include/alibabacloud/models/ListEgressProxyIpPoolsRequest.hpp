@@ -82,7 +82,9 @@ namespace Models
 
 
     protected:
+      // The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
+      // The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -154,13 +156,24 @@ namespace Models
 
 
   protected:
+    // Filters by egress proxy gateway ID.
     shared_ptr<vector<string>> egressProxyGatewayIds_ {};
+    // Filters by egress proxy IP pool ID.
     shared_ptr<vector<string>> egressProxyIpPoolIds_ {};
+    // Filters by egress proxy IP pool name.
     shared_ptr<vector<string>> egressProxyIpPoolNames_ {};
+    // The maximum number of entries to return per page during paging. Valid values: 1 to 1000. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
+    // The token for the next query. Valid values:
+    // 
+    // - For the first query or when no next query is required, leave this parameter empty.
+    // - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
+    // The number of entries to skip during paging. Default value: 0.
     shared_ptr<int32_t> skip_ {};
+    // Filters by the status of the egress proxy IP pool.
     shared_ptr<string> status_ {};
+    // Filters by tag.
     shared_ptr<vector<ListEgressProxyIpPoolsRequest::Tag>> tag_ {};
   };
 

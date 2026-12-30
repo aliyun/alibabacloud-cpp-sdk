@@ -158,16 +158,15 @@ namespace Models
     shared_ptr<vector<string>> egressProxyConfigurationIds_ {};
     // The list of egress proxy configuration names.
     shared_ptr<vector<string>> egressProxyConfigurationNames_ {};
-    // The maximum number of entries to return per page during paging in a paged query. Valid values: 0 to 1000. Default value: 20.
+    // The maximum number of entries to return per page for paging. Valid values: 0 to 1000. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. Valid values:
-    // 
-    // - Leave this parameter empty for the first query or when no next query is required.
-    // - If a next query is required, set this parameter to the value of NextToken returned from the previous API call.
+    // The token used to query the next page of results. Valid values:
+    // - Leave this parameter empty for the first query or when no subsequent query is required.
+    // - If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The number of entries to skip during paging in a paged query. The value must be greater than or equal to 0. Default value: 0.
+    // The number of entries to skip for paging. The value must be greater than or equal to 0. Default value: 0.
     shared_ptr<int32_t> skip_ {};
     // Filters egress proxy configurations by status. Valid values:
     // 
@@ -175,7 +174,7 @@ namespace Models
     // 
     // - **Available**: The egress proxy configuration is available.
     // 
-    // - **Configuring**: The specifications of the egress proxy configuration are being changed.
+    // - **Configuring**: The egress proxy configuration is being modified.
     shared_ptr<string> status_ {};
     // The list of tags.
     shared_ptr<vector<ListEgressProxyConfigurationsRequest::Tag>> tag_ {};

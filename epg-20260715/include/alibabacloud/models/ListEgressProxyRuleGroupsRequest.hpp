@@ -82,7 +82,9 @@ namespace Models
 
 
     protected:
+      // The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
+      // The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -152,13 +154,34 @@ namespace Models
 
 
   protected:
+    // The list of egress proxy rule group IDs.
     shared_ptr<vector<string>> egressProxyRuleGroupIds_ {};
+    // The list of egress proxy rule group names.
     shared_ptr<vector<string>> egressProxyRuleGroupNames_ {};
+    // The maximum number of entries per page. Valid values: 0 to 1000. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
+    // The token for the next query. Valid values:
+    // 
+    // - Leave this parameter empty for the first query or when no next query is required.
+    // - If a next query is required, set the value to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
+    // The number of entries to skip. The value must be greater than or equal to 0. Default value: 0.
     shared_ptr<int32_t> skip_ {};
+    // Filters the results by the status of the egress proxy rule group. Valid values:
+    // 
+    // - **Provisioning**: being created
+    // 
+    // - **Available**: available
+    // 
+    // - **Configuring**: being modified
+    // 
+    // - **Attaching**: being associated
+    // 
+    // - **Detaching**: being disassociated
     shared_ptr<string> status_ {};
+    // The list of tags used to filter the results.
     shared_ptr<vector<ListEgressProxyRuleGroupsRequest::Tag>> tag_ {};
   };
 

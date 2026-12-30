@@ -38,6 +38,8 @@ namespace Models
 
 
   protected:
+    // The ID of the egress proxy IP pool.
+    // 
     // This parameter is required.
     shared_ptr<string> egressProxyIpPoolId_ {};
   };

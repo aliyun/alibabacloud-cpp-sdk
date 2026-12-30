@@ -80,8 +80,12 @@ namespace Models
 
 
     protected:
+      // The ID of the egress proxy rule group.
+      // 
       // This parameter is required.
       shared_ptr<string> egressProxyRuleGroupId_ {};
+      // The priority of the egress proxy rule group in the egress proxy configuration. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+      // 
       // This parameter is required.
       shared_ptr<int32_t> priority_ {};
     };
@@ -133,10 +137,24 @@ namespace Models
 
 
     protected:
+      // The default action to be executed in the PostResponse phase (after the response is returned) when traffic does not hit any rules. This phase supports only the Allow value (default), which allows the traffic.
+      // 
       // This parameter is required.
       shared_ptr<string> postResponse_ {};
+      // The default action to be executed in the PreDns phase (before DNS resolution) when traffic does not hit any rules. Valid values:
+      // 
+      // - **Allow**: allows the traffic.
+      // 
+      // - **Deny**: denies the traffic.
+      // 
       // This parameter is required.
       shared_ptr<string> preDns_ {};
+      // The default action to be executed in the PreRequest phase (before request forwarding) when traffic does not hit any rules. Valid values:
+      // 
+      // - **Allow**: allows the traffic.
+      // 
+      // - **Deny**: denies the traffic.
+      // 
       // This parameter is required.
       shared_ptr<string> preRequest_ {};
     };
@@ -198,13 +216,29 @@ namespace Models
 
 
   protected:
+    // The client token that is used to ensure the idempotence of the request.
+    // 
+    // You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+    // 
+    // > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
     shared_ptr<string> clientToken_ {};
+    // The default actions to be executed in each effective phase (PreDns, PreRequest, and PostResponse) when traffic does not hit any rules.
     shared_ptr<UpdateEgressProxyConfigurationAttributeRequest::DefaultRulePhaseActions> defaultRulePhaseActions_ {};
+    // The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
     shared_ptr<string> description_ {};
+    // Specifies whether to perform only a dry run. Valid values:
+    // 
+    // - **true**: performs a dry run and does not update the configuration. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // 
+    // - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
+    // The ID of the egress proxy configuration.
+    // 
     // This parameter is required.
     shared_ptr<string> egressProxyConfigurationId_ {};
+    // The name of the egress proxy configuration. The name must be 2 to 128 characters in length, start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-).
     shared_ptr<string> egressProxyConfigurationName_ {};
+    // The list of referenced egress proxy rule groups.
     shared_ptr<vector<UpdateEgressProxyConfigurationAttributeRequest::EgressProxyRuleGroups>> egressProxyRuleGroups_ {};
   };
 

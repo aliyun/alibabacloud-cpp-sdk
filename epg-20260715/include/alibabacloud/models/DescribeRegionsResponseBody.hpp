@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The region list.
+    // The list of regions.
     shared_ptr<vector<DescribeRegionsResponseBody::Regions>> regions_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

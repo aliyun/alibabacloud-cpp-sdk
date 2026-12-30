@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EgressProxyRuleGroupId, egressProxyRuleGroupId_);
       DARABONBA_PTR_TO_JSON(EgressProxyRuleGroupName, egressProxyRuleGroupName_);
       DARABONBA_PTR_TO_JSON(EgressProxyRules, egressProxyRules_);
+      DARABONBA_PTR_TO_JSON(ForwardPolicy, forwardPolicy_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EgressProxyRuleGroupId, egressProxyRuleGroupId_);
       DARABONBA_PTR_FROM_JSON(EgressProxyRuleGroupName, egressProxyRuleGroupName_);
       DARABONBA_PTR_FROM_JSON(EgressProxyRules, egressProxyRules_);
+      DARABONBA_PTR_FROM_JSON(ForwardPolicy, forwardPolicy_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -86,8 +88,90 @@ namespace Models
 
 
     protected:
+      // The tag key. The key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
+      // The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
+    };
+
+    class ForwardPolicy : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const ForwardPolicy& obj) { 
+        DARABONBA_PTR_TO_JSON(Mode, mode_);
+        DARABONBA_PTR_TO_JSON(UpstreamProxies, upstreamProxies_);
+      };
+      friend void from_json(const Darabonba::Json& j, ForwardPolicy& obj) { 
+        DARABONBA_PTR_FROM_JSON(Mode, mode_);
+        DARABONBA_PTR_FROM_JSON(UpstreamProxies, upstreamProxies_);
+      };
+      ForwardPolicy() = default ;
+      ForwardPolicy(const ForwardPolicy &) = default ;
+      ForwardPolicy(ForwardPolicy &&) = default ;
+      ForwardPolicy(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~ForwardPolicy() = default ;
+      ForwardPolicy& operator=(const ForwardPolicy &) = default ;
+      ForwardPolicy& operator=(ForwardPolicy &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class UpstreamProxies : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const UpstreamProxies& obj) { 
+          DARABONBA_PTR_TO_JSON(EgressProxyUpstreamId, egressProxyUpstreamId_);
+        };
+        friend void from_json(const Darabonba::Json& j, UpstreamProxies& obj) { 
+          DARABONBA_PTR_FROM_JSON(EgressProxyUpstreamId, egressProxyUpstreamId_);
+        };
+        UpstreamProxies() = default ;
+        UpstreamProxies(const UpstreamProxies &) = default ;
+        UpstreamProxies(UpstreamProxies &&) = default ;
+        UpstreamProxies(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~UpstreamProxies() = default ;
+        UpstreamProxies& operator=(const UpstreamProxies &) = default ;
+        UpstreamProxies& operator=(UpstreamProxies &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->egressProxyUpstreamId_ == nullptr; };
+        // egressProxyUpstreamId Field Functions 
+        bool hasEgressProxyUpstreamId() const { return this->egressProxyUpstreamId_ != nullptr;};
+        void deleteEgressProxyUpstreamId() { this->egressProxyUpstreamId_ = nullptr;};
+        inline string getEgressProxyUpstreamId() const { DARABONBA_PTR_GET_DEFAULT(egressProxyUpstreamId_, "") };
+        inline UpstreamProxies& setEgressProxyUpstreamId(string egressProxyUpstreamId) { DARABONBA_PTR_SET_VALUE(egressProxyUpstreamId_, egressProxyUpstreamId) };
+
+
+      protected:
+        // The ID of the upstream proxy.
+        shared_ptr<string> egressProxyUpstreamId_ {};
+      };
+
+      virtual bool empty() const override { return this->mode_ == nullptr
+        && this->upstreamProxies_ == nullptr; };
+      // mode Field Functions 
+      bool hasMode() const { return this->mode_ != nullptr;};
+      void deleteMode() { this->mode_ = nullptr;};
+      inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+      inline ForwardPolicy& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+      // upstreamProxies Field Functions 
+      bool hasUpstreamProxies() const { return this->upstreamProxies_ != nullptr;};
+      void deleteUpstreamProxies() { this->upstreamProxies_ = nullptr;};
+      inline const vector<ForwardPolicy::UpstreamProxies> & getUpstreamProxies() const { DARABONBA_PTR_GET_CONST(upstreamProxies_, vector<ForwardPolicy::UpstreamProxies>) };
+      inline vector<ForwardPolicy::UpstreamProxies> getUpstreamProxies() { DARABONBA_PTR_GET(upstreamProxies_, vector<ForwardPolicy::UpstreamProxies>) };
+      inline ForwardPolicy& setUpstreamProxies(const vector<ForwardPolicy::UpstreamProxies> & upstreamProxies) { DARABONBA_PTR_SET_VALUE(upstreamProxies_, upstreamProxies) };
+      inline ForwardPolicy& setUpstreamProxies(vector<ForwardPolicy::UpstreamProxies> && upstreamProxies) { DARABONBA_PTR_SET_RVALUE(upstreamProxies_, upstreamProxies) };
+
+
+    protected:
+      // The forwarding mode. Valid values:
+      // - Direct: direct forwarding
+      // - UpstreamProxy: forwarding through an upstream proxy
+      shared_ptr<string> mode_ {};
+      // The list of associated upstream proxies.
+      shared_ptr<vector<ForwardPolicy::UpstreamProxies>> upstreamProxies_ {};
     };
 
     class EgressProxyRules : public Darabonba::Model {
@@ -193,8 +277,67 @@ namespace Models
 
 
         protected:
+          // The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
+          // 
+          // - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+          // 
+          // - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+          // 
+          // - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When used, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+          // 
+          // - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
           shared_ptr<string> conditionKey_ {};
+          // The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:
+          // 
+          // - **StringEquals**: exact string equality.
+          // 
+          // - **StringNotEquals**: string inequality.
+          // 
+          // - **StringEqualsIgnoreCase**: case-insensitive exact string equality.
+          // 
+          // - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+          // 
+          // - **StringPrefixMatch**: string prefix match.
+          // 
+          // - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+          // 
+          // - **StringPrefixNotMatch**: string prefix mismatch.
+          // 
+          // - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+          // 
+          // - **StringSuffixMatch**: string suffix match.
+          // 
+          // - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+          // 
+          // - **StringSuffixNotMatch**: string suffix mismatch.
+          // 
+          // - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+          // 
+          // - **StringRegexMatch**: string regular expression match.
+          // 
+          // - **StringRegexNotMatch**: string regular expression mismatch.
+          // 
+          // - **StringWildcardMatch**: string wildcard match.
+          // 
+          // - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+          // 
+          // - **StringWildcardNotMatch**: string wildcard mismatch.
+          // 
+          // - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+          // 
+          // - **IpAddress**: the source IP address belongs to the specified IP address or CIDR block.
+          // 
+          // - **NotIpAddress**: the source IP address does not belong to the specified IP address or CIDR block.
           shared_ptr<string> conditionOperator_ {};
+          // The list of condition values.
           shared_ptr<vector<string>> conditionValues_ {};
         };
 
@@ -253,12 +396,23 @@ namespace Models
 
 
       protected:
+        // The action to perform on the matched traffic after the rule is hit. Valid values:
+        // 
+        // - **Allow**: allows the traffic that matches the rule to pass through.
+        // 
+        // - **Deny**: denies the traffic that matches the rule.
         shared_ptr<string> action_ {};
+        // The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
         shared_ptr<vector<PreRequest::Conditions>> conditions_ {};
+        // The time when the egress proxy rule was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
         shared_ptr<string> createTime_ {};
+        // The description of the egress proxy rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
         shared_ptr<string> description_ {};
+        // The ID of the egress proxy rule.
         shared_ptr<string> egressProxyRuleId_ {};
+        // The name of the egress proxy rule. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
         shared_ptr<string> egressProxyRuleName_ {};
+        // The priority of the egress proxy rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Rule priorities must be unique within the same phase of a rule group.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -342,8 +496,67 @@ namespace Models
 
 
         protected:
+          // The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
+          // 
+          // - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+          // 
+          // - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+          // 
+          // - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When used, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+          // 
+          // - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
           shared_ptr<string> conditionKey_ {};
+          // The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:
+          // 
+          // - **StringEquals**: exact string equality.
+          // 
+          // - **StringNotEquals**: string inequality.
+          // 
+          // - **StringEqualsIgnoreCase**: case-insensitive exact string equality.
+          // 
+          // - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+          // 
+          // - **StringPrefixMatch**: string prefix match.
+          // 
+          // - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+          // 
+          // - **StringPrefixNotMatch**: string prefix mismatch.
+          // 
+          // - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+          // 
+          // - **StringSuffixMatch**: string suffix match.
+          // 
+          // - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+          // 
+          // - **StringSuffixNotMatch**: string suffix mismatch.
+          // 
+          // - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+          // 
+          // - **StringRegexMatch**: string regular expression match.
+          // 
+          // - **StringRegexNotMatch**: string regular expression mismatch.
+          // 
+          // - **StringWildcardMatch**: string wildcard match.
+          // 
+          // - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+          // 
+          // - **StringWildcardNotMatch**: string wildcard mismatch.
+          // 
+          // - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+          // 
+          // - **IpAddress**: the source IP address belongs to the specified IP address or CIDR block.
+          // 
+          // - **NotIpAddress**: the source IP address does not belong to the specified IP address or CIDR block.
           shared_ptr<string> conditionOperator_ {};
+          // The list of condition values.
           shared_ptr<vector<string>> conditionValues_ {};
         };
 
@@ -402,12 +615,23 @@ namespace Models
 
 
       protected:
+        // The action to perform on the matched traffic after the rule is hit. Valid values:
+        // 
+        // - **Allow**: allows the traffic that matches the rule to pass through.
+        // 
+        // - **Deny**: denies the traffic that matches the rule.
         shared_ptr<string> action_ {};
+        // The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
         shared_ptr<vector<PreDns::Conditions>> conditions_ {};
+        // The time when the egress proxy rule was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
         shared_ptr<string> createTime_ {};
+        // The description of the egress proxy rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
         shared_ptr<string> description_ {};
+        // The ID of the egress proxy rule.
         shared_ptr<string> egressProxyRuleId_ {};
+        // The name of the egress proxy rule. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
         shared_ptr<string> egressProxyRuleName_ {};
+        // The priority of the egress proxy rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Rule priorities must be unique within the same phase of a rule group.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -491,8 +715,67 @@ namespace Models
 
 
         protected:
+          // The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
+          // 
+          // - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+          // 
+          // - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+          // 
+          // - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+          // 
+          // - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When used, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+          // 
+          // - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
           shared_ptr<string> conditionKey_ {};
+          // The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:
+          // 
+          // - **StringEquals**: exact string equality.
+          // 
+          // - **StringNotEquals**: string inequality.
+          // 
+          // - **StringEqualsIgnoreCase**: case-insensitive exact string equality.
+          // 
+          // - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+          // 
+          // - **StringPrefixMatch**: string prefix match.
+          // 
+          // - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+          // 
+          // - **StringPrefixNotMatch**: string prefix mismatch.
+          // 
+          // - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+          // 
+          // - **StringSuffixMatch**: string suffix match.
+          // 
+          // - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+          // 
+          // - **StringSuffixNotMatch**: string suffix mismatch.
+          // 
+          // - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+          // 
+          // - **StringRegexMatch**: string regular expression match.
+          // 
+          // - **StringRegexNotMatch**: string regular expression mismatch.
+          // 
+          // - **StringWildcardMatch**: string wildcard match.
+          // 
+          // - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+          // 
+          // - **StringWildcardNotMatch**: string wildcard mismatch.
+          // 
+          // - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+          // 
+          // - **IpAddress**: the source IP address belongs to the specified IP address or CIDR block.
+          // 
+          // - **NotIpAddress**: the source IP address does not belong to the specified IP address or CIDR block.
           shared_ptr<string> conditionOperator_ {};
+          // The list of condition values.
           shared_ptr<vector<string>> conditionValues_ {};
         };
 
@@ -551,12 +834,23 @@ namespace Models
 
 
       protected:
+        // The action to perform on the matched traffic after the rule is hit. Valid values:
+        // 
+        // - **Allow**: allows the traffic that matches the rule to pass through.
+        // 
+        // - **Deny**: denies the traffic that matches the rule.
         shared_ptr<string> action_ {};
+        // The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
         shared_ptr<vector<PostResponse::Conditions>> conditions_ {};
+        // The time when the egress proxy rule was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
         shared_ptr<string> createTime_ {};
+        // The description of the egress proxy rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
         shared_ptr<string> description_ {};
+        // The ID of the egress proxy rule.
         shared_ptr<string> egressProxyRuleId_ {};
+        // The name of the egress proxy rule. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
         shared_ptr<string> egressProxyRuleName_ {};
+        // The priority of the egress proxy rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Rule priorities must be unique within the same phase of a rule group.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -590,14 +884,17 @@ namespace Models
 
 
     protected:
+      // The list of rules for the PostResponse stage (after the response is returned).
       shared_ptr<vector<EgressProxyRules::PostResponse>> postResponse_ {};
+      // The list of rules in the PreDns phase (before DNS resolution).
       shared_ptr<vector<EgressProxyRules::PreDns>> preDns_ {};
+      // The list of rules in the PreRequest phase (before request forwarding).
       shared_ptr<vector<EgressProxyRules::PreRequest>> preRequest_ {};
     };
 
     virtual bool empty() const override { return this->createTime_ == nullptr
         && this->description_ == nullptr && this->egressProxyIpPoolId_ == nullptr && this->egressProxyRuleGroupId_ == nullptr && this->egressProxyRuleGroupName_ == nullptr && this->egressProxyRules_ == nullptr
-        && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr; };
+        && this->forwardPolicy_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr; };
     // createTime Field Functions 
     bool hasCreateTime() const { return this->createTime_ != nullptr;};
     void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -642,6 +939,15 @@ namespace Models
     inline GetEgressProxyRuleGroupAttributeResponseBody& setEgressProxyRules(GetEgressProxyRuleGroupAttributeResponseBody::EgressProxyRules && egressProxyRules) { DARABONBA_PTR_SET_RVALUE(egressProxyRules_, egressProxyRules) };
 
 
+    // forwardPolicy Field Functions 
+    bool hasForwardPolicy() const { return this->forwardPolicy_ != nullptr;};
+    void deleteForwardPolicy() { this->forwardPolicy_ = nullptr;};
+    inline const GetEgressProxyRuleGroupAttributeResponseBody::ForwardPolicy & getForwardPolicy() const { DARABONBA_PTR_GET_CONST(forwardPolicy_, GetEgressProxyRuleGroupAttributeResponseBody::ForwardPolicy) };
+    inline GetEgressProxyRuleGroupAttributeResponseBody::ForwardPolicy getForwardPolicy() { DARABONBA_PTR_GET(forwardPolicy_, GetEgressProxyRuleGroupAttributeResponseBody::ForwardPolicy) };
+    inline GetEgressProxyRuleGroupAttributeResponseBody& setForwardPolicy(const GetEgressProxyRuleGroupAttributeResponseBody::ForwardPolicy & forwardPolicy) { DARABONBA_PTR_SET_VALUE(forwardPolicy_, forwardPolicy) };
+    inline GetEgressProxyRuleGroupAttributeResponseBody& setForwardPolicy(GetEgressProxyRuleGroupAttributeResponseBody::ForwardPolicy && forwardPolicy) { DARABONBA_PTR_SET_RVALUE(forwardPolicy_, forwardPolicy) };
+
+
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
@@ -673,15 +979,37 @@ namespace Models
 
 
   protected:
+    // The time when the egress rule group was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> createTime_ {};
+    // The description of the egress proxy rule group. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
     shared_ptr<string> description_ {};
+    // The ID of the egress IP pool associated with the egress proxy rule group.
     shared_ptr<string> egressProxyIpPoolId_ {};
+    // The ID of the egress proxy rule group.
     shared_ptr<string> egressProxyRuleGroupId_ {};
+    // The name of the egress proxy rule group. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
     shared_ptr<string> egressProxyRuleGroupName_ {};
+    // The list of egress proxy rules. The rules are grouped by effective phase and sorted by priority in ascending order within the same phase.
     shared_ptr<GetEgressProxyRuleGroupAttributeResponseBody::EgressProxyRules> egressProxyRules_ {};
+    // The forwarding policy. This field is not returned when the forwarding mode is Direct and no upstream proxy is associated.
+    shared_ptr<GetEgressProxyRuleGroupAttributeResponseBody::ForwardPolicy> forwardPolicy_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
+    // The status of the egress rule group. Valid values:
+    // 
+    // - **Provisioning**: creating
+    // 
+    // - **Available**: available
+    // 
+    // - **Configuring**: changing specifications
+    // 
+    // - **Attaching**: attaching
+    // 
+    // - **Detaching**: detaching
     shared_ptr<string> status_ {};
+    // The tags of the egress rule group.
     shared_ptr<vector<GetEgressProxyRuleGroupAttributeResponseBody::Tags>> tags_ {};
   };
 

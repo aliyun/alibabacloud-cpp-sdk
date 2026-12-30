@@ -113,7 +113,9 @@ namespace Models
 
 
       protected:
+        // The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         shared_ptr<string> key_ {};
+        // The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
         shared_ptr<string> value_ {};
       };
 
@@ -193,15 +195,33 @@ namespace Models
 
 
     protected:
+      // The time when the egress proxy gateway instance was created. The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
       shared_ptr<string> createTime_ {};
+      // The ID of the default egress IP pool for the egress proxy gateway instance. Traffic that does not match any egress rules uses the default egress IP pool.
       shared_ptr<string> defaultEgressProxyIpPoolId_ {};
+      // The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
       shared_ptr<string> description_ {};
+      // The ID of the egress proxy configuration associated with the egress proxy gateway instance.
       shared_ptr<string> egressProxyConfigurationId_ {};
+      // The ID of the egress proxy gateway instance.
       shared_ptr<string> egressProxyGatewayId_ {};
+      // The name of the egress proxy gateway instance. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain Chinese characters, letters, digits, periods (.), underscores (_), and hyphens (-).
       shared_ptr<string> egressProxyGatewayName_ {};
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
+      // The status of the egress proxy gateway instance. Valid values:
+      // 
+      // - **Provisioning**: The instance is being created.
+      // 
+      // - **Active**: The instance is running.
+      // 
+      // - **Configuring**: The instance is being reconfigured.
+      // 
+      // - **Inactive**: The instance is stopped.
       shared_ptr<string> status_ {};
+      // The list of tags.
       shared_ptr<vector<EgressProxyGateways::Tags>> tags_ {};
+      // The ID of the VPC to which the egress proxy gateway instance belongs.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -245,10 +265,18 @@ namespace Models
 
 
   protected:
+    // The list of egress proxy gateway instances.
     shared_ptr<vector<ListEgressProxyGatewaysResponseBody::EgressProxyGateways>> egressProxyGateways_ {};
+    // The maximum number of entries returned for this request.
     shared_ptr<int32_t> maxResults_ {};
+    // The token used to retrieve the next page of results. Valid values:
+    // 
+    // - If NextToken is empty, no subsequent query is required.
+    // - If NextToken is returned, the value indicates the token used to start the next query.
     shared_ptr<string> nextToken_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The total number of egress proxy gateway instances that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

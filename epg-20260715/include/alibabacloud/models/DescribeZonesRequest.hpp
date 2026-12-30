@@ -39,8 +39,9 @@ namespace Models
 
   protected:
     // The supported languages. Valid values:
+    // 
     // - **zh-CN**: Chinese
-    // - **en-US**: English (default)
+    // - **en-US** (default): English
     // - **ja**: Japanese
     shared_ptr<string> acceptLanguage_ {};
   };

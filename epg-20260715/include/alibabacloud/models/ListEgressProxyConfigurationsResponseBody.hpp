@@ -170,11 +170,11 @@ namespace Models
     protected:
       // The time when the egress proxy configuration was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+      // The description of the egress proxy configuration. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
       shared_ptr<string> description_ {};
       // The ID of the egress proxy configuration.
       shared_ptr<string> egressProxyConfigurationId_ {};
-      // The name of the egress proxy configuration. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+      // The name of the egress proxy configuration. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
       shared_ptr<string> egressProxyConfigurationName_ {};
       // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
@@ -184,7 +184,7 @@ namespace Models
       // 
       // - **Available**: The egress proxy configuration is available.
       // 
-      // - **Configuring**: The specifications of the egress proxy configuration are being changed.
+      // - **Configuring**: The egress proxy configuration is being modified.
       shared_ptr<string> status_ {};
       // The list of tags.
       shared_ptr<vector<EgressProxyConfigurations::Tags>> tags_ {};
@@ -232,12 +232,12 @@ namespace Models
   protected:
     // The list of egress proxy configurations.
     shared_ptr<vector<ListEgressProxyConfigurationsResponseBody::EgressProxyConfigurations>> egressProxyConfigurations_ {};
-    // The maximum number of entries returned for the current request.
+    // The maximum number of entries returned for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query. Valid values:
+    // The token used to query the next page of results. Valid values:
     // 
-    // - If NextToken is empty, no next query is required.
-    // - If NextToken is returned, the value indicates the token for the next query.
+    // - If NextToken is empty, no subsequent query is required.
+    // - If NextToken has a value, the value is the token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

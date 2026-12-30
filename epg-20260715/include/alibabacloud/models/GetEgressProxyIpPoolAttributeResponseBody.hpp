@@ -124,8 +124,11 @@ namespace Models
 
 
       protected:
+        // The ID of the elastic IP address (EIP) instance. This parameter is returned when the AddressType parameter is set to Internet.
         shared_ptr<string> eipAllocationId_ {};
+        // The private IPv4 address. When the AddressType parameter is set to Intranet, this is a private IPv4 address within the vSwitch CIDR block.
         shared_ptr<string> privateIpv4Address_ {};
+        // The public IPv4 address. When the AddressType parameter is set to Internet, this is the public IPv4 address that corresponds to the elastic IP address (EIP).
         shared_ptr<string> publicIpv4Address_ {};
       };
 
@@ -155,8 +158,11 @@ namespace Models
 
 
     protected:
+      // The list of IP addresses in the zone.
       shared_ptr<vector<ZoneMappings::IpAddresses>> ipAddresses_ {};
+      // The ID of the vSwitch that corresponds to the zone. Private IPv4 addresses are allocated from the CIDR block of this vSwitch.
       shared_ptr<string> vSwitchId_ {};
+      // The zone ID. You can call the DescribeZones operation to query information about zones in a region.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -198,7 +204,9 @@ namespace Models
 
 
     protected:
+      // The tag key. The key can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
+      // The tag value. The value can be up to 256 characters in length and cannot contain `http://` or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -302,18 +310,51 @@ namespace Models
 
 
   protected:
+    // The address type of the egress proxy IP pool. Valid values:
+    // 
+    // - **Intranet**: private IP address. Only private IPv4 addresses (PrivateIpv4Address) within a vSwitch can be added.
+    // 
+    // - **Internet**: public IP address. Only elastic IP addresses (EipAllocationId) can be added.
     shared_ptr<string> addressType_ {};
+    // The time when the egress proxy IP pool was created. The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
     shared_ptr<string> createTime_ {};
+    // The description of the egress proxy IP pool. The description must be 2 to 256 characters in length and can contain Chinese characters and letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
     shared_ptr<string> description_ {};
+    // The ID of the egress proxy gateway to which the egress proxy IP pool belongs.
     shared_ptr<string> egressProxyGatewayId_ {};
+    // The ID of the egress proxy IP pool.
     shared_ptr<string> egressProxyIpPoolId_ {};
+    // The name of the egress proxy IP pool. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
     shared_ptr<string> egressProxyIpPoolName_ {};
+    // The hash factor used for consistent hashing scheduling. This parameter is returned only when the Scheduler parameter is set to ConsistentHash. Valid values:
+    // 
+    // - **SourceIP**: source IP address.
+    // 
+    // - **FiveTuple**: 5-tuple.
+    // 
+    // - **HttpHeader**: HTTP request header.
     shared_ptr<string> hashFactor_ {};
+    // The name of the custom hash request header. This parameter is returned only when the HashFactor parameter is set to HttpHeader.
     shared_ptr<string> hashHeaderName_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The scheduling algorithm for egress IP addresses, which determines how an egress IP address is selected from the IP pool. Valid values:
+    // 
+    // - **Random**: random scheduling.
+    // 
+    // - **ConsistentHash**: consistent hashing. If this value is used, the hash factor HashFactor is also returned.
     shared_ptr<string> scheduler_ {};
+    // The status of the egress proxy IP pool. Valid values:
+    // 
+    // - **Provisioning**: The pool is being created.
+    // 
+    // - **Available**: The pool is available.
+    // 
+    // - **Configuring**: The pool is being reconfigured.
     shared_ptr<string> status_ {};
+    // The list of tags.
     shared_ptr<vector<GetEgressProxyIpPoolAttributeResponseBody::Tags>> tags_ {};
+    // The list of zone and vSwitch mappings for the egress proxy IP pool, including the IP addresses in each zone.
     shared_ptr<vector<GetEgressProxyIpPoolAttributeResponseBody::ZoneMappings>> zoneMappings_ {};
   };
 

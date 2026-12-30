@@ -115,7 +115,9 @@ namespace Models
 
 
       protected:
+        // The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         shared_ptr<string> key_ {};
+        // The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
         shared_ptr<string> value_ {};
       };
 
@@ -202,16 +204,47 @@ namespace Models
 
 
     protected:
+      // The address type of the egress proxy IP pool. Valid values:
+      // 
+      // - **Intranet**: Private network address. Only private network IPv4 addresses (PrivateIpv4Address) in a vSwitch can be added.
+      // 
+      // - **Internet**: Public IP address. Only elastic IP addresses (EipAllocationId) can be added.
       shared_ptr<string> addressType_ {};
+      // The time when the egress proxy IP pool was created. The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
       shared_ptr<string> createTime_ {};
+      // The description of the egress proxy IP pool. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
       shared_ptr<string> description_ {};
+      // The ID of the egress proxy gateway to which the egress proxy IP pool belongs.
       shared_ptr<string> egressProxyGatewayId_ {};
+      // The ID of the egress proxy IP pool.
       shared_ptr<string> egressProxyIpPoolId_ {};
+      // The name of the egress proxy IP pool. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
       shared_ptr<string> egressProxyIpPoolName_ {};
+      // The hash factor used for consistent hashing scheduling. This parameter is returned only when the Scheduler parameter is set to ConsistentHash. Valid values:
+      // 
+      // - **SourceIP**: Source IP address.
+      // 
+      // - **FiveTuple**: 5-tuple.
+      // 
+      // - **HttpHeader**: HTTP request header.
       shared_ptr<string> hashFactor_ {};
+      // The name of the custom hash request header. This parameter is returned only when the HashFactor parameter is set to HttpHeader.
       shared_ptr<string> hashHeaderName_ {};
+      // The scheduling algorithm for egress IP addresses, which determines how an egress IP address is selected from the IP pool. Valid values:
+      // 
+      // - **Random**: Random scheduling.
+      // 
+      // - **ConsistentHash**: Consistent hashing. If this value is used, the HashFactor parameter is also returned.
       shared_ptr<string> scheduler_ {};
+      // The status of the egress proxy IP pool. Valid values:
+      // 
+      // - **Provisioning**: The IP pool is being created.
+      // 
+      // - **Available**: The IP pool is available.
+      // 
+      // - **Configuring**: The IP pool is being modified.
       shared_ptr<string> status_ {};
+      // The list of tags.
       shared_ptr<vector<EgressProxyIpPools::Tags>> tags_ {};
     };
 
@@ -255,10 +288,18 @@ namespace Models
 
 
   protected:
+    // The list of egress proxy IP pools.
     shared_ptr<vector<ListEgressProxyIpPoolsResponseBody::EgressProxyIpPools>> egressProxyIpPools_ {};
+    // The maximum number of entries returned per page in the current query.
     shared_ptr<int32_t> maxResults_ {};
+    // The token for the next query. Valid values:
+    // 
+    // - If NextToken is empty, no next query is required.
+    // - If NextToken has a value, the value is the token for the next query.
     shared_ptr<string> nextToken_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The total number of egress proxy IP pools that meet the conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

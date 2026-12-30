@@ -95,7 +95,7 @@ namespace Models
       protected:
         // The ID of the egress rule.
         shared_ptr<string> egressProxyRuleId_ {};
-        // The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        // The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -139,7 +139,7 @@ namespace Models
       protected:
         // The ID of the egress rule.
         shared_ptr<string> egressProxyRuleId_ {};
-        // The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        // The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -183,7 +183,7 @@ namespace Models
       protected:
         // The ID of the egress rule.
         shared_ptr<string> egressProxyRuleId_ {};
-        // The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        // The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -219,9 +219,9 @@ namespace Models
     protected:
       // The list of rules in the PostResponse phase (after the response is returned).
       shared_ptr<vector<EgressProxyRules::PostResponse>> postResponse_ {};
-      // The list of rules for the pre-DNS stage (before DNS resolution).
+      // The list of rules for the PreDns phase (before DNS resolution).
       shared_ptr<vector<EgressProxyRules::PreDns>> preDns_ {};
-      // The list of rules in the PreRequest stage (before request forwarding).
+      // The list of rules for the PreRequest stage (before request forwarding).
       shared_ptr<vector<EgressProxyRules::PreRequest>> preRequest_ {};
     };
 
@@ -244,7 +244,7 @@ namespace Models
 
 
   protected:
-    // The list of egress rules grouped by effective phase (PreDns, PreRequest, or PostResponse).
+    // The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
     shared_ptr<CreateEgressProxyRulesResponseBody::EgressProxyRules> egressProxyRules_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

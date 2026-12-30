@@ -16,11 +16,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateEgressProxyRuleGroupResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(EgressProxyRuleGroupId, egressProxyRuleGroupId_);
       DARABONBA_PTR_TO_JSON(EgressProxyRules, egressProxyRules_);
+      DARABONBA_PTR_TO_JSON(ForwardPolicy, forwardPolicy_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateEgressProxyRuleGroupResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(EgressProxyRuleGroupId, egressProxyRuleGroupId_);
       DARABONBA_PTR_FROM_JSON(EgressProxyRules, egressProxyRules_);
+      DARABONBA_PTR_FROM_JSON(ForwardPolicy, forwardPolicy_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
     };
     CreateEgressProxyRuleGroupResponseBody() = default ;
@@ -34,6 +36,84 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    class ForwardPolicy : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const ForwardPolicy& obj) { 
+        DARABONBA_PTR_TO_JSON(Mode, mode_);
+        DARABONBA_PTR_TO_JSON(UpstreamProxies, upstreamProxies_);
+      };
+      friend void from_json(const Darabonba::Json& j, ForwardPolicy& obj) { 
+        DARABONBA_PTR_FROM_JSON(Mode, mode_);
+        DARABONBA_PTR_FROM_JSON(UpstreamProxies, upstreamProxies_);
+      };
+      ForwardPolicy() = default ;
+      ForwardPolicy(const ForwardPolicy &) = default ;
+      ForwardPolicy(ForwardPolicy &&) = default ;
+      ForwardPolicy(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~ForwardPolicy() = default ;
+      ForwardPolicy& operator=(const ForwardPolicy &) = default ;
+      ForwardPolicy& operator=(ForwardPolicy &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class UpstreamProxies : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const UpstreamProxies& obj) { 
+          DARABONBA_PTR_TO_JSON(EgressProxyUpstreamId, egressProxyUpstreamId_);
+        };
+        friend void from_json(const Darabonba::Json& j, UpstreamProxies& obj) { 
+          DARABONBA_PTR_FROM_JSON(EgressProxyUpstreamId, egressProxyUpstreamId_);
+        };
+        UpstreamProxies() = default ;
+        UpstreamProxies(const UpstreamProxies &) = default ;
+        UpstreamProxies(UpstreamProxies &&) = default ;
+        UpstreamProxies(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~UpstreamProxies() = default ;
+        UpstreamProxies& operator=(const UpstreamProxies &) = default ;
+        UpstreamProxies& operator=(UpstreamProxies &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->egressProxyUpstreamId_ == nullptr; };
+        // egressProxyUpstreamId Field Functions 
+        bool hasEgressProxyUpstreamId() const { return this->egressProxyUpstreamId_ != nullptr;};
+        void deleteEgressProxyUpstreamId() { this->egressProxyUpstreamId_ = nullptr;};
+        inline string getEgressProxyUpstreamId() const { DARABONBA_PTR_GET_DEFAULT(egressProxyUpstreamId_, "") };
+        inline UpstreamProxies& setEgressProxyUpstreamId(string egressProxyUpstreamId) { DARABONBA_PTR_SET_VALUE(egressProxyUpstreamId_, egressProxyUpstreamId) };
+
+
+      protected:
+        // The ID of the upstream proxy.
+        shared_ptr<string> egressProxyUpstreamId_ {};
+      };
+
+      virtual bool empty() const override { return this->mode_ == nullptr
+        && this->upstreamProxies_ == nullptr; };
+      // mode Field Functions 
+      bool hasMode() const { return this->mode_ != nullptr;};
+      void deleteMode() { this->mode_ = nullptr;};
+      inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+      inline ForwardPolicy& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+      // upstreamProxies Field Functions 
+      bool hasUpstreamProxies() const { return this->upstreamProxies_ != nullptr;};
+      void deleteUpstreamProxies() { this->upstreamProxies_ = nullptr;};
+      inline const vector<ForwardPolicy::UpstreamProxies> & getUpstreamProxies() const { DARABONBA_PTR_GET_CONST(upstreamProxies_, vector<ForwardPolicy::UpstreamProxies>) };
+      inline vector<ForwardPolicy::UpstreamProxies> getUpstreamProxies() { DARABONBA_PTR_GET(upstreamProxies_, vector<ForwardPolicy::UpstreamProxies>) };
+      inline ForwardPolicy& setUpstreamProxies(const vector<ForwardPolicy::UpstreamProxies> & upstreamProxies) { DARABONBA_PTR_SET_VALUE(upstreamProxies_, upstreamProxies) };
+      inline ForwardPolicy& setUpstreamProxies(vector<ForwardPolicy::UpstreamProxies> && upstreamProxies) { DARABONBA_PTR_SET_RVALUE(upstreamProxies_, upstreamProxies) };
+
+
+    protected:
+      // The forwarding mode. Valid values: Direct: Direct forwarding. UpstreamProxy: Forwarding through an upstream proxy.
+      shared_ptr<string> mode_ {};
+      // The list of associated upstream proxies.
+      shared_ptr<vector<ForwardPolicy::UpstreamProxies>> upstreamProxies_ {};
+    };
+
     class EgressProxyRules : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const EgressProxyRules& obj) { 
@@ -97,7 +177,7 @@ namespace Models
       protected:
         // The ID of the egress proxy rule.
         shared_ptr<string> egressProxyRuleId_ {};
-        // The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        // The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -141,7 +221,7 @@ namespace Models
       protected:
         // The ID of the egress proxy rule.
         shared_ptr<string> egressProxyRuleId_ {};
-        // The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        // The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -185,7 +265,7 @@ namespace Models
       protected:
         // The ID of the egress proxy rule.
         shared_ptr<string> egressProxyRuleId_ {};
-        // The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+        // The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
         shared_ptr<int32_t> priority_ {};
       };
 
@@ -219,16 +299,16 @@ namespace Models
 
 
     protected:
-      // The list of rules in the PostResponse stage, which is executed after the response is returned.
+      // The list of rules in the PostResponse stage. This stage is executed after a response is returned.
       shared_ptr<vector<EgressProxyRules::PostResponse>> postResponse_ {};
-      // The list of rules in the PreDns stage, which is executed before DNS resolution.
+      // The list of rules in the PreDns stage. This stage is executed before DNS resolution.
       shared_ptr<vector<EgressProxyRules::PreDns>> preDns_ {};
-      // The list of rules in the PreRequest stage, which is executed before the request is forwarded.
+      // The list of rules in the PreRequest stage. This stage is executed before request forwarding.
       shared_ptr<vector<EgressProxyRules::PreRequest>> preRequest_ {};
     };
 
     virtual bool empty() const override { return this->egressProxyRuleGroupId_ == nullptr
-        && this->egressProxyRules_ == nullptr && this->requestId_ == nullptr; };
+        && this->egressProxyRules_ == nullptr && this->forwardPolicy_ == nullptr && this->requestId_ == nullptr; };
     // egressProxyRuleGroupId Field Functions 
     bool hasEgressProxyRuleGroupId() const { return this->egressProxyRuleGroupId_ != nullptr;};
     void deleteEgressProxyRuleGroupId() { this->egressProxyRuleGroupId_ = nullptr;};
@@ -245,6 +325,15 @@ namespace Models
     inline CreateEgressProxyRuleGroupResponseBody& setEgressProxyRules(CreateEgressProxyRuleGroupResponseBody::EgressProxyRules && egressProxyRules) { DARABONBA_PTR_SET_RVALUE(egressProxyRules_, egressProxyRules) };
 
 
+    // forwardPolicy Field Functions 
+    bool hasForwardPolicy() const { return this->forwardPolicy_ != nullptr;};
+    void deleteForwardPolicy() { this->forwardPolicy_ = nullptr;};
+    inline const CreateEgressProxyRuleGroupResponseBody::ForwardPolicy & getForwardPolicy() const { DARABONBA_PTR_GET_CONST(forwardPolicy_, CreateEgressProxyRuleGroupResponseBody::ForwardPolicy) };
+    inline CreateEgressProxyRuleGroupResponseBody::ForwardPolicy getForwardPolicy() { DARABONBA_PTR_GET(forwardPolicy_, CreateEgressProxyRuleGroupResponseBody::ForwardPolicy) };
+    inline CreateEgressProxyRuleGroupResponseBody& setForwardPolicy(const CreateEgressProxyRuleGroupResponseBody::ForwardPolicy & forwardPolicy) { DARABONBA_PTR_SET_VALUE(forwardPolicy_, forwardPolicy) };
+    inline CreateEgressProxyRuleGroupResponseBody& setForwardPolicy(CreateEgressProxyRuleGroupResponseBody::ForwardPolicy && forwardPolicy) { DARABONBA_PTR_SET_RVALUE(forwardPolicy_, forwardPolicy) };
+
+
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
@@ -255,9 +344,11 @@ namespace Models
   protected:
     // The ID of the egress proxy rule group.
     shared_ptr<string> egressProxyRuleGroupId_ {};
-    // The list of egress rules grouped by phase (PreDns, PreRequest, and PostResponse).
+    // The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
     shared_ptr<CreateEgressProxyRuleGroupResponseBody::EgressProxyRules> egressProxyRules_ {};
-    // The request ID.
+    // The forwarding policy.
+    shared_ptr<CreateEgressProxyRuleGroupResponseBody::ForwardPolicy> forwardPolicy_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

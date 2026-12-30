@@ -38,6 +38,8 @@ namespace Models
 
 
   protected:
+    // The ID of the egress proxy rule group.
+    // 
     // This parameter is required.
     shared_ptr<string> egressProxyRuleGroupId_ {};
   };

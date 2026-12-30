@@ -61,11 +61,13 @@ namespace Models
     class ZoneMappings : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const ZoneMappings& obj) { 
+        DARABONBA_PTR_TO_JSON(HcStatus, hcStatus_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(VSwitchId, vSwitchId_);
         DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
       };
       friend void from_json(const Darabonba::Json& j, ZoneMappings& obj) { 
+        DARABONBA_PTR_FROM_JSON(HcStatus, hcStatus_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(VSwitchId, vSwitchId_);
         DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
@@ -81,8 +83,49 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->status_ == nullptr
-        && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+      class HcStatus : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const HcStatus& obj) { 
+          DARABONBA_PTR_TO_JSON(PrivateIpv4HcStatus, privateIpv4HcStatus_);
+        };
+        friend void from_json(const Darabonba::Json& j, HcStatus& obj) { 
+          DARABONBA_PTR_FROM_JSON(PrivateIpv4HcStatus, privateIpv4HcStatus_);
+        };
+        HcStatus() = default ;
+        HcStatus(const HcStatus &) = default ;
+        HcStatus(HcStatus &&) = default ;
+        HcStatus(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~HcStatus() = default ;
+        HcStatus& operator=(const HcStatus &) = default ;
+        HcStatus& operator=(HcStatus &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->privateIpv4HcStatus_ == nullptr; };
+        // privateIpv4HcStatus Field Functions 
+        bool hasPrivateIpv4HcStatus() const { return this->privateIpv4HcStatus_ != nullptr;};
+        void deletePrivateIpv4HcStatus() { this->privateIpv4HcStatus_ = nullptr;};
+        inline string getPrivateIpv4HcStatus() const { DARABONBA_PTR_GET_DEFAULT(privateIpv4HcStatus_, "") };
+        inline HcStatus& setPrivateIpv4HcStatus(string privateIpv4HcStatus) { DARABONBA_PTR_SET_VALUE(privateIpv4HcStatus_, privateIpv4HcStatus) };
+
+
+      protected:
+        // The health check status of the private IPv4 address. A value of Healthy indicates that the address is healthy. A value of Unhealthy indicates that the address is unhealthy.
+        shared_ptr<string> privateIpv4HcStatus_ {};
+      };
+
+      virtual bool empty() const override { return this->hcStatus_ == nullptr
+        && this->status_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+      // hcStatus Field Functions 
+      bool hasHcStatus() const { return this->hcStatus_ != nullptr;};
+      void deleteHcStatus() { this->hcStatus_ = nullptr;};
+      inline const ZoneMappings::HcStatus & getHcStatus() const { DARABONBA_PTR_GET_CONST(hcStatus_, ZoneMappings::HcStatus) };
+      inline ZoneMappings::HcStatus getHcStatus() { DARABONBA_PTR_GET(hcStatus_, ZoneMappings::HcStatus) };
+      inline ZoneMappings& setHcStatus(const ZoneMappings::HcStatus & hcStatus) { DARABONBA_PTR_SET_VALUE(hcStatus_, hcStatus) };
+      inline ZoneMappings& setHcStatus(ZoneMappings::HcStatus && hcStatus) { DARABONBA_PTR_SET_RVALUE(hcStatus_, hcStatus) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -105,11 +148,13 @@ namespace Models
 
 
     protected:
-      // The zone status. Valid values:
+      // The health check status of the gateway private IP address in the zone.
+      shared_ptr<ZoneMappings::HcStatus> hcStatus_ {};
+      // The status of the zone. Valid values:
       // 
       // - **Provisioning**: The zone is being created.
       // - **Available**: The zone is available.
-      // - **Configuring**: The zone is being reconfigured.
+      // - **Configuring**: The zone configuration is being changed.
       shared_ptr<string> status_ {};
       // The ID of the vSwitch that corresponds to the zone.
       shared_ptr<string> vSwitchId_ {};
@@ -202,7 +247,7 @@ namespace Models
 
 
     protected:
-      // The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+      // The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
       shared_ptr<string> key_ {};
       // The tag value. The value can be up to 256 characters in length and cannot contain http:// or https://.
       shared_ptr<string> value_ {};
@@ -377,7 +422,7 @@ namespace Models
     shared_ptr<string> createTime_ {};
     // The ID of the default egress IP pool.
     shared_ptr<string> defaultEgressProxyIpPoolId_ {};
-    // The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters and English letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
+    // The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain letters, Chinese characters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
     shared_ptr<string> description_ {};
     // The DNS domain name.
     shared_ptr<string> dnsName_ {};
@@ -385,19 +430,19 @@ namespace Models
     shared_ptr<string> egressProxyConfigurationId_ {};
     // The ID of the egress proxy gateway instance.
     shared_ptr<string> egressProxyGatewayId_ {};
-    // The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain English letters and Chinese characters. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
+    // The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
     shared_ptr<string> egressProxyGatewayName_ {};
     // The list of listener properties.
     shared_ptr<vector<GetEgressProxyGatewayAttributeResponseBody::ListenerProperties>> listenerProperties_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The instance status of the egress proxy gateway. Valid values:
     // 
     // - **Provisioning**: The instance is being created.
     // - **Active**: The instance is running.
-    // - **Configuring**: The instance is being reconfigured.
+    // - **Configuring**: Upgrade/Downgrade in progress.
     // - **Inactive**: The instance is stopped.
     shared_ptr<string> status_ {};
     // The list of tags.

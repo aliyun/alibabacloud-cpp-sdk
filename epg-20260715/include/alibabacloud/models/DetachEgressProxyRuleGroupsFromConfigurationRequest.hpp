@@ -73,13 +73,13 @@ namespace Models
     // 
     // You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
     // 
-    // > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is unique.
+    // > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to perform only a dry run on the request. Valid values:
     // 
-    // - **true**: Sends a check request and does not disassociate the egress proxy rule groups. The check items include whether the required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
+    // - **true**: performs a dry run and does not disassociate the egress proxy rule groups. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
     // 
-    // - **false** (default): Sends a normal request. After the check succeeds, an HTTP 2xx status code is returned and the operation is directly executed.
+    // - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
     // The ID of the egress proxy configuration.
     // 

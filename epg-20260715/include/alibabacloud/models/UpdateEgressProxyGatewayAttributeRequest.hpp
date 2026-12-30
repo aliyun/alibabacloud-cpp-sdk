@@ -84,7 +84,17 @@ namespace Models
 
 
     protected:
+      // The ID of the private CA certificate.
+      // 
+      // - This parameter is required when **TlsInterceptMode** is set to **enable**.
+      // - Do not specify this parameter when **TlsInterceptMode** is set to **disable**.
       shared_ptr<string> privateCaCertificateId_ {};
+      // Specifies whether to enable TLS interception. Valid values:
+      // 
+      // - **enable**: enables TLS interception.
+      // 
+      // - **disable**: disables TLS interception.
+      // 
       // This parameter is required.
       shared_ptr<string> tlsInterceptMode_ {};
     };
@@ -127,8 +137,18 @@ namespace Models
 
 
     protected:
+      // The listener port number.
+      // 
+      // Valid values: **1** to **65535**.
+      // 
       // This parameter is required.
       shared_ptr<int32_t> port_ {};
+      // The protocol type of the listener. Valid values:
+      // 
+      // - **HTTP**: HTTP.
+      // 
+      // - **HTTPS**: HTTPS.
+      // 
       // This parameter is required.
       shared_ptr<string> protocol_ {};
     };
@@ -171,8 +191,18 @@ namespace Models
 
 
     protected:
+      // The listener port number.
+      // 
+      // Valid values: **1** to **65535**.
+      // 
       // This parameter is required.
       shared_ptr<int32_t> port_ {};
+      // The protocol type of the listener. Valid values:
+      // 
+      // - **HTTP**: HTTP.
+      // 
+      // - **HTTPS**: HTTPS.
+      // 
       // This parameter is required.
       shared_ptr<string> protocol_ {};
     };
@@ -250,15 +280,39 @@ namespace Models
 
 
   protected:
+    // The listeners to add.
+    // 
+    // Listeners in the same gateway instance cannot use the same port.
     shared_ptr<vector<UpdateEgressProxyGatewayAttributeRequest::AddListenerProperties>> addListenerProperties_ {};
+    // The client token that is used to ensure the idempotence of the request.
+    // 
+    // You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+    // 
+    // > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
     shared_ptr<string> clientToken_ {};
+    // The ID of the default egress IP pool.
     shared_ptr<string> defaultEgressProxyIpPoolId_ {};
+    // The description of the egress proxy gateway instance.
+    // 
+    // The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
     shared_ptr<string> description_ {};
+    // Specifies whether to perform a dry run. Valid values:
+    // 
+    // - **true**: performs a dry run without updating the gateway information. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // 
+    // - **false** (default): performs a dry run and sends the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
+    // The ID of the egress proxy gateway instance.
+    // 
     // This parameter is required.
     shared_ptr<string> egressProxyGatewayId_ {};
+    // The name of the egress proxy gateway instance.
+    // 
+    // The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain Chinese characters, letters, digits, periods (.), underscores (_), and hyphens (-).
     shared_ptr<string> egressProxyGatewayName_ {};
+    // The listeners to remove.
     shared_ptr<vector<UpdateEgressProxyGatewayAttributeRequest::RemoveListenerProperties>> removeListenerProperties_ {};
+    // The TLS interception configuration of the egress proxy gateway instance.
     shared_ptr<UpdateEgressProxyGatewayAttributeRequest::TlsInterceptProperties> tlsInterceptProperties_ {};
   };
 
