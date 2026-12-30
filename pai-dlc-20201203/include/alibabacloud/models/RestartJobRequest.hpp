@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> jobId_ {};
-    // The restart reason.
+    // The reason for the restart.
     shared_ptr<string> reason_ {};
   };
 

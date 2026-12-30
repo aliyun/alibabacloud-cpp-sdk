@@ -216,10 +216,10 @@ namespace Models
 
 
     protected:
-      // The default route. This parameter is valid only for general compute resources. Valid values:
+      // The default route. This parameter is valid only for general-purpose compute resources. Valid values:
       // 
       // eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
-      // eth1: Uses the user elastic network interface (ENI) to access external networks through the private gateway.
+      // eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR block. Example: 192.168.0.1/24.
       shared_ptr<vector<string>> extendedCidrs_ {};
@@ -499,7 +499,7 @@ namespace Models
       shared_ptr<string> occurTime_ {};
       // The reason.
       shared_ptr<string> reason_ {};
-      // The restart duration.
+      // The restart duration in seconds.
       shared_ptr<int64_t> restartDurationInSec_ {};
       // The reason for the restart failure.
       shared_ptr<string> restartFailReason_ {};
@@ -597,7 +597,7 @@ namespace Models
         protected:
           // The name of the module parameter. The name must be unique within the same module.
           shared_ptr<string> key_ {};
-          // The value corresponding to the Key parameter. The value constraints for the collection configuration are verified by DLC Service.
+          // The value of the module parameter corresponding to the key. The value constraints of the collection configuration are verified by DLC Service.
           shared_ptr<string> value_ {};
         };
 
@@ -620,9 +620,9 @@ namespace Models
 
 
       protected:
-        // Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+        // The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
         shared_ptr<string> name_ {};
-        // The gpu-kernel module supports parameter configurations.
+        // The gpu-kernel module supports parameter configuration.
         shared_ptr<vector<Modules::Params>> params_ {};
       };
 
@@ -870,7 +870,7 @@ namespace Models
         shared_ptr<string> resourceType_ {};
         // The pod status.
         shared_ptr<string> status_ {};
-        // The sub-status of the pod, such as the preemption status. Valid values:
+        // The pod substatus, such as the preemption status. Valid values:
         // - Normal
         // - Evicted
         shared_ptr<string> subStatus_ {};
@@ -1024,7 +1024,7 @@ namespace Models
       // - Failed
       // - Unknown
       shared_ptr<string> status_ {};
-      // The sub-status of the pod, such as the preemption status. Valid values:
+      // The pod substatus, such as the preemption status. Valid values:
       // - Normal
       // - Evicted
       shared_ptr<string> subStatus_ {};
@@ -1081,11 +1081,11 @@ namespace Models
 
 
     protected:
-      // The data source ID.
+      // The ID of the data source.
       shared_ptr<string> dataSourceId_ {};
       // The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).
       shared_ptr<string> mountPath_ {};
-      // The data source URI.
+      // The path of the data source.
       shared_ptr<string> uri_ {};
     };
 
@@ -1202,9 +1202,9 @@ namespace Models
     protected:
       // The code branch.
       shared_ptr<string> branch_ {};
-      // The code source ID.
+      // The ID of the code source.
       shared_ptr<string> codeSourceId_ {};
-      // The code commit ID.
+      // The commit ID of the code.
       shared_ptr<string> commit_ {};
       // The local mount path.
       shared_ptr<string> mountPath_ {};
@@ -1649,9 +1649,9 @@ namespace Models
 
 
   protected:
-    // The visibility of the task. Valid values:
-    // - PUBLIC: The task is visible to all users in the workspace.
-    // - PRIVATE: The task is visible only to you and administrators in the workspace. This is the default value.
+    // The visibility of the job. Valid values:
+    // - PUBLIC: Visible to all users in the workspace.
+    // - PRIVATE (default): Visible only to you and administrators in the workspace.
     shared_ptr<string> accessibility_ {};
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
@@ -1667,11 +1667,11 @@ namespace Models
     shared_ptr<string> description_ {};
     // The job name.
     shared_ptr<string> displayName_ {};
-    // The job duration, in seconds.
+    // The job runtime, in seconds.
     shared_ptr<int64_t> duration_ {};
-    // The elastic task parameters.
+    // The elastic job parameters.
     shared_ptr<JobElasticSpec> elasticSpec_ {};
-    // Indicates whether the debugger task is enabled.
+    // Indicates whether the debugger job is enabled.
     shared_ptr<bool> enabledDebugger_ {};
     // The environment variable configurations.
     shared_ptr<map<string, string>> envs_ {};
@@ -1681,7 +1681,7 @@ namespace Models
     shared_ptr<string> gmtCreateTime_ {};
     // The time when the job failed (UTC).
     shared_ptr<string> gmtFailedTime_ {};
-    // The end time of the task in UTC.
+    // The end time of the job in UTC.
     shared_ptr<string> gmtFinishTime_ {};
     // The time when the job started running (UTC).
     shared_ptr<string> gmtRunningTime_ {};
@@ -1689,7 +1689,7 @@ namespace Models
     shared_ptr<string> gmtStoppedTime_ {};
     // The time when the job was submitted to the cluster (UTC).
     shared_ptr<string> gmtSubmittedTime_ {};
-    // The time when the job ended normally (UTC).
+    // The time when the job completed successfully (UTC).
     shared_ptr<string> gmtSuccessedTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
@@ -1697,25 +1697,25 @@ namespace Models
     shared_ptr<vector<JobReplicaStatus>> jobReplicaStatuses_ {};
     // The node configurations in the job. For more information, see **JobSpecs** in the CreateJob API.
     shared_ptr<vector<JobSpec>> jobSpecs_ {};
-    // The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
+    // The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
     shared_ptr<string> jobType_ {};
-    // All nodes in the running job.
+    // All nodes running the job.
     shared_ptr<vector<GetJobResponseBody::Pods>> pods_ {};
-    // The priority of the task. Valid values: 1 to 9.
+    // The priority of the job. Valid values: 1 to 9.
     shared_ptr<int32_t> priority_ {};
     // The GPU profiling collection configuration submitted when the job was created.
     shared_ptr<GetJobResponseBody::ProfileSpec> profileSpec_ {};
-    // The status detail code, which classifies the sub-status under the current status.
+    // The reason code, which categorizes the sub-status under the current status.
     shared_ptr<string> reasonCode_ {};
     // The detailed description of the status.
     shared_ptr<string> reasonMessage_ {};
-    // The amount of CPU resources required by the job.
+    // The amount of CPU resources requested by the job.
     shared_ptr<int32_t> requestCPU_ {};
-    // The amount of GPU resources required by the job.
+    // The amount of GPU resources requested by the job.
     shared_ptr<double> requestGPU_ {};
-    // The request ID, which is used for diagnostics and troubleshooting.
+    // The request ID, which is used for troubleshooting and diagnostics.
     shared_ptr<string> requestId_ {};
-    // The amount of memory resources required by the job.
+    // The amount of memory resources requested by the job.
     shared_ptr<double> requestMemory_ {};
     // The ID of the resource group where the job runs.
     shared_ptr<string> resourceId_ {};
@@ -1738,7 +1738,7 @@ namespace Models
     // The running status of the job. Valid values:
     // - Creating
     // - Queuing
-    // - Bidding (currently only for Lingjun spot jobs)
+    // - Bidding (currently only applicable to Lingjun spot jobs)
     // - EnvPreparing
     // - SanityChecking
     // - Running
@@ -1752,7 +1752,7 @@ namespace Models
     shared_ptr<string> status_ {};
     // The status history.
     shared_ptr<vector<StatusTransitionItem>> statusHistory_ {};
-    // The sub-status of the job, such as the preemption retry status.
+    // The substatus of the job, such as the preemption retry status.
     shared_ptr<string> subStatus_ {};
     // The job success policy.
     shared_ptr<string> successPolicy_ {};
