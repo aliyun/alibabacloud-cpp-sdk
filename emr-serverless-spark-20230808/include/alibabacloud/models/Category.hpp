@@ -103,34 +103,19 @@ namespace Models
 
 
   protected:
-    // The ID of the folder.
-    // 
     // This parameter is required.
     shared_ptr<string> bizId_ {};
-    // The UID of the creator.
-    // 
     // This parameter is required.
     shared_ptr<int64_t> creator_ {};
-    // The creation time.
-    // 
     // This parameter is required.
     shared_ptr<string> gmtCreated_ {};
-    // The last updated time.
-    // 
     // This parameter is required.
     shared_ptr<string> gmtModified_ {};
-    // The UID of the last updater.
-    // 
     // This parameter is required.
     shared_ptr<int64_t> modifier_ {};
-    // The name of the folder.
-    // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The ID of the parent folder.
     shared_ptr<string> parentBizId_ {};
-    // The type of the folder.
-    // 
     // This parameter is required.
     shared_ptr<string> type_ {};
   };

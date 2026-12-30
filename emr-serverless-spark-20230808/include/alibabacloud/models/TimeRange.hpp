@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The end time of the time range.
+    // 时间范围结束时间。
     shared_ptr<int64_t> endTime_ {};
-    // The start time of the time range.
+    // 时间范围开始时间。
     shared_ptr<int64_t> startTime_ {};
   };
 

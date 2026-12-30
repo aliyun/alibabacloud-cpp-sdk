@@ -150,7 +150,7 @@ namespace Models
 
 
     protected:
-      // The maximum resource limit for the workspace.
+      // The resource limit of the workspace.
       shared_ptr<string> cu_ {};
       // The number of GPUs.
       shared_ptr<int32_t> gpu_ {};
@@ -310,13 +310,13 @@ namespace Models
   protected:
     // Specifies whether to enable auto-renewal. This parameter is required when the paymentType parameter is set to Pre.
     shared_ptr<string> autoRenew_ {};
-    // The auto-renewal duration. This parameter is required when the paymentType parameter is set to Pre.
+    // The auto-renewal period. This parameter is required when the paymentType parameter is set to Pre.
     shared_ptr<string> autoRenewPeriod_ {};
-    // The auto-renewal cycle. This parameter is required when the paymentType parameter is set to Pre.
+    // The auto-renewal epoch. This parameter is required when the paymentType parameter is set to Pre.
     shared_ptr<string> autoRenewPeriodUnit_ {};
     // Specifies whether to automatically start a session.
     shared_ptr<bool> autoStartSessionCluster_ {};
-    // The client token used to ensure the idempotence of the request.
+    // The client token that is used to ensure idempotence.
     shared_ptr<string> clientToken_ {};
     // The DLF catalog information.
     shared_ptr<string> dlfCatalogId_ {};
@@ -328,14 +328,14 @@ namespace Models
     shared_ptr<vector<string>> gpuSpec_ {};
     // The OSS bucket.
     shared_ptr<string> ossBucket_ {};
-    // The unit of the subscription period.
+    // The subscription period.
     shared_ptr<string> paymentDurationUnit_ {};
     // The billing method of the instance. Valid values:
     // 
-    // - PayAsYouGo: pay-as-you-go
-    // - Pre: subscription
+    // - PayAsYouGo: pay-as-you-go.
+    // - Pre: subscription.
     shared_ptr<string> paymentType_ {};
-    // Supported only for subscription instances. Use the voucher option ID returned by the price inquiry API. To not use a voucher, pass youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous calling behavior is maintained.
+    // This parameter is supported only when you create a subscription instance. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous call behavior is maintained.
     shared_ptr<string> promotionOptionNo_ {};
     // The name of the RAM role used to execute Spark jobs.
     shared_ptr<string> ramRoleName_ {};

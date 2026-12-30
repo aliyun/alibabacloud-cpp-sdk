@@ -1,0 +1,71 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_DELETEWORKSPACERESPONSEBODY_HPP_
+#define ALIBABACLOUD_MODELS_DELETEWORKSPACERESPONSEBODY_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace EmrServerlessSpark20230808
+{
+namespace Models
+{
+  class DeleteWorkspaceResponseBody : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const DeleteWorkspaceResponseBody& obj) { 
+      DARABONBA_PTR_TO_JSON(operationId, operationId_);
+      DARABONBA_PTR_TO_JSON(requestId, requestId_);
+      DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
+    };
+    friend void from_json(const Darabonba::Json& j, DeleteWorkspaceResponseBody& obj) { 
+      DARABONBA_PTR_FROM_JSON(operationId, operationId_);
+      DARABONBA_PTR_FROM_JSON(requestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(workspaceId, workspaceId_);
+    };
+    DeleteWorkspaceResponseBody() = default ;
+    DeleteWorkspaceResponseBody(const DeleteWorkspaceResponseBody &) = default ;
+    DeleteWorkspaceResponseBody(DeleteWorkspaceResponseBody &&) = default ;
+    DeleteWorkspaceResponseBody(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~DeleteWorkspaceResponseBody() = default ;
+    DeleteWorkspaceResponseBody& operator=(const DeleteWorkspaceResponseBody &) = default ;
+    DeleteWorkspaceResponseBody& operator=(DeleteWorkspaceResponseBody &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->operationId_ == nullptr
+        && this->requestId_ == nullptr && this->workspaceId_ == nullptr; };
+    // operationId Field Functions 
+    bool hasOperationId() const { return this->operationId_ != nullptr;};
+    void deleteOperationId() { this->operationId_ = nullptr;};
+    inline string getOperationId() const { DARABONBA_PTR_GET_DEFAULT(operationId_, "") };
+    inline DeleteWorkspaceResponseBody& setOperationId(string operationId) { DARABONBA_PTR_SET_VALUE(operationId_, operationId) };
+
+
+    // requestId Field Functions 
+    bool hasRequestId() const { return this->requestId_ != nullptr;};
+    void deleteRequestId() { this->requestId_ = nullptr;};
+    inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
+    inline DeleteWorkspaceResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
+
+
+    // workspaceId Field Functions 
+    bool hasWorkspaceId() const { return this->workspaceId_ != nullptr;};
+    void deleteWorkspaceId() { this->workspaceId_ = nullptr;};
+    inline string getWorkspaceId() const { DARABONBA_PTR_GET_DEFAULT(workspaceId_, "") };
+    inline DeleteWorkspaceResponseBody& setWorkspaceId(string workspaceId) { DARABONBA_PTR_SET_VALUE(workspaceId_, workspaceId) };
+
+
+  protected:
+    // The operation ID.
+    shared_ptr<string> operationId_ {};
+    // The request ID.
+    shared_ptr<string> requestId_ {};
+    // The workspace ID.
+    shared_ptr<string> workspaceId_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace EmrServerlessSpark20230808
+#endif

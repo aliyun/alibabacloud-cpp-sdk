@@ -96,6 +96,9 @@
 #include <alibabacloud/models/DeleteSecretValueRequest.hpp>
 #include <alibabacloud/models/DeleteSecretValueResponseBody.hpp>
 #include <alibabacloud/models/DeleteSecretValueResponse.hpp>
+#include <alibabacloud/models/DeleteWorkspaceRequest.hpp>
+#include <alibabacloud/models/DeleteWorkspaceResponseBody.hpp>
+#include <alibabacloud/models/DeleteWorkspaceResponse.hpp>
 #include <alibabacloud/models/DeleteWorkspaceQueueRequest.hpp>
 #include <alibabacloud/models/DeleteWorkspaceQueueResponseBody.hpp>
 #include <alibabacloud/models/DeleteWorkspaceQueueResponse.hpp>
@@ -154,6 +157,9 @@
 #include <alibabacloud/models/GetWorkspaceRequest.hpp>
 #include <alibabacloud/models/GetWorkspaceResponseBody.hpp>
 #include <alibabacloud/models/GetWorkspaceResponse.hpp>
+#include <alibabacloud/models/GetWorkspaceOperationRequest.hpp>
+#include <alibabacloud/models/GetWorkspaceOperationResponseBody.hpp>
+#include <alibabacloud/models/GetWorkspaceOperationResponse.hpp>
 #include <alibabacloud/models/GrantRoleToUsersRequest.hpp>
 #include <alibabacloud/models/GrantRoleToUsersResponseBody.hpp>
 #include <alibabacloud/models/GrantRoleToUsersResponse.hpp>
@@ -226,6 +232,10 @@
 #include <alibabacloud/models/ListSqlStatementContentsRequest.hpp>
 #include <alibabacloud/models/ListSqlStatementContentsResponseBody.hpp>
 #include <alibabacloud/models/ListSqlStatementContentsResponse.hpp>
+#include <alibabacloud/models/ListTagResourcesRequest.hpp>
+#include <alibabacloud/models/ListTagResourcesShrinkRequest.hpp>
+#include <alibabacloud/models/ListTagResourcesResponseBody.hpp>
+#include <alibabacloud/models/ListTagResourcesResponse.hpp>
 #include <alibabacloud/models/ListTemplateRequest.hpp>
 #include <alibabacloud/models/ListTemplateResponseBody.hpp>
 #include <alibabacloud/models/ListTemplateResponse.hpp>
@@ -286,9 +296,16 @@
 #include <alibabacloud/models/SubmitRayJobRequest.hpp>
 #include <alibabacloud/models/SubmitRayJobResponseBody.hpp>
 #include <alibabacloud/models/SubmitRayJobResponse.hpp>
+#include <alibabacloud/models/TagResourcesRequest.hpp>
+#include <alibabacloud/models/TagResourcesResponseBody.hpp>
+#include <alibabacloud/models/TagResourcesResponse.hpp>
 #include <alibabacloud/models/TerminateSqlStatementRequest.hpp>
 #include <alibabacloud/models/TerminateSqlStatementResponseBody.hpp>
 #include <alibabacloud/models/TerminateSqlStatementResponse.hpp>
+#include <alibabacloud/models/UntagResourcesRequest.hpp>
+#include <alibabacloud/models/UntagResourcesShrinkRequest.hpp>
+#include <alibabacloud/models/UntagResourcesResponseBody.hpp>
+#include <alibabacloud/models/UntagResourcesResponse.hpp>
 #include <alibabacloud/models/UpdateKyuubiServiceRequest.hpp>
 #include <alibabacloud/models/UpdateKyuubiServiceResponseBody.hpp>
 #include <alibabacloud/models/UpdateKyuubiServiceResponse.hpp>

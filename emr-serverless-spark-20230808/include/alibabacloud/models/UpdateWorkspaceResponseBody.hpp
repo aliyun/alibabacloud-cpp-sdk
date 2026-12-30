@@ -91,7 +91,7 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<UpdateWorkspaceResponseBody::Data> data_ {};
     // The order ID.
     shared_ptr<string> orderId_ {};

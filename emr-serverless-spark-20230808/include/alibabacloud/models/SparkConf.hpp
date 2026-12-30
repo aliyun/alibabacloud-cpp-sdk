@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The key of the SparkConf object.
+    // The Spark Conf configuration key.
     // 
     // This parameter is required.
     shared_ptr<string> key_ {};
-    // The value of the SparkConf object.
+    // The Spark Conf configuration value.
     // 
     // This parameter is required.
     shared_ptr<string> value_ {};

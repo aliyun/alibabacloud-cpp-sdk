@@ -75,15 +75,12 @@ namespace Models
 
 
   protected:
-    // The number of CUs. Currently, 1 CU is equivalent to 1 vCPU and 4 GB of memory.
+    // cu 数，目前 1cu = 1c4g。
     shared_ptr<int32_t> cu_ {};
-    // The number of GPUs.
     shared_ptr<int32_t> gpu_ {};
-    // The number of GPU machines.
     shared_ptr<int32_t> gpuMachineNum_ {};
-    // The instance type ID.
     shared_ptr<string> instanceTypeId_ {};
-    // The upper limit of the absolute value for the queue quota. If not specified, the backend falls back to the number of CUs.
+    // 队列配额的绝对值上限；不传时后端回落到 cu。
     shared_ptr<int32_t> maxCu_ {};
   };
 

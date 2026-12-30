@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the operation flow.
+    // The ID of the operation.
     shared_ptr<string> operationId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

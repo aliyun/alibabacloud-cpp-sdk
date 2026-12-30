@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The action ARN.
     shared_ptr<string> actionArn_ {};
-    // The principal ARN.
     shared_ptr<string> principalArn_ {};
   };
 

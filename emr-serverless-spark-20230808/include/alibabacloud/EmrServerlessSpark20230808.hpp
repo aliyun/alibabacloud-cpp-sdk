@@ -453,6 +453,24 @@ namespace EmrServerlessSpark20230808
       Models::DeleteSecretValueResponse deleteSecretValue(const string &workspaceId, const string &secretId, const Models::DeleteSecretValueRequest &request);
 
       /**
+       * @summary Deletes a workspace.
+       *
+       * @param request DeleteWorkspaceRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteWorkspaceResponse
+       */
+      Models::DeleteWorkspaceResponse deleteWorkspaceWithOptions(const string &workspaceId, const Models::DeleteWorkspaceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a workspace.
+       *
+       * @param request DeleteWorkspaceRequest
+       * @return DeleteWorkspaceResponse
+       */
+      Models::DeleteWorkspaceResponse deleteWorkspace(const string &workspaceId, const Models::DeleteWorkspaceRequest &request);
+
+      /**
        * @summary Deletes a workspace queue.
        *
        * @param request DeleteWorkspaceQueueRequest
@@ -811,6 +829,24 @@ namespace EmrServerlessSpark20230808
        * @return GetWorkspaceResponse
        */
       Models::GetWorkspaceResponse getWorkspace(const string &workspaceId, const Models::GetWorkspaceRequest &request);
+
+      /**
+       * @summary Retrieves a workspace operation.
+       *
+       * @param request GetWorkspaceOperationRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetWorkspaceOperationResponse
+       */
+      Models::GetWorkspaceOperationResponse getWorkspaceOperationWithOptions(const string &workspaceId, const Models::GetWorkspaceOperationRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a workspace operation.
+       *
+       * @param request GetWorkspaceOperationRequest
+       * @return GetWorkspaceOperationResponse
+       */
+      Models::GetWorkspaceOperationResponse getWorkspaceOperation(const string &workspaceId, const Models::GetWorkspaceOperationRequest &request);
 
       /**
        * @summary Grants the specified role permissions to users.
@@ -1227,6 +1263,24 @@ namespace EmrServerlessSpark20230808
       Models::ListSqlStatementContentsResponse listSqlStatementContents(const string &workspaceId, const Models::ListSqlStatementContentsRequest &request);
 
       /**
+       * @summary Queries tags.
+       *
+       * @param tmpReq ListTagResourcesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTagResourcesResponse
+       */
+      Models::ListTagResourcesResponse listTagResourcesWithOptions(const Models::ListTagResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries tags.
+       *
+       * @param request ListTagResourcesRequest
+       * @return ListTagResourcesResponse
+       */
+      Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
+
+      /**
        * @summary Retrieves a list of task templates.
        *
        * @param request ListTemplateRequest
@@ -1587,6 +1641,24 @@ namespace EmrServerlessSpark20230808
       Models::SubmitRayJobResponse submitRayJob(const string &workspaceId, const Models::SubmitRayJobRequest &request);
 
       /**
+       * @summary Tags resources.
+       *
+       * @param request TagResourcesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TagResourcesResponse
+       */
+      Models::TagResourcesResponse tagResourcesWithOptions(const Models::TagResourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Tags resources.
+       *
+       * @param request TagResourcesRequest
+       * @return TagResourcesResponse
+       */
+      Models::TagResourcesResponse tagResources(const Models::TagResourcesRequest &request);
+
+      /**
        * @summary Terminates an SQL query task.
        *
        * @param request TerminateSqlStatementRequest
@@ -1603,6 +1675,24 @@ namespace EmrServerlessSpark20230808
        * @return TerminateSqlStatementResponse
        */
       Models::TerminateSqlStatementResponse terminateSqlStatement(const string &workspaceId, const string &statementId, const Models::TerminateSqlStatementRequest &request);
+
+      /**
+       * @summary Deletes tags.
+       *
+       * @param tmpReq UntagResourcesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UntagResourcesResponse
+       */
+      Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes tags.
+       *
+       * @param request UntagResourcesRequest
+       * @return UntagResourcesResponse
+       */
+      Models::UntagResourcesResponse untagResources(const Models::UntagResourcesRequest &request);
 
       /**
        * @summary Updates Kyuubi Gateway.

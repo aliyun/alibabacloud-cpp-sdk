@@ -145,19 +145,19 @@ namespace Models
     protected:
       // Specifies whether to enable auto-renewal. This parameter is required for the subscription billing method.
       shared_ptr<string> autoRenew_ {};
-      // The auto-renewal period. This parameter is required for the subscription billing method.
+      // The auto-renewal duration. This parameter is required for the subscription billing method.
       shared_ptr<string> autoRenewPeriod_ {};
       // The auto-renewal epoch. This parameter is required for the subscription billing method.
       shared_ptr<string> autoRenewPeriodUnit_ {};
-      // The client token for idempotence verification.
+      // The client token for idempotency verification.
       shared_ptr<string> clientToken_ {};
       // The number of subscription periods. This parameter is required for the subscription billing method.
       shared_ptr<string> duration_ {};
       // The subscription period unit.
       shared_ptr<string> paymentDurationUnit_ {};
-      // Supported only when you switch the billing method of CUs from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
+      // Supported only when you switch the CU billing method from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
       shared_ptr<string> promotionOptionNo_ {};
-      // The list of running queues to be converted.
+      // The list of running queues to be switched.
       shared_ptr<vector<string>> queue_ {};
     };
 
@@ -262,13 +262,13 @@ namespace Models
       shared_ptr<int32_t> gpuMachineNum_ {};
       // The ID of the GPU quota instance to be upgraded. This parameter is required when the operation parameter is set to UPGRADE.
       shared_ptr<string> instanceId_ {};
-      // The GPU instance type.
+      // The GPU model.
       shared_ptr<string> instanceTypeId_ {};
       // The operation type. Valid values: BUY and UPGRADE. BUY indicates a new purchase. UPGRADE indicates an upgrade. If you set this parameter to UPGRADE, you must specify the orderId parameter. Default value: BUY.
       shared_ptr<string> operation_ {};
       // The subscription period unit.
       shared_ptr<string> paymentDurationUnit_ {};
-      // Supported only for new GPU subscription purchases (BUY). Not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
+      // Supported only for new GPU subscription purchases (BUY) and not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
       shared_ptr<string> promotionOptionNo_ {};
     };
 
@@ -354,13 +354,13 @@ namespace Models
 
 
   protected:
-    // The resource limit for the workspace.
+    // The resource limit of the workspace.
     shared_ptr<int32_t> cu_ {};
     // The number of GPUs.
     shared_ptr<int32_t> gpu_ {};
-    // The GPU instance type.
+    // The GPU model.
     shared_ptr<vector<string>> gpuSpec_ {};
-    // The GPU subscription information.
+    // The subscription information for GPUs.
     shared_ptr<UpdateWorkspaceRequest::GpuSubscription> gpuSubscription_ {};
     // The IP address whitelist of the workspace.
     shared_ptr<vector<string>> ipWhiteList_ {};

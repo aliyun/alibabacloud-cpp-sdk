@@ -582,6 +582,7 @@ namespace Models
     shared_ptr<string> createTime_ {};
     // The creator UID.
     shared_ptr<string> creator_ {};
+    // The additional metadata, represented as a JSON string.
     shared_ptr<string> extra_ {};
     // The creation time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> gmtCreated_ {};
