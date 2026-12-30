@@ -74,6 +74,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Creator, creator_);
           DARABONBA_PTR_TO_JSON(CreatorName, creatorName_);
           DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
+          DARABONBA_PTR_TO_JSON(FailureCode, failureCode_);
           DARABONBA_PTR_TO_JSON(FileFormat, fileFormat_);
           DARABONBA_PTR_TO_JSON(FileName, fileName_);
           DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
@@ -98,6 +99,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Creator, creator_);
           DARABONBA_PTR_FROM_JSON(CreatorName, creatorName_);
           DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
+          DARABONBA_PTR_FROM_JSON(FailureCode, failureCode_);
           DARABONBA_PTR_FROM_JSON(FileFormat, fileFormat_);
           DARABONBA_PTR_FROM_JSON(FileName, fileName_);
           DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
@@ -128,10 +130,10 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->completeTime_ == nullptr
         && this->costCredits_ == nullptr && this->costTime_ == nullptr && this->creator_ == nullptr && this->creatorName_ == nullptr && this->errorMessage_ == nullptr
-        && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->gmtCreate_ == nullptr && this->orgId_ == nullptr && this->originalFileName_ == nullptr
-        && this->pageCount_ == nullptr && this->progress_ == nullptr && this->sourceLanguage_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr
-        && this->targetLanguage_ == nullptr && this->taskId_ == nullptr && this->taskType_ == nullptr && this->template_ == nullptr && this->wordCount_ == nullptr
-        && this->workSpaceId_ == nullptr; };
+        && this->failureCode_ == nullptr && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->gmtCreate_ == nullptr && this->orgId_ == nullptr
+        && this->originalFileName_ == nullptr && this->pageCount_ == nullptr && this->progress_ == nullptr && this->sourceLanguage_ == nullptr && this->startTime_ == nullptr
+        && this->status_ == nullptr && this->targetLanguage_ == nullptr && this->taskId_ == nullptr && this->taskType_ == nullptr && this->template_ == nullptr
+        && this->wordCount_ == nullptr && this->workSpaceId_ == nullptr; };
         // completeTime Field Functions 
         bool hasCompleteTime() const { return this->completeTime_ != nullptr;};
         void deleteCompleteTime() { this->completeTime_ = nullptr;};
@@ -172,6 +174,13 @@ namespace Models
         void deleteErrorMessage() { this->errorMessage_ = nullptr;};
         inline string getErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(errorMessage_, "") };
         inline List& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
+
+
+        // failureCode Field Functions 
+        bool hasFailureCode() const { return this->failureCode_ != nullptr;};
+        void deleteFailureCode() { this->failureCode_ = nullptr;};
+        inline string getFailureCode() const { DARABONBA_PTR_GET_DEFAULT(failureCode_, "") };
+        inline List& setFailureCode(string failureCode) { DARABONBA_PTR_SET_VALUE(failureCode_, failureCode) };
 
 
         // fileFormat Field Functions 
@@ -287,58 +296,60 @@ namespace Models
 
 
       protected:
-        // The task completion time, in 13-digit timestamp format.
+        // The time when the task was completed. The value is a 13-digit timestamp.
         shared_ptr<string> completeTime_ {};
-        // The credits consumed by this task.
+        // The number of credits consumed by the task.
         shared_ptr<double> costCredits_ {};
-        // The time consumed, in milliseconds.
+        // The time consumed by the task, in milliseconds.
         shared_ptr<int64_t> costTime_ {};
-        // The creator ID.
+        // The ID of the creator.
         shared_ptr<string> creator_ {};
-        // The creator name.
+        // The name of the creator.
         shared_ptr<string> creatorName_ {};
-        // The error message when the task fails.
+        // The error message returned when the task fails.
         shared_ptr<string> errorMessage_ {};
+        // The failure code. This parameter has a value only when the task is blocked because no human voice is detected. Valid value: VIDEO_NO_SPEECH.
+        shared_ptr<string> failureCode_ {};
         // The parsed file format.
         shared_ptr<string> fileFormat_ {};
-        // The file name.
+        // The name of the file.
         shared_ptr<string> fileName_ {};
-        // The task creation time, in 13-digit timestamp format.
+        // The time when the task was created. The value is a 13-digit timestamp.
         shared_ptr<string> gmtCreate_ {};
-        // The organization ID.
+        // The ID of the organization.
         shared_ptr<string> orgId_ {};
-        // The source file address.
+        // The address of the source file.
         shared_ptr<string> originalFileName_ {};
         // The page count of the uploaded file.
         shared_ptr<int64_t> pageCount_ {};
-        // The task progress.
+        // The progress of the task.
         shared_ptr<int32_t> progress_ {};
         // The language of the source file.
         shared_ptr<string> sourceLanguage_ {};
-        // The task start time, in 13-digit timestamp format.
+        // The start time of the task. The value is a 13-digit timestamp.
         shared_ptr<string> startTime_ {};
-        // The task status. Valid values:
-        // - CANCELLED: Cancelled.
-        // - COMPLETED: Completed.
-        // - FAILED: Failed.
-        // - PROCESSING: Processing.
-        // - PENDING: Pending.
-        // - ANALYZED: Analyzed.
+        // The status of the task. Valid values:
+        // - CANCELLED: The task is canceled.
+        // - COMPLETED: The task is completed.
+        // - FAILED: The task failed.
+        // - PROCESSING: The task is being processed.
+        // - PENDING: The task is pending.
+        // - ANALYZED: The task is analyzed.
         shared_ptr<string> status_ {};
         // The target language.
         shared_ptr<string> targetLanguage_ {};
-        // The translation task ID.
+        // The ID of the translation task.
         shared_ptr<string> taskId_ {};
-        // The task type. Valid values:
+        // The type of the task. Valid values:
         // 
-        // - DOCUMENT: document type.
+        // - DOCUMENT: Document.
         shared_ptr<string> taskType_ {};
         // The translation template. Valid values:
         // - common: General.
         shared_ptr<string> template_ {};
         // The word count of the uploaded file.
         shared_ptr<int64_t> wordCount_ {};
-        // The workspace ID.
+        // The ID of the workspace.
         shared_ptr<string> workSpaceId_ {};
       };
 
@@ -410,8 +421,11 @@ namespace Models
 
 
         protected:
+          // The concurrency limit for the current member in this category.
           shared_ptr<int32_t> limit_ {};
+          // The number of tasks being processed in this category. Each simultaneous interpretation session is counted as one task.
           shared_ptr<int64_t> processingTaskCount_ {};
+          // The task category. Valid values: OFFICE, PDF_IMAGE, VIDEO, and REALTIME.
           shared_ptr<string> type_ {};
         };
 
@@ -434,7 +448,9 @@ namespace Models
 
 
       protected:
+        // The concurrency limit and actual usage of translation tasks in each category for the current member.
         shared_ptr<vector<Concurrency::Categories>> categories_ {};
+        // The seat tier. Valid values: FREE, PRO, and MAX.
         shared_ptr<string> seatTier_ {};
       };
 
@@ -480,14 +496,15 @@ namespace Models
 
 
     protected:
+      // The concurrent usage of the current member. This parameter is returned only when UseNewCommercialFlow is set to true.
       shared_ptr<Data::Concurrency> concurrency_ {};
       // The data list.
       shared_ptr<vector<Data::List>> list_ {};
-      // The maximum number of results returned per request when using the NextToken-based pagination.
+      // The maximum number of results to return per query when you use the NextToken parameter for pagination.
       shared_ptr<int32_t> maxResults_ {};
-      // Indicates whether a token exists for the next query. Valid values:
-      // - If **NextToken** is empty, no next query exists.
-      // - If **NextToken** has a value, the value is the token for the next query.
+      // The token for the next query. Valid values:
+      // - If **NextToken** is empty, no next query is available.
+      // - If **NextToken** returns a value, the value is the token for the next query.
       shared_ptr<string> nextToken_ {};
       // The total number of entries.
       shared_ptr<int64_t> total_ {};
@@ -533,15 +550,15 @@ namespace Models
 
 
   protected:
-    // The return code.
+    // The response code.
     shared_ptr<string> code_ {};
     // The business data.
     shared_ptr<ListTranslationTasksResponseBody::Data> data_ {};
-    // The return message.
+    // The response message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

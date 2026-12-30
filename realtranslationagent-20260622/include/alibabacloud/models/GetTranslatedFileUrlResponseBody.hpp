@@ -43,12 +43,20 @@ namespace Models
         DARABONBA_PTR_TO_JSON(DownloadUrl, downloadUrl_);
         DARABONBA_PTR_TO_JSON(ExpireTime, expireTime_);
         DARABONBA_PTR_TO_JSON(FileName, fileName_);
+        DARABONBA_PTR_TO_JSON(SubtitleAssFileName, subtitleAssFileName_);
+        DARABONBA_PTR_TO_JSON(SubtitleAssUrl, subtitleAssUrl_);
+        DARABONBA_PTR_TO_JSON(SubtitleSrtFileName, subtitleSrtFileName_);
+        DARABONBA_PTR_TO_JSON(SubtitleSrtUrl, subtitleSrtUrl_);
         DARABONBA_PTR_TO_JSON(TopUpRequired, topUpRequired_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(DownloadUrl, downloadUrl_);
         DARABONBA_PTR_FROM_JSON(ExpireTime, expireTime_);
         DARABONBA_PTR_FROM_JSON(FileName, fileName_);
+        DARABONBA_PTR_FROM_JSON(SubtitleAssFileName, subtitleAssFileName_);
+        DARABONBA_PTR_FROM_JSON(SubtitleAssUrl, subtitleAssUrl_);
+        DARABONBA_PTR_FROM_JSON(SubtitleSrtFileName, subtitleSrtFileName_);
+        DARABONBA_PTR_FROM_JSON(SubtitleSrtUrl, subtitleSrtUrl_);
         DARABONBA_PTR_FROM_JSON(TopUpRequired, topUpRequired_);
       };
       Data() = default ;
@@ -63,7 +71,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->downloadUrl_ == nullptr
-        && this->expireTime_ == nullptr && this->fileName_ == nullptr && this->topUpRequired_ == nullptr; };
+        && this->expireTime_ == nullptr && this->fileName_ == nullptr && this->subtitleAssFileName_ == nullptr && this->subtitleAssUrl_ == nullptr && this->subtitleSrtFileName_ == nullptr
+        && this->subtitleSrtUrl_ == nullptr && this->topUpRequired_ == nullptr; };
       // downloadUrl Field Functions 
       bool hasDownloadUrl() const { return this->downloadUrl_ != nullptr;};
       void deleteDownloadUrl() { this->downloadUrl_ = nullptr;};
@@ -85,6 +94,34 @@ namespace Models
       inline Data& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
 
 
+      // subtitleAssFileName Field Functions 
+      bool hasSubtitleAssFileName() const { return this->subtitleAssFileName_ != nullptr;};
+      void deleteSubtitleAssFileName() { this->subtitleAssFileName_ = nullptr;};
+      inline string getSubtitleAssFileName() const { DARABONBA_PTR_GET_DEFAULT(subtitleAssFileName_, "") };
+      inline Data& setSubtitleAssFileName(string subtitleAssFileName) { DARABONBA_PTR_SET_VALUE(subtitleAssFileName_, subtitleAssFileName) };
+
+
+      // subtitleAssUrl Field Functions 
+      bool hasSubtitleAssUrl() const { return this->subtitleAssUrl_ != nullptr;};
+      void deleteSubtitleAssUrl() { this->subtitleAssUrl_ = nullptr;};
+      inline string getSubtitleAssUrl() const { DARABONBA_PTR_GET_DEFAULT(subtitleAssUrl_, "") };
+      inline Data& setSubtitleAssUrl(string subtitleAssUrl) { DARABONBA_PTR_SET_VALUE(subtitleAssUrl_, subtitleAssUrl) };
+
+
+      // subtitleSrtFileName Field Functions 
+      bool hasSubtitleSrtFileName() const { return this->subtitleSrtFileName_ != nullptr;};
+      void deleteSubtitleSrtFileName() { this->subtitleSrtFileName_ = nullptr;};
+      inline string getSubtitleSrtFileName() const { DARABONBA_PTR_GET_DEFAULT(subtitleSrtFileName_, "") };
+      inline Data& setSubtitleSrtFileName(string subtitleSrtFileName) { DARABONBA_PTR_SET_VALUE(subtitleSrtFileName_, subtitleSrtFileName) };
+
+
+      // subtitleSrtUrl Field Functions 
+      bool hasSubtitleSrtUrl() const { return this->subtitleSrtUrl_ != nullptr;};
+      void deleteSubtitleSrtUrl() { this->subtitleSrtUrl_ = nullptr;};
+      inline string getSubtitleSrtUrl() const { DARABONBA_PTR_GET_DEFAULT(subtitleSrtUrl_, "") };
+      inline Data& setSubtitleSrtUrl(string subtitleSrtUrl) { DARABONBA_PTR_SET_VALUE(subtitleSrtUrl_, subtitleSrtUrl) };
+
+
       // topUpRequired Field Functions 
       bool hasTopUpRequired() const { return this->topUpRequired_ != nullptr;};
       void deleteTopUpRequired() { this->topUpRequired_ = nullptr;};
@@ -93,12 +130,21 @@ namespace Models
 
 
     protected:
-      // The download URL of the file.
+      // The file download URL.
       shared_ptr<string> downloadUrl_ {};
       // The expiration time. Unit: milliseconds.
       shared_ptr<int64_t> expireTime_ {};
       // The name of the file.
       shared_ptr<string> fileName_ {};
+      // The ASS file name.
+      shared_ptr<string> subtitleAssFileName_ {};
+      // The ASS download URL.
+      shared_ptr<string> subtitleAssUrl_ {};
+      // The SRT file name.
+      shared_ptr<string> subtitleSrtFileName_ {};
+      // The SRT download URL.
+      shared_ptr<string> subtitleSrtUrl_ {};
+      // Indicates whether credits need to be topped up. A value of true indicates that the balance is insufficient during freezing. A value of false indicates that the download URL of the translated file is successfully obtained.
       shared_ptr<bool> topUpRequired_ {};
     };
 

@@ -130,12 +130,11 @@ namespace Models
 
 
   protected:
-    // The API key that identifies the identity of member accounts. You can obtain it from the RuiYiBao console.
+    // The API key that serves as the identity for member accounts. You can obtain the API key from the Ruiyibao console.
     shared_ptr<string> APIKey_ {};
-    // The end time of the task.
-    // - Format: YYYY-MM-dd HH:mm:ss.
+    // The end time of the task. Format: YYYY-MM-dd HH:mm:ss.
     shared_ptr<string> endTime_ {};
-    // The maximum number of results to return per request when using the NextToken-based pagination.
+    // The maximum number of results to return per query when you use the NextToken parameter for pagination.
     // 
     // Valid values: 1 to 100.
     // 
@@ -147,21 +146,21 @@ namespace Models
     shared_ptr<string> originalFileName_ {};
     // The language of the source file.
     shared_ptr<string> sourceLanguage_ {};
-    // The start time of the task.
-    // - Format: YYYY-MM-dd HH:mm:ss.
+    // The start time of the task. Format: YYYY-MM-dd HH:mm:ss.
     shared_ptr<string> startTime_ {};
-    // The task status. Valid values:
-    // - CANCELLED: Cancelled.
-    // - COMPLETED: Completed.
-    // - FAILED: Failed.
-    // - PROCESSING: Processing.
-    // - PENDING: Pending.
-    // - ANALYZED: Analyzed.
+    // The status of the task. Valid values:
+    // - CANCELLED: The task is canceled.
+    // - COMPLETED: The task is completed.
+    // - FAILED: The task failed.
+    // - PROCESSING: The task is being processed.
+    // - PENDING: The task is pending.
+    // - ANALYZED: The task is analyzed.
     shared_ptr<string> status_ {};
     // The target language.
     shared_ptr<string> targetLanguage_ {};
-    // The translation task ID, which is the TaskId obtained from UploadTranslationFile.
+    // The ID of the translation task, which is obtained from the TaskId returned by UploadTranslationFile.
     shared_ptr<string> taskId_ {};
+    // Specifies whether to use the new commercial flow. If you set this parameter to true, the seat tier of the current member and the concurrent usage of each task type are returned. If you set this parameter to false or leave it empty, the original list query is used.
     shared_ptr<bool> useNewCommercialFlow_ {};
   };
 

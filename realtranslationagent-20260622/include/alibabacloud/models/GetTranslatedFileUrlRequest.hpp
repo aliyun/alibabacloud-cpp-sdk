@@ -48,10 +48,10 @@ namespace Models
 
 
   protected:
-    // The API key that identifies a member accounts identity. You can obtain the key from the RuiYiBao console.
+    // The API key that represents the identity of member accounts. You can obtain it from the Ruiyibao console.
     shared_ptr<string> APIKey_ {};
     // The task ID.
-    // - The TaskId is returned after a task is submitted by calling SubmitTranslationTask.
+    // - The TaskId is returned after the SubmitTranslationTask task is submitted.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

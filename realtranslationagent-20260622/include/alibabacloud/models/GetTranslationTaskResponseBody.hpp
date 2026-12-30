@@ -54,6 +54,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(EstimatedCostCredits, estimatedCostCredits_);
         DARABONBA_PTR_TO_JSON(EstimatedTime, estimatedTime_);
         DARABONBA_PTR_TO_JSON(ExtractedTerms, extractedTerms_);
+        DARABONBA_PTR_TO_JSON(FailureCode, failureCode_);
         DARABONBA_PTR_TO_JSON(FileFormat, fileFormat_);
         DARABONBA_PTR_TO_JSON(FileName, fileName_);
         DARABONBA_PTR_TO_JSON(FinishedAt, finishedAt_);
@@ -82,6 +83,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(EstimatedCostCredits, estimatedCostCredits_);
         DARABONBA_PTR_FROM_JSON(EstimatedTime, estimatedTime_);
         DARABONBA_PTR_FROM_JSON(ExtractedTerms, extractedTerms_);
+        DARABONBA_PTR_FROM_JSON(FailureCode, failureCode_);
         DARABONBA_PTR_FROM_JSON(FileFormat, fileFormat_);
         DARABONBA_PTR_FROM_JSON(FileName, fileName_);
         DARABONBA_PTR_FROM_JSON(FinishedAt, finishedAt_);
@@ -160,6 +162,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Style, style_);
           DARABONBA_PTR_TO_JSON(TargetLanguage, targetLanguage_);
           DARABONBA_PTR_TO_JSON(Template, template_);
+          DARABONBA_PTR_TO_JSON(VideoOutput, videoOutput_);
         };
         friend void from_json(const Darabonba::Json& j, Config& obj) { 
           DARABONBA_PTR_FROM_JSON(SecurityLevel, securityLevel_);
@@ -167,6 +170,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Style, style_);
           DARABONBA_PTR_FROM_JSON(TargetLanguage, targetLanguage_);
           DARABONBA_PTR_FROM_JSON(Template, template_);
+          DARABONBA_PTR_FROM_JSON(VideoOutput, videoOutput_);
         };
         Config() = default ;
         Config(const Config &) = default ;
@@ -179,8 +183,130 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class VideoOutput : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const VideoOutput& obj) { 
+            DARABONBA_PTR_TO_JSON(CustomSubtitleCueCount, customSubtitleCueCount_);
+            DARABONBA_PTR_TO_JSON(CustomSubtitleEnabled, customSubtitleEnabled_);
+            DARABONBA_PTR_TO_JSON(DubbingEnabled, dubbingEnabled_);
+            DARABONBA_PTR_TO_JSON(LipSyncEnabled, lipSyncEnabled_);
+            DARABONBA_PTR_TO_JSON(SourceSubtitleErased, sourceSubtitleErased_);
+            DARABONBA_PTR_TO_JSON(SubtitleContent, subtitleContent_);
+            DARABONBA_PTR_TO_JSON(SubtitleEnabled, subtitleEnabled_);
+            DARABONBA_PTR_TO_JSON(SubtitleFileEnabled, subtitleFileEnabled_);
+            DARABONBA_PTR_TO_JSON(SubtitlePosition, subtitlePosition_);
+          };
+          friend void from_json(const Darabonba::Json& j, VideoOutput& obj) { 
+            DARABONBA_PTR_FROM_JSON(CustomSubtitleCueCount, customSubtitleCueCount_);
+            DARABONBA_PTR_FROM_JSON(CustomSubtitleEnabled, customSubtitleEnabled_);
+            DARABONBA_PTR_FROM_JSON(DubbingEnabled, dubbingEnabled_);
+            DARABONBA_PTR_FROM_JSON(LipSyncEnabled, lipSyncEnabled_);
+            DARABONBA_PTR_FROM_JSON(SourceSubtitleErased, sourceSubtitleErased_);
+            DARABONBA_PTR_FROM_JSON(SubtitleContent, subtitleContent_);
+            DARABONBA_PTR_FROM_JSON(SubtitleEnabled, subtitleEnabled_);
+            DARABONBA_PTR_FROM_JSON(SubtitleFileEnabled, subtitleFileEnabled_);
+            DARABONBA_PTR_FROM_JSON(SubtitlePosition, subtitlePosition_);
+          };
+          VideoOutput() = default ;
+          VideoOutput(const VideoOutput &) = default ;
+          VideoOutput(VideoOutput &&) = default ;
+          VideoOutput(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~VideoOutput() = default ;
+          VideoOutput& operator=(const VideoOutput &) = default ;
+          VideoOutput& operator=(VideoOutput &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->customSubtitleCueCount_ == nullptr
+        && this->customSubtitleEnabled_ == nullptr && this->dubbingEnabled_ == nullptr && this->lipSyncEnabled_ == nullptr && this->sourceSubtitleErased_ == nullptr && this->subtitleContent_ == nullptr
+        && this->subtitleEnabled_ == nullptr && this->subtitleFileEnabled_ == nullptr && this->subtitlePosition_ == nullptr; };
+          // customSubtitleCueCount Field Functions 
+          bool hasCustomSubtitleCueCount() const { return this->customSubtitleCueCount_ != nullptr;};
+          void deleteCustomSubtitleCueCount() { this->customSubtitleCueCount_ = nullptr;};
+          inline int32_t getCustomSubtitleCueCount() const { DARABONBA_PTR_GET_DEFAULT(customSubtitleCueCount_, 0) };
+          inline VideoOutput& setCustomSubtitleCueCount(int32_t customSubtitleCueCount) { DARABONBA_PTR_SET_VALUE(customSubtitleCueCount_, customSubtitleCueCount) };
+
+
+          // customSubtitleEnabled Field Functions 
+          bool hasCustomSubtitleEnabled() const { return this->customSubtitleEnabled_ != nullptr;};
+          void deleteCustomSubtitleEnabled() { this->customSubtitleEnabled_ = nullptr;};
+          inline bool getCustomSubtitleEnabled() const { DARABONBA_PTR_GET_DEFAULT(customSubtitleEnabled_, false) };
+          inline VideoOutput& setCustomSubtitleEnabled(bool customSubtitleEnabled) { DARABONBA_PTR_SET_VALUE(customSubtitleEnabled_, customSubtitleEnabled) };
+
+
+          // dubbingEnabled Field Functions 
+          bool hasDubbingEnabled() const { return this->dubbingEnabled_ != nullptr;};
+          void deleteDubbingEnabled() { this->dubbingEnabled_ = nullptr;};
+          inline bool getDubbingEnabled() const { DARABONBA_PTR_GET_DEFAULT(dubbingEnabled_, false) };
+          inline VideoOutput& setDubbingEnabled(bool dubbingEnabled) { DARABONBA_PTR_SET_VALUE(dubbingEnabled_, dubbingEnabled) };
+
+
+          // lipSyncEnabled Field Functions 
+          bool hasLipSyncEnabled() const { return this->lipSyncEnabled_ != nullptr;};
+          void deleteLipSyncEnabled() { this->lipSyncEnabled_ = nullptr;};
+          inline bool getLipSyncEnabled() const { DARABONBA_PTR_GET_DEFAULT(lipSyncEnabled_, false) };
+          inline VideoOutput& setLipSyncEnabled(bool lipSyncEnabled) { DARABONBA_PTR_SET_VALUE(lipSyncEnabled_, lipSyncEnabled) };
+
+
+          // sourceSubtitleErased Field Functions 
+          bool hasSourceSubtitleErased() const { return this->sourceSubtitleErased_ != nullptr;};
+          void deleteSourceSubtitleErased() { this->sourceSubtitleErased_ = nullptr;};
+          inline bool getSourceSubtitleErased() const { DARABONBA_PTR_GET_DEFAULT(sourceSubtitleErased_, false) };
+          inline VideoOutput& setSourceSubtitleErased(bool sourceSubtitleErased) { DARABONBA_PTR_SET_VALUE(sourceSubtitleErased_, sourceSubtitleErased) };
+
+
+          // subtitleContent Field Functions 
+          bool hasSubtitleContent() const { return this->subtitleContent_ != nullptr;};
+          void deleteSubtitleContent() { this->subtitleContent_ = nullptr;};
+          inline string getSubtitleContent() const { DARABONBA_PTR_GET_DEFAULT(subtitleContent_, "") };
+          inline VideoOutput& setSubtitleContent(string subtitleContent) { DARABONBA_PTR_SET_VALUE(subtitleContent_, subtitleContent) };
+
+
+          // subtitleEnabled Field Functions 
+          bool hasSubtitleEnabled() const { return this->subtitleEnabled_ != nullptr;};
+          void deleteSubtitleEnabled() { this->subtitleEnabled_ = nullptr;};
+          inline bool getSubtitleEnabled() const { DARABONBA_PTR_GET_DEFAULT(subtitleEnabled_, false) };
+          inline VideoOutput& setSubtitleEnabled(bool subtitleEnabled) { DARABONBA_PTR_SET_VALUE(subtitleEnabled_, subtitleEnabled) };
+
+
+          // subtitleFileEnabled Field Functions 
+          bool hasSubtitleFileEnabled() const { return this->subtitleFileEnabled_ != nullptr;};
+          void deleteSubtitleFileEnabled() { this->subtitleFileEnabled_ = nullptr;};
+          inline bool getSubtitleFileEnabled() const { DARABONBA_PTR_GET_DEFAULT(subtitleFileEnabled_, false) };
+          inline VideoOutput& setSubtitleFileEnabled(bool subtitleFileEnabled) { DARABONBA_PTR_SET_VALUE(subtitleFileEnabled_, subtitleFileEnabled) };
+
+
+          // subtitlePosition Field Functions 
+          bool hasSubtitlePosition() const { return this->subtitlePosition_ != nullptr;};
+          void deleteSubtitlePosition() { this->subtitlePosition_ = nullptr;};
+          inline string getSubtitlePosition() const { DARABONBA_PTR_GET_DEFAULT(subtitlePosition_, "") };
+          inline VideoOutput& setSubtitlePosition(string subtitlePosition) { DARABONBA_PTR_SET_VALUE(subtitlePosition_, subtitlePosition) };
+
+
+        protected:
+          // The number of custom subtitle cues. This parameter is returned only when custom subtitles are enabled.
+          shared_ptr<int32_t> customSubtitleCueCount_ {};
+          // Specifies whether custom subtitles are used.
+          shared_ptr<bool> customSubtitleEnabled_ {};
+          // Specifies whether to generate dubbing in the target language.
+          shared_ptr<bool> dubbingEnabled_ {};
+          // Specifies whether lip sync is enabled for the current task.
+          shared_ptr<bool> lipSyncEnabled_ {};
+          // Specifies whether to erase the original subtitles in the video.
+          shared_ptr<bool> sourceSubtitleErased_ {};
+          // Specifies whether to display only the translated text or bilingual subtitles.
+          shared_ptr<string> subtitleContent_ {};
+          // Specifies whether to display subtitles on the screen.
+          shared_ptr<bool> subtitleEnabled_ {};
+          // Specifies whether to deliver additional SRT and ASS subtitle files.
+          shared_ptr<bool> subtitleFileEnabled_ {};
+          // The position of the subtitles.
+          shared_ptr<string> subtitlePosition_ {};
+        };
+
         virtual bool empty() const override { return this->securityLevel_ == nullptr
-        && this->sourceLanguage_ == nullptr && this->style_ == nullptr && this->targetLanguage_ == nullptr && this->template_ == nullptr; };
+        && this->sourceLanguage_ == nullptr && this->style_ == nullptr && this->targetLanguage_ == nullptr && this->template_ == nullptr && this->videoOutput_ == nullptr; };
         // securityLevel Field Functions 
         bool hasSecurityLevel() const { return this->securityLevel_ != nullptr;};
         void deleteSecurityLevel() { this->securityLevel_ = nullptr;};
@@ -216,29 +342,41 @@ namespace Models
         inline Config& setTemplate(string _template) { DARABONBA_PTR_SET_VALUE(template_, _template) };
 
 
+        // videoOutput Field Functions 
+        bool hasVideoOutput() const { return this->videoOutput_ != nullptr;};
+        void deleteVideoOutput() { this->videoOutput_ = nullptr;};
+        inline const Config::VideoOutput & getVideoOutput() const { DARABONBA_PTR_GET_CONST(videoOutput_, Config::VideoOutput) };
+        inline Config::VideoOutput getVideoOutput() { DARABONBA_PTR_GET(videoOutput_, Config::VideoOutput) };
+        inline Config& setVideoOutput(const Config::VideoOutput & videoOutput) { DARABONBA_PTR_SET_VALUE(videoOutput_, videoOutput) };
+        inline Config& setVideoOutput(Config::VideoOutput && videoOutput) { DARABONBA_PTR_SET_RVALUE(videoOutput_, videoOutput) };
+
+
       protected:
         // The confidentiality level. Valid values:
         // - public: Standard confidentiality.
         shared_ptr<string> securityLevel_ {};
         // The source language of the file.
         shared_ptr<string> sourceLanguage_ {};
-        // The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:
-        // - normal: Standard. Complete original information is preserved.
-        // - minimal: Minimalist. Information is more concise and the layout is more visually appealing.
+        // The translation style. This parameter takes effect only when the translated file is a PPT file. Valid values:
+        // - normal: Standard. The original information is fully preserved.
+        // - minimal: Concise. The information is more concise and the layout is more visually appealing.
         shared_ptr<string> style_ {};
         // The target language.
         shared_ptr<string> targetLanguage_ {};
         // The translation template. Valid values:
         // - common: General.
         shared_ptr<string> template_ {};
+        // The video subtitle and dubbing options. This parameter takes effect only for video tasks.
+        shared_ptr<Config::VideoOutput> videoOutput_ {};
       };
 
       virtual bool empty() const override { return this->agentRequestId_ == nullptr
         && this->agentSessionId_ == nullptr && this->agentTraceId_ == nullptr && this->baseTaskId_ == nullptr && this->config_ == nullptr && this->costCredits_ == nullptr
         && this->costTime_ == nullptr && this->creditsDeducted_ == nullptr && this->errorMessage_ == nullptr && this->estimatedCostCredits_ == nullptr && this->estimatedTime_ == nullptr
-        && this->extractedTerms_ == nullptr && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->finishedAt_ == nullptr && this->fonts_ == nullptr
-        && this->fullPreviewAllowed_ == nullptr && this->orgId_ == nullptr && this->originalFileName_ == nullptr && this->pageCount_ == nullptr && this->progress_ == nullptr
-        && this->status_ == nullptr && this->taskId_ == nullptr && this->taskType_ == nullptr && this->wordCount_ == nullptr && this->workSpaceId_ == nullptr; };
+        && this->extractedTerms_ == nullptr && this->failureCode_ == nullptr && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->finishedAt_ == nullptr
+        && this->fonts_ == nullptr && this->fullPreviewAllowed_ == nullptr && this->orgId_ == nullptr && this->originalFileName_ == nullptr && this->pageCount_ == nullptr
+        && this->progress_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr && this->taskType_ == nullptr && this->wordCount_ == nullptr
+        && this->workSpaceId_ == nullptr; };
       // agentRequestId Field Functions 
       bool hasAgentRequestId() const { return this->agentRequestId_ != nullptr;};
       void deleteAgentRequestId() { this->agentRequestId_ = nullptr;};
@@ -325,6 +463,13 @@ namespace Models
       inline vector<Data::ExtractedTerms> getExtractedTerms() { DARABONBA_PTR_GET(extractedTerms_, vector<Data::ExtractedTerms>) };
       inline Data& setExtractedTerms(const vector<Data::ExtractedTerms> & extractedTerms) { DARABONBA_PTR_SET_VALUE(extractedTerms_, extractedTerms) };
       inline Data& setExtractedTerms(vector<Data::ExtractedTerms> && extractedTerms) { DARABONBA_PTR_SET_RVALUE(extractedTerms_, extractedTerms) };
+
+
+      // failureCode Field Functions 
+      bool hasFailureCode() const { return this->failureCode_ != nullptr;};
+      void deleteFailureCode() { this->failureCode_ = nullptr;};
+      inline string getFailureCode() const { DARABONBA_PTR_GET_DEFAULT(failureCode_, "") };
+      inline Data& setFailureCode(string failureCode) { DARABONBA_PTR_SET_VALUE(failureCode_, failureCode) };
 
 
       // fileFormat Field Functions 
@@ -428,56 +573,60 @@ namespace Models
 
 
     protected:
-      // The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.
+      // The request ID of the agent platform for document body translation. This value is empty if not obtained. It is different from the RequestId of the current query.
       shared_ptr<string> agentRequestId_ {};
-      // The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.
+      // The session ID of the agent used for document body translation. This value is empty if not obtained.
       shared_ptr<string> agentSessionId_ {};
-      // The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.
+      // The trace ID of the agent platform for document body translation. This value is empty if not obtained.
       shared_ptr<string> agentTraceId_ {};
-      // The ID of the original translation task. This field is returned when a translation task is resubmitted.
+      // The ID of the previously submitted translation task. This parameter is passed when a translation task is resubmitted.
       shared_ptr<string> baseTaskId_ {};
       // The translation configuration.
       shared_ptr<Data::Config> config_ {};
-      // The number of credits consumed by the task.
+      // The number of credits consumed by the current task.
       shared_ptr<double> costCredits_ {};
-      // The time consumed, in milliseconds.
+      // The time consumed in milliseconds.
       shared_ptr<int64_t> costTime_ {};
+      // Specifies whether the credits for the task have been confirmed and deducted.
       shared_ptr<bool> creditsDeducted_ {};
-      // The error message returned when the task fails.
+      // The error message when the task fails.
       shared_ptr<string> errorMessage_ {};
       // The estimated number of credits to be consumed.
       shared_ptr<double> estimatedCostCredits_ {};
-      // The estimated translation time, in **seconds**.
+      // The estimated translation time in **seconds**.
       shared_ptr<int64_t> estimatedTime_ {};
-      // The terms used in the task.
+      // The terms used in the current task.
       shared_ptr<vector<Data::ExtractedTerms>> extractedTerms_ {};
+      // The failure code. This parameter has a value only when the task is blocked due to no human voice detected. The value is VIDEO_NO_SPEECH.
+      shared_ptr<string> failureCode_ {};
       // The parsed file format.
       shared_ptr<string> fileFormat_ {};
-      // The name of the file.
+      // The file name.
       shared_ptr<string> fileName_ {};
-      // The time when the task was completed. The value is a 13-digit timestamp.
+      // The task completion time. The value is a 13-digit timestamp.
       shared_ptr<string> finishedAt_ {};
-      // The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
+      // The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently supported languages include English, French, Indonesian, and Japanese.
       shared_ptr<map<string, vector<string>>> fonts_ {};
+      // Specifies whether a full preview of the translated text is allowed. In scenarios such as free retranslation, a full preview is allowed even if no fees have been deducted.
       shared_ptr<bool> fullPreviewAllowed_ {};
-      // The ID of the organization to which the task belongs.
+      // The ID of the organization.
       shared_ptr<string> orgId_ {};
-      // The URL of the source file.
+      // The source file URL.
       shared_ptr<string> originalFileName_ {};
       // The page count of the uploaded file.
       shared_ptr<int64_t> pageCount_ {};
-      // The progress of the task, represented as a percentage.
+      // The progress percentage.
       shared_ptr<int32_t> progress_ {};
-      // The status of the task.
+      // The task status.
       shared_ptr<string> status_ {};
       // The ID of the translation task.
       shared_ptr<string> taskId_ {};
-      // The type of the task. Valid values:
+      // The task type. Valid values:
       // - DOCUMENT: Document.
       shared_ptr<string> taskType_ {};
       // The word count of the uploaded document.
       shared_ptr<int64_t> wordCount_ {};
-      // The ID of the workspace to which the task belongs.
+      // The ID of the workspace.
       shared_ptr<string> workSpaceId_ {};
     };
 
@@ -521,11 +670,11 @@ namespace Models
 
 
   protected:
-    // The return code.
+    // The response code.
     shared_ptr<string> code_ {};
     // The business data.
     shared_ptr<GetTranslationTaskResponseBody::Data> data_ {};
-    // The return message.
+    // The response message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
