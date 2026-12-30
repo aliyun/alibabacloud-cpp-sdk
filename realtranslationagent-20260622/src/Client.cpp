@@ -30,6 +30,7 @@ namespace RealTranslationAgent20260622
 {
 
 AlibabaCloud::RealTranslationAgent20260622::Client::Client(AlibabaCloud::OpenApi::Utils::Models::Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "RealTranslationAgent";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
@@ -39,6 +40,15 @@ AlibabaCloud::RealTranslationAgent20260622::Client::Client(AlibabaCloud::OpenApi
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("realtranslationagent", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -239,6 +249,54 @@ GetOriginalFileUrlResponse Client::getOriginalFileUrlWithOptions(const GetOrigin
 GetOriginalFileUrlResponse Client::getOriginalFileUrl(const GetOriginalFileUrlRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getOriginalFileUrlWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the upload credentials for user-provided subtitles of a video task.
+ *
+ * @param request GetSubtitleUploadCredentialRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSubtitleUploadCredentialResponse
+ */
+GetSubtitleUploadCredentialResponse Client::getSubtitleUploadCredentialWithOptions(const GetSubtitleUploadCredentialRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAPIKey()) {
+    query["APIKey"] = request.getAPIKey();
+  }
+
+  json body = {};
+  if (!!request.hasTaskId()) {
+    body["TaskId"] = request.getTaskId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetSubtitleUploadCredential"},
+    {"version" , "2026-06-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSubtitleUploadCredentialResponse>();
+}
+
+/**
+ * @summary Retrieves the upload credentials for user-provided subtitles of a video task.
+ *
+ * @param request GetSubtitleUploadCredentialRequest
+ * @return GetSubtitleUploadCredentialResponse
+ */
+GetSubtitleUploadCredentialResponse Client::getSubtitleUploadCredential(const GetSubtitleUploadCredentialRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getSubtitleUploadCredentialWithOptions(request, runtime);
 }
 
 /**

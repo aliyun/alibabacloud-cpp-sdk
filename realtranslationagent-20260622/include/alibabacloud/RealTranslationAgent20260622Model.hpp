@@ -8,6 +8,9 @@
 #include <alibabacloud/models/GetOriginalFileUrlRequest.hpp>
 #include <alibabacloud/models/GetOriginalFileUrlResponseBody.hpp>
 #include <alibabacloud/models/GetOriginalFileUrlResponse.hpp>
+#include <alibabacloud/models/GetSubtitleUploadCredentialRequest.hpp>
+#include <alibabacloud/models/GetSubtitleUploadCredentialResponseBody.hpp>
+#include <alibabacloud/models/GetSubtitleUploadCredentialResponse.hpp>
 #include <alibabacloud/models/GetTranslatedFileUrlRequest.hpp>
 #include <alibabacloud/models/GetTranslatedFileUrlResponseBody.hpp>
 #include <alibabacloud/models/GetTranslatedFileUrlResponse.hpp>

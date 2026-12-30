@@ -67,6 +67,23 @@ namespace RealTranslationAgent20260622
       Models::GetOriginalFileUrlResponse getOriginalFileUrl(const Models::GetOriginalFileUrlRequest &request);
 
       /**
+       * @summary Retrieves the upload credentials for user-provided subtitles of a video task.
+       *
+       * @param request GetSubtitleUploadCredentialRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSubtitleUploadCredentialResponse
+       */
+      Models::GetSubtitleUploadCredentialResponse getSubtitleUploadCredentialWithOptions(const Models::GetSubtitleUploadCredentialRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the upload credentials for user-provided subtitles of a video task.
+       *
+       * @param request GetSubtitleUploadCredentialRequest
+       * @return GetSubtitleUploadCredentialResponse
+       */
+      Models::GetSubtitleUploadCredentialResponse getSubtitleUploadCredential(const Models::GetSubtitleUploadCredentialRequest &request);
+
+      /**
        * @summary Retrieves the download URL of the translated file for a translation task.
        *
        * @param request GetTranslatedFileUrlRequest
