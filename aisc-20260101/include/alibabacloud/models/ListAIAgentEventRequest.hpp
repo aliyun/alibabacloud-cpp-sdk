@@ -33,6 +33,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(StatusList, statusList_);
       DARABONBA_PTR_TO_JSON(Vendor, vendor_);
+      DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
     };
     friend void from_json(const Darabonba::Json& j, ListAIAgentEventRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AppId, appId_);
@@ -54,6 +55,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(StatusList, statusList_);
       DARABONBA_PTR_FROM_JSON(Vendor, vendor_);
+      DARABONBA_PTR_FROM_JSON(WorkspaceId, workspaceId_);
     };
     ListAIAgentEventRequest() = default ;
     ListAIAgentEventRequest(const ListAIAgentEventRequest &) = default ;
@@ -70,7 +72,7 @@ namespace Models
         && this->appName_ == nullptr && this->assetName_ == nullptr && this->assetType_ == nullptr && this->currentPage_ == nullptr && this->infraInstanceId_ == nullptr
         && this->infraName_ == nullptr && this->infraRegionId_ == nullptr && this->lang_ == nullptr && this->order_ == nullptr && this->orderBy_ == nullptr
         && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->riskLevel_ == nullptr && this->riskName_ == nullptr && this->source_ == nullptr
-        && this->status_ == nullptr && this->statusList_ == nullptr && this->vendor_ == nullptr; };
+        && this->status_ == nullptr && this->statusList_ == nullptr && this->vendor_ == nullptr && this->workspaceId_ == nullptr; };
     // appId Field Functions 
     bool hasAppId() const { return this->appId_ != nullptr;};
     void deleteAppId() { this->appId_ = nullptr;};
@@ -206,6 +208,13 @@ namespace Models
     inline ListAIAgentEventRequest& setVendor(string vendor) { DARABONBA_PTR_SET_VALUE(vendor_, vendor) };
 
 
+    // workspaceId Field Functions 
+    bool hasWorkspaceId() const { return this->workspaceId_ != nullptr;};
+    void deleteWorkspaceId() { this->workspaceId_ = nullptr;};
+    inline string getWorkspaceId() const { DARABONBA_PTR_GET_DEFAULT(workspaceId_, "") };
+    inline ListAIAgentEventRequest& setWorkspaceId(string workspaceId) { DARABONBA_PTR_SET_VALUE(workspaceId_, workspaceId) };
+
+
   protected:
     // The ID of the agent application.
     shared_ptr<string> appId_ {};
@@ -214,36 +223,41 @@ namespace Models
     // The asset name.
     shared_ptr<string> assetName_ {};
     // The type of the agent asset. Valid values:
-    // 1. rag
-    // 2. internet
-    // 3. datasets
-    // 4. tool
-    // 5. model
-    // 6. skill
-    // 7. app
-    // 8. identity
+    // - rag
+    // - internet
+    // - datasets
+    // - tool
+    // - model
+    // - skill
+    // - app
+    // - identity
     shared_ptr<string> assetType_ {};
     // The current page number.
     shared_ptr<int32_t> currentPage_ {};
-    // The infrastructure instance ID.
+    // The instance ID of the basic Settings.
     shared_ptr<string> infraInstanceId_ {};
     // The name of the infrastructure.
     shared_ptr<string> infraName_ {};
     // The region of the infrastructure.
     shared_ptr<string> infraRegionId_ {};
     // The language of the notification message. Valid values:
-    // - **zh** (default): Chinese.
+    // 
+    // - **zh**: Chinese. This is the default value.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The sort order. Valid values: asc for ascending order; desc for descending order.
+    // The sort order. Valid values:
+    // - asc: ascending order
+    // - desc: descending order
     shared_ptr<string> order_ {};
-    // The field used for sorting. Currently, only sorting by check time is supported.
+    // The field by which to sort the results. Currently, only sorting by check time is supported.
     shared_ptr<string> orderBy_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // >You can call the [DescribeMonitorAccounts](https://api.aliyun.com/document/Sas/2018-12-03/DescribeMonitorAccounts) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level of the check item to query. Valid values:
+    // 
     // - **high**: High risk.
     // - **medium**: Medium risk.
     // - **low**: Low risk.
@@ -251,29 +265,31 @@ namespace Models
     // The risk name. Fuzzy match is supported.
     shared_ptr<string> riskName_ {};
     // The event source. Valid values:
-    // 1. cspm
-    // 2. aiguard
-    // 3. SASE
-    // 4. SAS 
-    // 5. Agent-Runtime-Guard
+    // - cspm
+    // - aiguard
+    // - SASE
+    // - SAS 
+    // - Agent-Runtime-Guard
     shared_ptr<string> source_ {};
     // The event status. Valid values:
-    // 1. unhandled: Pending.
-    // 2. handling: Processing.
-    // 3. fixed: Fixed.
-    // 4. ignored: Ignored.
-    // 5. rescanned: Rescanned.
+    // - unhandled: pending
+    // - handling: processing
+    // - fixed: fixed
+    // - ignored: ignored
+    // - rescanned: rescanned
     shared_ptr<string> status_ {};
     // The list of statuses.
     shared_ptr<vector<string>> statusList_ {};
     // The cloud asset vendor. Valid values:
-    // - ** DIFY**: DIFY.
-    // - ** BAILIAN**: BAILIAN.
-    // - ** VOLCAI**: VOLCAI.
-    // - ** AGENTRUN**: AGENTRUN.
-    // - ** PAI**: PAI.
-    // - ** OpenClaw**: OpenClaw.
+    // - ** DIFY**: DIFY
+    // - ** BAILIAN**: BAILIAN
+    // - ** VOLCAI**: VOLCAI
+    // - ** AGENTRUN**: AGENTRUN
+    // - ** PAI**: PAI
+    // - ** OpenClaw**: OpenClaw
     shared_ptr<string> vendor_ {};
+    // The ID of the workspace to which the associated agent belongs. If you specify this parameter, only events in the specified workspace are returned. If you do not specify this parameter, events are not filtered by workspace.
+    shared_ptr<string> workspaceId_ {};
   };
 
   } // namespace Models

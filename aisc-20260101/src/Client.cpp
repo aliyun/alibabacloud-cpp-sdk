@@ -19,6 +19,7 @@ namespace AISC20260101
 {
 
 AlibabaCloud::AISC20260101::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "AISC";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
@@ -50,6 +51,15 @@ AlibabaCloud::AISC20260101::Client::Client(Config &config): OpenApiClient(config
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("aisc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -701,6 +711,10 @@ ListAIAgentEventResponse Client::listAIAgentEventWithOptions(const ListAIAgentEv
 
   if (!!request.hasVendor()) {
     query["Vendor"] = request.getVendor();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({

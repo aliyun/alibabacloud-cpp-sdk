@@ -310,18 +310,18 @@ namespace Models
       // The asset name.
       shared_ptr<string> assetName_ {};
       // The type of the risky asset. Valid values:
-      // 1. rag
-      // 2. internet
-      // 3. datasets
-      // 4. tool
-      // 5. model
-      // 6. skill
-      // 7. app
-      // 8. identity
+      // - rag
+      // - internet
+      // - datasets
+      // - tool
+      // - model
+      // - skill
+      // - app
+      // - identity
       shared_ptr<string> assetType_ {};
       // The check time. The value is a UNIX timestamp in seconds.
       shared_ptr<string> checkTime_ {};
-      // The event processing time. The value is a UNIX timestamp in seconds.
+      // The event handling time. The value is a UNIX timestamp in seconds.
       shared_ptr<string> handleTime_ {};
       // The primary key ID.
       shared_ptr<int64_t> id_ {};
@@ -340,6 +340,7 @@ namespace Models
       // The risk description.
       shared_ptr<string> riskDesc_ {};
       // The risk level of the scanned alert. Valid values:
+      // 
       // - **high**: High risk.
       // - **medium**: Medium risk.
       // - **low**: Low risk.
@@ -349,26 +350,26 @@ namespace Models
       // The ID of the associated skill.
       shared_ptr<int64_t> skillId_ {};
       // The event source. Valid values:
-      // 1. cspm
-      // 2. aiguard
-      // 3. SASE
-      // 4. SAS 
-      // 5. Agent-Runtime-Guard
+      // - cspm
+      // - aiguard
+      // - SASE
+      // - SAS 
+      // - Agent-Runtime-Guard
       shared_ptr<string> source_ {};
       // The status. Valid values:
-      // 1. unhandled: Pending.
-      // 2. handling: Processing.
-      // 3. fixed: Fixed.
-      // 4. ignored: Ignored.
-      // 5. rescanned: Rescanned.
+      // - unhandled: pending
+      // - handling: processing
+      // - fixed: fixed
+      // - ignored: ignored
+      // - rescanned: rescanned
       shared_ptr<string> status_ {};
       // The cloud asset vendor. Valid values:
-      // - ** DIFY**: DIFY.
-      // - ** BAILIAN**: BAILIAN.
-      // - ** VOLCAI**: VOLCAI.
-      // - ** AGENTRUN**: AGENTRUN.
-      // - ** PAI**: PAI.
-      // - ** OpenClaw**: OpenClaw.
+      // - ** DIFY**: DIFY
+      // - ** BAILIAN**: BAILIAN
+      // - ** VOLCAI**: VOLCAI
+      // - ** AGENTRUN**: AGENTRUN
+      // - ** PAI**: PAI
+      // - ** OpenClaw**: OpenClaw
       shared_ptr<string> vendor_ {};
     };
 
@@ -400,7 +401,7 @@ namespace Models
 
 
   protected:
-    // The list of returned event information.
+    // The list of returned events.
     shared_ptr<vector<ListAIAgentEventResponseBody::Data>> data_ {};
     // The pagination information.
     shared_ptr<ListAIAgentEventResponseBody::PageInfo> pageInfo_ {};
