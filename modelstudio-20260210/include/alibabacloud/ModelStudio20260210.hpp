@@ -823,6 +823,24 @@ namespace ModelStudio20260210
       Models::ListWorkspacesResponse listWorkspaces(const Models::ListWorkspacesRequest &request);
 
       /**
+       * @summary Queries budget details.
+       *
+       * @param tmpReq QueryPayAsYouGoQuotaRuleRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return QueryPayAsYouGoQuotaRuleResponse
+       */
+      Models::QueryPayAsYouGoQuotaRuleResponse queryPayAsYouGoQuotaRuleWithOptions(const Models::QueryPayAsYouGoQuotaRuleRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries budget details.
+       *
+       * @param request QueryPayAsYouGoQuotaRuleRequest
+       * @return QueryPayAsYouGoQuotaRuleResponse
+       */
+      Models::QueryPayAsYouGoQuotaRuleResponse queryPayAsYouGoQuotaRule(const Models::QueryPayAsYouGoQuotaRuleRequest &request);
+
+      /**
        * @summary Removes organization members. Before removal, checks whether the member holds a seat. If the member holds a seat, the removal is rejected.
        *
        * @param request RemoveOrganizationMemberRequest
@@ -901,6 +919,24 @@ namespace ModelStudio20260210
        * @return RotateTokenPlanKeyResponse
        */
       Models::RotateTokenPlanKeyResponse rotateTokenPlanKey(const Models::RotateTokenPlanKeyRequest &request);
+
+      /**
+       * @summary Creates a budget.
+       *
+       * @param tmpReq SetPayAsYouGoQuotaRuleRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SetPayAsYouGoQuotaRuleResponse
+       */
+      Models::SetPayAsYouGoQuotaRuleResponse setPayAsYouGoQuotaRuleWithOptions(const Models::SetPayAsYouGoQuotaRuleRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a budget.
+       *
+       * @param request SetPayAsYouGoQuotaRuleRequest
+       * @return SetPayAsYouGoQuotaRuleResponse
+       */
+      Models::SetPayAsYouGoQuotaRuleResponse setPayAsYouGoQuotaRule(const Models::SetPayAsYouGoQuotaRuleRequest &request);
 
       /**
        * @summary Configures the member invitation settings for a TokenPlan.

@@ -63,6 +63,7 @@ namespace Models
     shared_ptr<string> accountId_ {};
     // The description of the key.
     shared_ptr<string> description_ {};
+    // The name of the API key. If this parameter is omitted or left blank, the default API key is used.
     shared_ptr<string> name_ {};
   };
 

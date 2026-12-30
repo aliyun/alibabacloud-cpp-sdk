@@ -20,12 +20,22 @@ namespace ModelStudio20260210
 {
 
 AlibabaCloud::ModelStudio20260210::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "ModelStudio";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("modelstudio", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -2047,6 +2057,65 @@ ListWorkspacesResponse Client::listWorkspaces(const ListWorkspacesRequest &reque
 }
 
 /**
+ * @summary Queries budget details.
+ *
+ * @param tmpReq QueryPayAsYouGoQuotaRuleRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryPayAsYouGoQuotaRuleResponse
+ */
+QueryPayAsYouGoQuotaRuleResponse Client::queryPayAsYouGoQuotaRuleWithOptions(const QueryPayAsYouGoQuotaRuleRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  QueryPayAsYouGoQuotaRuleShrinkRequest request = QueryPayAsYouGoQuotaRuleShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAccSubObjValues()) {
+    request.setAccSubObjValuesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAccSubObjValues(), "accSubObjValues", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccSubObjType()) {
+    query["accSubObjType"] = request.getAccSubObjType();
+  }
+
+  if (!!request.hasAccSubObjValuesShrink()) {
+    query["accSubObjValues"] = request.getAccSubObjValuesShrink();
+  }
+
+  if (!!request.hasBillTime()) {
+    query["billTime"] = request.getBillTime();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "QueryPayAsYouGoQuotaRule"},
+    {"version" , "2026-02-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/modelstudio/budget/queryPayAsYouGoQuotaRule")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryPayAsYouGoQuotaRuleResponse>();
+}
+
+/**
+ * @summary Queries budget details.
+ *
+ * @param request QueryPayAsYouGoQuotaRuleRequest
+ * @return QueryPayAsYouGoQuotaRuleResponse
+ */
+QueryPayAsYouGoQuotaRuleResponse Client::queryPayAsYouGoQuotaRule(const QueryPayAsYouGoQuotaRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return queryPayAsYouGoQuotaRuleWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Removes organization members. Before removal, checks whether the member holds a seat. If the member holds a seat, the removal is rejected.
  *
  * @param request RemoveOrganizationMemberRequest
@@ -2224,6 +2293,77 @@ RotateTokenPlanKeyResponse Client::rotateTokenPlanKey(const RotateTokenPlanKeyRe
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return rotateTokenPlanKeyWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Creates a budget.
+ *
+ * @param tmpReq SetPayAsYouGoQuotaRuleRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetPayAsYouGoQuotaRuleResponse
+ */
+SetPayAsYouGoQuotaRuleResponse Client::setPayAsYouGoQuotaRuleWithOptions(const SetPayAsYouGoQuotaRuleRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SetPayAsYouGoQuotaRuleShrinkRequest request = SetPayAsYouGoQuotaRuleShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAccSubObjValues()) {
+    request.setAccSubObjValuesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAccSubObjValues(), "accSubObjValues", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAccSubObjType()) {
+    query["accSubObjType"] = request.getAccSubObjType();
+  }
+
+  if (!!request.hasAccSubObjValuesShrink()) {
+    query["accSubObjValues"] = request.getAccSubObjValuesShrink();
+  }
+
+  if (!!request.hasAlertStatus()) {
+    query["alertStatus"] = request.getAlertStatus();
+  }
+
+  if (!!request.hasAlertThresholdAmount()) {
+    query["alertThresholdAmount"] = request.getAlertThresholdAmount();
+  }
+
+  if (!!request.hasStatus()) {
+    query["status"] = request.getStatus();
+  }
+
+  if (!!request.hasThresholdAmount()) {
+    query["thresholdAmount"] = request.getThresholdAmount();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SetPayAsYouGoQuotaRule"},
+    {"version" , "2026-02-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/modelstudio/budget/setPayAsYouGoQuotaRule")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetPayAsYouGoQuotaRuleResponse>();
+}
+
+/**
+ * @summary Creates a budget.
+ *
+ * @param request SetPayAsYouGoQuotaRuleRequest
+ * @return SetPayAsYouGoQuotaRuleResponse
+ */
+SetPayAsYouGoQuotaRuleResponse Client::setPayAsYouGoQuotaRule(const SetPayAsYouGoQuotaRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return setPayAsYouGoQuotaRuleWithOptions(request, headers, runtime);
 }
 
 /**

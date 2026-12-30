@@ -143,10 +143,13 @@ namespace Models
       shared_ptr<string> createdAt_ {};
       // The description of the key.
       shared_ptr<string> description_ {};
+      // The key type. Valid values: MAIN: primary key. DERIVED: derived key.
       shared_ptr<string> keyType_ {};
       // The masked API key returned by Model Studio, such as sk_***cdef.
       shared_ptr<string> maskedApiKey_ {};
+      // The name of the API key.
       shared_ptr<string> name_ {};
+      // The ID of the primary seat key corresponding to the derived key. This field is empty for primary keys.
       shared_ptr<string> parentApiKeyId_ {};
       // The plaintext API key returned by Model Studio. This key is returned only once upon creation.
       shared_ptr<string> plainApiKey_ {};

@@ -401,8 +401,12 @@ namespace Models
         // The frozen quota.
         shared_ptr<double> frozenCredits_ {};
         // Indicates whether a quota limit exists for the shared usage package.
+        // 
+        // Example values: true/false.
         shared_ptr<bool> hasShareLimit_ {};
         // Indicates whether the quota is currently available.
+        // 
+        // Example values: true/false.
         shared_ptr<bool> isAvailable_ {};
         // The time when the quota limit configuration was last modified.
         shared_ptr<int64_t> lastConfirmedTime_ {};
@@ -534,6 +538,7 @@ namespace Models
       shared_ptr<string> accountId_ {};
       // The name of the member accounts.
       shared_ptr<string> accountName_ {};
+      // The total number of undeleted enabled primary and derived keys by member accounts in the current environment without an increase in workspace filtering.
       shared_ptr<int32_t> apiKeyCount_ {};
       // API Key ID
       shared_ptr<string> apiKeyId_ {};

@@ -104,6 +104,10 @@
 #include <alibabacloud/models/ListWorkspacesRequest.hpp>
 #include <alibabacloud/models/ListWorkspacesResponseBody.hpp>
 #include <alibabacloud/models/ListWorkspacesResponse.hpp>
+#include <alibabacloud/models/QueryPayAsYouGoQuotaRuleRequest.hpp>
+#include <alibabacloud/models/QueryPayAsYouGoQuotaRuleShrinkRequest.hpp>
+#include <alibabacloud/models/QueryPayAsYouGoQuotaRuleResponseBody.hpp>
+#include <alibabacloud/models/QueryPayAsYouGoQuotaRuleResponse.hpp>
 #include <alibabacloud/models/RemoveOrganizationMemberRequest.hpp>
 #include <alibabacloud/models/RemoveOrganizationMemberResponseBody.hpp>
 #include <alibabacloud/models/RemoveOrganizationMemberResponse.hpp>
@@ -116,6 +120,10 @@
 #include <alibabacloud/models/RotateTokenPlanKeyRequest.hpp>
 #include <alibabacloud/models/RotateTokenPlanKeyResponseBody.hpp>
 #include <alibabacloud/models/RotateTokenPlanKeyResponse.hpp>
+#include <alibabacloud/models/SetPayAsYouGoQuotaRuleRequest.hpp>
+#include <alibabacloud/models/SetPayAsYouGoQuotaRuleShrinkRequest.hpp>
+#include <alibabacloud/models/SetPayAsYouGoQuotaRuleResponseBody.hpp>
+#include <alibabacloud/models/SetPayAsYouGoQuotaRuleResponse.hpp>
 #include <alibabacloud/models/SetTokenPlanOrgInviteConfigRequest.hpp>
 #include <alibabacloud/models/SetTokenPlanOrgInviteConfigResponseBody.hpp>
 #include <alibabacloud/models/SetTokenPlanOrgInviteConfigResponse.hpp>
