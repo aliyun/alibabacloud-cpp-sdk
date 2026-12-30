@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_UPDATEAIMODELCARDRESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_UPDATEAIMODELCARDRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <map>
 #include <vector>
 using namespace std;
 using json = nlohmann::json;
@@ -79,15 +80,21 @@ namespace Models
           DARABONBA_PTR_TO_JSON(maxInputTokens, maxInputTokens_);
           DARABONBA_PTR_TO_JSON(maxOutputTokens, maxOutputTokens_);
           DARABONBA_PTR_TO_JSON(maxTokens, maxTokens_);
+          DARABONBA_PTR_TO_JSON(mediaMetering, mediaMetering_);
+          DARABONBA_PTR_TO_JSON(mediaTemplate, mediaTemplate_);
           DARABONBA_PTR_TO_JSON(supportedInputModalities, supportedInputModalities_);
           DARABONBA_PTR_TO_JSON(supportedOutputModalities, supportedOutputModalities_);
+          DARABONBA_PTR_TO_JSON(usageWeights, usageWeights_);
         };
         friend void from_json(const Darabonba::Json& j, Meta& obj) { 
           DARABONBA_PTR_FROM_JSON(maxInputTokens, maxInputTokens_);
           DARABONBA_PTR_FROM_JSON(maxOutputTokens, maxOutputTokens_);
           DARABONBA_PTR_FROM_JSON(maxTokens, maxTokens_);
+          DARABONBA_PTR_FROM_JSON(mediaMetering, mediaMetering_);
+          DARABONBA_PTR_FROM_JSON(mediaTemplate, mediaTemplate_);
           DARABONBA_PTR_FROM_JSON(supportedInputModalities, supportedInputModalities_);
           DARABONBA_PTR_FROM_JSON(supportedOutputModalities, supportedOutputModalities_);
+          DARABONBA_PTR_FROM_JSON(usageWeights, usageWeights_);
         };
         Meta() = default ;
         Meta(const Meta &) = default ;
@@ -100,8 +107,83 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class MediaMetering : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const MediaMetering& obj) { 
+            DARABONBA_PTR_TO_JSON(labels, labels_);
+            DARABONBA_ANY_TO_JSON(program, program_);
+            DARABONBA_PTR_TO_JSON(tiers, tiers_);
+            DARABONBA_PTR_TO_JSON(units, units_);
+          };
+          friend void from_json(const Darabonba::Json& j, MediaMetering& obj) { 
+            DARABONBA_PTR_FROM_JSON(labels, labels_);
+            DARABONBA_ANY_FROM_JSON(program, program_);
+            DARABONBA_PTR_FROM_JSON(tiers, tiers_);
+            DARABONBA_PTR_FROM_JSON(units, units_);
+          };
+          MediaMetering() = default ;
+          MediaMetering(const MediaMetering &) = default ;
+          MediaMetering(MediaMetering &&) = default ;
+          MediaMetering(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~MediaMetering() = default ;
+          MediaMetering& operator=(const MediaMetering &) = default ;
+          MediaMetering& operator=(MediaMetering &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->labels_ == nullptr
+        && this->program_ == nullptr && this->tiers_ == nullptr && this->units_ == nullptr; };
+          // labels Field Functions 
+          bool hasLabels() const { return this->labels_ != nullptr;};
+          void deleteLabels() { this->labels_ = nullptr;};
+          inline const map<string, string> & getLabels() const { DARABONBA_PTR_GET_CONST(labels_, map<string, string>) };
+          inline map<string, string> getLabels() { DARABONBA_PTR_GET(labels_, map<string, string>) };
+          inline MediaMetering& setLabels(const map<string, string> & labels) { DARABONBA_PTR_SET_VALUE(labels_, labels) };
+          inline MediaMetering& setLabels(map<string, string> && labels) { DARABONBA_PTR_SET_RVALUE(labels_, labels) };
+
+
+          // program Field Functions 
+          bool hasProgram() const { return this->program_ != nullptr;};
+          void deleteProgram() { this->program_ = nullptr;};
+          inline           const Darabonba::Json & getProgram() const { DARABONBA_GET(program_) };
+          Darabonba::Json & getProgram() { DARABONBA_GET(program_) };
+          inline MediaMetering& setProgram(const Darabonba::Json & program) { DARABONBA_SET_VALUE(program_, program) };
+          inline MediaMetering& setProgram(Darabonba::Json && program) { DARABONBA_SET_RVALUE(program_, program) };
+
+
+          // tiers Field Functions 
+          bool hasTiers() const { return this->tiers_ != nullptr;};
+          void deleteTiers() { this->tiers_ = nullptr;};
+          inline const vector<string> & getTiers() const { DARABONBA_PTR_GET_CONST(tiers_, vector<string>) };
+          inline vector<string> getTiers() { DARABONBA_PTR_GET(tiers_, vector<string>) };
+          inline MediaMetering& setTiers(const vector<string> & tiers) { DARABONBA_PTR_SET_VALUE(tiers_, tiers) };
+          inline MediaMetering& setTiers(vector<string> && tiers) { DARABONBA_PTR_SET_RVALUE(tiers_, tiers) };
+
+
+          // units Field Functions 
+          bool hasUnits() const { return this->units_ != nullptr;};
+          void deleteUnits() { this->units_ = nullptr;};
+          inline const map<string, string> & getUnits() const { DARABONBA_PTR_GET_CONST(units_, map<string, string>) };
+          inline map<string, string> getUnits() { DARABONBA_PTR_GET(units_, map<string, string>) };
+          inline MediaMetering& setUnits(const map<string, string> & units) { DARABONBA_PTR_SET_VALUE(units_, units) };
+          inline MediaMetering& setUnits(map<string, string> && units) { DARABONBA_PTR_SET_RVALUE(units_, units) };
+
+
+        protected:
+          // The display name of each metering metric. The keys must match the metric names in dimensions.
+          shared_ptr<map<string, string>> labels_ {};
+          // The JSON object submitted to retain the original field names and nested structure of the rules. strategy specifies the reservation method, and dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. For fixed reservation, use fixed_micros, in millionths of a credit.
+          Darabonba::Json program_ {};
+          // The custom pricing tiers. Omit this field if no tiers are used.
+          shared_ptr<vector<string>> tiers_ {};
+          // The billing unit of each metering metric. The keys must match the metric names in dimensions.
+          shared_ptr<map<string, string>> units_ {};
+        };
+
         virtual bool empty() const override { return this->maxInputTokens_ == nullptr
-        && this->maxOutputTokens_ == nullptr && this->maxTokens_ == nullptr && this->supportedInputModalities_ == nullptr && this->supportedOutputModalities_ == nullptr; };
+        && this->maxOutputTokens_ == nullptr && this->maxTokens_ == nullptr && this->mediaMetering_ == nullptr && this->mediaTemplate_ == nullptr && this->supportedInputModalities_ == nullptr
+        && this->supportedOutputModalities_ == nullptr && this->usageWeights_ == nullptr; };
         // maxInputTokens Field Functions 
         bool hasMaxInputTokens() const { return this->maxInputTokens_ != nullptr;};
         void deleteMaxInputTokens() { this->maxInputTokens_ = nullptr;};
@@ -123,6 +205,22 @@ namespace Models
         inline Meta& setMaxTokens(int64_t maxTokens) { DARABONBA_PTR_SET_VALUE(maxTokens_, maxTokens) };
 
 
+        // mediaMetering Field Functions 
+        bool hasMediaMetering() const { return this->mediaMetering_ != nullptr;};
+        void deleteMediaMetering() { this->mediaMetering_ = nullptr;};
+        inline const Meta::MediaMetering & getMediaMetering() const { DARABONBA_PTR_GET_CONST(mediaMetering_, Meta::MediaMetering) };
+        inline Meta::MediaMetering getMediaMetering() { DARABONBA_PTR_GET(mediaMetering_, Meta::MediaMetering) };
+        inline Meta& setMediaMetering(const Meta::MediaMetering & mediaMetering) { DARABONBA_PTR_SET_VALUE(mediaMetering_, mediaMetering) };
+        inline Meta& setMediaMetering(Meta::MediaMetering && mediaMetering) { DARABONBA_PTR_SET_RVALUE(mediaMetering_, mediaMetering) };
+
+
+        // mediaTemplate Field Functions 
+        bool hasMediaTemplate() const { return this->mediaTemplate_ != nullptr;};
+        void deleteMediaTemplate() { this->mediaTemplate_ = nullptr;};
+        inline string getMediaTemplate() const { DARABONBA_PTR_GET_DEFAULT(mediaTemplate_, "") };
+        inline Meta& setMediaTemplate(string mediaTemplate) { DARABONBA_PTR_SET_VALUE(mediaTemplate_, mediaTemplate) };
+
+
         // supportedInputModalities Field Functions 
         bool hasSupportedInputModalities() const { return this->supportedInputModalities_ != nullptr;};
         void deleteSupportedInputModalities() { this->supportedInputModalities_ = nullptr;};
@@ -141,6 +239,15 @@ namespace Models
         inline Meta& setSupportedOutputModalities(vector<string> && supportedOutputModalities) { DARABONBA_PTR_SET_RVALUE(supportedOutputModalities_, supportedOutputModalities) };
 
 
+        // usageWeights Field Functions 
+        bool hasUsageWeights() const { return this->usageWeights_ != nullptr;};
+        void deleteUsageWeights() { this->usageWeights_ = nullptr;};
+        inline const map<string, int64_t> & getUsageWeights() const { DARABONBA_PTR_GET_CONST(usageWeights_, map<string, int64_t>) };
+        inline map<string, int64_t> getUsageWeights() { DARABONBA_PTR_GET(usageWeights_, map<string, int64_t>) };
+        inline Meta& setUsageWeights(const map<string, int64_t> & usageWeights) { DARABONBA_PTR_SET_VALUE(usageWeights_, usageWeights) };
+        inline Meta& setUsageWeights(map<string, int64_t> && usageWeights) { DARABONBA_PTR_SET_RVALUE(usageWeights_, usageWeights) };
+
+
       protected:
         // The maximum number of input tokens supported by the model. The value must be greater than or equal to 0.
         shared_ptr<int64_t> maxInputTokens_ {};
@@ -148,10 +255,16 @@ namespace Models
         shared_ptr<int64_t> maxOutputTokens_ {};
         // The maximum total number of context tokens supported by the model. The value must be greater than or equal to 0.
         shared_ptr<int64_t> maxTokens_ {};
+        // The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+        shared_ptr<Meta::MediaMetering> mediaMetering_ {};
+        // The standard model name from the same provider reused for out-of-catalog models. Use it together with usageWeights. Omit this field for standard models.
+        shared_ptr<string> mediaTemplate_ {};
         // The list of input modalities supported by the model. It can contain up to 16 items, and each item cannot be empty.
         shared_ptr<vector<string>> supportedInputModalities_ {};
         // The list of output modalities supported by the model. It can contain up to 16 items, and each item cannot be empty.
         shared_ptr<vector<string>> supportedOutputModalities_ {};
+        // The itemized unit prices. The key is the metric name or metric name:tier, and the value is an integer from 0 to 1000000000000, in millionths of a credit.
+        shared_ptr<map<string, int64_t>> usageWeights_ {};
       };
 
       class Credit : public Darabonba::Model {
@@ -210,11 +323,11 @@ namespace Models
 
 
       protected:
-        // The cache hit token fee, in Credits per million tokens.
+        // The cache hit token cost, in Credits per million tokens.
         shared_ptr<float> cacheCost_ {};
-        // The input token fee, in Credits per million tokens.
+        // The input token cost, in Credits per million tokens.
         shared_ptr<float> inputCost_ {};
-        // The output token fee, in Credits per million tokens.
+        // The output token cost, in Credits per million tokens.
         shared_ptr<float> outputCost_ {};
         // The billing type. Currently, only fixed is supported.
         shared_ptr<string> type_ {};
@@ -258,9 +371,9 @@ namespace Models
 
 
       protected:
-        // The model invocation path, which is up to 2,048 characters in length.
+        // The model invocation path, up to 2,048 characters in length.
         shared_ptr<string> path_ {};
-        // The protocol type corresponding to the path, which is up to 64 characters in length.
+        // The protocol type corresponding to the path, up to 64 characters in length.
         shared_ptr<string> type_ {};
       };
 
@@ -346,23 +459,23 @@ namespace Models
 
 
     protected:
-      // The list of invocation paths supported by the model. Each item contains both path and type.
+      // The list of invocation paths supported by the model. Each item includes both path and type.
       shared_ptr<vector<Data::AvailablePaths>> availablePaths_ {};
-      // The credit billing information of the model. The fee unit is Credits per million tokens.
+      // The credit billing information for the model. The unit is Credits per million tokens.
       shared_ptr<Data::Credit> credit_ {};
-      // The model capability switches. The keys are model capability names supported by the API gateway, and the values are Boolean values.
+      // The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean value.
       Darabonba::Json features_ {};
       // The ID of the AI gateway instance to which the model card belongs.
       shared_ptr<string> gatewayId_ {};
       // The token limits and input and output modality information of the model.
       shared_ptr<Data::Meta> meta_ {};
-      // The model card ID. It is generated by the system and starts with mc-.
+      // The model card ID. The ID is generated by the system and starts with mc-.
       shared_ptr<string> modelCardId_ {};
       // The model name.
       shared_ptr<string> modelName_ {};
-      // The model provider identifier.
+      // The identifier of the model provider.
       shared_ptr<string> modelProvider_ {};
-      // The source of the model card. Currently, user is returned for instance-level model cards.
+      // The source of the model card. The value user is returned for instance-level model cards.
       shared_ptr<string> source_ {};
       // The last update time of the model card, in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> updateTime_ {};
@@ -401,13 +514,13 @@ namespace Models
 
 
   protected:
-    // The response status code. Ok is returned if the request is successful.
+    // The response status code. Ok is returned if the request succeeds.
     shared_ptr<string> code_ {};
     // The response data.
     shared_ptr<UpdateAiModelCardResponseBody::Data> data_ {};
-    // The response message. success is returned if the request is successful.
+    // The response message. success is returned if the request succeeds.
     shared_ptr<string> message_ {};
-    // The request ID. It is generated by the system and used to trace the call.
+    // The request ID. The ID is generated by the system to locate the call.
     shared_ptr<string> requestId_ {};
   };
 

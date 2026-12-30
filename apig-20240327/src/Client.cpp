@@ -21,12 +21,22 @@ namespace APIG20240327
 {
 
 AlibabaCloud::APIG20240327::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "APIG";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("apig", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -961,7 +971,8 @@ CheckCommodityStatusResponse Client::checkCommodityStatus(const CheckCommoditySt
 /**
  * @summary Creates an AI model card.
  *
- * @description Performs model creation for a model card under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway. The modelName must be unique within the same AI gateway instance and the same model provider. You can create up to 1,000 model cards for a single gateway instance. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
+ * @description Creates a model card for model creation under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway.
+ * The modelName must be unique within the same AI gateway instance and model provider. A single gateway instance supports up to 1,000 model cards. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
  *
  * @param request CreateAiModelCardRequest
  * @param headers map
@@ -1020,7 +1031,8 @@ CreateAiModelCardResponse Client::createAiModelCardWithOptions(const CreateAiMod
 /**
  * @summary Creates an AI model card.
  *
- * @description Performs model creation for a model card under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway. The modelName must be unique within the same AI gateway instance and the same model provider. You can create up to 1,000 model cards for a single gateway instance. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
+ * @description Creates a model card for model creation under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway.
+ * The modelName must be unique within the same AI gateway instance and model provider. A single gateway instance supports up to 1,000 model cards. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
  *
  * @param request CreateAiModelCardRequest
  * @return CreateAiModelCardResponse
@@ -1166,7 +1178,9 @@ CreateAiModelSourceResponse Client::createAiModelSource(const CreateAiModelSourc
 }
 
 /**
- * @summary Creates an AI model in a model source.
+ * @summary Creates an in-source AI model.
+ *
+ * @description Confirm the pricing template from ListModelCards by using the provider and model name of the model source. When configuring multimodal unit prices for a dedicated Professional AI gateway, commit itemized unit prices in meta.usageWeights and explicitly set the three token unit prices for credit to 0 to avoid using the default catalog prices. The current DPI engine version must be 2.1.30 or later.
  *
  * @param request CreateAiModelSourceModelRequest
  * @param headers map
@@ -1233,7 +1247,9 @@ CreateAiModelSourceModelResponse Client::createAiModelSourceModelWithOptions(con
 }
 
 /**
- * @summary Creates an AI model in a model source.
+ * @summary Creates an in-source AI model.
+ *
+ * @description Confirm the pricing template from ListModelCards by using the provider and model name of the model source. When configuring multimodal unit prices for a dedicated Professional AI gateway, commit itemized unit prices in meta.usageWeights and explicitly set the three token unit prices for credit to 0 to avoid using the default catalog prices. The current DPI engine version must be 2.1.30 or later.
  *
  * @param request CreateAiModelSourceModelRequest
  * @return CreateAiModelSourceModelResponse
@@ -5250,6 +5266,8 @@ ForceDeleteSourceResponse Client::forceDeleteSource(const string &sourceId, cons
 /**
  * @summary Queries the details of an AI model card.
  *
+ * @description View the pricing template of the current model from mediaPricing and read the instance unit price from meta.usageWeights. Retain the required meta fields when updating. mediaPricing is for query purposes only.
+ *
  * @param request GetAiModelCardRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -5276,6 +5294,8 @@ GetAiModelCardResponse Client::getAiModelCardWithOptions(const string &modelCard
 
 /**
  * @summary Queries the details of an AI model card.
+ *
+ * @description View the pricing template of the current model from mediaPricing and read the instance unit price from meta.usageWeights. Retain the required meta fields when updating. mediaPricing is for query purposes only.
  *
  * @param request GetAiModelCardRequest
  * @return GetAiModelCardResponse
@@ -5408,7 +5428,9 @@ GetAiModelSourceEditImpactResponse Client::getAiModelSourceEditImpact(const stri
 }
 
 /**
- * @summary Queries AI models in a model source.
+ * @summary Queries the AI models within a source.
+ *
+ * @description Reads the unit price from meta.usageWeights. Queries ListModelCards by using modelProvider and the model name to obtain the standard template. If meta.mediaTemplate is bound, this template name is used. A pricingStatus of Ready indicates that the price of the current version is synchronized.
  *
  * @param request GetAiModelSourceModelRequest
  * @param headers map
@@ -5435,7 +5457,9 @@ GetAiModelSourceModelResponse Client::getAiModelSourceModelWithOptions(const str
 }
 
 /**
- * @summary Queries AI models in a model source.
+ * @summary Queries the AI models within a source.
+ *
+ * @description Reads the unit price from meta.usageWeights. Queries ListModelCards by using modelProvider and the model name to obtain the standard template. If meta.mediaTemplate is bound, this template name is used. A pricingStatus of Ready indicates that the price of the current version is synchronized.
  *
  * @param request GetAiModelSourceModelRequest
  * @return GetAiModelSourceModelResponse
@@ -6265,7 +6289,7 @@ GetGatewayQuotaRuleResponse Client::getGatewayQuotaRule(const string &gatewayId,
 /**
  * @summary Queries the usage details of a subject under a gateway quota throttling rule, including the used quota, total quota, whether the limit is exceeded, usage details, and consumption records.
  *
- * @description This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+ * @description This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before you call this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
  *
  * @param request GetGatewayQuotaRuleSubjectUsageRequest
  * @param headers map
@@ -6316,7 +6340,7 @@ GetGatewayQuotaRuleSubjectUsageResponse Client::getGatewayQuotaRuleSubjectUsageW
 /**
  * @summary Queries the usage details of a subject under a gateway quota throttling rule, including the used quota, total quota, whether the limit is exceeded, usage details, and consumption records.
  *
- * @description This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+ * @description This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before you call this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
  *
  * @param request GetGatewayQuotaRuleSubjectUsageRequest
  * @return GetGatewayQuotaRuleSubjectUsageResponse
@@ -8066,6 +8090,8 @@ InvokeAIAgentResponse Client::invokeAIAgent(const InvokeAIAgentRequest &request)
 /**
  * @summary Queries the list of AI model cards.
  *
+ * @description For each card in the list, mediaPricing provides metrics and optional tiers, while meta.usageWeights returns the configured itemized unit prices.
+ *
  * @param request ListAiModelCardsRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -8110,6 +8136,8 @@ ListAiModelCardsResponse Client::listAiModelCardsWithOptions(const ListAiModelCa
 
 /**
  * @summary Queries the list of AI model cards.
+ *
+ * @description For each card in the list, mediaPricing provides metrics and optional tiers, while meta.usageWeights returns the configured itemized unit prices.
  *
  * @param request ListAiModelCardsRequest
  * @return ListAiModelCardsResponse
@@ -8184,6 +8212,8 @@ ListAiModelProvidersResponse Client::listAiModelProviders(const ListAiModelProvi
 /**
  * @summary Queries the AI models in a model source.
  *
+ * @description Reads the configured itemized unit prices from the meta.usageWeights of each model card in the source. When pricingStatus is Pending, the prices are not yet synchronized. Use the version of the card when updating.
+ *
  * @param request ListAiModelSourceModelsRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -8232,6 +8262,8 @@ ListAiModelSourceModelsResponse Client::listAiModelSourceModelsWithOptions(const
 
 /**
  * @summary Queries the AI models in a model source.
+ *
+ * @description Reads the configured itemized unit prices from the meta.usageWeights of each model card in the source. When pricingStatus is Pending, the prices are not yet synchronized. Use the version of the card when updating.
  *
  * @param request ListAiModelSourceModelsRequest
  * @return ListAiModelSourceModelsResponse
@@ -10791,9 +10823,9 @@ ListModelApisResponse Client::listModelApis(const ListModelApisRequest &request)
 }
 
 /**
- * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+ * @summary Queries a list of model cards and returns the model name, provider identifier, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
  *
- * @description Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
+ * @description Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each card. Supports filtering by model provider and gateway.
  *
  * @param request ListModelCardsRequest
  * @param headers map
@@ -10830,9 +10862,9 @@ ListModelCardsResponse Client::listModelCardsWithOptions(const ListModelCardsReq
 }
 
 /**
- * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+ * @summary Queries a list of model cards and returns the model name, provider identifier, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
  *
- * @description Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
+ * @description Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each card. Supports filtering by model provider and gateway.
  *
  * @param request ListModelCardsRequest
  * @return ListModelCardsResponse
@@ -13653,6 +13685,8 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 /**
  * @summary Updates an AI model card.
  *
+ * @description This operation completely replaces the model card configuration. Before updating, call GetAiModelCard to retain the meta, features, and availablePaths that are still in use. Omitting meta clears the original multimodal unit prices and custom rules. When using meta.usageWeights, set the three token unit prices in credit to 0.
+ *
  * @param request UpdateAiModelCardRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -13705,6 +13739,8 @@ UpdateAiModelCardResponse Client::updateAiModelCardWithOptions(const string &mod
 
 /**
  * @summary Updates an AI model card.
+ *
+ * @description This operation completely replaces the model card configuration. Before updating, call GetAiModelCard to retain the meta, features, and availablePaths that are still in use. Omitting meta clears the original multimodal unit prices and custom rules. When using meta.usageWeights, set the three token unit prices in credit to 0.
  *
  * @param request UpdateAiModelCardRequest
  * @return UpdateAiModelCardResponse
@@ -13822,7 +13858,9 @@ UpdateAiModelSourceResponse Client::updateAiModelSource(const string &modelSourc
 }
 
 /**
- * @summary Updates an AI model in a model source.
+ * @summary Updates an AI model in a source.
+ *
+ * @description Use the version returned by GetAiModelSourceModel as expectedVersion. If meta is omitted, the original value is retained. If meta is submitted, it is replaced entirely. When adjusting prices, retain other metadata and custom rules, and confirm the synchronization status through pricingStatus.
  *
  * @param request UpdateAiModelSourceModelRequest
  * @param headers map
@@ -13883,7 +13921,9 @@ UpdateAiModelSourceModelResponse Client::updateAiModelSourceModelWithOptions(con
 }
 
 /**
- * @summary Updates an AI model in a model source.
+ * @summary Updates an AI model in a source.
+ *
+ * @description Use the version returned by GetAiModelSourceModel as expectedVersion. If meta is omitted, the original value is retained. If meta is submitted, it is replaced entirely. When adjusting prices, retain other metadata and custom rules, and confirm the synchronization status through pricingStatus.
  *
  * @param request UpdateAiModelSourceModelRequest
  * @return UpdateAiModelSourceModelResponse

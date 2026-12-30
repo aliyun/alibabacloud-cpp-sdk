@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The input tokens with a cache miss.
+    // The input (cache miss).
     shared_ptr<double> input_ {};
     // The credits unit price per million output tokens.
     shared_ptr<double> output_ {};
-    // The input tokens with a cache hit.
+    // The input (cache hit).
     shared_ptr<double> cachedInput_ {};
   };
 

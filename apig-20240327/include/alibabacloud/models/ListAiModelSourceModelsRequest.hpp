@@ -87,7 +87,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.
     shared_ptr<string> modelSourceId_ {};
-    // The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.
+    // The query position returned from the previous page. Omit this parameter for the first page. For the last page, this parameter is empty or omitted.
     shared_ptr<string> nextToken_ {};
   };
 

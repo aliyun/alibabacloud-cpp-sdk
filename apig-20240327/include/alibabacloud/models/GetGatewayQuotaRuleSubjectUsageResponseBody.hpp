@@ -87,7 +87,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(available, available_);
           DARABONBA_PTR_TO_JSON(base, base_);
           DARABONBA_PTR_TO_JSON(canRecharge, canRecharge_);
-          DARABONBA_PTR_TO_JSON(package, package_);
+          DARABONBA_PTR_TO_JSON(packageBalance, packageBalance_);
           DARABONBA_PTR_TO_JSON(pendingRecharge, pendingRecharge_);
           DARABONBA_PTR_TO_JSON(periodType, periodType_);
           DARABONBA_PTR_TO_JSON(rechargeContext, rechargeContext_);
@@ -102,7 +102,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(available, available_);
           DARABONBA_PTR_FROM_JSON(base, base_);
           DARABONBA_PTR_FROM_JSON(canRecharge, canRecharge_);
-          DARABONBA_PTR_FROM_JSON(package, package_);
+          DARABONBA_PTR_FROM_JSON(packageBalance, packageBalance_);
           DARABONBA_PTR_FROM_JSON(pendingRecharge, pendingRecharge_);
           DARABONBA_PTR_FROM_JSON(periodType, periodType_);
           DARABONBA_PTR_FROM_JSON(rechargeContext, rechargeContext_);
@@ -124,9 +124,9 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        class Package : public Darabonba::Model {
+        class PackageBalance : public Darabonba::Model {
         public:
-          friend void to_json(Darabonba::Json& j, const Package& obj) { 
+          friend void to_json(Darabonba::Json& j, const PackageBalance& obj) { 
             DARABONBA_PTR_TO_JSON(configuredQuota, configuredQuota_);
             DARABONBA_PTR_TO_JSON(overage, overage_);
             DARABONBA_PTR_TO_JSON(quota, quota_);
@@ -135,7 +135,7 @@ namespace Models
             DARABONBA_PTR_TO_JSON(status, status_);
             DARABONBA_PTR_TO_JSON(used, used_);
           };
-          friend void from_json(const Darabonba::Json& j, Package& obj) { 
+          friend void from_json(const Darabonba::Json& j, PackageBalance& obj) { 
             DARABONBA_PTR_FROM_JSON(configuredQuota, configuredQuota_);
             DARABONBA_PTR_FROM_JSON(overage, overage_);
             DARABONBA_PTR_FROM_JSON(quota, quota_);
@@ -144,13 +144,13 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(status, status_);
             DARABONBA_PTR_FROM_JSON(used, used_);
           };
-          Package() = default ;
-          Package(const Package &) = default ;
-          Package(Package &&) = default ;
-          Package(const Darabonba::Json & obj) { from_json(obj, *this); };
-          virtual ~Package() = default ;
-          Package& operator=(const Package &) = default ;
-          Package& operator=(Package &&) = default ;
+          PackageBalance() = default ;
+          PackageBalance(const PackageBalance &) = default ;
+          PackageBalance(PackageBalance &&) = default ;
+          PackageBalance(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~PackageBalance() = default ;
+          PackageBalance& operator=(const PackageBalance &) = default ;
+          PackageBalance& operator=(PackageBalance &&) = default ;
           virtual void validate() const override {
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
@@ -162,63 +162,63 @@ namespace Models
           bool hasConfiguredQuota() const { return this->configuredQuota_ != nullptr;};
           void deleteConfiguredQuota() { this->configuredQuota_ = nullptr;};
           inline string getConfiguredQuota() const { DARABONBA_PTR_GET_DEFAULT(configuredQuota_, "") };
-          inline Package& setConfiguredQuota(string configuredQuota) { DARABONBA_PTR_SET_VALUE(configuredQuota_, configuredQuota) };
+          inline PackageBalance& setConfiguredQuota(string configuredQuota) { DARABONBA_PTR_SET_VALUE(configuredQuota_, configuredQuota) };
 
 
           // overage Field Functions 
           bool hasOverage() const { return this->overage_ != nullptr;};
           void deleteOverage() { this->overage_ = nullptr;};
           inline string getOverage() const { DARABONBA_PTR_GET_DEFAULT(overage_, "") };
-          inline Package& setOverage(string overage) { DARABONBA_PTR_SET_VALUE(overage_, overage) };
+          inline PackageBalance& setOverage(string overage) { DARABONBA_PTR_SET_VALUE(overage_, overage) };
 
 
           // quota Field Functions 
           bool hasQuota() const { return this->quota_ != nullptr;};
           void deleteQuota() { this->quota_ = nullptr;};
           inline string getQuota() const { DARABONBA_PTR_GET_DEFAULT(quota_, "") };
-          inline Package& setQuota(string quota) { DARABONBA_PTR_SET_VALUE(quota_, quota) };
+          inline PackageBalance& setQuota(string quota) { DARABONBA_PTR_SET_VALUE(quota_, quota) };
 
 
           // remaining Field Functions 
           bool hasRemaining() const { return this->remaining_ != nullptr;};
           void deleteRemaining() { this->remaining_ = nullptr;};
           inline string getRemaining() const { DARABONBA_PTR_GET_DEFAULT(remaining_, "") };
-          inline Package& setRemaining(string remaining) { DARABONBA_PTR_SET_VALUE(remaining_, remaining) };
+          inline PackageBalance& setRemaining(string remaining) { DARABONBA_PTR_SET_VALUE(remaining_, remaining) };
 
 
           // startTime Field Functions 
           bool hasStartTime() const { return this->startTime_ != nullptr;};
           void deleteStartTime() { this->startTime_ = nullptr;};
           inline int64_t getStartTime() const { DARABONBA_PTR_GET_DEFAULT(startTime_, 0L) };
-          inline Package& setStartTime(int64_t startTime) { DARABONBA_PTR_SET_VALUE(startTime_, startTime) };
+          inline PackageBalance& setStartTime(int64_t startTime) { DARABONBA_PTR_SET_VALUE(startTime_, startTime) };
 
 
           // status Field Functions 
           bool hasStatus() const { return this->status_ != nullptr;};
           void deleteStatus() { this->status_ = nullptr;};
           inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
-          inline Package& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+          inline PackageBalance& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
           // used Field Functions 
           bool hasUsed() const { return this->used_ != nullptr;};
           void deleteUsed() { this->used_ = nullptr;};
           inline string getUsed() const { DARABONBA_PTR_GET_DEFAULT(used_, "") };
-          inline Package& setUsed(string used) { DARABONBA_PTR_SET_VALUE(used_, used) };
+          inline PackageBalance& setUsed(string used) { DARABONBA_PTR_SET_VALUE(used_, used) };
 
 
         protected:
-          // The cumulative configured quota accepted for the top-up package, which may include top-ups that are not yet confirmed and delivered.
+          // The cumulative configured quota of the top-up package that has been accepted, which may include top-ups that have not yet been confirmed and delivered.
           shared_ptr<string> configuredQuota_ {};
           // The amount by which the top-up package usage exceeds the confirmed quota, in credits. The value is 0 if there is no overage.
           shared_ptr<string> overage_ {};
-          // The confirmed and delivered quota of the top-up package, in credits. If a subsequent top-up is pending confirmation, the previously confirmed quota is displayed. This field may not be returned if the initial top-up or reset is not yet confirmed.
+          // The confirmed and delivered quota of the top-up package, in credits. When a renewal top-up is pending confirmation, the previously confirmed quota is still displayed. This field may not be returned if the initial top-up or reset has not been confirmed.
           shared_ptr<string> quota_ {};
           // The remaining quota of the top-up package, in credits. The value is 0 if the quota is exhausted or exceeded.
           shared_ptr<string> remaining_ {};
-          // The start time of the top-up package. The value is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged for subsequent top-ups, and is updated to the reset time when a reset and period switch occur.
+          // The start time of the top-up package. It is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged during renewal top-ups, and is updated to the reset time when the period is reset and switched.
           shared_ptr<int64_t> startTime_ {};
-          // The delivery status of the top-up package configuration. Valid values: Pending (to be delivered), Unknown (result to be verified), and Effective (confirmed and delivered).
+          // The delivery status of the top-up package configuration. Pending indicates to be delivered, Unknown indicates the result is to be verified, and Effective indicates confirmed and delivered.
           shared_ptr<string> status_ {};
           // The actual credit usage covered by the top-up package in the current period, including the amount that exceeds the top-up package quota.
           shared_ptr<string> used_ {};
@@ -291,7 +291,7 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->available_ == nullptr
-        && this->base_ == nullptr && this->canRecharge_ == nullptr && this->package_ == nullptr && this->pendingRecharge_ == nullptr && this->periodType_ == nullptr
+        && this->base_ == nullptr && this->canRecharge_ == nullptr && this->packageBalance_ == nullptr && this->pendingRecharge_ == nullptr && this->periodType_ == nullptr
         && this->rechargeContext_ == nullptr && this->timezone_ == nullptr && this->totalUsed_ == nullptr && this->usageStatus_ == nullptr && this->windowAlignment_ == nullptr
         && this->windowEnd_ == nullptr && this->windowStart_ == nullptr; };
         // available Field Functions 
@@ -317,13 +317,13 @@ namespace Models
         inline PeriodCredit& setCanRecharge(bool canRecharge) { DARABONBA_PTR_SET_VALUE(canRecharge_, canRecharge) };
 
 
-        // package Field Functions 
-        bool hasPackage() const { return this->package_ != nullptr;};
-        void deletePackage() { this->package_ = nullptr;};
-        inline const PeriodCredit::Package & getPackage() const { DARABONBA_PTR_GET_CONST(package_, PeriodCredit::Package) };
-        inline PeriodCredit::Package getPackage() { DARABONBA_PTR_GET(package_, PeriodCredit::Package) };
-        inline PeriodCredit& setPackage(const PeriodCredit::Package & package) { DARABONBA_PTR_SET_VALUE(package_, package) };
-        inline PeriodCredit& setPackage(PeriodCredit::Package && package) { DARABONBA_PTR_SET_RVALUE(package_, package) };
+        // packageBalance Field Functions 
+        bool hasPackageBalance() const { return this->packageBalance_ != nullptr;};
+        void deletePackageBalance() { this->packageBalance_ = nullptr;};
+        inline const PeriodCredit::PackageBalance & getPackageBalance() const { DARABONBA_PTR_GET_CONST(packageBalance_, PeriodCredit::PackageBalance) };
+        inline PeriodCredit::PackageBalance getPackageBalance() { DARABONBA_PTR_GET(packageBalance_, PeriodCredit::PackageBalance) };
+        inline PeriodCredit& setPackageBalance(const PeriodCredit::PackageBalance & packageBalance) { DARABONBA_PTR_SET_VALUE(packageBalance_, packageBalance) };
+        inline PeriodCredit& setPackageBalance(PeriodCredit::PackageBalance && packageBalance) { DARABONBA_PTR_SET_RVALUE(packageBalance_, packageBalance) };
 
 
         // pendingRecharge Field Functions 
@@ -390,31 +390,31 @@ namespace Models
 
 
       protected:
-        // The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when the value cannot be confirmed. A missing field does not indicate 0.
+        // The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when it cannot be confirmed. A missing value does not indicate 0.
         shared_ptr<string> available_ {};
         // The base quota and its usage for the current period, excluding the usage covered by the top-up package.
         shared_ptr<PeriodCredit::Base> base_ {};
         // Indicates whether the current gateway and binding are eligible for a top-up.
         shared_ptr<bool> canRecharge_ {};
-        // The configuration and usage of the top-up package for the current period. This field is not returned if there is no active package.
-        shared_ptr<PeriodCredit::Package> package_ {};
-        // Indicates whether the current top-up package has an accepted top-up operation that is not yet confirmed and delivered.
+        // The configuration and usage of the top-up package for the current period. This field is not returned when there is no active package.
+        shared_ptr<PeriodCredit::PackageBalance> packageBalance_ {};
+        // Indicates whether the current top-up package has an accepted but unconfirmed top-up operation.
         shared_ptr<bool> pendingRecharge_ {};
         // The period type. Valid values: day, week, and month.
         shared_ptr<string> periodType_ {};
-        // The validation value that identifies the current binding and metering period. Pass this value as-is in the top-up request to lock the top-up target.
+        // The verification value that identifies the current binding and metering period. Pass this value as is in the top-up request to lock the top-up target.
         shared_ptr<string> rechargeContext_ {};
         // The time zone used by the rule.
         shared_ptr<string> timezone_ {};
-        // The total amount of credits actually consumed in the current period, including the usage and overage covered by the base quota and the top-up package.
+        // The total amount of credits actually consumed in the current period, including the usage covered by the base quota and the top-up package, as well as the overage.
         shared_ptr<string> totalUsed_ {};
         // The usage status. If the usage data is abnormal, such as a format error, Invalid is returned. In this case, available is not returned, and canRecharge is false. This field is not returned when the usage is normal.
         shared_ptr<string> usageStatus_ {};
-        // The period alignment method. Valid values: calendar for natural periods and epoch for custom periods.
+        // The window alignment method. Valid values: calendar (natural period), epoch (custom period).
         shared_ptr<string> windowAlignment_ {};
-        // The end time of the metering period. The value is a UNIX timestamp in seconds. The top-up package expires at this time.
+        // The end time of the metering period. It is a UNIX timestamp in seconds. The top-up package expires at this time.
         shared_ptr<int64_t> windowEnd_ {};
-        // The start time of the metering period. The value is a UNIX timestamp in seconds.
+        // The start time of the metering period. It is a UNIX timestamp in seconds.
         shared_ptr<int64_t> windowStart_ {};
       };
 
@@ -609,33 +609,33 @@ namespace Models
 
 
         protected:
-          // The cached token consumption.
+          // The consumption of cached tokens.
           shared_ptr<int64_t> cachedAmount_ {};
-          // The exact cached consumption. Decimals are supported in credit scenarios.
+          // The exact consumption of cached tokens. Decimals are supported in credit scenarios.
           shared_ptr<double> cachedAmountDecimal_ {};
           // The name of the consumer.
           shared_ptr<string> consumer_ {};
-          // The input token consumption.
+          // The consumption of input tokens.
           shared_ptr<int64_t> inputAmount_ {};
-          // The exact input consumption. Decimals are supported in credit scenarios.
+          // The exact consumption of input tokens. Decimals are supported in credit scenarios.
           shared_ptr<double> inputAmountDecimal_ {};
           // The name of the model.
           shared_ptr<string> model_ {};
-          // The ID of the model card that is actually executed.
+          // The ID of the executed model card.
           shared_ptr<string> modelCardId_ {};
           // The ID of the model source during execution. This field is empty for legacy records.
           shared_ptr<string> modelSourceId_ {};
           // The snapshot of the model source name during execution.
           shared_ptr<string> modelSourceName_ {};
-          // The output token consumption.
+          // The consumption of output tokens.
           shared_ptr<int64_t> outputAmount_ {};
-          // The exact output consumption. Decimals are supported in credit scenarios.
+          // The exact consumption of output tokens. Decimals are supported in credit scenarios.
           shared_ptr<double> outputAmountDecimal_ {};
           // The request ID.
           shared_ptr<string> requestId_ {};
-          // The ID of the service that is actually executed.
+          // The ID of the executed service.
           shared_ptr<string> serviceId_ {};
-          // The consumption or request time in the YYYY-MM-DD format.
+          // The consumption or request time in YYYY-MM-DD format.
           shared_ptr<string> startTime_ {};
           // The total consumption.
           shared_ptr<int64_t> usedAmount_ {};
@@ -680,7 +680,7 @@ namespace Models
         shared_ptr<vector<Details::Items>> items_ {};
         // The current page number.
         shared_ptr<int32_t> pageNumber_ {};
-        // The number of entries per page.
+        // The current page size.
         shared_ptr<int32_t> pageSize_ {};
         // The total number of entries.
         shared_ptr<int32_t> totalSize_ {};
@@ -793,27 +793,27 @@ namespace Models
 
 
     protected:
-      // The total cached token consumption.
+      // The total consumption of cached tokens.
       shared_ptr<int64_t> cachedAmount_ {};
-      // The exact total cached consumption. Decimals are supported in credit scenarios.
+      // The exact total consumption of cached tokens. Decimals are supported in credit scenarios.
       shared_ptr<double> cachedAmountDecimal_ {};
-      // The pagination of consumption details.
+      // The pagination of usage details.
       shared_ptr<Data::Details> details_ {};
-      // The total input token consumption.
+      // The total consumption of input tokens.
       shared_ptr<int64_t> inputAmount_ {};
-      // The exact total input consumption. Decimals are supported in credit scenarios.
+      // The exact total consumption of input tokens. Decimals are supported in credit scenarios.
       shared_ptr<double> inputAmountDecimal_ {};
-      // The total output token consumption.
+      // The total consumption of output tokens.
       shared_ptr<int64_t> outputAmount_ {};
-      // The exact total output consumption. Decimals are supported in credit scenarios.
+      // The exact total consumption of output tokens. Decimals are supported in credit scenarios.
       shared_ptr<double> outputAmountDecimal_ {};
-      // Specifies whether the limit is exceeded.
+      // Indicates whether the limit is exceeded.
       shared_ptr<bool> overLimit_ {};
       // The current bound period credit usage and one-time top-up conditions. This field is not returned for token rules.
       shared_ptr<Data::PeriodCredit> periodCredit_ {};
-      // The quota dimension. Valid values: token and credit.
+      // The quota dimension. Valid values: token, credit.
       shared_ptr<string> quotaDimension_ {};
-      // The subject type. Valid values: consumer and consumer_group.
+      // The subject type. Valid values: consumer, consumer_group.
       shared_ptr<string> subjectType_ {};
       // The total quota of the subject.
       shared_ptr<int64_t> totalQuota_ {};
