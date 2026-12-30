@@ -103,7 +103,7 @@ namespace Models
 
   protected:
     shared_ptr<RunInstancesResponseBody::InstanceIdSets> instanceIdSets_ {};
-    // The order ID. This parameter is returned only when you create a subscription ECS instance by setting the InstanceChargeType request parameter to PrePaid.
+    // The order ID. This parameter is returned only when a subscription ECS instance is created (the InstanceChargeType request parameter is set to PrePaid).
     shared_ptr<string> orderId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -1474,7 +1474,9 @@ namespace Models
         class CpuOptions : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const CpuOptions& obj) { 
+            DARABONBA_PTR_TO_JSON(AllowedCpuPlatforms, allowedCpuPlatforms_);
             DARABONBA_PTR_TO_JSON(CoreCount, coreCount_);
+            DARABONBA_PTR_TO_JSON(CpuPlatform, cpuPlatform_);
             DARABONBA_PTR_TO_JSON(EnableVISST, enableVISST_);
             DARABONBA_PTR_TO_JSON(EnableVRDT, enableVRDT_);
             DARABONBA_PTR_TO_JSON(NestedVirtualization, nestedVirtualization_);
@@ -1484,7 +1486,9 @@ namespace Models
             DARABONBA_PTR_TO_JSON(TurboMode, turboMode_);
           };
           friend void from_json(const Darabonba::Json& j, CpuOptions& obj) { 
+            DARABONBA_PTR_FROM_JSON(AllowedCpuPlatforms, allowedCpuPlatforms_);
             DARABONBA_PTR_FROM_JSON(CoreCount, coreCount_);
+            DARABONBA_PTR_FROM_JSON(CpuPlatform, cpuPlatform_);
             DARABONBA_PTR_FROM_JSON(EnableVISST, enableVISST_);
             DARABONBA_PTR_FROM_JSON(EnableVRDT, enableVRDT_);
             DARABONBA_PTR_FROM_JSON(NestedVirtualization, nestedVirtualization_);
@@ -1504,14 +1508,63 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->coreCount_ == nullptr
-        && this->enableVISST_ == nullptr && this->enableVRDT_ == nullptr && this->nestedVirtualization_ == nullptr && this->numa_ == nullptr && this->threadsPerCore_ == nullptr
-        && this->topologyType_ == nullptr && this->turboMode_ == nullptr; };
+          class AllowedCpuPlatforms : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const AllowedCpuPlatforms& obj) { 
+              DARABONBA_PTR_TO_JSON(AllowedCpuPlatform, allowedCpuPlatform_);
+            };
+            friend void from_json(const Darabonba::Json& j, AllowedCpuPlatforms& obj) { 
+              DARABONBA_PTR_FROM_JSON(AllowedCpuPlatform, allowedCpuPlatform_);
+            };
+            AllowedCpuPlatforms() = default ;
+            AllowedCpuPlatforms(const AllowedCpuPlatforms &) = default ;
+            AllowedCpuPlatforms(AllowedCpuPlatforms &&) = default ;
+            AllowedCpuPlatforms(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~AllowedCpuPlatforms() = default ;
+            AllowedCpuPlatforms& operator=(const AllowedCpuPlatforms &) = default ;
+            AllowedCpuPlatforms& operator=(AllowedCpuPlatforms &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->allowedCpuPlatform_ == nullptr; };
+            // allowedCpuPlatform Field Functions 
+            bool hasAllowedCpuPlatform() const { return this->allowedCpuPlatform_ != nullptr;};
+            void deleteAllowedCpuPlatform() { this->allowedCpuPlatform_ = nullptr;};
+            inline const vector<string> & getAllowedCpuPlatform() const { DARABONBA_PTR_GET_CONST(allowedCpuPlatform_, vector<string>) };
+            inline vector<string> getAllowedCpuPlatform() { DARABONBA_PTR_GET(allowedCpuPlatform_, vector<string>) };
+            inline AllowedCpuPlatforms& setAllowedCpuPlatform(const vector<string> & allowedCpuPlatform) { DARABONBA_PTR_SET_VALUE(allowedCpuPlatform_, allowedCpuPlatform) };
+            inline AllowedCpuPlatforms& setAllowedCpuPlatform(vector<string> && allowedCpuPlatform) { DARABONBA_PTR_SET_RVALUE(allowedCpuPlatform_, allowedCpuPlatform) };
+
+
+          protected:
+            shared_ptr<vector<string>> allowedCpuPlatform_ {};
+          };
+
+          virtual bool empty() const override { return this->allowedCpuPlatforms_ == nullptr
+        && this->coreCount_ == nullptr && this->cpuPlatform_ == nullptr && this->enableVISST_ == nullptr && this->enableVRDT_ == nullptr && this->nestedVirtualization_ == nullptr
+        && this->numa_ == nullptr && this->threadsPerCore_ == nullptr && this->topologyType_ == nullptr && this->turboMode_ == nullptr; };
+          // allowedCpuPlatforms Field Functions 
+          bool hasAllowedCpuPlatforms() const { return this->allowedCpuPlatforms_ != nullptr;};
+          void deleteAllowedCpuPlatforms() { this->allowedCpuPlatforms_ = nullptr;};
+          inline const CpuOptions::AllowedCpuPlatforms & getAllowedCpuPlatforms() const { DARABONBA_PTR_GET_CONST(allowedCpuPlatforms_, CpuOptions::AllowedCpuPlatforms) };
+          inline CpuOptions::AllowedCpuPlatforms getAllowedCpuPlatforms() { DARABONBA_PTR_GET(allowedCpuPlatforms_, CpuOptions::AllowedCpuPlatforms) };
+          inline CpuOptions& setAllowedCpuPlatforms(const CpuOptions::AllowedCpuPlatforms & allowedCpuPlatforms) { DARABONBA_PTR_SET_VALUE(allowedCpuPlatforms_, allowedCpuPlatforms) };
+          inline CpuOptions& setAllowedCpuPlatforms(CpuOptions::AllowedCpuPlatforms && allowedCpuPlatforms) { DARABONBA_PTR_SET_RVALUE(allowedCpuPlatforms_, allowedCpuPlatforms) };
+
+
           // coreCount Field Functions 
           bool hasCoreCount() const { return this->coreCount_ != nullptr;};
           void deleteCoreCount() { this->coreCount_ = nullptr;};
           inline int32_t getCoreCount() const { DARABONBA_PTR_GET_DEFAULT(coreCount_, 0) };
           inline CpuOptions& setCoreCount(int32_t coreCount) { DARABONBA_PTR_SET_VALUE(coreCount_, coreCount) };
+
+
+          // cpuPlatform Field Functions 
+          bool hasCpuPlatform() const { return this->cpuPlatform_ != nullptr;};
+          void deleteCpuPlatform() { this->cpuPlatform_ = nullptr;};
+          inline string getCpuPlatform() const { DARABONBA_PTR_GET_DEFAULT(cpuPlatform_, "") };
+          inline CpuOptions& setCpuPlatform(string cpuPlatform) { DARABONBA_PTR_SET_VALUE(cpuPlatform_, cpuPlatform) };
 
 
           // enableVISST Field Functions 
@@ -1564,7 +1617,9 @@ namespace Models
 
 
         protected:
+          shared_ptr<CpuOptions::AllowedCpuPlatforms> allowedCpuPlatforms_ {};
           shared_ptr<int32_t> coreCount_ {};
+          shared_ptr<string> cpuPlatform_ {};
           shared_ptr<bool> enableVISST_ {};
           shared_ptr<bool> enableVRDT_ {};
           shared_ptr<string> nestedVirtualization_ {};
@@ -2329,7 +2384,7 @@ namespace Models
 
   protected:
     shared_ptr<DescribeInstancesResponseBody::Instances> instances_ {};
-    // The query token returned by the current call.
+    // The pagination token returned by this call.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -2339,7 +2394,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The total number of instances queried.
     // 
-    // > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.
+    // > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is invalid.
     shared_ptr<int32_t> totalCount_ {};
   };
 

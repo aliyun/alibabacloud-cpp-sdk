@@ -147,25 +147,25 @@ namespace Models
 
 
     protected:
-      // The available number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.
+      // The number of performance-preserved disks that can be concurrently created from the prefetched snapshot in a single operation.
       shared_ptr<int32_t> availablePerformancePreservedCount_ {};
-      // The time when the warm-up disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+      // The time when the prefetch disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
       shared_ptr<string> disabledTime_ {};
-      // The time when the warm-up disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+      // The time when the prefetch disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
       shared_ptr<string> disablingTime_ {};
-      // The time when the warm-up was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+      // The time when the prefetch was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
       shared_ptr<string> enabledTime_ {};
-      // The time when the warm-up was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+      // The time when the prefetch was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
       shared_ptr<string> enablingTime_ {};
-      // The maximum number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.
+      // The maximum number of performance-preserved disks that can be concurrently created from the prefetched snapshot in a single operation.
       shared_ptr<int32_t> maxConcurrencyCreateDiskCount_ {};
-      // The warm-up retention period.
+      // The retention period of the snapshot prefetch.
       shared_ptr<int32_t> retentionHours_ {};
-      // The snapshot ID.
+      // The ID of the snapshot.
       shared_ptr<string> snapshotId_ {};
-      // The warm-up status.
+      // The prefetch status.
       shared_ptr<string> status_ {};
-      // The zone ID.
+      // The ID of the zone.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -204,11 +204,11 @@ namespace Models
   protected:
     // The maximum number of entries per page in a paging query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Set the value to the NextToken value returned from the previous API call.
+    // The query token. Set the value to the `NextToken` value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The snapshot warm-up information.
+    // The snapshot prefetch information.
     shared_ptr<vector<DescribeSnapshotWarmupsResponseBody::SnapshotWarmups>> snapshotWarmups_ {};
   };
 

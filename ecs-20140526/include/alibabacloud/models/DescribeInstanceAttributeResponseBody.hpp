@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DescribeInstanceAttributeResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(ClusterId, clusterId_);
       DARABONBA_PTR_TO_JSON(Cpu, cpu_);
+      DARABONBA_PTR_TO_JSON(CpuOptions, cpuOptions_);
       DARABONBA_PTR_TO_JSON(CreationTime, creationTime_);
       DARABONBA_PTR_TO_JSON(CreditSpecification, creditSpecification_);
       DARABONBA_PTR_TO_JSON(DedicatedHostAttribute, dedicatedHostAttribute_);
@@ -54,6 +55,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, DescribeInstanceAttributeResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(ClusterId, clusterId_);
       DARABONBA_PTR_FROM_JSON(Cpu, cpu_);
+      DARABONBA_PTR_FROM_JSON(CpuOptions, cpuOptions_);
       DARABONBA_PTR_FROM_JSON(CreationTime, creationTime_);
       DARABONBA_PTR_FROM_JSON(CreditSpecification, creditSpecification_);
       DARABONBA_PTR_FROM_JSON(DedicatedHostAttribute, dedicatedHostAttribute_);
@@ -228,7 +230,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether UEFI Secure Boot is enabled.
+      // Indicates whether UEFI Secure Boot is enabled.
       shared_ptr<bool> enableSecureBoot_ {};
     };
 
@@ -411,9 +413,9 @@ namespace Models
     protected:
       // The bandwidth weight.
       // 
-      // The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weights for the current instance type.
+      // The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weight values for the current instance type.
       shared_ptr<string> bandwidthWeighting_ {};
-      // Specifies whether the jumbo frame feature is enabled for the instance. Valid values:
+      // Indicates whether the jumbo frame feature is enabled for the instance. Valid values:
       // 
       // - true: Enabled.
       // 
@@ -421,7 +423,7 @@ namespace Models
       // 
       // For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
       shared_ptr<bool> enableJumboFrame_ {};
-      // Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
+      // Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
       // 
       // - true: Enabled.
       // - false: Disabled.
@@ -519,14 +521,14 @@ namespace Models
     protected:
       // The EIP ID.
       shared_ptr<string> allocationId_ {};
-      // The public bandwidth limit of the EIP. Unit: Mbit/s.
+      // The Internet bandwidth limit of the EIP. Unit: Mbit/s.
       shared_ptr<int32_t> bandwidth_ {};
       // The billing method for public bandwidth. Valid values:
       // 
       // - PayByBandwidth: Pay-by-bandwidth.
       // - PayByTraffic: Pay-by-traffic.
       // 
-      // > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
+      // > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
       shared_ptr<string> internetChargeType_ {};
       // The EIP.
       shared_ptr<string> ipAddress_ {};
@@ -576,14 +578,93 @@ namespace Models
       shared_ptr<string> dedicatedHostName_ {};
     };
 
+    class CpuOptions : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const CpuOptions& obj) { 
+        DARABONBA_PTR_TO_JSON(AllowedCpuPlatforms, allowedCpuPlatforms_);
+        DARABONBA_PTR_TO_JSON(CpuPlatform, cpuPlatform_);
+      };
+      friend void from_json(const Darabonba::Json& j, CpuOptions& obj) { 
+        DARABONBA_PTR_FROM_JSON(AllowedCpuPlatforms, allowedCpuPlatforms_);
+        DARABONBA_PTR_FROM_JSON(CpuPlatform, cpuPlatform_);
+      };
+      CpuOptions() = default ;
+      CpuOptions(const CpuOptions &) = default ;
+      CpuOptions(CpuOptions &&) = default ;
+      CpuOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~CpuOptions() = default ;
+      CpuOptions& operator=(const CpuOptions &) = default ;
+      CpuOptions& operator=(CpuOptions &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class AllowedCpuPlatforms : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const AllowedCpuPlatforms& obj) { 
+          DARABONBA_PTR_TO_JSON(AllowedCpuPlatform, allowedCpuPlatform_);
+        };
+        friend void from_json(const Darabonba::Json& j, AllowedCpuPlatforms& obj) { 
+          DARABONBA_PTR_FROM_JSON(AllowedCpuPlatform, allowedCpuPlatform_);
+        };
+        AllowedCpuPlatforms() = default ;
+        AllowedCpuPlatforms(const AllowedCpuPlatforms &) = default ;
+        AllowedCpuPlatforms(AllowedCpuPlatforms &&) = default ;
+        AllowedCpuPlatforms(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~AllowedCpuPlatforms() = default ;
+        AllowedCpuPlatforms& operator=(const AllowedCpuPlatforms &) = default ;
+        AllowedCpuPlatforms& operator=(AllowedCpuPlatforms &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->allowedCpuPlatform_ == nullptr; };
+        // allowedCpuPlatform Field Functions 
+        bool hasAllowedCpuPlatform() const { return this->allowedCpuPlatform_ != nullptr;};
+        void deleteAllowedCpuPlatform() { this->allowedCpuPlatform_ = nullptr;};
+        inline const vector<string> & getAllowedCpuPlatform() const { DARABONBA_PTR_GET_CONST(allowedCpuPlatform_, vector<string>) };
+        inline vector<string> getAllowedCpuPlatform() { DARABONBA_PTR_GET(allowedCpuPlatform_, vector<string>) };
+        inline AllowedCpuPlatforms& setAllowedCpuPlatform(const vector<string> & allowedCpuPlatform) { DARABONBA_PTR_SET_VALUE(allowedCpuPlatform_, allowedCpuPlatform) };
+        inline AllowedCpuPlatforms& setAllowedCpuPlatform(vector<string> && allowedCpuPlatform) { DARABONBA_PTR_SET_RVALUE(allowedCpuPlatform_, allowedCpuPlatform) };
+
+
+      protected:
+        shared_ptr<vector<string>> allowedCpuPlatform_ {};
+      };
+
+      virtual bool empty() const override { return this->allowedCpuPlatforms_ == nullptr
+        && this->cpuPlatform_ == nullptr; };
+      // allowedCpuPlatforms Field Functions 
+      bool hasAllowedCpuPlatforms() const { return this->allowedCpuPlatforms_ != nullptr;};
+      void deleteAllowedCpuPlatforms() { this->allowedCpuPlatforms_ = nullptr;};
+      inline const CpuOptions::AllowedCpuPlatforms & getAllowedCpuPlatforms() const { DARABONBA_PTR_GET_CONST(allowedCpuPlatforms_, CpuOptions::AllowedCpuPlatforms) };
+      inline CpuOptions::AllowedCpuPlatforms getAllowedCpuPlatforms() { DARABONBA_PTR_GET(allowedCpuPlatforms_, CpuOptions::AllowedCpuPlatforms) };
+      inline CpuOptions& setAllowedCpuPlatforms(const CpuOptions::AllowedCpuPlatforms & allowedCpuPlatforms) { DARABONBA_PTR_SET_VALUE(allowedCpuPlatforms_, allowedCpuPlatforms) };
+      inline CpuOptions& setAllowedCpuPlatforms(CpuOptions::AllowedCpuPlatforms && allowedCpuPlatforms) { DARABONBA_PTR_SET_RVALUE(allowedCpuPlatforms_, allowedCpuPlatforms) };
+
+
+      // cpuPlatform Field Functions 
+      bool hasCpuPlatform() const { return this->cpuPlatform_ != nullptr;};
+      void deleteCpuPlatform() { this->cpuPlatform_ = nullptr;};
+      inline string getCpuPlatform() const { DARABONBA_PTR_GET_DEFAULT(cpuPlatform_, "") };
+      inline CpuOptions& setCpuPlatform(string cpuPlatform) { DARABONBA_PTR_SET_VALUE(cpuPlatform_, cpuPlatform) };
+
+
+    protected:
+      shared_ptr<CpuOptions::AllowedCpuPlatforms> allowedCpuPlatforms_ {};
+      // The actual CPU platform on which the instance is running, such as intel. This parameter is valid only for instances of cross-platform instance types, which currently include only e instances.
+      shared_ptr<string> cpuPlatform_ {};
+    };
+
     virtual bool empty() const override { return this->clusterId_ == nullptr
-        && this->cpu_ == nullptr && this->creationTime_ == nullptr && this->creditSpecification_ == nullptr && this->dedicatedHostAttribute_ == nullptr && this->description_ == nullptr
-        && this->eipAddress_ == nullptr && this->enableJumboFrame_ == nullptr && this->enableNetworkEncryption_ == nullptr && this->expiredTime_ == nullptr && this->hostName_ == nullptr
-        && this->imageId_ == nullptr && this->innerIpAddress_ == nullptr && this->instanceChargeType_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr
-        && this->instanceNetworkType_ == nullptr && this->instanceType_ == nullptr && this->internetChargeType_ == nullptr && this->internetMaxBandwidthIn_ == nullptr && this->internetMaxBandwidthOut_ == nullptr
-        && this->ioOptimized_ == nullptr && this->memory_ == nullptr && this->networkOptions_ == nullptr && this->operationLocks_ == nullptr && this->publicIpAddress_ == nullptr
-        && this->regionId_ == nullptr && this->requestId_ == nullptr && this->securityGroupIds_ == nullptr && this->securityOptions_ == nullptr && this->serialNumber_ == nullptr
-        && this->status_ == nullptr && this->stoppedMode_ == nullptr && this->vlanId_ == nullptr && this->vpcAttributes_ == nullptr && this->zoneId_ == nullptr; };
+        && this->cpu_ == nullptr && this->cpuOptions_ == nullptr && this->creationTime_ == nullptr && this->creditSpecification_ == nullptr && this->dedicatedHostAttribute_ == nullptr
+        && this->description_ == nullptr && this->eipAddress_ == nullptr && this->enableJumboFrame_ == nullptr && this->enableNetworkEncryption_ == nullptr && this->expiredTime_ == nullptr
+        && this->hostName_ == nullptr && this->imageId_ == nullptr && this->innerIpAddress_ == nullptr && this->instanceChargeType_ == nullptr && this->instanceId_ == nullptr
+        && this->instanceName_ == nullptr && this->instanceNetworkType_ == nullptr && this->instanceType_ == nullptr && this->internetChargeType_ == nullptr && this->internetMaxBandwidthIn_ == nullptr
+        && this->internetMaxBandwidthOut_ == nullptr && this->ioOptimized_ == nullptr && this->memory_ == nullptr && this->networkOptions_ == nullptr && this->operationLocks_ == nullptr
+        && this->publicIpAddress_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr && this->securityGroupIds_ == nullptr && this->securityOptions_ == nullptr
+        && this->serialNumber_ == nullptr && this->status_ == nullptr && this->stoppedMode_ == nullptr && this->vlanId_ == nullptr && this->vpcAttributes_ == nullptr
+        && this->zoneId_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -596,6 +677,15 @@ namespace Models
     void deleteCpu() { this->cpu_ = nullptr;};
     inline int32_t getCpu() const { DARABONBA_PTR_GET_DEFAULT(cpu_, 0) };
     inline DescribeInstanceAttributeResponseBody& setCpu(int32_t cpu) { DARABONBA_PTR_SET_VALUE(cpu_, cpu) };
+
+
+    // cpuOptions Field Functions 
+    bool hasCpuOptions() const { return this->cpuOptions_ != nullptr;};
+    void deleteCpuOptions() { this->cpuOptions_ = nullptr;};
+    inline const DescribeInstanceAttributeResponseBody::CpuOptions & getCpuOptions() const { DARABONBA_PTR_GET_CONST(cpuOptions_, DescribeInstanceAttributeResponseBody::CpuOptions) };
+    inline DescribeInstanceAttributeResponseBody::CpuOptions getCpuOptions() { DARABONBA_PTR_GET(cpuOptions_, DescribeInstanceAttributeResponseBody::CpuOptions) };
+    inline DescribeInstanceAttributeResponseBody& setCpuOptions(const DescribeInstanceAttributeResponseBody::CpuOptions & cpuOptions) { DARABONBA_PTR_SET_VALUE(cpuOptions_, cpuOptions) };
+    inline DescribeInstanceAttributeResponseBody& setCpuOptions(DescribeInstanceAttributeResponseBody::CpuOptions && cpuOptions) { DARABONBA_PTR_SET_RVALUE(cpuOptions_, cpuOptions) };
 
 
     // creationTime Field Functions 
@@ -856,24 +946,26 @@ namespace Models
 
   protected:
     // The ID of the cluster to which the instance belongs.
-    // > This parameter will be deprecated. To improve compatibility, use other parameters instead.
+    // > This parameter is about to be deprecated. To improve compatibility, use other parameters.
     shared_ptr<string> clusterId_ {};
     // The number of vCPU cores.
     shared_ptr<int32_t> cpu_ {};
+    // The CPU options.
+    shared_ptr<DescribeInstanceAttributeResponseBody::CpuOptions> cpuOptions_ {};
     // The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
     shared_ptr<string> creationTime_ {};
-    // The operating pattern of the burstable instance. Valid values:
+    // The running mode of the burstable instance. Valid values:
     // 
-    // - Standard: Standard pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~). 
-    // - Unlimited: Unlimited pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
+    // - Standard: Standard mode. For more information about instance performance, see [Performance schema](~~59977#section-svb-w9d-dju~~). 
+    // - Unlimited: Unlimited mode. For more information about instance performance, see [Performance schema](~~59977#section-svb-w9d-dju~~).
     shared_ptr<string> creditSpecification_ {};
     // The dedicated host attributes, which include the dedicated host cluster ID (DedicatedHostClusterId), dedicated host ID (DedicatedHostId), and dedicated host name (DedicatedHostName).
     shared_ptr<DescribeInstanceAttributeResponseBody::DedicatedHostAttribute> dedicatedHostAttribute_ {};
     // The description of the instance.
     shared_ptr<string> description_ {};
-    // The Elastic IP Address (EIP) binding information.
+    // The EIP information.
     shared_ptr<DescribeInstanceAttributeResponseBody::EipAddress> eipAddress_ {};
-    // Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:
+    // Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:
     // 
     // - true: Enabled.
     // 
@@ -881,7 +973,7 @@ namespace Models
     // 
     // For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
     shared_ptr<bool> enableJumboFrame_ {};
-    // Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
+    // Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
     // 
     // - true: Enabled.
     // - false: Disabled.
@@ -914,7 +1006,7 @@ namespace Models
     // - PayByBandwidth: Pay-by-bandwidth.
     // - PayByTraffic: Pay-by-traffic.
     // 
-    // > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
+    // > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
     shared_ptr<string> internetChargeType_ {};
     // The maximum inbound public bandwidth. Unit: Mbit/s.
     shared_ptr<int32_t> internetMaxBandwidthIn_ {};
@@ -953,10 +1045,10 @@ namespace Models
     // 
     // - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.
     // - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.
-    // - Not-applicable: The instance does not support the economical mode.
+    // - Not-applicable: The instance does not support economical mode.
     shared_ptr<string> stoppedMode_ {};
     // The VLAN ID of the instance.
-    // > This parameter will be deprecated. To improve compatibility, use other parameters instead.
+    // > This parameter is about to be deprecated. To improve compatibility, use other parameters.
     shared_ptr<string> vlanId_ {};
     // The VPC attributes.
     shared_ptr<DescribeInstanceAttributeResponseBody::VpcAttributes> vpcAttributes_ {};

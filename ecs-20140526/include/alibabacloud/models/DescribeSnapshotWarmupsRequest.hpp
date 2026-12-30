@@ -99,29 +99,29 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries per page in a paging query. Maximum value: 100.
+    // The maximum number of entries per page in a paging query. Maximum value: 100. 
     // 
-    // Default value:
-    // - If you do not specify a value in the Settings or the specified value is less than 10, the default value is 10.
-    // - If the specified value is greater than 100, the default value is 100.
+    // Default value: 
+    // - If you do not specify a value in the Settings or the specified value is less than 10, the default value is 10. 
+    // - If the specified value in the Settings is greater than 100, the default value is 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Set the value to the NextToken value returned from the previous API call.
+    // The query token. Set the value to the `NextToken` value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     // The region ID. You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The snapshot IDs. Array length: 1 to 10.
+    // The IDs of the snapshots. The array length ranges from 1 to 10.
     shared_ptr<vector<string>> snapshotId_ {};
-    // The warm-up status. Valid values:
-    // - Enabling: The warm-up is being enabled.
-    // - Progressing: The warm-up is in progress.
-    // - Enabled: The warm-up is completed.
-    // - Disabling: The warm-up is being disabled.
-    // - Disabled: The warm-up is disabled.
+    // The prefetch status. Valid values:
+    // - Enabling: The prefetch is being enabled.
+    // - Progressing: The prefetch is in progress.
+    // - Enabled: The prefetch is completed.
+    // - Disabling: The prefetch is being disabled.
+    // - Disabled: The prefetch is disabled.
     shared_ptr<string> status_ {};
-    // The zone IDs. Array length: 1 to 10.
+    // The IDs of the zones. The array length ranges from 1 to 10.
     shared_ptr<vector<string>> zoneId_ {};
   };
 
