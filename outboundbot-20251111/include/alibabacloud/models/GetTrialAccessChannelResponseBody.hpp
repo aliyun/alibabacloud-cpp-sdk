@@ -87,12 +87,14 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const ChannelScripts& obj) { 
           DARABONBA_PTR_TO_JSON(LabelConfigs, labelConfigs_);
+          DARABONBA_PTR_TO_JSON(OmniModel, omniModel_);
           DARABONBA_PTR_TO_JSON(ScriptId, scriptId_);
           DARABONBA_PTR_TO_JSON(ScriptName, scriptName_);
           DARABONBA_PTR_TO_JSON(VariableConfigs, variableConfigs_);
         };
         friend void from_json(const Darabonba::Json& j, ChannelScripts& obj) { 
           DARABONBA_PTR_FROM_JSON(LabelConfigs, labelConfigs_);
+          DARABONBA_PTR_FROM_JSON(OmniModel, omniModel_);
           DARABONBA_PTR_FROM_JSON(ScriptId, scriptId_);
           DARABONBA_PTR_FROM_JSON(ScriptName, scriptName_);
           DARABONBA_PTR_FROM_JSON(VariableConfigs, variableConfigs_);
@@ -109,12 +111,19 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->labelConfigs_ == nullptr
-        && this->scriptId_ == nullptr && this->scriptName_ == nullptr && this->variableConfigs_ == nullptr; };
+        && this->omniModel_ == nullptr && this->scriptId_ == nullptr && this->scriptName_ == nullptr && this->variableConfigs_ == nullptr; };
         // labelConfigs Field Functions 
         bool hasLabelConfigs() const { return this->labelConfigs_ != nullptr;};
         void deleteLabelConfigs() { this->labelConfigs_ = nullptr;};
         inline string getLabelConfigs() const { DARABONBA_PTR_GET_DEFAULT(labelConfigs_, "") };
         inline ChannelScripts& setLabelConfigs(string labelConfigs) { DARABONBA_PTR_SET_VALUE(labelConfigs_, labelConfigs) };
+
+
+        // omniModel Field Functions 
+        bool hasOmniModel() const { return this->omniModel_ != nullptr;};
+        void deleteOmniModel() { this->omniModel_ = nullptr;};
+        inline bool getOmniModel() const { DARABONBA_PTR_GET_DEFAULT(omniModel_, false) };
+        inline ChannelScripts& setOmniModel(bool omniModel) { DARABONBA_PTR_SET_VALUE(omniModel_, omniModel) };
 
 
         // scriptId Field Functions 
@@ -139,13 +148,15 @@ namespace Models
 
 
       protected:
-        // The JSON string of the label configuration exported from the scenario version. The specific fields are determined by the scenario version. The empty JSON array in the example only indicates that there are no configuration items and must not be confused with the call parameter Tags.
+        // The JSON string of the label configuration exported by the scenario version. The specific fields are determined by the scenario version. The example empty JSON array only indicates that there are no configuration items and should not be confused with the call parameter Tags.
         shared_ptr<string> labelConfigs_ {};
-        // The ID of the dialog scenario under the instance. Specify an existing scenario. Subsequent dialogs and end requests for the same text session should use the scenario specified when the session is started.
+        // Indicates whether the Omni model is enabled for the scenario.
+        shared_ptr<bool> omniModel_ {};
+        // The ID of the dialogue scenario under the instance. Specify an actually existing scenario. Subsequent dialogues and end requests for the same text session should use the scenario used when the session is started.
         shared_ptr<string> scriptId_ {};
-        // The name of the scenario associated with the channel, used for display on the trial page. Use the actual value returned by the service.
+        // The name of the scenario associated with the channel. It is used for display on the trial page. Use the actual value returned by the service.
         shared_ptr<string> scriptName_ {};
-        // The JSON string of the variable configuration exported from the scenario version. It is not the variable values passed in this interaction. The specific configuration items are determined by the scenario version. The empty JSON array in the example only indicates that there are no configuration items and does not declare unverified internal fields.
+        // The JSON string of the variable configuration exported by the scenario version. It is not the variable values passed in this interaction. The specific configuration items are determined by the scenario version. The example empty JSON array only indicates that there are no configuration items and does not declare unverified internal fields.
         shared_ptr<string> variableConfigs_ {};
       };
 
@@ -247,31 +258,31 @@ namespace Models
 
 
     protected:
-      // The ID of the channel associated with the trial link or specific access configuration. When a channel needs to be associated, use the ID actually returned by the channel service. It is not the ChannelId returned by a call, and the two must not be mixed. The configuration layer uses a UUID as the channel ID when creating a new channel.
+      // The ID of the channel associated with the trial link or specific access configuration. When a channel needs to be associated, use the ID actually returned by the channel service. It is not the ChannelId returned by a call, and the two must not be mixed. When a new channel is created at the configuration layer, a UUID is used as the channel ID.
       shared_ptr<string> accessChannelId_ {};
       // Identifies the access source of the current interaction. The configuration layer enumerations are TEST (voice test window or real number outbound call test), TEXT_TEST (text test window), TRIAL (web voice trial link), and TEXT_TRIAL (text trial link). The existing default values and visibility of each API remain unchanged. If the current definition uses the historical value Text, it should be processed according to the existing definition and is not modified in this documentation update.
       shared_ptr<string> accessChannelType_ {};
-      // The scenario building method. The configuration layer enumerations are FLOW and LITE. This field is not declared in the current business layer channel response object. Therefore, whether it is actually returned depends on the deployment version.
+      // The scenario construction method. The configuration layer enumerations are FLOW and LITE. This field is not declared in the current business layer channel response object. Therefore, whether it is actually returned needs to be verified with the deployment version.
       shared_ptr<string> builderType_ {};
-      // The scenarios associated with this channel and their display, variable, and label configurations. The trial page should use the ScriptId actually returned in the list and must not specify scenarios outside the channel.
+      // The scenarios associated with this channel and their display, variable, and label configurations. The trial page should use the ScriptId actually returned in the list and should not specify scenarios outside the channel.
       shared_ptr<vector<Data::ChannelScripts>> channelScripts_ {};
-      // The display configuration of the trial channel, which is a JSON object string. The content is configured during channel creation and agreed upon with the trial page, and may include display information such as Images. The current code does not provide a complete fixed structure, and the empty object in the example only illustrates the serialization format.
+      // The display configuration of the trial channel, which is a JSON object string. The content is configured when the channel is created and agreed upon with the trial page. It may contain display information such as Images. The current code does not provide a complete fixed structure, and the example empty object only illustrates the serialization format.
       shared_ptr<string> channelSetting_ {};
-      // The creation time of the channel, in Unix timestamp format and measured in milliseconds. It is converted from the creation time of the configuration layer entity.
+      // The time when the channel was created. It is a UNIX timestamp in milliseconds and is converted from the creation time of the configuration layer entity.
       shared_ptr<int64_t> createdTime_ {};
-      // The expiration time of the trial channel and the visitor token, in Unix timestamp format and measured in milliseconds. The service compares the validity period with the current system time in milliseconds. Expired tokens cannot continue the trial.
+      // The expiration time of the trial channel and the visitor token. It is a UNIX timestamp in milliseconds. The service compares the validity period with the current system time in milliseconds. Expired tokens cannot continue the trial.
       shared_ptr<int64_t> expirationTime_ {};
-      // The instance identity of the product to which it belongs. You must use an instance that the invoker has permission to access and that actually exists. It must be consistent with the instance to which the scenario, channel, and session belong. The maximum length is subject to the current POP parameter definition.
+      // The instance identity of the product. You must use an instance that the invoker has permission to access and that actually exists. It must be consistent with the instance to which the scenario, channel, and session belong. The maximum length is subject to the current POP parameter definition.
       shared_ptr<string> instanceId_ {};
-      // The name of the trial channel, used for display and identification on the trial page. The content is configured by the channel creator.
+      // The name of the trial channel. It is used for display and identification on the trial page. The content is configured by the channel creator.
       shared_ptr<string> name_ {};
-      // The natural language understanding (NLU) engine type defined in the configuration layer. Valid values: BEEBOT, PROMPTS, and FUNCTION. This field is not declared in the current business layer channel response object. Therefore, whether it can be returned through this operation depends on the deployment version and must not be assumed to always exist on the client.
+      // The natural language understanding engine type defined at the configuration layer, including BEEBOT, PROMPTS, and FUNCTION. This field is not declared in the current business layer channel response object. Therefore, whether it can be returned through this operation needs to be verified with the deployment version. Do not assume that it must exist on the client.
       shared_ptr<string> nluEngine_ {};
-      // The channel status. Valid values: Active (effective) and Expired (invalid). Trial access still requires server-side token and validity period verification. You cannot bypass the verification based solely on the status value saved on the client.
+      // The channel status. Active indicates that the channel is active, and Expired indicates that the channel has expired. Trial access still requires server-side token and validity period verification. You cannot bypass the verification solely based on the status value saved on the client.
       shared_ptr<string> state_ {};
-      // The last update time of the channel, in Unix timestamp format and measured in milliseconds. It is converted from the update time of the configuration layer entity.
+      // The time when the channel was last modified. It is a UNIX timestamp in milliseconds and is converted from the modification time of the configuration layer entity.
       shared_ptr<int64_t> updatedTime_ {};
-      // The visitor token obtained from the trial link. It is used to locate the trial channel and verify access permissions and the validity period. The token is generated by the channel service and must not be constructed manually. It cannot be empty and must be within its validity period. The example is a placeholder value that cannot be used for authentication. Do not disclose actual tokens to unauthorized personnel.
+      // The visitor token obtained from the trial link. It is used to locate the trial channel and verify access permissions and the validity period. The token is generated by the channel service and must not be constructed manually. It cannot be empty and must still be within its validity period. The example is a placeholder value that cannot be used for authentication. Do not disclose the actual token to unauthorized personnel.
       shared_ptr<string> visitorToken_ {};
     };
 
@@ -322,17 +333,17 @@ namespace Models
 
 
   protected:
-    // The business processing status code. A value of OK indicates success. When an exception occurs, the corresponding business error code is returned. The error types and mapping rules follow the current API configuration. No error codes are added or modified in this update.
+    // The business processing status code. OK indicates success. When an exception occurs, the corresponding business error code is returned. The error types and mapping rules follow the current API configuration. No error codes are added or modified in this update.
     shared_ptr<string> code_ {};
-    // The channel configuration corresponding to the VisitorToken and its associated scenarios, used for trial page initialization.
+    // The channel configuration corresponding to the VisitorToken and its associated scenarios. It is used for trial page initialization.
     shared_ptr<GetTrialAccessChannelResponseBody::Data> data_ {};
-    // The HTTP status code recorded in the business response body. A normal return value is 200. To determine whether the business operation is successful, you must also check the Code field. The presence of this field alone does not indicate a successful call.
+    // The HTTP status code recorded in the business response body. A normal return value is 200. To determine whether the business operation is successful, you must also check Code. You cannot determine that the call is successful solely based on the presence of this field.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The business response or error description. It is usually empty or not returned upon success, and a fixed text cannot be required for successful responses. Upon failure, it provides an error description to assist in troubleshooting. Combine it with Code and Params to understand the cause of the error. The example shows an error message when the trial link visitor token expires (corresponding to the Code Expired.VisitorToken) and is for format reference only.
+    // The business response or error description. It is usually empty or not returned upon success. Do not require a fixed text to be returned upon success. Upon failure, it provides an error description to assist in troubleshooting. Combine it with Code and Params to understand the cause of the error. The example shows an error message when the trial link visitor token expires (corresponding to the Code Expired.VisitorToken) and is for format reference only.
     shared_ptr<string> message_ {};
-    // The ID used to associate and troubleshoot this POP request. The value in the response corresponds to the current request. System request parameters are injected by the gateway, and callers do not need to fill in system fields manually.
+    // The ID used to associate and troubleshoot this POP request. The value in the response corresponds to the current request. System request parameters are injected by the gateway, and callers do not need to fill in system fields.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the business processing is successful. A value of true indicates success, and false indicates failure. The current general response implementation determines success based on whether the Code is OK.
+    // Indicates whether the business processing is successful. A value of true indicates success, and a value of false indicates failure. The current general response implementation determines success based on whether Code is OK.
     shared_ptr<bool> success_ {};
   };
 
