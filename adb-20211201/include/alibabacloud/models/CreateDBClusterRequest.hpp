@@ -36,6 +36,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(RestoreToTime, restoreToTime_);
       DARABONBA_PTR_TO_JSON(RestoreType, restoreType_);
+      DARABONBA_PTR_TO_JSON(RoutingControllerNodeCountPaid, routingControllerNodeCountPaid_);
+      DARABONBA_PTR_TO_JSON(RoutingControllerNodeSize, routingControllerNodeSize_);
       DARABONBA_PTR_TO_JSON(SecondaryVSwitchId, secondaryVSwitchId_);
       DARABONBA_PTR_TO_JSON(SecondaryZoneId, secondaryZoneId_);
       DARABONBA_PTR_TO_JSON(SourceDbClusterId, sourceDbClusterId_);
@@ -69,6 +71,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(RestoreToTime, restoreToTime_);
       DARABONBA_PTR_FROM_JSON(RestoreType, restoreType_);
+      DARABONBA_PTR_FROM_JSON(RoutingControllerNodeCountPaid, routingControllerNodeCountPaid_);
+      DARABONBA_PTR_FROM_JSON(RoutingControllerNodeSize, routingControllerNodeSize_);
       DARABONBA_PTR_FROM_JSON(SecondaryVSwitchId, secondaryVSwitchId_);
       DARABONBA_PTR_FROM_JSON(SecondaryZoneId, secondaryZoneId_);
       DARABONBA_PTR_FROM_JSON(SourceDbClusterId, sourceDbClusterId_);
@@ -128,11 +132,11 @@ namespace Models
 
 
     protected:
-      // The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
-      // > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+      // The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
+      // The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
       shared_ptr<string> key_ {};
-      // The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
-      // > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+      // The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
+      // The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
       shared_ptr<string> value_ {};
     };
 
@@ -141,8 +145,9 @@ namespace Models
         && this->DBClusterNetworkType_ == nullptr && this->DBClusterVersion_ == nullptr && this->diskEncryption_ == nullptr && this->enableDefaultResourcePool_ == nullptr && this->enableSSL_ == nullptr
         && this->kmsId_ == nullptr && this->payType_ == nullptr && this->period_ == nullptr && this->productForm_ == nullptr && this->productVersion_ == nullptr
         && this->regionId_ == nullptr && this->reservedNodeCount_ == nullptr && this->reservedNodeSize_ == nullptr && this->resourceGroupId_ == nullptr && this->restoreToTime_ == nullptr
-        && this->restoreType_ == nullptr && this->secondaryVSwitchId_ == nullptr && this->secondaryZoneId_ == nullptr && this->sourceDbClusterId_ == nullptr && this->storageResource_ == nullptr
-        && this->tag_ == nullptr && this->usedTime_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->restoreType_ == nullptr && this->routingControllerNodeCountPaid_ == nullptr && this->routingControllerNodeSize_ == nullptr && this->secondaryVSwitchId_ == nullptr && this->secondaryZoneId_ == nullptr
+        && this->sourceDbClusterId_ == nullptr && this->storageResource_ == nullptr && this->tag_ == nullptr && this->usedTime_ == nullptr && this->VPCId_ == nullptr
+        && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
     // AINodeNumber Field Functions 
     bool hasAINodeNumber() const { return this->AINodeNumber_ != nullptr;};
     void deleteAINodeNumber() { this->AINodeNumber_ = nullptr;};
@@ -297,6 +302,20 @@ namespace Models
     inline CreateDBClusterRequest& setRestoreType(string restoreType) { DARABONBA_PTR_SET_VALUE(restoreType_, restoreType) };
 
 
+    // routingControllerNodeCountPaid Field Functions 
+    bool hasRoutingControllerNodeCountPaid() const { return this->routingControllerNodeCountPaid_ != nullptr;};
+    void deleteRoutingControllerNodeCountPaid() { this->routingControllerNodeCountPaid_ = nullptr;};
+    inline string getRoutingControllerNodeCountPaid() const { DARABONBA_PTR_GET_DEFAULT(routingControllerNodeCountPaid_, "") };
+    inline CreateDBClusterRequest& setRoutingControllerNodeCountPaid(string routingControllerNodeCountPaid) { DARABONBA_PTR_SET_VALUE(routingControllerNodeCountPaid_, routingControllerNodeCountPaid) };
+
+
+    // routingControllerNodeSize Field Functions 
+    bool hasRoutingControllerNodeSize() const { return this->routingControllerNodeSize_ != nullptr;};
+    void deleteRoutingControllerNodeSize() { this->routingControllerNodeSize_ = nullptr;};
+    inline string getRoutingControllerNodeSize() const { DARABONBA_PTR_GET_DEFAULT(routingControllerNodeSize_, "") };
+    inline CreateDBClusterRequest& setRoutingControllerNodeSize(string routingControllerNodeSize) { DARABONBA_PTR_SET_VALUE(routingControllerNodeSize_, routingControllerNodeSize) };
+
+
     // secondaryVSwitchId Field Functions 
     bool hasSecondaryVSwitchId() const { return this->secondaryVSwitchId_ != nullptr;};
     void deleteSecondaryVSwitchId() { this->secondaryVSwitchId_ = nullptr;};
@@ -368,13 +387,12 @@ namespace Models
     // The AI node specifications.
     shared_ptr<string> AINodeSpec_ {};
     // The ID of the backup set used for restoration.
-    // > You can call the [DescribeBackups](https://help.aliyun.com/document_detail/612318.html) operation to query the backup sets of the cluster.
+    // You can call the [DescribeBackups](https://help.aliyun.com/document_detail/612318.html) operation to query the backup sets of the cluster.
     shared_ptr<string> backupSetId_ {};
     // The region of the source cluster.
-    // > This parameter is required for cross-region cloning.
+    // This parameter is required for cross-region cloning.
     shared_ptr<string> cloneSourceRegionId_ {};
-    // The reserved compute resources. Valid values: 0 ACU to 4096 ACU, in steps of 16 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-    // > You must include the unit when you specify this parameter.
+    // The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.
     shared_ptr<string> computeResource_ {};
     // The description of the cluster.
     // - The description cannot start with `http://` or `https://`.
@@ -388,7 +406,7 @@ namespace Models
     shared_ptr<string> DBClusterVersion_ {};
     // Specifies whether to enable cloud disk encryption.
     shared_ptr<bool> diskEncryption_ {};
-    // Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:
+    // Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:
     // - **true** (default): yes.
     // - **false**: no.
     shared_ptr<bool> enableDefaultResourcePool_ {};
@@ -397,7 +415,7 @@ namespace Models
     // - **false**: disables SSL encryption.
     shared_ptr<bool> enableSSL_ {};
     // The ID of the key used to encrypt cloud disk data.
-    // > This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.
+    // This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.
     shared_ptr<string> kmsId_ {};
     // The billing method. Valid values:
     // - **Postpaid**: pay-as-you-go.
@@ -408,7 +426,7 @@ namespace Models
     // The subscription period of the subscription cluster. Valid values:
     // - **Year**: yearly subscription.
     // - **Month**: monthly subscription.
-    // > This parameter is required when PayType is set to **Prepaid**.
+    // This parameter is required when PayType is set to **Prepaid**.
     shared_ptr<string> period_ {};
     // The product form. Valid values:
     // - **IntegrationForm**: integrated form.
@@ -417,17 +435,16 @@ namespace Models
     // The product edition. Valid values:
     // - **BasicVersion**: Basic Edition.
     // - **EnterpriseVersion**: Enterprise Edition.
-    // > This parameter is required only when ProductForm is set to IntegrationForm.
+    // This parameter is required only when ProductForm is set to IntegrationForm.
     shared_ptr<string> productVersion_ {};
-    // The region ID.
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of a specified Data Lakehouse Edition cluster.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of a specified Data Lakehouse Edition cluster.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The number of reserved nodes. 
-    // - For Enterprise Edition, the default value is 3, and the step size is 3.
+    // - For Enterprise Edition, the default value is 3 and the step is 3.
     // - For Basic Edition, the default value is 1.
-    // > This parameter is required only when ProductForm is set to IntegrationForm.
+    // This parameter is required only when ProductForm is set to IntegrationForm.
     shared_ptr<int32_t> reservedNodeCount_ {};
     // The reserved node specifications. Unit: ACU.
     shared_ptr<string> reservedNodeSize_ {};
@@ -436,26 +453,29 @@ namespace Models
     // The point in time to which you want to restore the cluster.
     shared_ptr<string> restoreToTime_ {};
     // The restoration method. Valid values:
-    // * **backup**: restores the cluster from a backup set. You must also specify the **BackupSetId** and **SourceDBClusterId** parameters.
-    // * **timepoint**: restores the cluster to a specific point in time. You must also specify the **RestoreToTime** and **SourceDBClusterId** parameters.
+    // - **backup**: restores the cluster from a backup set. You must also specify the **BackupSetId** and **SourceDBClusterId** parameters.
+    // - **timepoint**: restores the cluster to a specific point in time. You must also specify the **RestoreToTime** and **SourceDBClusterId** parameters.
     shared_ptr<string> restoreType_ {};
+    // The number of purchased routing controller (RC) nodes. Pass an integer string with a value from 1 to 128. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeSize.
+    shared_ptr<string> routingControllerNodeCountPaid_ {};
+    // The specifications of a single routing controller (RC) node. Unit: ACU. Pass a pure numeric string, such as 4 for 4 ACUs. The available specifications are subject to the sales configurations in the target region. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeCountPaid.
+    shared_ptr<string> routingControllerNodeSize_ {};
     // The ID of the secondary vSwitch.
-    // > The value of this parameter cannot be the same as the value of the VSwitchId parameter.
+    // The value of this parameter cannot be the same as the value of the VSwitchId parameter.
     shared_ptr<string> secondaryVSwitchId_ {};
     // The ID of the secondary zone.
-    // > The value of this parameter cannot be the same as the value of the ZoneId parameter.
+    // The value of this parameter cannot be the same as the value of the ZoneId parameter.
     shared_ptr<string> secondaryZoneId_ {};
-    // The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, you can recover the Data Lakehouse Edition cluster from the Data Warehouse Edition cluster.
+    // The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, a Data Lakehouse Edition cluster is recovered from the Data Warehouse Edition cluster.
     shared_ptr<string> sourceDbClusterId_ {};
-    // The reserved storage resources. Valid values: 0 ACU to 2064 ACU, in steps of 24 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-    // > You must include the unit when you specify this parameter.
+    // The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.
     shared_ptr<string> storageResource_ {};
     // The tags.
     shared_ptr<vector<CreateDBClusterRequest::Tag>> tag_ {};
     // The subscription duration of the subscription cluster. Valid values:
-    // - When **Period** is set to Year, valid values are 1 to 3.
-    // - When **Period** is set to Month, valid values are 1 to 9.
-    // > This parameter is required when PayType is set to **Prepaid**.
+    // - If **Period** is set to Year, valid values are 1 to 3.
+    // - If **Period** is set to Month, valid values are 1 to 9.
+    // This parameter is required when PayType is set to **Prepaid**.
     shared_ptr<string> usedTime_ {};
     // The ID of the virtual private cloud (VPC).
     // 
@@ -465,8 +485,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> vSwitchId_ {};
-    // The zone ID.
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the zone ID of a specified Data Lakehouse Edition cluster.
+    // The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the zone ID of a specified Data Lakehouse Edition cluster.
     // 
     // This parameter is required.
     shared_ptr<string> zoneId_ {};

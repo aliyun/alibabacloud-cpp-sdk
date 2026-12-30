@@ -57,13 +57,12 @@ namespace Models
 
 
   protected:
-    // The Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster ID.
+    // The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The region ID of the cluster.
-    // 
-    // >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+    // The region ID.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
     shared_ptr<string> regionId_ {};
     // The type of the resource group.
     // 

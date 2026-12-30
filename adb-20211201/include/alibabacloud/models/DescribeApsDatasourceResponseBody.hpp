@@ -226,15 +226,15 @@ namespace Models
 
 
       protected:
-        // -
+        // The endpoint of the data source.
         shared_ptr<string> connectUrl_ {};
-        // -
+        // The ID of the data source instance.
         shared_ptr<string> instanceId_ {};
-        // -
+        // The ID of the region where the data source resides.
         shared_ptr<string> regionId_ {};
-        // -
+        // The security group ID.
         shared_ptr<string> securityGroup_ {};
-        // -
+        // The username used to connect to the data source.
         shared_ptr<string> userName_ {};
       };
 
@@ -331,21 +331,21 @@ namespace Models
 
 
       protected:
-        // -
+        // Specifies whether the resource belongs to a different account.
         shared_ptr<bool> across_ {};
-        // -
+        // The name of the cross-account role.
         shared_ptr<string> acrossRole_ {};
-        // -
+        // The cross-account UID.
         shared_ptr<string> acrossUid_ {};
-        // -
+        // The endpoint of the data source.
         shared_ptr<string> connectUrl_ {};
-        // -
+        // The ID of the data source instance.
         shared_ptr<string> instanceId_ {};
-        // -
+        // The ID of the region where the data source resides.
         shared_ptr<string> regionId_ {};
-        // -
+        // The security group ID.
         shared_ptr<string> securityGroup_ {};
-        // -
+        // The username used to connect to the data source.
         shared_ptr<string> userName_ {};
       };
 
@@ -449,7 +449,7 @@ namespace Models
 
 
       protected:
-        // The ID of the EMR cluster.
+        // The EMR cluster ID.
         shared_ptr<string> emrClusterId_ {};
         // The Hive metastore URL.
         shared_ptr<string> metaStoreUri_ {};
@@ -499,7 +499,7 @@ namespace Models
       protected:
         // The token used to access Databricks.
         shared_ptr<string> accessToken_ {};
-        // The URL of the workspace.
+        // The workspace URL.
         shared_ptr<string> workspaceURL_ {};
       };
 
@@ -598,7 +598,7 @@ namespace Models
     protected:
       // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The ID of the cluster.
+      // The cluster ID.
       shared_ptr<string> DBClusterId_ {};
       // The Databricks information.
       shared_ptr<ApsDatasource::DatabricksInfo> databricksInfo_ {};
@@ -612,9 +612,9 @@ namespace Models
       shared_ptr<ApsDatasource::HiveInfo> hiveInfo_ {};
       // The Kafka instance information.
       shared_ptr<ApsDatasource::KafkaInfo> kafkaInfo_ {};
-      // This parameter is no longer supported.
+      // This field is no longer supported.
       shared_ptr<ApsDatasource::PolarDBMysqlInfo> polarDBMysqlInfo_ {};
-      // This parameter is no longer supported.
+      // This field is no longer supported.
       shared_ptr<ApsDatasource::RdsMysqlInfo> rdsMysqlInfo_ {};
       // The Simple Log Service (SLS) project.
       shared_ptr<ApsDatasource::SlsInfo> slsInfo_ {};
@@ -641,7 +641,7 @@ namespace Models
   protected:
     // The APS data source information.
     shared_ptr<DescribeApsDatasourceResponseBody::ApsDatasource> apsDatasource_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -98,19 +98,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The file location. Only OSS paths are supported.
+    // The file location. Currently, only OSS paths are supported.
     // 
     // This parameter is required.
     shared_ptr<string> fileLocation_ {};
     // The file type.
     shared_ptr<string> fileType_ {};
-    // Specifies whether the object is a directory.
+    // Specifies whether it is a directory.
     shared_ptr<bool> isDir_ {};
     // The credibility or weight of the file.
     shared_ptr<string> priority_ {};
     // The tags of the file, in JSON format.
     shared_ptr<string> tags_ {};
-    // The user who uploads the file to the knowledge base.
+    // The user who uploaded the knowledge base.
     shared_ptr<string> uploadUser_ {};
   };
 

@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The cluster status list.
+    // The list of cluster statuses.
     shared_ptr<vector<string>> status_ {};
   };
 

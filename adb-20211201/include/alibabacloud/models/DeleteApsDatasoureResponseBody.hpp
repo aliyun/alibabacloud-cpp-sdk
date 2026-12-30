@@ -84,23 +84,21 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The return code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<string> data_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
-    // The returned message. Valid values:
-    // 
-    // *   If the request was successful, a success message is returned.****
-    // *   If the request failed, an error message is returned.
+    // The message about the call result. Valid values:
+    // - If the request is normal, **Success** is returned. 
+    // - If the request is abnormal, specific error information is returned.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **True**
-    // *   **False**
+    // Indicates whether the request is successful. Valid values:
+    // - **True**: Successful.
+    // - **False**: Failed.
     shared_ptr<string> success_ {};
   };
 

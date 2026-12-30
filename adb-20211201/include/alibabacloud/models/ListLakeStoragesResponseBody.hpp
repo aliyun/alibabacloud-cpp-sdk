@@ -147,13 +147,13 @@ namespace Models
 
 
       protected:
-        // The database account ID.
+        // The account ID.
         shared_ptr<string> account_ {};
-        // The read permissions.
+        // The read permission.
         shared_ptr<bool> read_ {};
-        // The type of the database account.
+        // The account type.
         shared_ptr<string> type_ {};
-        // The write permissions.
+        // The write permission.
         shared_ptr<bool> write_ {};
       };
 
@@ -262,33 +262,33 @@ namespace Models
 
 
     protected:
-      // The time when the lake storage was created.
+      // The creation time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).
       shared_ptr<string> createTime_ {};
       // The creator UID.
       shared_ptr<string> creatorUid_ {};
-      // The ID of the AnalyticDB for MySQL cluster.
+      // The ADB instance ID.
       shared_ptr<string> DBClusterId_ {};
-      // The description of the lake storage.
+      // The lake storage description.
       shared_ptr<string> description_ {};
-      // The size of data files.
+      // The size of the data file.
       shared_ptr<string> fileSize_ {};
       // The unique identifier of the lake storage.
       shared_ptr<string> lakeStorageId_ {};
       // The operator UID.
       shared_ptr<string> operatorUid_ {};
-      // The queried lake storage.
+      // The owner UID.
       shared_ptr<string> ownerUid_ {};
-      // The permissions on the lake storage.
+      // The lake storage permissions.
       shared_ptr<vector<Items::Permissions>> permissions_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The number of tables.
+      // The number of databases and tables.
       shared_ptr<int32_t> tableCount_ {};
-      // The total number of entries returned.
+      // The total number of data rows.
       shared_ptr<int64_t> totalRows_ {};
-      // The total storage size.
+      // The total storage capacity.
       shared_ptr<string> totalStorage_ {};
-      // The time when the lake storage was last updated.
+      // The update time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).
       shared_ptr<string> updateTime_ {};
     };
 
@@ -361,29 +361,28 @@ namespace Models
 
 
   protected:
-    // The HTTP status code or the error code.
+    // The API status code or POP error code.
     shared_ptr<string> code_ {};
-    // The response code. The status code 200 indicates that the request was successful.
+    // The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The queried lake storages.
+    // The array of returned example directories.
     shared_ptr<vector<ListLakeStoragesResponseBody::Items>> items_ {};
-    // The returned message. Valid values:
-    // 
-    // *   If the request was successful, a success message is returned.****
-    // *   If the request failed, an error message is returned.
+    // The additional information about the call result. Valid values:
+    // - **Ok**: The request was successful.                                
+    // - Specific error code: An exception occurred during the request.
     shared_ptr<string> message_ {};
-    // The token that is used for paging when the number of results is greater than the value of MaxResults.
+    // The pagination token used when the total number of results exceeds MaxResults.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the dry run succeeds. Valid values:
+    // The precheck result. Valid values:
     // 
-    // *   **true**
-    // *   **false**
+    // - **success**: The check passed.
+    // - **false**: The check failed.
     shared_ptr<bool> success_ {};
-    // The total number of entries returned.
+    // The total number of records.
     shared_ptr<int32_t> totalCount_ {};
   };
 

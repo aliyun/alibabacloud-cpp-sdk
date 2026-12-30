@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Lakehouse Edition (V3.0) cluster.
+    // The ID of the AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
     shared_ptr<string> DBClusterId_ {};
     // The order ID.
     shared_ptr<string> orderId_ {};

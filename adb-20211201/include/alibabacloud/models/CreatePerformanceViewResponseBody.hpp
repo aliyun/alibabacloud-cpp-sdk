@@ -61,8 +61,8 @@ namespace Models
     shared_ptr<string> accessDeniedDetail_ {};
     // The creation result. Valid values:
     // 
-    // - **SUCCESS**: succeeded.
-    // - **FAILED**: failed.
+    // - **SUCCESS**: success
+    // - **FAILED**: failed
     shared_ptr<string> createStatus_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

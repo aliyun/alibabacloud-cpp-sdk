@@ -108,7 +108,7 @@ namespace Models
 
 
       protected:
-        // The reason why the tag was skipped.
+        // The reason why the tag is skipped.
         shared_ptr<string> reason_ {};
         // The key of the tag.
         shared_ptr<string> tagKey_ {};
@@ -167,15 +167,15 @@ namespace Models
       shared_ptr<string> fileLocation_ {};
       // The message.
       shared_ptr<string> message_ {};
-      // The number of tags that were successfully modified.
+      // The number of tags that are successfully updated.
       shared_ptr<int32_t> replaced_ {};
       // The list of skipped tags.
       shared_ptr<vector<Data::Skipped>> skipped_ {};
-      // Specifies whether the request was successful. Valid values:
-      // - **true**: The request was successful.
-      // - **false**: The request failed.
+      // Indicates whether the request is successful. Valid values:
+      // - **true**: Successful.
+      // - **false**: Failed.
       shared_ptr<bool> success_ {};
-      // The number of tags that were successfully added.
+      // The number of tags that are successfully added.
       shared_ptr<int32_t> written_ {};
     };
 

@@ -70,11 +70,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The file ID.
+    // The ID of the file.
     shared_ptr<string> fileId_ {};
     // The address of the knowledge base document.
     shared_ptr<string> fileLocation_ {};
-    // The JSON string of the array of authorized users to delete.
+    // The JSON string of the authorized users to remove.
     // 
     // This parameter is required.
     shared_ptr<string> users_ {};

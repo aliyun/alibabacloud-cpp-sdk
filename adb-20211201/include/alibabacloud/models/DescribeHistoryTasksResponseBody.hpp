@@ -251,9 +251,9 @@ namespace Models
 
 
     protected:
-      // The allowed operation information. When you use this parameter, the system matches the operation action based on the currentStepName and status in this information. If no action is matched, the current task status does not support the operation.
+      // The information about allowed operations. When you use this field, the operation action is matched based on currentStepName and status. If no action is matched, the operation is not supported in the current task status.
       shared_ptr<string> actionInfo_ {};
-      // The ID of the requesting user. If callerSource is User, it represents the user UID.
+      // The ID of the requesting user. If callerSource is User, this field represents the user UID.
       shared_ptr<string> callerSource_ {};
       // The request source. Valid values:
       // 
@@ -261,11 +261,11 @@ namespace Models
       // 
       // - **User**: User.
       shared_ptr<string> callerUid_ {};
-      // The name of the current step. If this parameter is empty, the task has not started.
+      // The name of the current step. If this field is empty, the task has not started.
       shared_ptr<string> currentStepName_ {};
       // The database type.
       shared_ptr<string> dbType_ {};
-      // The end time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
+      // The end time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
       shared_ptr<string> endTime_ {};
       // The cluster ID.
       shared_ptr<string> instanceId_ {};
@@ -283,9 +283,9 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The estimated remaining execution time. Unit: seconds.
       shared_ptr<int32_t> remainTime_ {};
-      // The start time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
+      // The start time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
       shared_ptr<string> startTime_ {};
-      // The task status. Valid values:
+      // The task status.
       // 
       // - **Scheduled**: Pending execution.
       // 
@@ -295,11 +295,11 @@ namespace Models
       // 
       // - **Failed**: Failed.
       // 
-      // - **Cancelling**: Being canceled.
+      // - **Cancelling**: Canceling.
       // 
       // - **Canceled**: Canceled.
       // 
-      // - **Waiting**: Waiting for the scheduled time.
+      // - **Waiting**: Waiting for the preset time.
       shared_ptr<string> status_ {};
       // The task details.
       shared_ptr<string> taskDetail_ {};
@@ -411,10 +411,10 @@ namespace Models
       shared_ptr<string> noPermissionType_ {};
       // The type of the policy that causes the permission denial. Valid values:
       // - **ControlPolicy**: Control policy.
-      // - **SessionPolicy**: Session policy, which is an additional permission policy added to a temporary token.
-      // - **AssumeRolePolicy**: Assume role policy, which is the trust policy of a RAM role.
-      // - **AccountLevelIdentityBasedPolicy**: Account-level identity-access policy, which includes custom policies and system policies.
-      // - **ResourceGroupLevelIdentityBasedPolicy**: Resource group-level identity-access policy, which includes custom policies and system policies.
+      // - **SessionPolicy**: Session policy that is temporarily added to a token.
+      // - **AssumeRolePolicy**: Trust policy of a RAM role.
+      // - **AccountLevelIdentityBasedPolicy**: Identity-access policy at the account level, including custom policies and system policies.
+      // - **ResourceGroupLevelIdentityBasedPolicy**: Identity-access policy at the resource group level, including custom policies and system policies.
       shared_ptr<string> policyType_ {};
     };
 

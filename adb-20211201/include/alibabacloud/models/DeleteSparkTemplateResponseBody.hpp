@@ -59,10 +59,9 @@ namespace Models
 
 
     protected:
-      // Indicates whether the request was successful. Valid values:
-      // 
-      // *   **True**
-      // *   **False**
+      // Indicates whether the deletion is successful. Valid values:
+      // - **True**: The deletion is successful.
+      // - **False**: The deletion failed.
       shared_ptr<bool> succeeded_ {};
     };
 
@@ -85,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The returned result.
+    // The deletion result.
     shared_ptr<DeleteSparkTemplateResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

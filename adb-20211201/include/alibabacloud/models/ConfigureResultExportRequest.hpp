@@ -84,7 +84,7 @@ namespace Models
 
 
     protected:
-      // The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.
+      // The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30. An error is returned if the value is out of range.
       shared_ptr<int32_t> logstoreTtl_ {};
       // The name of the resource group in which the export SQL statement is executed.
       shared_ptr<string> resourceGroup_ {};
@@ -143,7 +143,7 @@ namespace Models
       shared_ptr<string> exportBasePath_ {};
       // The name of the resource group in which the export SQL statement is executed.
       shared_ptr<string> resourceGroup_ {};
-      // The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.
+      // The expiration time of the OSS file. Unit: days. Valid values: 1 to 30. An error is returned if the value is out of range.
       shared_ptr<int32_t> resultFileTtl_ {};
     };
 
@@ -190,22 +190,22 @@ namespace Models
 
   protected:
     // The cluster ID.
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
     // The export type. Valid values:
     // 
-    // - SLS: Exports data to SLS.
-    // - OSS: Exports data to OSS.
+    // - SLS: Exports data to Simple Log Service (SLS).
+    // - OSS: Exports data to Object Storage Service (OSS).
     shared_ptr<string> exportType_ {};
-    // The OSS configuration information when the export destination is OSS.
+    // The OSS configuration information when the export type is OSS.
     shared_ptr<ConfigureResultExportRequest::OssInfo> ossInfo_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The SLS configuration information when the export destination is SLS.
+    // The SLS configuration information when the export type is SLS.
     shared_ptr<ConfigureResultExportRequest::SlsInfo> slsInfo_ {};
   };
 

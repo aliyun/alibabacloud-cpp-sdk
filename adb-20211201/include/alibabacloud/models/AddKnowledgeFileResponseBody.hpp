@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The ID of the imported file.
+    // The ID of the ingested file.
     shared_ptr<int64_t> id_ {};
-    // The location of the imported file.
+    // The location of the ingested file.
     shared_ptr<string> location_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

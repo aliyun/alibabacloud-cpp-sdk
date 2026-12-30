@@ -90,9 +90,9 @@ namespace Models
 
 
     protected:
-      // The allocation units supported by this specification.
+      // The list of allocation units supported by the specification.
       shared_ptr<vector<string>> allocateUnits_ {};
-      // The maximum number of resource groups that can be used with this specification.
+      // The maximum quantity that can be used for the specification.
       shared_ptr<int32_t> maxQuantity_ {};
       // The name of the specification.
       shared_ptr<string> name_ {};
@@ -119,9 +119,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // requestId
     shared_ptr<string> requestId_ {};
-    // The queried specifications.
+    // The list of specifications.
     shared_ptr<vector<DescribeResourceGroupSpecResponseBody::Specs>> specs_ {};
   };
 

@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groupName_ {};
-    // The database account to be associated. You can associate a standard database account or a privileged database account.
+    // The database account to bind. You can bind either a standard database account or a privileged database account.
     // 
     // This parameter is required.
     shared_ptr<string> groupUser_ {};

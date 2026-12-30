@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The diagnostic code.
+    // The diagnosis code.
     shared_ptr<string> diagnosisCode_ {};
-    // The diagnostic cause.
+    // The diagnosis cause.
     shared_ptr<string> diagnosisCodeLabel_ {};
-    // The diagnostic suggestion.
+    // The diagnosis suggestion.
     shared_ptr<string> diagnosisMsg_ {};
-    // The diagnostic information type.
+    // The diagnosis information type.
     shared_ptr<string> diagnosisType_ {};
   };
 

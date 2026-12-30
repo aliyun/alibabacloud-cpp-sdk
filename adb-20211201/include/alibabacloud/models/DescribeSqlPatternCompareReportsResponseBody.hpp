@@ -172,41 +172,41 @@ namespace Models
 
 
     protected:
-      // Indicates whether the report can be canceled. The value is true when the report is in the PENDING or RUNNING state.
+      // Indicates whether the report can be canceled. The value is true when the status is PENDING or RUNNING.
       shared_ptr<bool> cancelAvailable_ {};
-      // The end time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+      // The end time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
       shared_ptr<string> compareEndTime_ {};
-      // The start time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+      // The start time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
       shared_ptr<string> compareStartTime_ {};
-      // The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+      // The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
       shared_ptr<string> createdAt_ {};
-      // Indicates whether report details can be queried. The value is true when the report is in the SUCCESS state.
+      // Indicates whether details can be queried. The value is true when the status is SUCCESS.
       shared_ptr<bool> detailEnabled_ {};
-      // The end time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+      // The end time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
       shared_ptr<string> endTime_ {};
-      // The ID of the SQL Pattern comparison report.
+      // The ID of the SQL pattern comparison report.
       shared_ptr<int64_t> reportId_ {};
       // The report type. Valid values:
       // 
-      // - `NEW`: new patterns.
-      // - `CHANGED`: patterns with increased metrics.
+      // - NEW: new pattern.
+      // - CHANGED: pattern with metric growth.
       shared_ptr<string> reportType_ {};
       // The name of the report type.
       shared_ptr<string> reportTypeName_ {};
-      // The sequence number in the current sorted result. The value starts from 1.
+      // The sequence number in the current sorted result. Sequence numbers start from 1.
       shared_ptr<int32_t> rowNumber_ {};
-      // The start time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+      // The start time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
       shared_ptr<string> startTime_ {};
       // The report status. Valid values:
       // 
-      // - `PENDING`: waiting to be generated.
-      // - `RUNNING`: being generated.
-      // - `SUCCESS`: generated.
-      // - `FAILED`: failed to be generated.
-      // - `CANCELED`: canceled.
-      // - `EXPIRED`: expired.
+      // - PENDING: waiting to be generated.
+      // - RUNNING: being generated.
+      // - SUCCESS: generated.
+      // - FAILED: generation failed.
+      // - CANCELED: canceled.
+      // - EXPIRED: expired.
       // 
-      // > The current list returns only reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
+      // > The current list returns only reports in the PENDING, RUNNING, or SUCCESS state.
       shared_ptr<string> status_ {};
     };
 
@@ -265,19 +265,19 @@ namespace Models
 
 
   protected:
-    // The list of reports on the current page. An empty array is returned if no reports match the conditions.
+    // The list of reports on the current page. If no reports meet the query conditions, an empty array is returned.
     shared_ptr<vector<DescribeSqlPatternCompareReportsResponseBody::Items>> items_ {};
-    // The number of rows per page used in this query.
+    // The number of entries per page used for the current query.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page. An empty value indicates that no more pages are available.
+    // The token for the next page. An empty value indicates that no more pages exist.
     shared_ptr<string> nextToken_ {};
-    // The page number used in this query. Pages start from 1.
+    // The page number used for the current query. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of rows per page used in this query.
+    // The number of entries per page used for the current query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of reports that match the conditions.
+    // The total number of reports that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

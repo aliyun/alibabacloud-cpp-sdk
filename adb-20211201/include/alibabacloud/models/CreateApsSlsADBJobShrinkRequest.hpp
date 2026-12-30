@@ -328,7 +328,7 @@ namespace Models
     shared_ptr<string> acrossRole_ {};
     // The cross-account UID.
     shared_ptr<string> acrossUid_ {};
-    // The advanced configuration.
+    // The advanced configurations.
     shared_ptr<string> advancedConfig_ {};
     // The column information.
     // 
@@ -350,11 +350,11 @@ namespace Models
     shared_ptr<string> dirtyDataHandleMode_ {};
     // The dirty data processing mode.
     shared_ptr<string> dirtyDataProcessPattern_ {};
-    // Specifies whether exactly-once semantics is enabled.
+    // Specifies whether exactly-once consistency is enabled.
     shared_ptr<string> exactlyOnce_ {};
     // The full ACUs.
     shared_ptr<string> fullComputeUnit_ {};
-    // The Hudi advanced configuration.
+    // The Hudi advanced configurations.
     shared_ptr<string> hudiAdvancedConfig_ {};
     // The incremental ACUs.
     shared_ptr<string> incrementalComputeUnit_ {};
@@ -362,7 +362,7 @@ namespace Models
     shared_ptr<int64_t> lakehouseId_ {};
     // The maximum number of offsets per trigger.
     shared_ptr<int64_t> maxOffsetsPerTrigger_ {};
-    // The OSS location.
+    // The OSS endpoint.
     shared_ptr<string> ossLocation_ {};
     // The output format.
     shared_ptr<string> outputFormat_ {};
@@ -388,13 +388,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> startingOffsets_ {};
-    // The SLS store.
+    // The SLS Logstore name.
     shared_ptr<string> store_ {};
     // The table name.
     // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};
-    // The destination generation rule.
+    // **[Deprecated]** The destination generation rule. The backend no longer uses this parameter. The system processes it based on default rules. You do not need to pass this parameter.
     shared_ptr<string> targetGenerateRule_ {};
     // The destination type.
     shared_ptr<string> targetType_ {};

@@ -98,43 +98,43 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The number of rows per page for token-based pagination. Valid values: 1 to 100.
+    // The number of entries per page for token pagination. Valid values: 1 to 100.
     // 
     // Default value: 50.
     // 
-    // > - When you use `NextToken` for pagination, keep this parameter unchanged.
-    // > - This parameter does not take effect when you use `PageNumber` and `PageSize` for pagination.
-    // > - We recommend that you use `PageNumber` and `PageSize` for pagination.
+    // > - When you use NextToken to turn pages, this parameter must remain unchanged.
+    // > - When you use PageNumber and PageSize for pagination, this parameter does not take effect.
+    // > - Use PageNumber and PageSize for pagination.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page.
     // 
-    // > - Do not specify this parameter for the first query. For subsequent queries, pass in the `NextToken` value returned by the previous query.
-    // > - Do not use this parameter together with `PageNumber` or `PageSize`.
-    // > - Use `PageNumber` and `PageSize` for pagination.
+    // > - Do not specify this parameter for the first query. For subsequent queries, pass the NextToken value returned in the previous response.
+    // > - Do not use this parameter together with PageNumber or PageSize.
+    // > - Use PageNumber and PageSize for pagination.
     shared_ptr<string> nextToken_ {};
-    // Sorts the query results by a specified field. The value is a JSON array string, for example, `[{"Field":"CreatedAt","Type":"Desc"}]`. The array can contain only one object. Fields:
+    // Sorts the query results by a specified field. The value is a JSON array string, such as `[{"Field":"CreatedAt","Type":"Desc"}]`. The array can contain only one object. Parameters:
     // 
-    // - `Field`: the field by which to sort. Valid values:
-    //     - `CreatedAt`: the time when the report was created.
-    //     - `StartTime`: the start time of time range 1.
-    //     - `CompareStartTime`: the start time of time range 2.
-    // - `Type`: the sort order. This value is case-insensitive. Valid values:
-    //     - `Asc`: ascending order.
-    //     - `Desc`: descending order.
+    // - Field: the field by which to sort. Valid values:
+    //     - CreatedAt: the time when the report was created.
+    //     - StartTime: the start time of Time 1.
+    //     - CompareStartTime: the start time of Time 2.
+    // - Type: the sort order. The value is not case-sensitive. Valid values:
+    //     - Asc: ascending order.
+    //     - Desc: descending order.
     // 
-    // > If you do not specify this parameter, the results are sorted by `CreatedAt` in descending order by default.
+    // > If you do not specify this parameter, the results are sorted in descending order of the CreatedAt field by default.
     shared_ptr<string> order_ {};
     // The page number. Pages start from 1.
     // 
     // Default value: 1.
     // 
-    // > Use this parameter together with `PageSize`. If you specify this parameter, `NextToken` must be empty.
+    // > This parameter is used together with PageSize. When you specify this parameter, NextToken must be empty.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of rows per page. Valid values: 1 to 100.
+    // The number of entries per page. Valid values: 1 to 100.
     // 
     // Default value: 50.
     // 
-    // > Use this parameter together with `PageNumber`. If you specify this parameter, `NextToken` must be empty.
+    // > This parameter is used together with PageNumber. When you specify this parameter, NextToken must be empty.
     shared_ptr<int32_t> pageSize_ {};
     // The region ID of the instance.
     // 

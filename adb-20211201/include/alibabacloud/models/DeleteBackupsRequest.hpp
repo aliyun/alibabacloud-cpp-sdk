@@ -94,7 +94,7 @@ namespace Models
 
 
   protected:
-    // The ID of the backup set that you want to delete. Separate multiple backup set IDs with commas (,).
+    // The IDs of the backup sets to delete. Separate multiple IDs with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> backupIds_ {};
@@ -104,7 +104,7 @@ namespace Models
     shared_ptr<string> DBClusterId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID of the cluster.
+    // The region ID.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

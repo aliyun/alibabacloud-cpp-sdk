@@ -79,11 +79,11 @@ namespace Models
 
 
     protected:
-      // The annotation of the semantic view.
+      // The comment of the semantic view.
       shared_ptr<string> comment_ {};
       // The name of the semantic view.
       shared_ptr<string> viewName_ {};
-      // The schema in which the semantic view resides.
+      // The schema where the semantic view is located.
       shared_ptr<string> viewSchema_ {};
     };
 
@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The returned result data.
+    // The returned data.
     shared_ptr<vector<ListSemanticViewNamesResponseBody::Data>> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

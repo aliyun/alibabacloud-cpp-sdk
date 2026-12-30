@@ -103,24 +103,23 @@ namespace Models
 
 
   protected:
-    // The job ID.
+    // The task ID.
     shared_ptr<string> apsJobId_ {};
-    // The HTTP status code or the error code.
+    // The API status code or POP error code.
     shared_ptr<string> code_ {};
-    // The error code returned when the request fails.
+    // The error code returned when an error occurs during the call.
     shared_ptr<string> errCode_ {};
-    // The error code returned when the request fails.
+    // The error message returned when an error occurs during the call.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The returned message. Valid values:
-    // 
-    // *   If the request was successful, a success message is returned.****
-    // *   If the request failed, an error message is returned.
+    // The message about the call result. Valid values:
+    // - **Success**: The request is normal. 
+    // - Other values: The specific exception information returned when an exception occurs.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

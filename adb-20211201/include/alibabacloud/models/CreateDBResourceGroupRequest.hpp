@@ -130,7 +130,7 @@ namespace Models
       shared_ptr<string> groupName_ {};
       // The query execution time threshold, in milliseconds.
       shared_ptr<string> queryTime_ {};
-      // The name of the target resource group.
+      // The name of the destination resource group.
       shared_ptr<string> targetGroupName_ {};
     };
 
@@ -318,11 +318,11 @@ namespace Models
 
 
       protected:
-        // The storage mount path.
+        // The mount path of the storage.
         shared_ptr<string> mountPath_ {};
-        // The ID of the storage resource to mount.
+        // The ID of the storage to mount.
         shared_ptr<int64_t> storageId_ {};
-        // The name of the storage resource to mount. This parameter and StorageId are mutually exclusive.
+        // The name of the storage to mount. This parameter and StorageId are mutually exclusive.
         shared_ptr<string> storageName_ {};
       };
 
@@ -422,9 +422,9 @@ namespace Models
       shared_ptr<string> headSpec_ {};
       // The resource type of the head node.
       shared_ptr<string> headSpecType_ {};
-      // The list of storage resources to mount.
+      // The list of storage to mount.
       shared_ptr<vector<RayConfig::StorageMounts>> storageMounts_ {};
-      // The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
+      // The custom Python dependencies for RayCluster. The content must be in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
       shared_ptr<string> userDefinedRequirements_ {};
       // The list of Ray worker group configuration information.
       shared_ptr<vector<RayConfig::WorkerGroups>> workerGroups_ {};
@@ -489,9 +489,9 @@ namespace Models
 
 
       protected:
-        // The end time, specified as a cron expression. The interval must be no less than 1 hour.
+        // The end time, which is a cron expression. The interval must be no less than 1 hour.
         shared_ptr<string> endCronExpression_ {};
-        // The start time, specified as a cron expression. The interval must be no less than 1 hour.
+        // The start time, which is a cron expression. The interval must be no less than 1 hour.
         shared_ptr<string> startCronExpression_ {};
       };
 
@@ -650,7 +650,7 @@ namespace Models
       shared_ptr<int32_t> insertNodeNum_ {};
       // The node specifications of the insert node ([0-9+] ACUs).
       shared_ptr<string> insertNodeSpec_ {};
-      // The cache size of the query node, in GB.
+      // The cache size of the query node (GB).
       shared_ptr<int32_t> selectNodeCacheSize_ {};
       // The number of query nodes.
       shared_ptr<int32_t> selectNodeNum_ {};
@@ -658,11 +658,11 @@ namespace Models
       shared_ptr<string> selectNodeSpec_ {};
       // The disk size of the storage node.
       shared_ptr<int32_t> storageNodeDiskSize_ {};
-      // The disk type of the storage node (essd_pl1 or essd_pl2).
+      // The disk type of the storage node (essd_pl1, essd_pl2).
       shared_ptr<string> storageNodeDiskType_ {};
       // The number of storage nodes.
       shared_ptr<int32_t> storageNodeNum_ {};
-      // The storage node specifications ([0-9+] ACUs).
+      // The node specifications of the storage node ([0-9+] ACUs).
       shared_ptr<string> storageNodeSpec_ {};
     };
 
@@ -861,9 +861,9 @@ namespace Models
     // - MultiCluster
     // - AI
     shared_ptr<string> classification_ {};
-    // The reserved parameter. This parameter is not applicable.
+    // The reserved parameter.
     shared_ptr<string> clusterMode_ {};
-    // The reserved parameter. This parameter is not applicable.
+    // The reserved parameter.
     shared_ptr<string> clusterSizeResource_ {};
     // The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
     // 
@@ -896,7 +896,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groupType_ {};
-    // The reserved parameter. This parameter is not applicable.
+    // The reserved parameter.
     shared_ptr<int32_t> maxClusterCount_ {};
     // The maximum reserved computing resources, in ACUs.
     // - If the resource group type is Interactive, the maximum reserved computing resources are the currently unallocated resources of the cluster, and the step size is 16 ACUs.
@@ -904,7 +904,7 @@ namespace Models
     shared_ptr<string> maxComputeResource_ {};
     // The maximum number of GPUs.
     shared_ptr<int32_t> maxGpuQuantity_ {};
-    // The reserved parameter. This parameter is not applicable.
+    // The reserved parameter.
     shared_ptr<int32_t> minClusterCount_ {};
     // The minimum reserved computing resources, in ACUs.
     // - If the resource group type is Interactive, the minimum reserved computing resources are 16 ACUs.
@@ -919,16 +919,16 @@ namespace Models
     // 
     // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612393.html) operation to query the region ID of an AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
     shared_ptr<string> regionId_ {};
-    // The job routing rules.
+    // The job delivery rules.
     shared_ptr<vector<CreateDBResourceGroupRequest::Rules>> rules_ {};
-    // The scale-out policy for the resource group. Valid values:
-    // - AutoScaling: enables the AutoScaling policy for auto scaling.
-    // - Disable: disables auto scaling.
-    // - MultiCluster: enables the MultiCluster policy for auto scaling.
+    // The scale-out policy of the resource group. Valid values:
+    // - AutoScaling: enables the AutoScaling auto-elastic policy.
+    // - Disable: disables auto-elasticity.
+    // - MultiCluster: enables the MultiCluster auto-elastic policy.
     shared_ptr<string> scalePolicy_ {};
     // The specification name.
     shared_ptr<string> specName_ {};
-    // The name of the target resource group.
+    // The name of the destination resource group.
     shared_ptr<string> targetResourceGroupName_ {};
   };
 

@@ -75,7 +75,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
     // The region ID.
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view information about supported regions and zones, including region IDs.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view the supported regions and zones, including region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

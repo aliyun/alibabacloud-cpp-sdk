@@ -104,7 +104,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The name of the recommendation task.
+    // The name of the materialized view recommendation task.
     // 
     // This parameter is required.
     shared_ptr<string> taskName_ {};

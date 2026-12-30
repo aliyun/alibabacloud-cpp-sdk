@@ -79,6 +79,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(LockMode, lockMode_);
           DARABONBA_PTR_TO_JSON(LockReason, lockReason_);
           DARABONBA_PTR_TO_JSON(MaintainTime, maintainTime_);
+          DARABONBA_PTR_TO_JSON(McpAccessEnabled, mcpAccessEnabled_);
           DARABONBA_PTR_TO_JSON(Mode, mode_);
           DARABONBA_PTR_TO_JSON(PayType, payType_);
           DARABONBA_PTR_TO_JSON(Port, port_);
@@ -89,6 +90,9 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ReservedNodeCount, reservedNodeCount_);
           DARABONBA_PTR_TO_JSON(ReservedNodeSize, reservedNodeSize_);
           DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
+          DARABONBA_PTR_TO_JSON(RoutingControllerNodeCountFree, routingControllerNodeCountFree_);
+          DARABONBA_PTR_TO_JSON(RoutingControllerNodeCountPaid, routingControllerNodeCountPaid_);
+          DARABONBA_PTR_TO_JSON(RoutingControllerNodeSize, routingControllerNodeSize_);
           DARABONBA_PTR_TO_JSON(SecondaryVSwitchId, secondaryVSwitchId_);
           DARABONBA_PTR_TO_JSON(SecondaryZoneId, secondaryZoneId_);
           DARABONBA_PTR_TO_JSON(StorageResource, storageResource_);
@@ -129,6 +133,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(LockMode, lockMode_);
           DARABONBA_PTR_FROM_JSON(LockReason, lockReason_);
           DARABONBA_PTR_FROM_JSON(MaintainTime, maintainTime_);
+          DARABONBA_PTR_FROM_JSON(McpAccessEnabled, mcpAccessEnabled_);
           DARABONBA_PTR_FROM_JSON(Mode, mode_);
           DARABONBA_PTR_FROM_JSON(PayType, payType_);
           DARABONBA_PTR_FROM_JSON(Port, port_);
@@ -139,6 +144,9 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(ReservedNodeCount, reservedNodeCount_);
           DARABONBA_PTR_FROM_JSON(ReservedNodeSize, reservedNodeSize_);
           DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
+          DARABONBA_PTR_FROM_JSON(RoutingControllerNodeCountFree, routingControllerNodeCountFree_);
+          DARABONBA_PTR_FROM_JSON(RoutingControllerNodeCountPaid, routingControllerNodeCountPaid_);
+          DARABONBA_PTR_FROM_JSON(RoutingControllerNodeSize, routingControllerNodeSize_);
           DARABONBA_PTR_FROM_JSON(SecondaryVSwitchId, secondaryVSwitchId_);
           DARABONBA_PTR_FROM_JSON(SecondaryZoneId, secondaryZoneId_);
           DARABONBA_PTR_FROM_JSON(StorageResource, storageResource_);
@@ -424,12 +432,13 @@ namespace Models
         && this->computeResourceTotal_ == nullptr && this->connectionString_ == nullptr && this->creationTime_ == nullptr && this->DBClusterDescription_ == nullptr && this->DBClusterId_ == nullptr
         && this->DBClusterNetworkType_ == nullptr && this->DBClusterStatus_ == nullptr && this->DBClusterType_ == nullptr && this->DBVersion_ == nullptr && this->diskEncryption_ == nullptr
         && this->engine_ == nullptr && this->engineVersion_ == nullptr && this->expireTime_ == nullptr && this->expired_ == nullptr && this->kmsId_ == nullptr
-        && this->lockMode_ == nullptr && this->lockReason_ == nullptr && this->maintainTime_ == nullptr && this->mode_ == nullptr && this->payType_ == nullptr
-        && this->port_ == nullptr && this->productForm_ == nullptr && this->productVersion_ == nullptr && this->regionId_ == nullptr && this->reservedACU_ == nullptr
-        && this->reservedNodeCount_ == nullptr && this->reservedNodeSize_ == nullptr && this->resourceGroupId_ == nullptr && this->secondaryVSwitchId_ == nullptr && this->secondaryZoneId_ == nullptr
-        && this->storageResource_ == nullptr && this->storageResourceTotal_ == nullptr && this->supportedFeatures_ == nullptr && this->tags_ == nullptr && this->taskInfo_ == nullptr
-        && this->userENIStatus_ == nullptr && this->userENIVSwitchOptions_ == nullptr && this->userENIVpcId_ == nullptr && this->userENIZoneOptions_ == nullptr && this->VPCId_ == nullptr
-        && this->vSwitchId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->lockMode_ == nullptr && this->lockReason_ == nullptr && this->maintainTime_ == nullptr && this->mcpAccessEnabled_ == nullptr && this->mode_ == nullptr
+        && this->payType_ == nullptr && this->port_ == nullptr && this->productForm_ == nullptr && this->productVersion_ == nullptr && this->regionId_ == nullptr
+        && this->reservedACU_ == nullptr && this->reservedNodeCount_ == nullptr && this->reservedNodeSize_ == nullptr && this->resourceGroupId_ == nullptr && this->routingControllerNodeCountFree_ == nullptr
+        && this->routingControllerNodeCountPaid_ == nullptr && this->routingControllerNodeSize_ == nullptr && this->secondaryVSwitchId_ == nullptr && this->secondaryZoneId_ == nullptr && this->storageResource_ == nullptr
+        && this->storageResourceTotal_ == nullptr && this->supportedFeatures_ == nullptr && this->tags_ == nullptr && this->taskInfo_ == nullptr && this->userENIStatus_ == nullptr
+        && this->userENIVSwitchOptions_ == nullptr && this->userENIVpcId_ == nullptr && this->userENIZoneOptions_ == nullptr && this->VPCId_ == nullptr && this->vSwitchId_ == nullptr
+        && this->zoneId_ == nullptr; };
         // AINodeNumber Field Functions 
         bool hasAINodeNumber() const { return this->AINodeNumber_ != nullptr;};
         void deleteAINodeNumber() { this->AINodeNumber_ = nullptr;};
@@ -598,6 +607,13 @@ namespace Models
         inline DBCluster& setMaintainTime(string maintainTime) { DARABONBA_PTR_SET_VALUE(maintainTime_, maintainTime) };
 
 
+        // mcpAccessEnabled Field Functions 
+        bool hasMcpAccessEnabled() const { return this->mcpAccessEnabled_ != nullptr;};
+        void deleteMcpAccessEnabled() { this->mcpAccessEnabled_ = nullptr;};
+        inline bool getMcpAccessEnabled() const { DARABONBA_PTR_GET_DEFAULT(mcpAccessEnabled_, false) };
+        inline DBCluster& setMcpAccessEnabled(bool mcpAccessEnabled) { DARABONBA_PTR_SET_VALUE(mcpAccessEnabled_, mcpAccessEnabled) };
+
+
         // mode Field Functions 
         bool hasMode() const { return this->mode_ != nullptr;};
         void deleteMode() { this->mode_ = nullptr;};
@@ -666,6 +682,27 @@ namespace Models
         void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
         inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
         inline DBCluster& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
+        // routingControllerNodeCountFree Field Functions 
+        bool hasRoutingControllerNodeCountFree() const { return this->routingControllerNodeCountFree_ != nullptr;};
+        void deleteRoutingControllerNodeCountFree() { this->routingControllerNodeCountFree_ = nullptr;};
+        inline int32_t getRoutingControllerNodeCountFree() const { DARABONBA_PTR_GET_DEFAULT(routingControllerNodeCountFree_, 0) };
+        inline DBCluster& setRoutingControllerNodeCountFree(int32_t routingControllerNodeCountFree) { DARABONBA_PTR_SET_VALUE(routingControllerNodeCountFree_, routingControllerNodeCountFree) };
+
+
+        // routingControllerNodeCountPaid Field Functions 
+        bool hasRoutingControllerNodeCountPaid() const { return this->routingControllerNodeCountPaid_ != nullptr;};
+        void deleteRoutingControllerNodeCountPaid() { this->routingControllerNodeCountPaid_ = nullptr;};
+        inline int32_t getRoutingControllerNodeCountPaid() const { DARABONBA_PTR_GET_DEFAULT(routingControllerNodeCountPaid_, 0) };
+        inline DBCluster& setRoutingControllerNodeCountPaid(int32_t routingControllerNodeCountPaid) { DARABONBA_PTR_SET_VALUE(routingControllerNodeCountPaid_, routingControllerNodeCountPaid) };
+
+
+        // routingControllerNodeSize Field Functions 
+        bool hasRoutingControllerNodeSize() const { return this->routingControllerNodeSize_ != nullptr;};
+        void deleteRoutingControllerNodeSize() { this->routingControllerNodeSize_ = nullptr;};
+        inline string getRoutingControllerNodeSize() const { DARABONBA_PTR_GET_DEFAULT(routingControllerNodeSize_, "") };
+        inline DBCluster& setRoutingControllerNodeSize(string routingControllerNodeSize) { DARABONBA_PTR_SET_VALUE(routingControllerNodeSize_, routingControllerNodeSize) };
 
 
         // secondaryVSwitchId Field Functions 
@@ -797,6 +834,8 @@ namespace Models
         shared_ptr<string> lockMode_ {};
         shared_ptr<string> lockReason_ {};
         shared_ptr<string> maintainTime_ {};
+        // 部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。
+        shared_ptr<bool> mcpAccessEnabled_ {};
         shared_ptr<string> mode_ {};
         shared_ptr<string> payType_ {};
         shared_ptr<int32_t> port_ {};
@@ -807,10 +846,14 @@ namespace Models
         shared_ptr<int32_t> reservedNodeCount_ {};
         shared_ptr<string> reservedNodeSize_ {};
         shared_ptr<string> resourceGroupId_ {};
+        shared_ptr<int32_t> routingControllerNodeCountFree_ {};
+        shared_ptr<int32_t> routingControllerNodeCountPaid_ {};
+        shared_ptr<string> routingControllerNodeSize_ {};
         shared_ptr<string> secondaryVSwitchId_ {};
         shared_ptr<string> secondaryZoneId_ {};
         shared_ptr<string> storageResource_ {};
         shared_ptr<string> storageResourceTotal_ {};
+        // 实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。
         shared_ptr<map<string, string>> supportedFeatures_ {};
         shared_ptr<DBCluster::Tags> tags_ {};
         shared_ptr<DBCluster::TaskInfo> taskInfo_ {};

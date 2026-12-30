@@ -66,19 +66,19 @@ namespace Models
 
 
   protected:
-    // ADB cluster ID.
+    // The AnalyticDB for MySQL cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // YAML definition of the semantic view.
+    // The YAML definition of the semantic view.
     // 
     // This parameter is required.
     shared_ptr<string> definition_ {};
-    // Schema name.
+    // The schema name.
     // 
     // This parameter is required.
     shared_ptr<string> schemaName_ {};
-    // Semantic view name.
+    // The name of the semantic view.
     // 
     // This parameter is required.
     shared_ptr<string> viewName_ {};

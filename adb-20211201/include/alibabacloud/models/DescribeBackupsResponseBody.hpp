@@ -263,7 +263,7 @@ namespace Models
 
 
   protected:
-    // The free quota for backup sets. Unit: bytes.
+    // The free storage size of the backup set. Unit: bytes.
     shared_ptr<int64_t> freeBackupSize_ {};
     shared_ptr<DescribeBackupsResponseBody::Items> items_ {};
     // The page number.
@@ -272,7 +272,7 @@ namespace Models
     shared_ptr<string> pageSize_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total size of backup sets. Unit: bytes.
+    // The total size of the backup sets. Unit: bytes.
     shared_ptr<int64_t> totalBackupSize_ {};
     // The total number of entries.
     shared_ptr<string> totalCount_ {};

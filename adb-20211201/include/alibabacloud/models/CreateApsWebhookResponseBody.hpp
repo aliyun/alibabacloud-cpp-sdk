@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The return code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<string> data_ {};

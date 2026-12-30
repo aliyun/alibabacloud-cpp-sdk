@@ -121,66 +121,55 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable **Default Proportional Scaling for EIUs**. Valid values:
-    // 
-    // *   true. In this case, storage resources are scaled along with computing resources, and the TargetSize and CronExpression parameters are not supported.
-    // *   false
-    // 
-    // > 
-    // 
-    // *   This parameter must be specified when Type is set to WORKER. This parameter is not required when Type is set to EXECUTOR.
-    // 
-    // *   You can enable Default Proportional Scaling for EIUs for only a single scaling plan of a cluster.
+    // Specifies whether to enable **proportional elastic scaling for Elastic IO Units (EIUs)**.
+    // Valid values:
+    // - true: Enables the feature. After this feature is enabled, storage resources scale along with compute resources. You cannot specify the target specifications or cron expression.
+    // - false: Disables the feature.
+    // > - This parameter is required when Type is set to WORKER. Do not specify this parameter when Type is set to EXECUTOR.
+    // > - Each cluster supports only one storage elastic plan with proportional elastic scaling for EIUs enabled. After you enable this type of elastic plan, you cannot enable other storage elastic plans.
     shared_ptr<bool> autoScale_ {};
-    // A CORN expression that specifies the scaling cycle and time for the scaling plan.
+    // The cron expression that specifies the scaling cycle and scaling time of the elastic plan.
+    // 
+    // > This parameter is required when the Type parameter is set to EXECUTOR.
     shared_ptr<string> cronExpression_ {};
     // The cluster ID.
-    // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The name of the scaling plan.
-    // 
-    // >  The name must be 2 to 30 characters in length and can contain letters, digits, and underscores (_). The name must start with a letter.
+    // The name of the elastic plan.
+    // > The name must be 2 to 30 characters in length. It must start with a letter and can contain only letters, digits, and underscores (_).
     // 
     // This parameter is required.
     shared_ptr<string> elasticPlanName_ {};
-    // Specifies whether to immediately enable the scaling plan after the plan is created. Valid values:
-    // 
-    // *   true
-    // *   false
+    // Specifies whether to enable the elastic plan immediately after it is created.
+    // Valid values:
+    // - true: Enables the elastic plan immediately.
+    // - false: Does not enable the elastic plan.
     // 
     // This parameter is required.
     shared_ptr<bool> enabled_ {};
-    // The end time of the scaling plan.
+    // The end time.
     // 
-    // >  Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // > Specify the time in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> endTime_ {};
     // The name of the resource group.
     // 
-    // > 
-    // 
-    // *   If you want to create a scaling plan that uses interactive resource groups, you must specify this parameter. If you want to create a scaling plan that uses elastic I/O units (EIUs), you do not need to specify this parameter.
-    // 
-    // *   You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the resource group name for a cluster.
+    // > - If you want to create an elastic plan for an Interactive resource group (that is, an elastic plan for compute resources), you must specify the resource group name. If you want to create an elastic plan for Elastic IO Units (EIUs), you do not need to specify the resource group name.
+    // - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the resource group name of a specified cluster.
     shared_ptr<string> resourceGroupName_ {};
-    // The start time of the scaling plan.
+    // The start time.
     // 
-    // >  Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // > Specify the time in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> startTime_ {};
-    // The desired specifications of elastic resources after scaling.
-    // 
-    // > 
-    // 
-    // *   If the scaling plan uses **EIUs** and **Default Proportional Scaling for EIUs** is enabled, you do not need to specify this parameter. In other cases, you must specify this parameter.
-    // 
-    // *   You can call the [DescribeElasticPlanSpecifications](https://help.aliyun.com/document_detail/601278.html) operation to query the specifications that are supported for scaling plans.
+    // The target specifications.
+    // > - This parameter is required unless the elastic resource type is **Elastic IO Unit (EIU) elastic plan** and **proportional default scaling for EIUs** is enabled.
+    // > - You can call the [DescribeElasticPlanSpecifications](https://help.aliyun.com/document_detail/601278.html) operation to query the supported scaling specifications for elastic plans.
     shared_ptr<string> targetSize_ {};
-    // The type of the scaling plan. Valid values:
-    // 
-    // *   EXECUTOR: the interactive resource group type, which indicates the computing resource type.
-    // *   WORKER: the EIU type.
+    // The type of the elastic plan.
+    // Valid values:
+    // - EXECUTOR: Interactive resource group, which indicates compute resources.
+    // - WORKER: Elastic IO Units (EIUs).
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

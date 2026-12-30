@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The client name used for logging purposes. The value is a meaningful string up to 16 characters in length.
+    // The client name used for logging purposes. The value is a meaningful string of up to 16 characters in length.
     shared_ptr<string> agency_ {};
     // The cluster ID.
     shared_ptr<string> DBClusterId_ {};

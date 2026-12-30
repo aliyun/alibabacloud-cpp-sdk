@@ -97,7 +97,7 @@ namespace Models
 
 
       protected:
-        // The reason for skipping.
+        // The reason why the user is skipped.
         shared_ptr<string> reason_ {};
         // The username of the authorized user.
         shared_ptr<string> user_ {};
@@ -153,7 +153,7 @@ namespace Models
       // - **true**: The request is successful.
       // - **false**: The request fails.
       shared_ptr<bool> success_ {};
-      // The number of successfully added users.
+      // The number of users that are successfully added.
       shared_ptr<int32_t> written_ {};
     };
 

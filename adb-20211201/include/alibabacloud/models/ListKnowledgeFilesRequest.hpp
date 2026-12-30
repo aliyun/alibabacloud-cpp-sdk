@@ -94,21 +94,21 @@ namespace Models
 
 
   protected:
-    // The ID of the ADB instance.
+    // The ADB instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The JSON string of the file ID array, which contains up to 200 positive integers.
+    // The JSON string of the file ID array. A maximum of 200 positive integers are supported.
     shared_ptr<string> fileIds_ {};
     // The URL of the knowledge base file.
     shared_ptr<string> fileLocation_ {};
-    // The page number. Pages start from 1. If you do not specify this parameter, the default value is 1.
+    // The page number. Pages start from 1. If this parameter is not specified, the default value is 1.
     shared_ptr<string> page_ {};
-    // The number of entries per page. Valid values: 1 to 100. If you do not specify this parameter, the default value is 20.
+    // The number of entries per page. Valid values: 1 to 100. If this parameter is not specified, the default value is 20.
     shared_ptr<string> pageSize_ {};
     // The processing status. Valid values: PENDING, PROCESSING, COMPLETED, FAILED, DUPLICATED, and SKIPPED.
     shared_ptr<string> status_ {};
-    // The stable ID of the authorized user. If you do not specify this parameter, all files in the knowledge base can be queried.
+    // The stable ID of the authorized user. If this parameter is not specified, all files in the knowledge base can be queried.
     shared_ptr<string> user_ {};
   };
 

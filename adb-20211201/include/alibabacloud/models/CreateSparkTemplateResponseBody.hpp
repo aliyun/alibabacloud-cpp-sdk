@@ -59,8 +59,8 @@ namespace Models
 
 
     protected:
-      // Indicates whether the creation is successful. Valid values:
-      // - **True**: Successful.
+      // Indicates whether the application template is created. Valid values:
+      // - **True**: Created.
       // - **False**: Failed.
       shared_ptr<bool> succeeded_ {};
     };
@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The result of creating the application template.
+    // The creation result of the application template.
     shared_ptr<CreateSparkTemplateResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

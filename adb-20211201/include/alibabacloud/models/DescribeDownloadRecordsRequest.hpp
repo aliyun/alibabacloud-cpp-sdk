@@ -58,19 +58,14 @@ namespace Models
 
   protected:
     // The cluster ID.
-    // 
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL Lakehouse Edition (3.0) clusters in a specific region, including the cluster ID.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the specified region, including the cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The language of the response. Valid values:
-    // 
+    // The language configuration. Valid values:
     // - **zh**: Simplified Chinese (default).
-    // 
     // - **en**: English.
-    // 
     // - **ja**: Japanese.
-    // 
     // - **zh-tw**: Traditional Chinese.
     shared_ptr<string> lang_ {};
     // The region ID.

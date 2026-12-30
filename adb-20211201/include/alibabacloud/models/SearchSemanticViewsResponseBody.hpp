@@ -52,7 +52,7 @@ namespace Models
 
 
   protected:
-    // The response data body.
+    // The response body.
     shared_ptr<vector<SemanticViewModel>> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

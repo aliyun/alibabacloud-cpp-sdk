@@ -84,33 +84,25 @@ namespace Models
 
 
   protected:
-    // The number of days to retain data backups.
+    // The data backup retention period in days.
     shared_ptr<int32_t> backupRetentionPeriod_ {};
-    // Indicates whether real-time log backup is enabled. Valid values:
-    // 
-    // - **Enable**: enabled.
-    // 
-    // - **Disable**: disabled.
+    // Specifies whether to enable log (real-time) backup. Valid values:
+    // - **Enable**: Enabled.
+    // - **Disable**: Disabled.
     shared_ptr<string> enableBackupLog_ {};
-    // The number of days to retain log backups.
+    // The log backup retention period in days.
     shared_ptr<int32_t> logBackupRetentionPeriod_ {};
     // The data backup cycle. Separate multiple values with commas (,). Valid values:
     // 
-    // - Monday
-    // 
-    // - Tuesday
-    // 
-    // - Wednesday
-    // 
-    // - Thursday
-    // 
-    // - Friday
-    // 
-    // - Saturday
-    // 
-    // - Sunday
+    // - Monday: Monday.
+    // - Tuesday: Tuesday.
+    // - Wednesday: Wednesday.
+    // - Thursday: Thursday.
+    // - Friday: Friday.
+    // - Saturday: Saturday.
+    // - Sunday: Sunday.
     shared_ptr<string> preferredBackupPeriod_ {};
-    // The data backup time. The time is in the HH:mmZ-HH:mmZ format.
+    // The data backup time. Format: HH:mmZ-HH:mmZ.
     shared_ptr<string> preferredBackupTime_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

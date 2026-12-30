@@ -78,9 +78,9 @@ namespace Models
 
 
     protected:
-      // The error message returned when the task fails to be created.
+      // The error message returned when task creation fails.
       shared_ptr<string> errorMessage_ {};
-      // The generated executable SQL statement.
+      // The generated executable SQL.
       shared_ptr<string> generatedSql_ {};
       // Indicates whether the generation request was successful. Valid values:
       // - **true**: Successful.
@@ -107,7 +107,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The response data.
     shared_ptr<GenerateSqlBySemanticSqlResponseBody::Data> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

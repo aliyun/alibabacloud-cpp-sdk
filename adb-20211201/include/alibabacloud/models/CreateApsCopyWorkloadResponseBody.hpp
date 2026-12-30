@@ -88,13 +88,13 @@ namespace Models
   protected:
     // The API status code or POP error code.
     shared_ptr<string> code_ {};
-    // The deleted application information.
+    // The information about the deleted application.
     Darabonba::Json data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The additional information about the call result. Valid values:
-    // - If the request is normal, Success is returned.
-    // - If the request is abnormal, a specific error code is returned.
+    // - Success: The request is normal.
+    // - Specific error code: The request is abnormal.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

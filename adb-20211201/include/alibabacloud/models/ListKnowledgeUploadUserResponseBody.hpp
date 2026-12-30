@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The returned data.
     shared_ptr<ListKnowledgeUploadUserResponseBody::Data> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

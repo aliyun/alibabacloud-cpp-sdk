@@ -91,9 +91,9 @@ namespace Models
       shared_ptr<string> fileLocation_ {};
       // The message.
       shared_ptr<string> message_ {};
-      // The number of successfully deleted users.
+      // The number of users that were successfully removed.
       shared_ptr<int32_t> removed_ {};
-      // Indicates whether the request is successful. Valid values:
+      // Indicates whether the request was successful. Valid values:
       // - **true**: Successful.
       // - **false**: Failed.
       shared_ptr<bool> success_ {};

@@ -134,15 +134,15 @@ namespace Models
 
 
     protected:
-      // The location of the knowledge base file.
+      // The address of the knowledge base file.
       shared_ptr<string> fileLocation_ {};
       // The message.
       shared_ptr<string> message_ {};
-      // Indicates whether the request is successful. Valid values:
-      // - **true**: Successful.
-      // - **false**: Failed.
+      // Indicates whether the request was successful. Valid values:
+      // - **true**: The request was successful.
+      // - **false**: The request failed.
       shared_ptr<bool> success_ {};
-      // The details of the list.
+      // The list details.
       shared_ptr<vector<Data::Tags>> tags_ {};
     };
 

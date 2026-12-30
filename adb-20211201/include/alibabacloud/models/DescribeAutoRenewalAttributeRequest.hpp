@@ -121,7 +121,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number. The value must be a positive integer that is greater than 0 and does not exceed the maximum value of the Integer data type. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page. Valid values:
+    // The number of entries per page. Valid values:
     // - **30** (default)
     // - **50**
     // - **100**

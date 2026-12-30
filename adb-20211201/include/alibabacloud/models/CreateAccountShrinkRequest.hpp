@@ -148,7 +148,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> accountPassword_ {};
     // The type of the account. Valid values:
-    // - **Normal**: standard account.
+    // - **Normal**: regular account.
     // - **Super**: privileged account.
     // 
     // This parameter is required.
@@ -169,7 +169,7 @@ namespace Models
     shared_ptr<double> promqlSelectNodePercentage_ {};
     // The list of PromQL query permissions.
     shared_ptr<string> promqlSelectPrivilegesShrink_ {};
-    // The IDs of the Alibaba Cloud Resource Access Management (RAM) users to bind. Currently, only one RAM user can be bound.
+    // The list of IDs of the Alibaba Cloud Resource Access Management (RAM) users to be bound. Currently, only one RAM user can be bound.
     shared_ptr<string> ramUserListShrink_ {};
     // The name of the resource group.
     shared_ptr<string> resourceGroupName_ {};

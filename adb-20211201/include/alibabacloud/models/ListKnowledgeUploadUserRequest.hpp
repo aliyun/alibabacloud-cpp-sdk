@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The file ID.
+    // The ID of the file.
     shared_ptr<string> fileId_ {};
     // The address of the knowledge base document.
     shared_ptr<string> fileLocation_ {};

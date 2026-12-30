@@ -261,9 +261,9 @@ AddKnowledgeUploadUserResponse Client::addKnowledgeUploadUser(const AddKnowledge
 }
 
 /**
- * @summary Applies for a public endpoint for a cluster.
+ * @summary Applies for a public network connection endpoint for a cluster.
  *
- * @description For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request AllocateClusterPublicConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -306,9 +306,9 @@ AllocateClusterPublicConnectionResponse Client::allocateClusterPublicConnectionW
 }
 
 /**
- * @summary Applies for a public endpoint for a cluster.
+ * @summary Applies for a public network connection endpoint for a cluster.
  *
- * @description For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request AllocateClusterPublicConnectionRequest
  * @return AllocateClusterPublicConnectionResponse
@@ -321,7 +321,7 @@ AllocateClusterPublicConnectionResponse Client::allocateClusterPublicConnection(
 /**
  * @summary Applies one of the optimization suggestions.
  *
- * @description For the endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request ApplyAdviceByIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -374,7 +374,7 @@ ApplyAdviceByIdResponse Client::applyAdviceByIdWithOptions(const ApplyAdviceById
 /**
  * @summary Applies one of the optimization suggestions.
  *
- * @description For the endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request ApplyAdviceByIdRequest
  * @return ApplyAdviceByIdResponse
@@ -385,7 +385,7 @@ ApplyAdviceByIdResponse Client::applyAdviceById(const ApplyAdviceByIdRequest &re
 }
 
 /**
- * @summary Creates a VPC and an elastic network interface controller (NIC) for a cluster.
+ * @summary Creates a VPC elastic network interface (ENI) for a cluster.
  *
  * @description For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
@@ -418,7 +418,7 @@ AttachUserENIResponse Client::attachUserENIWithOptions(const AttachUserENIReques
 }
 
 /**
- * @summary Creates a VPC and an elastic network interface controller (NIC) for a cluster.
+ * @summary Creates a VPC elastic network interface (ENI) for a cluster.
  *
  * @description For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
@@ -499,7 +499,7 @@ BatchApplyAdviceByIdListResponse Client::batchApplyAdviceByIdList(const BatchApp
 /**
  * @summary Attaches a Resource Access Management (RAM) user to a standard database account of a cluster.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param tmpReq BindAccountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -550,7 +550,7 @@ BindAccountResponse Client::bindAccountWithOptions(const BindAccountRequest &tmp
 /**
  * @summary Attaches a Resource Access Management (RAM) user to a standard database account of a cluster.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request BindAccountRequest
  * @return BindAccountResponse
@@ -561,9 +561,9 @@ BindAccountResponse Client::bindAccount(const BindAccountRequest &request) {
 }
 
 /**
- * @summary Associates a resource group.
+ * @summary Binds a resource group.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request BindDBResourceGroupWithUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -602,9 +602,9 @@ BindDBResourceGroupWithUserResponse Client::bindDBResourceGroupWithUserWithOptio
 }
 
 /**
- * @summary Associates a resource group.
+ * @summary Binds a resource group.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request BindDBResourceGroupWithUserRequest
  * @return BindDBResourceGroupWithUserResponse
@@ -612,6 +612,56 @@ BindDBResourceGroupWithUserResponse Client::bindDBResourceGroupWithUserWithOptio
 BindDBResourceGroupWithUserResponse Client::bindDBResourceGroupWithUser(const BindDBResourceGroupWithUserRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return bindDBResourceGroupWithUserWithOptions(request, runtime);
+}
+
+/**
+ * @summary Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\\"s OSS, and items that have already acquired publishing rights are not forcibly interrupted.
+ *
+ * @param request CancelOperatorTaskRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CancelOperatorTaskResponse
+ */
+CancelOperatorTaskResponse Client::cancelOperatorTaskWithOptions(const CancelOperatorTaskRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasItemIds()) {
+    query["ItemIds"] = request.getItemIds();
+  }
+
+  if (!!request.hasTaskId()) {
+    query["TaskId"] = request.getTaskId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CancelOperatorTask"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CancelOperatorTaskResponse>();
+}
+
+/**
+ * @summary Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\\"s OSS, and items that have already acquired publishing rights are not forcibly interrupted.
+ *
+ * @param request CancelOperatorTaskRequest
+ * @return CancelOperatorTaskResponse
+ */
+CancelOperatorTaskResponse Client::cancelOperatorTask(const CancelOperatorTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return cancelOperatorTaskWithOptions(request, runtime);
 }
 
 /**
@@ -665,11 +715,11 @@ CancelSparkReplStatementResponse Client::cancelSparkReplStatement(const CancelSp
 }
 
 /**
- * @summary Cancels the execution of Spark SQL.
+ * @summary Cancels the execution of a Spark SQL statement.
  *
  * @description - The public endpoint for the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
  * - The VPC endpoint for the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
- * > If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
+ * > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request CancelSparkWarehouseBatchSQLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -708,11 +758,11 @@ CancelSparkWarehouseBatchSQLResponse Client::cancelSparkWarehouseBatchSQLWithOpt
 }
 
 /**
- * @summary Cancels the execution of Spark SQL.
+ * @summary Cancels the execution of a Spark SQL statement.
  *
  * @description - The public endpoint for the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
  * - The VPC endpoint for the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
- * > If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
+ * > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request CancelSparkWarehouseBatchSQLRequest
  * @return CancelSparkWarehouseBatchSQLResponse
@@ -723,14 +773,14 @@ CancelSparkWarehouseBatchSQLResponse Client::cancelSparkWarehouseBatchSQL(const 
 }
 
 /**
- * @summary Cancels an SQL Pattern comparison report.
+ * @summary Cancels an SQL pattern comparison report.
  *
- * @description Cancels a specified SQL Pattern comparison report. Reports in the following statuses can be canceled:
- * - `PENDING`: Waiting to be generated.
- * - `RUNNING`: Being generated.
+ * @description Cancels a specified SQL pattern comparison report. You can cancel reports in the following states:
+ * - `PENDING`: Pending generation.
+ * - `RUNNING`: Generation in progress.
  * > - Only reports with `CancelAvailable` set to `true` can be canceled.
- * > - Reports that are completed, failed, or expired cannot be canceled.
- * > - When you cancel an already canceled report again, `Canceled` still returns `true`, and `CancelTime` retains the time of the first cancellation.
+ * > - Completed, failed, or expired reports cannot be canceled.
+ * > - If you cancel an already canceled report again, `Canceled` still returns `true`, and `CancelTime` remains the time of the first cancellation.
  * > - Reports are isolated by instance and Alibaba Cloud account.
  *
  * @param request CancelSqlPatternCompareReportRequest
@@ -770,14 +820,14 @@ CancelSqlPatternCompareReportResponse Client::cancelSqlPatternCompareReportWithO
 }
 
 /**
- * @summary Cancels an SQL Pattern comparison report.
+ * @summary Cancels an SQL pattern comparison report.
  *
- * @description Cancels a specified SQL Pattern comparison report. Reports in the following statuses can be canceled:
- * - `PENDING`: Waiting to be generated.
- * - `RUNNING`: Being generated.
+ * @description Cancels a specified SQL pattern comparison report. You can cancel reports in the following states:
+ * - `PENDING`: Pending generation.
+ * - `RUNNING`: Generation in progress.
  * > - Only reports with `CancelAvailable` set to `true` can be canceled.
- * > - Reports that are completed, failed, or expired cannot be canceled.
- * > - When you cancel an already canceled report again, `Canceled` still returns `true`, and `CancelTime` retains the time of the first cancellation.
+ * > - Completed, failed, or expired reports cannot be canceled.
+ * > - If you cancel an already canceled report again, `Canceled` still returns `true`, and `CancelTime` remains the time of the first cancellation.
  * > - Reports are isolated by instance and Alibaba Cloud account.
  *
  * @param request CancelSqlPatternCompareReportRequest
@@ -895,7 +945,7 @@ CheckFormationSchemaExistsResponse Client::checkFormationSchemaExists(const Chec
 /**
  * @summary Checks the status of the built-in dataset.
  *
- * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CheckSampleDataSetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -928,7 +978,7 @@ CheckSampleDataSetResponse Client::checkSampleDataSetWithOptions(const CheckSamp
 /**
  * @summary Checks the status of the built-in dataset.
  *
- * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CheckSampleDataSetRequest
  * @return CheckSampleDataSetResponse
@@ -941,9 +991,9 @@ CheckSampleDataSetResponse Client::checkSampleDataSet(const CheckSampleDataSetRe
 /**
  * @summary Disables log synchronization to Simple Log Service (SLS).
  *
- * @description - Central public endpoint: `adb.aliyuncs.com`.
- * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * @description - The public endpoint for the center: `adb.aliyuncs.com`.
+ * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request CloseLogSyncToSLSRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -984,9 +1034,9 @@ CloseLogSyncToSLSResponse Client::closeLogSyncToSLSWithOptions(const CloseLogSyn
 /**
  * @summary Disables log synchronization to Simple Log Service (SLS).
  *
- * @description - Central public endpoint: `adb.aliyuncs.com`.
- * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * @description - The public endpoint for the center: `adb.aliyuncs.com`.
+ * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request CloseLogSyncToSLSRequest
  * @return CloseLogSyncToSLSResponse
@@ -997,7 +1047,7 @@ CloseLogSyncToSLSResponse Client::closeLogSyncToSLS(const CloseLogSyncToSLSReque
 }
 
 /**
- * @summary Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.
+ * @summary Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.
  *
  * @param tmpReq ConfigureResultExportRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1054,7 +1104,7 @@ ConfigureResultExportResponse Client::configureResultExportWithOptions(const Con
 }
 
 /**
- * @summary Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.
+ * @summary Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.
  *
  * @param request ConfigureResultExportRequest
  * @return ConfigureResultExportResponse
@@ -1157,7 +1207,7 @@ CreateAPSJobResponse Client::createAPSJob(const CreateAPSJobRequest &request) {
 /**
  * @summary Creates a database account for a cluster.
  *
- * @description For the service registration endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the access address of the current service registration, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param tmpReq CreateAccountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1244,7 +1294,7 @@ CreateAccountResponse Client::createAccountWithOptions(const CreateAccountReques
 /**
  * @summary Creates a database account for a cluster.
  *
- * @description For the service registration endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the access address of the current service registration, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateAccountRequest
  * @return CreateAccountResponse
@@ -1323,7 +1373,7 @@ CreateApsCopyWorkloadResponse Client::createApsCopyWorkload(const CreateApsCopyW
 /**
  * @summary Creates an APS data source.
  *
- * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param tmpReq CreateApsDatasoureRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1434,7 +1484,7 @@ CreateApsDatasoureResponse Client::createApsDatasoureWithOptions(const CreateAps
 /**
  * @summary Creates an APS data source.
  *
- * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateApsDatasoureRequest
  * @return CreateApsDatasoureResponse
@@ -1447,7 +1497,7 @@ CreateApsDatasoureResponse Client::createApsDatasoure(const CreateApsDatasoureRe
 /**
  * @summary Creates an APS Hive task.
  *
- * @description For information about the service registration of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateApsHiveJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1528,7 +1578,7 @@ CreateApsHiveJobResponse Client::createApsHiveJobWithOptions(const CreateApsHive
 /**
  * @summary Creates an APS Hive task.
  *
- * @description For information about the service registration of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateApsHiveJobRequest
  * @return CreateApsHiveJobResponse
@@ -1703,7 +1753,7 @@ CreateApsKafkaHudiJobResponse Client::createApsKafkaHudiJob(const CreateApsKafka
 }
 
 /**
- * @summary Creates an APS pipeline from SLS to an ADB data warehouse.
+ * @summary Creates an APS link from SLS to an ADB data warehouse.
  *
  * @param tmpReq CreateApsSlsADBJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1872,7 +1922,7 @@ CreateApsSlsADBJobResponse Client::createApsSlsADBJobWithOptions(const CreateAps
 }
 
 /**
- * @summary Creates an APS pipeline from SLS to an ADB data warehouse.
+ * @summary Creates an APS link from SLS to an ADB data warehouse.
  *
  * @param request CreateApsSlsADBJobRequest
  * @return CreateApsSlsADBJobResponse
@@ -1945,10 +1995,10 @@ CreateApsWebhookResponse Client::createApsWebhook(const CreateApsWebhookRequest 
 /**
  * @summary Creates a backup set immediately.
  *
- * @description **Before using this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
  * )
  * <props="intl">[pricing](https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/) of AnalyticDB for MySQL.** 
- * Temporary backups and regular backups have the same pricing and backup set retention period.
+ * Temporary backups and regular backups have the same pricing and backup set retention periods.
  *
  * @param request CreateBackupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2001,10 +2051,10 @@ CreateBackupResponse Client::createBackupWithOptions(const CreateBackupRequest &
 /**
  * @summary Creates a backup set immediately.
  *
- * @description **Before using this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
  * )
  * <props="intl">[pricing](https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/) of AnalyticDB for MySQL.** 
- * Temporary backups and regular backups have the same pricing and backup set retention period.
+ * Temporary backups and regular backups have the same pricing and backup set retention periods.
  *
  * @param request CreateBackupRequest
  * @return CreateBackupResponse
@@ -2017,7 +2067,7 @@ CreateBackupResponse Client::createBackup(const CreateBackupRequest &request) {
 /**
  * @summary Creates a Data Lakehouse Edition cluster.
  *
- * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration of the current service, see [Service registration](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateDBClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2114,6 +2164,14 @@ CreateDBClusterResponse Client::createDBClusterWithOptions(const CreateDBCluster
     query["RestoreType"] = request.getRestoreType();
   }
 
+  if (!!request.hasRoutingControllerNodeCountPaid()) {
+    query["RoutingControllerNodeCountPaid"] = request.getRoutingControllerNodeCountPaid();
+  }
+
+  if (!!request.hasRoutingControllerNodeSize()) {
+    query["RoutingControllerNodeSize"] = request.getRoutingControllerNodeSize();
+  }
+
   if (!!request.hasSecondaryVSwitchId()) {
     query["SecondaryVSwitchId"] = request.getSecondaryVSwitchId();
   }
@@ -2170,7 +2228,7 @@ CreateDBClusterResponse Client::createDBClusterWithOptions(const CreateDBCluster
 /**
  * @summary Creates a Data Lakehouse Edition cluster.
  *
- * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration of the current service, see [Service registration](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateDBClusterRequest
  * @return CreateDBClusterResponse
@@ -2183,7 +2241,7 @@ CreateDBClusterResponse Client::createDBCluster(const CreateDBClusterRequest &re
 /**
  * @summary Creates a resource group for a specified Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
  *
- * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param tmpReq CreateDBResourceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2330,7 +2388,7 @@ CreateDBResourceGroupResponse Client::createDBResourceGroupWithOptions(const Cre
 /**
  * @summary Creates a resource group for a specified Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
  *
- * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateDBResourceGroupRequest
  * @return CreateDBResourceGroupResponse
@@ -2341,9 +2399,9 @@ CreateDBResourceGroupResponse Client::createDBResourceGroup(const CreateDBResour
 }
 
 /**
- * @summary Creates a scaling plan for an AnalyticDB for MySQL cluster.
+ * @summary Creates an elastic plan for a cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateElasticPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2410,9 +2468,9 @@ CreateElasticPlanResponse Client::createElasticPlanWithOptions(const CreateElast
 }
 
 /**
- * @summary Creates a scaling plan for an AnalyticDB for MySQL cluster.
+ * @summary Creates an elastic plan for a cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request CreateElasticPlanRequest
  * @return CreateElasticPlanResponse
@@ -2423,18 +2481,18 @@ CreateElasticPlanResponse Client::createElasticPlan(const CreateElasticPlanReque
 }
 
 /**
- * @summary Creates a Formation Crawler metadata discovery task in an ADB instance.
+ * @summary Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
  *
- * @description ## Request description
+ * @description ## Operation description
  * - This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
- * - The created task configuration is not executed immediately. You must call `StartFormationCrawler` to start the task.
- * - The `CrawlerInfo` field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.
- * - Note that some parameters, such as `classifiers` and `frequency`, require double JSON encoding.
- * - The database name `dbName` is automatically converted to lowercase by the server.
- * - `schemaChangePolicy` is required. You must provide both `updateRule` and `deleteRule`.
- * - Use the `RUN_ON_DEMAND` scheduling mode to avoid unnecessary repeated scans.
- * - Make sure that the product name is `adb` and the domain name format is `adb.{regionId}.aliyuncs.com`.
- * - After the task is created, you must manually call `StartFormationCrawler` to trigger the first metadata discovery.
+ * - The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.
+ * - The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.
+ * - Note that some parameters, such as classifiers and frequency, require double JSON encoding.
+ * - The database name specified by dbName is automatically converted to lowercase by the server.
+ * - schemaChangePolicy is required. You must specify both updateRule and deleteRule.
+ * - Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.
+ * - Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.
+ * - After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.
  *
  * @param request CreateFormationCrawlerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2473,18 +2531,18 @@ CreateFormationCrawlerResponse Client::createFormationCrawlerWithOptions(const C
 }
 
 /**
- * @summary Creates a Formation Crawler metadata discovery task in an ADB instance.
+ * @summary Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
  *
- * @description ## Request description
+ * @description ## Operation description
  * - This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
- * - The created task configuration is not executed immediately. You must call `StartFormationCrawler` to start the task.
- * - The `CrawlerInfo` field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.
- * - Note that some parameters, such as `classifiers` and `frequency`, require double JSON encoding.
- * - The database name `dbName` is automatically converted to lowercase by the server.
- * - `schemaChangePolicy` is required. You must provide both `updateRule` and `deleteRule`.
- * - Use the `RUN_ON_DEMAND` scheduling mode to avoid unnecessary repeated scans.
- * - Make sure that the product name is `adb` and the domain name format is `adb.{regionId}.aliyuncs.com`.
- * - After the task is created, you must manually call `StartFormationCrawler` to trigger the first metadata discovery.
+ * - The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.
+ * - The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.
+ * - Note that some parameters, such as classifiers and frequency, require double JSON encoding.
+ * - The database name specified by dbName is automatically converted to lowercase by the server.
+ * - schemaChangePolicy is required. You must specify both updateRule and deleteRule.
+ * - Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.
+ * - Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.
+ * - After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.
  *
  * @param request CreateFormationCrawlerRequest
  * @return CreateFormationCrawlerResponse
@@ -2561,7 +2619,7 @@ CreateLakeStorageResponse Client::createLakeStorage(const CreateLakeStorageReque
 }
 
 /**
- * @summary Creates an automatic materialized view recommendation task.
+ * @summary Creates an automatic recommendation task for materialized views.
  *
  * @param request CreateMaterializedViewRecommendRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2648,7 +2706,7 @@ CreateMaterializedViewRecommendResponse Client::createMaterializedViewRecommendW
 }
 
 /**
- * @summary Creates an automatic materialized view recommendation task.
+ * @summary Creates an automatic recommendation task for materialized views.
  *
  * @param request CreateMaterializedViewRecommendRequest
  * @return CreateMaterializedViewRecommendResponse
@@ -2659,11 +2717,11 @@ CreateMaterializedViewRecommendResponse Client::createMaterializedViewRecommend(
 }
 
 /**
- * @summary Creates a subdirectory in Object Storage Service (OSS).
+ * @summary Creates a subdirectory in OSS.
  *
- * @description - Central public endpoint: `adb.aliyuncs.com`.
- * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
- * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
+ * @description - Public endpoint for the center: `adb.aliyuncs.com`.
+ * - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request CreateOssSubDirectoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2698,11 +2756,11 @@ CreateOssSubDirectoryResponse Client::createOssSubDirectoryWithOptions(const Cre
 }
 
 /**
- * @summary Creates a subdirectory in Object Storage Service (OSS).
+ * @summary Creates a subdirectory in OSS.
  *
- * @description - Central public endpoint: `adb.aliyuncs.com`.
- * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
- * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
+ * @description - Public endpoint for the center: `adb.aliyuncs.com`.
+ * - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request CreateOssSubDirectoryRequest
  * @return CreateOssSubDirectoryResponse
@@ -2713,7 +2771,7 @@ CreateOssSubDirectoryResponse Client::createOssSubDirectory(const CreateOssSubDi
 }
 
 /**
- * @summary Creates a custom monitoring dashboard.
+ * @summary Creates a custom monitoring view.
  *
  * @param tmpReq CreatePerformanceViewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2786,7 +2844,7 @@ CreatePerformanceViewResponse Client::createPerformanceViewWithOptions(const Cre
 }
 
 /**
- * @summary Creates a custom monitoring dashboard.
+ * @summary Creates a custom monitoring view.
  *
  * @param request CreatePerformanceViewRequest
  * @return CreatePerformanceViewResponse
@@ -2799,11 +2857,11 @@ CreatePerformanceViewResponse Client::createPerformanceView(const CreatePerforma
 /**
  * @summary Creates a semantic view.
  *
- * @description 创建语义视图。调用前请确认已满足以下条件：
- * 1. 已创建 ADB 集群，可通过 DescribeDBClusters 获取集群 ID（DBClusterId）。
- * 2. 集群中已存在 Super 类型的数据库账号，可通过 CreateAccount 创建。
- * 3. 当前 RAM 用户已绑定到该数据库账号：BindAccount 仅支持绑定数据库普通账号；若目标账号为 Super 类型，建议通过 CreateAccount 的 RamUserList 参数完成绑定。
- * 4. SchemaName 指定的数据库已存在。
+ * @description Creates a semantic view. Before you call this operation, ensure that the following conditions are met:
+ * 1. An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).
+ * 2. A Super database account exists in the cluster. You can call the CreateAccount operation to create one.
+ * 3. The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.
+ * 4. The database specified by SchemaName exists.
  *
  * @param request CreateSemanticViewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2848,11 +2906,11 @@ CreateSemanticViewResponse Client::createSemanticViewWithOptions(const CreateSem
 /**
  * @summary Creates a semantic view.
  *
- * @description 创建语义视图。调用前请确认已满足以下条件：
- * 1. 已创建 ADB 集群，可通过 DescribeDBClusters 获取集群 ID（DBClusterId）。
- * 2. 集群中已存在 Super 类型的数据库账号，可通过 CreateAccount 创建。
- * 3. 当前 RAM 用户已绑定到该数据库账号：BindAccount 仅支持绑定数据库普通账号；若目标账号为 Super 类型，建议通过 CreateAccount 的 RamUserList 参数完成绑定。
- * 4. SchemaName 指定的数据库已存在。
+ * @description Creates a semantic view. Before you call this operation, ensure that the following conditions are met:
+ * 1. An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).
+ * 2. A Super database account exists in the cluster. You can call the CreateAccount operation to create one.
+ * 3. The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.
+ * 4. The database specified by SchemaName exists.
  *
  * @param request CreateSemanticViewRequest
  * @return CreateSemanticViewResponse
@@ -2865,9 +2923,9 @@ CreateSemanticViewResponse Client::createSemanticView(const CreateSemanticViewRe
 /**
  * @summary Creates a Spark application template.
  *
- * @description - Public endpoint of a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
- * - VPC endpoint of a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
- * > If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.
+ * @description - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * > If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request CreateSparkTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2916,9 +2974,9 @@ CreateSparkTemplateResponse Client::createSparkTemplateWithOptions(const CreateS
 /**
  * @summary Creates a Spark application template.
  *
- * @description - Public endpoint of a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
- * - VPC endpoint of a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
- * > If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.
+ * @description - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * > If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request CreateSparkTemplateRequest
  * @return CreateSparkTemplateResponse
@@ -2929,12 +2987,12 @@ CreateSparkTemplateResponse Client::createSparkTemplate(const CreateSparkTemplat
 }
 
 /**
- * @summary Creates an SQL pattern comparison report.
+ * @summary Creates a SQL pattern comparison report.
  *
- * @description Compares two time windows and asynchronously generates an SQL pattern comparison report.
+ * @description Compares two time windows and asynchronously generates a SQL pattern comparison report.
  * > - The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.
  * > - The returned `ReportId` only indicates that the request is accepted. Call `DescribeSqlPatternCompareReports` to query the report status, and query the details when `DetailEnabled` is `true`.
- * > - Only one report can be generated for the same instance at a time.
+ * > - Only one report can be generated for an instance at a time.
  * > - The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.
  *
  * @param request CreateSqlPatternCompareReportRequest
@@ -2990,12 +3048,12 @@ CreateSqlPatternCompareReportResponse Client::createSqlPatternCompareReportWithO
 }
 
 /**
- * @summary Creates an SQL pattern comparison report.
+ * @summary Creates a SQL pattern comparison report.
  *
- * @description Compares two time windows and asynchronously generates an SQL pattern comparison report.
+ * @description Compares two time windows and asynchronously generates a SQL pattern comparison report.
  * > - The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.
  * > - The returned `ReportId` only indicates that the request is accepted. Call `DescribeSqlPatternCompareReports` to query the report status, and query the details when `DetailEnabled` is `true`.
- * > - Only one report can be generated for the same instance at a time.
+ * > - Only one report can be generated for an instance at a time.
  * > - The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.
  *
  * @param request CreateSqlPatternCompareReportRequest
@@ -3009,7 +3067,7 @@ CreateSqlPatternCompareReportResponse Client::createSqlPatternCompareReport(cons
 /**
  * @summary Deletes a database account of a cluster.
  *
- * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteAccountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3054,7 +3112,7 @@ DeleteAccountResponse Client::deleteAccountWithOptions(const DeleteAccountReques
 /**
  * @summary Deletes a database account of a cluster.
  *
- * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteAccountRequest
  * @return DeleteAccountResponse
@@ -3065,9 +3123,9 @@ DeleteAccountResponse Client::deleteAccount(const DeleteAccountRequest &request)
 }
 
 /**
- * @summary Deletes an AnalyticDB Pipeline Service (APS) data source.
+ * @summary Deletes an APS data source.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteApsDatasoureRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3106,9 +3164,9 @@ DeleteApsDatasoureResponse Client::deleteApsDatasoureWithOptions(const DeleteAps
 }
 
 /**
- * @summary Deletes an AnalyticDB Pipeline Service (APS) data source.
+ * @summary Deletes an APS data source.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteApsDatasoureRequest
  * @return DeleteApsDatasoureResponse
@@ -3119,11 +3177,11 @@ DeleteApsDatasoureResponse Client::deleteApsDatasoure(const DeleteApsDatasoureRe
 }
 
 /**
- * @summary Deletes an AnalyticDB Pipeline Service (APS) job.
+ * @summary Deletes an APS task.
  *
- * @description *   Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.
- * *   You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
- * *   To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+ * @description - Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.
+ * - You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.
+ * - To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.
  *
  * @param request DeleteApsJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3158,11 +3216,11 @@ DeleteApsJobResponse Client::deleteApsJobWithOptions(const DeleteApsJobRequest &
 }
 
 /**
- * @summary Deletes an AnalyticDB Pipeline Service (APS) job.
+ * @summary Deletes an APS task.
  *
- * @description *   Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.
- * *   You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
- * *   To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+ * @description - Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.
+ * - You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.
+ * - To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.
  *
  * @param request DeleteApsJobRequest
  * @return DeleteApsJobResponse
@@ -3173,9 +3231,9 @@ DeleteApsJobResponse Client::deleteApsJob(const DeleteApsJobRequest &request) {
 }
 
 /**
- * @summary Deletes a specific webhook in a specified cluster.
+ * @summary Deletes a specific webhook in a specified database cluster.
  *
- * @description This API allows users to delete an existing webhook configuration by providing `RegionId`, `DBClusterId`, and `WebhookId`. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.
+ * @description This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.
  *
  * @param request DeleteApsWebhookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3214,9 +3272,9 @@ DeleteApsWebhookResponse Client::deleteApsWebhookWithOptions(const DeleteApsWebh
 }
 
 /**
- * @summary Deletes a specific webhook in a specified cluster.
+ * @summary Deletes a specific webhook in a specified database cluster.
  *
- * @description This API allows users to delete an existing webhook configuration by providing `RegionId`, `DBClusterId`, and `WebhookId`. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.
+ * @description This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.
  *
  * @param request DeleteApsWebhookRequest
  * @return DeleteApsWebhookResponse
@@ -3227,10 +3285,10 @@ DeleteApsWebhookResponse Client::deleteApsWebhook(const DeleteApsWebhookRequest 
 }
 
 /**
- * @summary Manually deletes backup sets.
+ * @summary Deletes backup sets manually.
  *
- * @description *   You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
- * *   To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+ * @description - You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.
+ * - To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.
  *
  * @param request DeleteBackupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3285,10 +3343,10 @@ DeleteBackupsResponse Client::deleteBackupsWithOptions(const DeleteBackupsReques
 }
 
 /**
- * @summary Manually deletes backup sets.
+ * @summary Deletes backup sets manually.
  *
- * @description *   You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
- * *   To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+ * @description - You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.
+ * - To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.
  *
  * @param request DeleteBackupsRequest
  * @return DeleteBackupsResponse
@@ -3299,12 +3357,12 @@ DeleteBackupsResponse Client::deleteBackups(const DeleteBackupsRequest &request)
 }
 
 /**
- * @summary Deletes an AnalyticDB for MySQL cluster.
+ * @summary Deletes a cluster.
  *
- * @description ### [](#)
- * *   You can delete only pay-as-you-go clusters.
- * *   The cluster that you want to delete must be in the Running state.
- * *   For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description ### Precautions
+ * - Only pay-as-you-go clusters can be deleted.
+ * - The cluster must be in the Running state.
+ * - For the current service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteDBClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3335,12 +3393,12 @@ DeleteDBClusterResponse Client::deleteDBClusterWithOptions(const DeleteDBCluster
 }
 
 /**
- * @summary Deletes an AnalyticDB for MySQL cluster.
+ * @summary Deletes a cluster.
  *
- * @description ### [](#)
- * *   You can delete only pay-as-you-go clusters.
- * *   The cluster that you want to delete must be in the Running state.
- * *   For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description ### Precautions
+ * - Only pay-as-you-go clusters can be deleted.
+ * - The cluster must be in the Running state.
+ * - For the current service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteDBClusterRequest
  * @return DeleteDBClusterResponse
@@ -3351,9 +3409,9 @@ DeleteDBClusterResponse Client::deleteDBCluster(const DeleteDBClusterRequest &re
 }
 
 /**
- * @summary Deletes a resource group from an AnalyticDB for MySQL cluster.
+ * @summary Deletes a resource group in a specified cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteDBResourceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3388,9 +3446,9 @@ DeleteDBResourceGroupResponse Client::deleteDBResourceGroupWithOptions(const Del
 }
 
 /**
- * @summary Deletes a resource group from an AnalyticDB for MySQL cluster.
+ * @summary Deletes a resource group in a specified cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteDBResourceGroupRequest
  * @return DeleteDBResourceGroupResponse
@@ -3401,9 +3459,10 @@ DeleteDBResourceGroupResponse Client::deleteDBResourceGroup(const DeleteDBResour
 }
 
 /**
- * @summary Deletes a scaling plan from an AnalyticDB for MySQL cluster.
+ * @summary Deletes the elastic plan of a cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description - Before you delete an elastic plan, disable it.
+ * - For the service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteElasticPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3438,9 +3497,10 @@ DeleteElasticPlanResponse Client::deleteElasticPlanWithOptions(const DeleteElast
 }
 
 /**
- * @summary Deletes a scaling plan from an AnalyticDB for MySQL cluster.
+ * @summary Deletes the elastic plan of a cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description - Before you delete an elastic plan, disable it.
+ * - For the service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteElasticPlanRequest
  * @return DeleteElasticPlanResponse
@@ -3557,7 +3617,7 @@ DeleteKnowledgeFileResponse Client::deleteKnowledgeFile(const DeleteKnowledgeFil
 /**
  * @summary Deletes lake storage.
  *
- * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteLakeStorageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3600,7 +3660,7 @@ DeleteLakeStorageResponse Client::deleteLakeStorageWithOptions(const DeleteLakeS
 /**
  * @summary Deletes lake storage.
  *
- * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DeleteLakeStorageRequest
  * @return DeleteLakeStorageResponse
@@ -3611,7 +3671,7 @@ DeleteLakeStorageResponse Client::deleteLakeStorage(const DeleteLakeStorageReque
 }
 
 /**
- * @summary Deletes a materialized view recommendation task.
+ * @summary Deletes an automatic recommendation task for materialized views.
  *
  * @param request DeleteMaterializedViewRecommendRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3666,7 +3726,7 @@ DeleteMaterializedViewRecommendResponse Client::deleteMaterializedViewRecommendW
 }
 
 /**
- * @summary Deletes a materialized view recommendation task.
+ * @summary Deletes an automatic recommendation task for materialized views.
  *
  * @param request DeleteMaterializedViewRecommendRequest
  * @return DeleteMaterializedViewRecommendResponse
@@ -3743,7 +3803,7 @@ DeletePerformanceViewResponse Client::deletePerformanceView(const DeletePerforma
 }
 
 /**
- * @summary Deletes the specified semantic view.
+ * @summary Deletes a specified semantic view.
  *
  * @param request DeleteSemanticViewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3782,7 +3842,7 @@ DeleteSemanticViewResponse Client::deleteSemanticViewWithOptions(const DeleteSem
 }
 
 /**
- * @summary Deletes the specified semantic view.
+ * @summary Deletes a specified semantic view.
  *
  * @param request DeleteSemanticViewRequest
  * @return DeleteSemanticViewResponse
@@ -3793,11 +3853,11 @@ DeleteSemanticViewResponse Client::deleteSemanticView(const DeleteSemanticViewRe
 }
 
 /**
- * @summary Deletes Spark template files.
+ * @summary Deletes a Spark template file.
  *
- * @description *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
- * >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+ * @description - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * > If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request DeleteSparkTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3832,11 +3892,11 @@ DeleteSparkTemplateResponse Client::deleteSparkTemplateWithOptions(const DeleteS
 }
 
 /**
- * @summary Deletes Spark template files.
+ * @summary Deletes a Spark template file.
  *
- * @description *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
- * >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+ * @description - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * > If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request DeleteSparkTemplateRequest
  * @return DeleteSparkTemplateResponse
@@ -3847,11 +3907,11 @@ DeleteSparkTemplateResponse Client::deleteSparkTemplate(const DeleteSparkTemplat
 }
 
 /**
- * @summary Deletes Spark template files.
+ * @summary Deletes a Spark template file.
  *
- * @description *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
- * >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+ * @description - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request DeleteSparkTemplateFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3886,11 +3946,11 @@ DeleteSparkTemplateFileResponse Client::deleteSparkTemplateFileWithOptions(const
 }
 
 /**
- * @summary Deletes Spark template files.
+ * @summary Deletes a Spark template file.
  *
- * @description *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
- * >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+ * @description - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request DeleteSparkTemplateFileRequest
  * @return DeleteSparkTemplateFileResponse
@@ -3901,9 +3961,9 @@ DeleteSparkTemplateFileResponse Client::deleteSparkTemplateFile(const DeleteSpar
 }
 
 /**
- * @summary Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.
+ * @summary Retrieves the list of AnalyticDB instances for APS federated analytics.
  *
- * @description Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.
+ * @description Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.
  *
  * @param request DescribeAPSADBInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3930,9 +3990,9 @@ DescribeAPSADBInstancesResponse Client::describeAPSADBInstancesWithOptions(const
 }
 
 /**
- * @summary Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.
+ * @summary Retrieves the list of AnalyticDB instances for APS federated analytics.
  *
- * @description Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.
+ * @description Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.
  *
  * @param request DescribeAPSADBInstancesRequest
  * @return DescribeAPSADBInstancesResponse
@@ -5091,7 +5151,7 @@ DescribeApsJobDetailResponse Client::describeApsJobDetail(const DescribeApsJobDe
 }
 
 /**
- * @summary Queries APS tasks.
+ * @summary Queries the list of APS tasks.
  *
  * @param request DescribeApsJobsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5142,7 +5202,7 @@ DescribeApsJobsResponse Client::describeApsJobsWithOptions(const DescribeApsJobs
 }
 
 /**
- * @summary Queries APS tasks.
+ * @summary Queries the list of APS tasks.
  *
  * @param request DescribeApsJobsRequest
  * @return DescribeApsJobsResponse
@@ -5153,7 +5213,7 @@ DescribeApsJobsResponse Client::describeApsJobs(const DescribeApsJobsRequest &re
 }
 
 /**
- * @summary Queries the list of workloads for an APS migration task.
+ * @summary Queries the list of workloads for APS migration tasks.
  *
  * @param request DescribeApsMigrationWorkloadsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5208,7 +5268,7 @@ DescribeApsMigrationWorkloadsResponse Client::describeApsMigrationWorkloadsWithO
 }
 
 /**
- * @summary Queries the list of workloads for an APS migration task.
+ * @summary Queries the list of workloads for APS migration tasks.
  *
  * @param request DescribeApsMigrationWorkloadsRequest
  * @return DescribeApsMigrationWorkloadsResponse
@@ -5269,7 +5329,7 @@ DescribeApsProgressResponse Client::describeApsProgress(const DescribeApsProgres
 }
 
 /**
- * @summary Retrieves details about the resource groups used for data synchronization.
+ * @summary Queries the details of the resource groups used for data synchronization.
  *
  * @description - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
  * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
@@ -5311,7 +5371,7 @@ DescribeApsResourceGroupsResponse Client::describeApsResourceGroupsWithOptions(c
 }
 
 /**
- * @summary Retrieves details about the resource groups used for data synchronization.
+ * @summary Queries the details of the resource groups used for data synchronization.
  *
  * @description - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
  * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
@@ -5327,8 +5387,8 @@ DescribeApsResourceGroupsResponse Client::describeApsResourceGroups(const Descri
 /**
  * @summary Queries the SQL audit logs of a cluster.
  *
- * @description - SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, or **UPSERT INTO VALUES** operations.
- * - For the current service endpoint, see [Service endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description - You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES** operations.
+ * - For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeAuditLogRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5441,8 +5501,8 @@ DescribeAuditLogRecordsResponse Client::describeAuditLogRecordsWithOptions(const
 /**
  * @summary Queries the SQL audit logs of a cluster.
  *
- * @description - SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, or **UPSERT INTO VALUES** operations.
- * - For the current service endpoint, see [Service endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description - You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES** operations.
+ * - For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeAuditLogRecordsRequest
  * @return DescribeAuditLogRecordsResponse
@@ -5613,7 +5673,7 @@ DescribeAvailableAdvicesResponse Client::describeAvailableAdvices(const Describe
 /**
  * @summary Queries the backup settings of a cluster.
  *
- * @description For more information about endpoints, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeBackupPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5662,7 +5722,7 @@ DescribeBackupPolicyResponse Client::describeBackupPolicyWithOptions(const Descr
 /**
  * @summary Queries the backup settings of a cluster.
  *
- * @description For more information about endpoints, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeBackupPolicyRequest
  * @return DescribeBackupPolicyResponse
@@ -5675,7 +5735,7 @@ DescribeBackupPolicyResponse Client::describeBackupPolicy(const DescribeBackupPo
 /**
  * @summary Queries the backup sets of an instance.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeBackupsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5748,7 +5808,7 @@ DescribeBackupsResponse Client::describeBackupsWithOptions(const DescribeBackups
 /**
  * @summary Queries the backup sets of an instance.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeBackupsRequest
  * @return DescribeBackupsResponse
@@ -5941,9 +6001,9 @@ DescribeClusterNetInfoResponse Client::describeClusterNetInfo(const DescribeClus
 }
 
 /**
- * @summary Queries the information about resource usage of an AnalyticDB for MySQL cluster.
+ * @summary Queries the detailed usage of cluster resources.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeClusterResourceDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5974,9 +6034,9 @@ DescribeClusterResourceDetailResponse Client::describeClusterResourceDetailWithO
 }
 
 /**
- * @summary Queries the information about resource usage of an AnalyticDB for MySQL cluster.
+ * @summary Queries the detailed usage of cluster resources.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeClusterResourceDetailRequest
  * @return DescribeClusterResourceDetailResponse
@@ -5987,9 +6047,9 @@ DescribeClusterResourceDetailResponse Client::describeClusterResourceDetail(cons
 }
 
 /**
- * @summary Queries the resource usage of an AnalyticDB for MySQL cluster.
+ * @summary Queries the resource usage of a cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeClusterResourceUsageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6016,9 +6076,9 @@ DescribeClusterResourceUsageResponse Client::describeClusterResourceUsageWithOpt
 }
 
 /**
- * @summary Queries the resource usage of an AnalyticDB for MySQL cluster.
+ * @summary Queries the resource usage of a cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeClusterResourceUsageRequest
  * @return DescribeClusterResourceUsageResponse
@@ -6029,10 +6089,10 @@ DescribeClusterResourceUsageResponse Client::describeClusterResourceUsage(const 
 }
 
 /**
- * @summary Queries a list of columns in a table.
+ * @summary Queries the list of columns for a specified table.
  *
- * @description *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * @description - The public endpoint of the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint of the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request DescribeColumnsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6075,10 +6135,10 @@ DescribeColumnsResponse Client::describeColumnsWithOptions(const DescribeColumns
 }
 
 /**
- * @summary Queries a list of columns in a table.
+ * @summary Queries the list of columns for a specified table.
  *
- * @description *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * @description - The public endpoint of the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint of the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request DescribeColumnsRequest
  * @return DescribeColumnsResponse
@@ -6135,9 +6195,9 @@ DescribeCompactionServiceSwitchResponse Client::describeCompactionServiceSwitch(
 }
 
 /**
- * @summary Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.
+ * @summary Queries the compute resource usage of a cluster resource group.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeComputeResourceUsageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6180,9 +6240,9 @@ DescribeComputeResourceUsageResponse Client::describeComputeResourceUsageWithOpt
 }
 
 /**
- * @summary Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.
+ * @summary Queries the compute resource usage of a cluster resource group.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeComputeResourceUsageRequest
  * @return DescribeComputeResourceUsageResponse
@@ -6267,9 +6327,9 @@ DescribeControllerDetectionResponse Client::describeControllerDetection(const De
 }
 
 /**
- * @summary Returns the details of a specific cluster.
+ * @summary Queries the details of a specified cluster.
  *
- * @description To find the endpoints for this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration addresses of this service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeDBClusterAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6300,9 +6360,9 @@ DescribeDBClusterAttributeResponse Client::describeDBClusterAttributeWithOptions
 }
 
 /**
- * @summary Returns the details of a specific cluster.
+ * @summary Queries the details of a specified cluster.
  *
- * @description To find the endpoints for this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration addresses of this service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeDBClusterAttributeRequest
  * @return DescribeDBClusterAttributeResponse
@@ -6429,9 +6489,9 @@ DescribeDBClusterPerformanceResponse Client::describeDBClusterPerformance(const 
 }
 
 /**
- * @summary Queries the SSL configurations of a cluster.
+ * @summary Queries the SSL configuration of a cluster.
  *
- * @description >Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。
+ * @description >Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.
  *
  * @param request DescribeDBClusterSSLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6466,9 +6526,9 @@ DescribeDBClusterSSLResponse Client::describeDBClusterSSLWithOptions(const Descr
 }
 
 /**
- * @summary Queries the SSL configurations of a cluster.
+ * @summary Queries the SSL configuration of a cluster.
  *
- * @description >Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。
+ * @description >Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.
  *
  * @param request DescribeDBClusterSSLRequest
  * @return DescribeDBClusterSSLResponse
@@ -6547,7 +6607,7 @@ DescribeDBClusterSpaceSummaryResponse Client::describeDBClusterSpaceSummary(cons
 /**
  * @summary Queries the status list of a cluster.
  *
- * @description For the service registration information of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeDBClusterStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6580,7 +6640,7 @@ DescribeDBClusterStatusResponse Client::describeDBClusterStatusWithOptions(const
 /**
  * @summary Queries the status list of a cluster.
  *
- * @description For the service registration information of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeDBClusterStatusRequest
  * @return DescribeDBClusterStatusResponse
@@ -6989,9 +7049,9 @@ DescribeDiagnosisSQLInfoResponse Client::describeDiagnosisSQLInfo(const Describe
 }
 
 /**
- * @summary Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.
+ * @summary Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
  *
- * @description For a list of service endpoints, see [Service Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeDownloadRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7030,9 +7090,9 @@ DescribeDownloadRecordsResponse Client::describeDownloadRecordsWithOptions(const
 }
 
 /**
- * @summary Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.
+ * @summary Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
  *
- * @description For a list of service endpoints, see [Service Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeDownloadRecordsRequest
  * @return DescribeDownloadRecordsResponse
@@ -7043,9 +7103,9 @@ DescribeDownloadRecordsResponse Client::describeDownloadRecords(const DescribeDo
 }
 
 /**
- * @summary Queries the details of the elastic plan for a cluster.
+ * @summary Queries the details of an elastic plan for a cluster.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeElasticPlanAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7080,9 +7140,9 @@ DescribeElasticPlanAttributeResponse Client::describeElasticPlanAttributeWithOpt
 }
 
 /**
- * @summary Queries the details of the elastic plan for a cluster.
+ * @summary Queries the details of an elastic plan for a cluster.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeElasticPlanAttributeRequest
  * @return DescribeElasticPlanAttributeResponse
@@ -7093,9 +7153,9 @@ DescribeElasticPlanAttributeResponse Client::describeElasticPlanAttribute(const 
 }
 
 /**
- * @summary Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.
+ * @summary Queries the elastic plan jobs of a cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see Endpoints.
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeElasticPlanJobsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7150,9 +7210,9 @@ DescribeElasticPlanJobsResponse Client::describeElasticPlanJobsWithOptions(const
 }
 
 /**
- * @summary Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.
+ * @summary Queries the elastic plan jobs of a cluster.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see Endpoints.
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeElasticPlanJobsRequest
  * @return DescribeElasticPlanJobsResponse
@@ -7165,7 +7225,7 @@ DescribeElasticPlanJobsResponse Client::describeElasticPlanJobs(const DescribeEl
 /**
  * @summary Queries the list of specifications supported by different types of elastic plans for a cluster.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeElasticPlanSpecificationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7206,7 +7266,7 @@ DescribeElasticPlanSpecificationsResponse Client::describeElasticPlanSpecificati
 /**
  * @summary Queries the list of specifications supported by different types of elastic plans for a cluster.
  *
- * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeElasticPlanSpecificationsRequest
  * @return DescribeElasticPlanSpecificationsResponse
@@ -7217,9 +7277,9 @@ DescribeElasticPlanSpecificationsResponse Client::describeElasticPlanSpecificati
 }
 
 /**
- * @summary Queries scaling plans of an AnalyticDB for MySQL cluster.
+ * @summary Queries the elastic plans of a cluster by using a conditional query.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeElasticPlansRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7274,9 +7334,9 @@ DescribeElasticPlansResponse Client::describeElasticPlansWithOptions(const Descr
 }
 
 /**
- * @summary Queries scaling plans of an AnalyticDB for MySQL cluster.
+ * @summary Queries the elastic plans of a cluster by using a conditional query.
  *
- * @description For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeElasticPlansRequest
  * @return DescribeElasticPlansResponse
@@ -7539,9 +7599,9 @@ DescribeExecutorDetectionResponse Client::describeExecutorDetection(const Descri
 }
 
 /**
- * @summary Retrieves historical task records.
+ * @summary Queries historical task records.
  *
- * @description You can view only tasks from the last 30 days.
+ * @description Only tasks from the last 30 days can be viewed.
  *
  * @param request DescribeHistoryTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7620,9 +7680,9 @@ DescribeHistoryTasksResponse Client::describeHistoryTasksWithOptions(const Descr
 }
 
 /**
- * @summary Retrieves historical task records.
+ * @summary Queries historical task records.
  *
- * @description You can view only tasks from the last 30 days.
+ * @description Only tasks from the last 30 days can be viewed.
  *
  * @param request DescribeHistoryTasksRequest
  * @return DescribeHistoryTasksResponse
@@ -7917,7 +7977,7 @@ DescribeJobResourceUsageResponse Client::describeJobResourceUsage(const Describe
 }
 
 /**
- * @summary Queries the kernel version information of a specified cluster.
+ * @summary Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.
  *
  * @param request DescribeKernelVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7968,7 +8028,7 @@ DescribeKernelVersionResponse Client::describeKernelVersionWithOptions(const Des
 }
 
 /**
- * @summary Queries the kernel version information of a specified cluster.
+ * @summary Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.
  *
  * @param request DescribeKernelVersionRequest
  * @return DescribeKernelVersionResponse
@@ -8735,8 +8795,7 @@ DescribeRegionsResponse Client::describeRegions(const DescribeRegionsRequest &re
 /**
  * @summary Queries the information about resource group specifications.
  *
- * @description ### [](#)
- * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeResourceGroupSpecRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8777,8 +8836,7 @@ DescribeResourceGroupSpecResponse Client::describeResourceGroupSpecWithOptions(c
 /**
  * @summary Queries the information about resource group specifications.
  *
- * @description ### [](#)
- * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeResourceGroupSpecRequest
  * @return DescribeResourceGroupSpecResponse
@@ -9633,21 +9691,21 @@ DescribeSqlPatternResponse Client::describeSqlPattern(const DescribeSqlPatternRe
 }
 
 /**
- * @summary Queries the details of an SQL Pattern comparison report.
+ * @summary Queries the details of an SQL pattern comparison report.
  *
- * @description Performs a paged query of SQL Pattern comparison report details based on `MetricType` by using paging. Report type descriptions:
- * - NEW: Returns Patterns that are new in time window 2. `MetricValues` returns `Time2`.
- * - CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. `MetricValues` returns `Avg`, `Sum`, and `Max`.
+ * @description Queries the details of an SQL pattern comparison report by using paging based on `MetricType`. Report types:
+ * - NEW: Returns patterns added at Time 2. `MetricValues` returns `Time2`.
+ * - CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. `MetricValues` returns `Avg`, `Sum`, and `Max`.
  * Metric calculation methods:
- * - `Sum`: The sum of metric values across valid query minute buckets.
- * - `Avg`: The average of metric values across valid query minute buckets.
- * - `Max`: The peak metric value within a single minute bucket.
+ * - `Sum`: The sum of metric values in valid query minute buckets.
+ * - `Avg`: The average of metric values in valid query minute buckets.
+ * - `Max`: The peak metric value in a single minute bucket.
  * Metric units:
- * - `QUERY_COUNT`: count.
- * - `CPU_COST`: seconds.
- * - `SHUFFLE_SIZE`, `PEAK_MEMORY`, `SCAN_SIZE`: GB.
- * > - Only reports with `DetailEnabled` set to `true` can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.
- * > - Fields ending with `Percent` are already expressed as percentages. When the time window 1 metric value is 0, `ChangeRatePercent` may not be returned and should not be treated as 0%.
+ * - `QUERY_COUNT`: Count.
+ * - `CPU_COST`: Seconds.
+ * - `SHUFFLE_SIZE`, `PEAK_MEMORY`, and `SCAN_SIZE`: GB.
+ * > - You can query the details of only reports whose `DetailEnabled` is set to `true`. You cannot query reports that are incomplete, canceled, or expired.
+ * > - Fields ending with `Percent` are already percentages. If the metric value at Time 1 is 0, `ChangeRatePercent` may not be returned and should not be considered as 0%.
  * > - Reports are isolated by instance and Alibaba Cloud account.
  *
  * @param request DescribeSqlPatternCompareReportRequest
@@ -9711,21 +9769,21 @@ DescribeSqlPatternCompareReportResponse Client::describeSqlPatternCompareReportW
 }
 
 /**
- * @summary Queries the details of an SQL Pattern comparison report.
+ * @summary Queries the details of an SQL pattern comparison report.
  *
- * @description Performs a paged query of SQL Pattern comparison report details based on `MetricType` by using paging. Report type descriptions:
- * - NEW: Returns Patterns that are new in time window 2. `MetricValues` returns `Time2`.
- * - CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. `MetricValues` returns `Avg`, `Sum`, and `Max`.
+ * @description Queries the details of an SQL pattern comparison report by using paging based on `MetricType`. Report types:
+ * - NEW: Returns patterns added at Time 2. `MetricValues` returns `Time2`.
+ * - CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. `MetricValues` returns `Avg`, `Sum`, and `Max`.
  * Metric calculation methods:
- * - `Sum`: The sum of metric values across valid query minute buckets.
- * - `Avg`: The average of metric values across valid query minute buckets.
- * - `Max`: The peak metric value within a single minute bucket.
+ * - `Sum`: The sum of metric values in valid query minute buckets.
+ * - `Avg`: The average of metric values in valid query minute buckets.
+ * - `Max`: The peak metric value in a single minute bucket.
  * Metric units:
- * - `QUERY_COUNT`: count.
- * - `CPU_COST`: seconds.
- * - `SHUFFLE_SIZE`, `PEAK_MEMORY`, `SCAN_SIZE`: GB.
- * > - Only reports with `DetailEnabled` set to `true` can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.
- * > - Fields ending with `Percent` are already expressed as percentages. When the time window 1 metric value is 0, `ChangeRatePercent` may not be returned and should not be treated as 0%.
+ * - `QUERY_COUNT`: Count.
+ * - `CPU_COST`: Seconds.
+ * - `SHUFFLE_SIZE`, `PEAK_MEMORY`, and `SCAN_SIZE`: GB.
+ * > - You can query the details of only reports whose `DetailEnabled` is set to `true`. You cannot query reports that are incomplete, canceled, or expired.
+ * > - Fields ending with `Percent` are already percentages. If the metric value at Time 1 is 0, `ChangeRatePercent` may not be returned and should not be considered as 0%.
  * > - Reports are isolated by instance and Alibaba Cloud account.
  *
  * @param request DescribeSqlPatternCompareReportRequest
@@ -9737,15 +9795,15 @@ DescribeSqlPatternCompareReportResponse Client::describeSqlPatternCompareReport(
 }
 
 /**
- * @summary Queries the list of SQL Pattern comparison reports.
+ * @summary Queries SQL pattern comparison reports.
  *
- * @description Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+ * @description Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
  * The following pagination methods are supported:
- * - Page number-based pagination (recommended): Use `PageNumber` and `PageSize`.
- * - Token-based pagination: Use `MaxResults` and `NextToken`.
- * > - The two pagination methods cannot be used together. When you use page number-based pagination, the `MaxResults` parameter that is automatically included by the platform does not take effect.
- * > - The list returns only unexpired reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
- * > - Use `DetailEnabled` to determine whether report details can be queried. Use `CancelAvailable` to determine whether a report can be canceled.
+ * - Page number pagination (recommended): Use PageNumber and PageSize.
+ * - Token pagination: Use MaxResults and NextToken.
+ * > - You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.
+ * > - The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.
+ * > - You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.
  * > - Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.
  *
  * @param request DescribeSqlPatternCompareReportsRequest
@@ -9801,15 +9859,15 @@ DescribeSqlPatternCompareReportsResponse Client::describeSqlPatternCompareReport
 }
 
 /**
- * @summary Queries the list of SQL Pattern comparison reports.
+ * @summary Queries SQL pattern comparison reports.
  *
- * @description Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+ * @description Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
  * The following pagination methods are supported:
- * - Page number-based pagination (recommended): Use `PageNumber` and `PageSize`.
- * - Token-based pagination: Use `MaxResults` and `NextToken`.
- * > - The two pagination methods cannot be used together. When you use page number-based pagination, the `MaxResults` parameter that is automatically included by the platform does not take effect.
- * > - The list returns only unexpired reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
- * > - Use `DetailEnabled` to determine whether report details can be queried. Use `CancelAvailable` to determine whether a report can be canceled.
+ * - Page number pagination (recommended): Use PageNumber and PageSize.
+ * - Token pagination: Use MaxResults and NextToken.
+ * > - You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.
+ * > - The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.
+ * > - You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.
  * > - Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.
  *
  * @param request DescribeSqlPatternCompareReportsRequest
@@ -10185,7 +10243,7 @@ DescribeTablesResponse Client::describeTables(const DescribeTablesRequest &reque
 /**
  * @summary Queries the available quotas.
  *
- * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeUserQuotaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10214,7 +10272,7 @@ DescribeUserQuotaResponse Client::describeUserQuotaWithOptions(const DescribeUse
 /**
  * @summary Queries the available quotas.
  *
- * @description For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request DescribeUserQuotaRequest
  * @return DescribeUserQuotaResponse
@@ -10225,7 +10283,7 @@ DescribeUserQuotaResponse Client::describeUserQuota(const DescribeUserQuotaReque
 }
 
 /**
- * @summary Retrieves view tasks.
+ * @summary Queries view tasks.
  *
  * @param request DescribeViewJobsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10288,7 +10346,7 @@ DescribeViewJobsResponse Client::describeViewJobsWithOptions(const DescribeViewJ
 }
 
 /**
- * @summary Retrieves view tasks.
+ * @summary Queries view tasks.
  *
  * @param request DescribeViewJobsRequest
  * @return DescribeViewJobsResponse
@@ -10823,9 +10881,9 @@ ExecuteSparkReplStatementResponse Client::executeSparkReplStatement(const Execut
 /**
  * @summary Executes Spark SQL statements in batches.
  *
- * @description - 地域的公网接入地址：`adb.<region-id>.aliyuncs.com`。示例：`adb.cn-hangzhou.aliyuncs.com`。
- * - 地域的VPC接入地址：`adb-vpc.<region-id>.aliyuncs.com`。示例：`adb-vpc.cn-hangzhou.aliyuncs.com`。
- * > 如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。
+ * @description - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * > If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request ExecuteSparkWarehouseBatchSQLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10886,9 +10944,9 @@ ExecuteSparkWarehouseBatchSQLResponse Client::executeSparkWarehouseBatchSQLWithO
 /**
  * @summary Executes Spark SQL statements in batches.
  *
- * @description - 地域的公网接入地址：`adb.<region-id>.aliyuncs.com`。示例：`adb.cn-hangzhou.aliyuncs.com`。
- * - 地域的VPC接入地址：`adb-vpc.<region-id>.aliyuncs.com`。示例：`adb-vpc.cn-hangzhou.aliyuncs.com`。
- * > 如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。
+ * @description - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * > If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
  *
  * @param request ExecuteSparkWarehouseBatchSQLRequest
  * @return ExecuteSparkWarehouseBatchSQLResponse
@@ -10957,9 +11015,9 @@ ExistRunningSQLEngineResponse Client::existRunningSQLEngine(const ExistRunningSQ
 }
 
 /**
- * @summary Creates a reference record for a knowledge base file.
+ * @summary Creates a knowledge base file reference record.
  *
- * @description 创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。
+ * @description Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.
  *
  * @param request ForkKnowledgeFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11006,9 +11064,9 @@ ForkKnowledgeFileResponse Client::forkKnowledgeFileWithOptions(const ForkKnowled
 }
 
 /**
- * @summary Creates a reference record for a knowledge base file.
+ * @summary Creates a knowledge base file reference record.
  *
- * @description 创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。
+ * @description Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.
  *
  * @param request ForkKnowledgeFileRequest
  * @return ForkKnowledgeFileResponse
@@ -11019,7 +11077,7 @@ ForkKnowledgeFileResponse Client::forkKnowledgeFile(const ForkKnowledgeFileReque
 }
 
 /**
- * @summary Generates an executable SQL statement from a semantic SQL statement.
+ * @summary Generates executable SQL from semantic SQL.
  *
  * @param request GenerateSqlBySemanticSqlRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11058,7 +11116,7 @@ GenerateSqlBySemanticSqlResponse Client::generateSqlBySemanticSqlWithOptions(con
 }
 
 /**
- * @summary Generates an executable SQL statement from a semantic SQL statement.
+ * @summary Generates executable SQL from semantic SQL.
  *
  * @param request GenerateSqlBySemanticSqlRequest
  * @return GenerateSqlBySemanticSqlResponse
@@ -11311,7 +11369,7 @@ GetFormationCrawlerResponse Client::getFormationCrawler(const GetFormationCrawle
 }
 
 /**
- * @summary Adds a document to the knowledge base.
+ * @summary Adds a document to a knowledge base.
  *
  * @param request GetKnowledgeRecallRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11320,6 +11378,10 @@ GetFormationCrawlerResponse Client::getFormationCrawler(const GetFormationCrawle
 GetKnowledgeRecallResponse Client::getKnowledgeRecallWithOptions(const GetKnowledgeRecallRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasConfig()) {
+    query["Config"] = request.getConfig();
+  }
+
   if (!!request.hasDBClusterId()) {
     query["DBClusterId"] = request.getDBClusterId();
   }
@@ -11372,7 +11434,7 @@ GetKnowledgeRecallResponse Client::getKnowledgeRecallWithOptions(const GetKnowle
 }
 
 /**
- * @summary Adds a document to the knowledge base.
+ * @summary Adds a document to a knowledge base.
  *
  * @param request GetKnowledgeRecallRequest
  * @return GetKnowledgeRecallResponse
@@ -11435,11 +11497,231 @@ GetLakeStorageResponse Client::getLakeStorage(const GetLakeStorageRequest &reque
 }
 
 /**
+ * @summary Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.
+ *
+ * @param request GetLineageEdgesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLineageEdgesResponse
+ */
+GetLineageEdgesResponse Client::getLineageEdgesWithOptions(const GetLineageEdgesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasDirection()) {
+    query["Direction"] = request.getDirection();
+  }
+
+  if (!!request.hasObjectName()) {
+    query["ObjectName"] = request.getObjectName();
+  }
+
+  if (!!request.hasRecentSeconds()) {
+    query["RecentSeconds"] = request.getRecentSeconds();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetLineageEdges"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLineageEdgesResponse>();
+}
+
+/**
+ * @summary Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.
+ *
+ * @param request GetLineageEdgesRequest
+ * @return GetLineageEdgesResponse
+ */
+GetLineageEdgesResponse Client::getLineageEdges(const GetLineageEdgesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLineageEdgesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.
+ *
+ * @param request GetLineageEvidenceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLineageEvidenceResponse
+ */
+GetLineageEvidenceResponse Client::getLineageEvidenceWithOptions(const GetLineageEvidenceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasProcessId()) {
+    query["ProcessId"] = request.getProcessId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetLineageEvidence"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLineageEvidenceResponse>();
+}
+
+/**
+ * @summary Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.
+ *
+ * @param request GetLineageEvidenceRequest
+ * @return GetLineageEvidenceResponse
+ */
+GetLineageEvidenceResponse Client::getLineageEvidence(const GetLineageEvidenceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLineageEvidenceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.
+ *
+ * @param request GetLineageLogicalObjectRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLineageLogicalObjectResponse
+ */
+GetLineageLogicalObjectResponse Client::getLineageLogicalObjectWithOptions(const GetLineageLogicalObjectRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasObjectName()) {
+    query["ObjectName"] = request.getObjectName();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetLineageLogicalObject"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLineageLogicalObjectResponse>();
+}
+
+/**
+ * @summary Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.
+ *
+ * @param request GetLineageLogicalObjectRequest
+ * @return GetLineageLogicalObjectResponse
+ */
+GetLineageLogicalObjectResponse Client::getLineageLogicalObject(const GetLineageLogicalObjectRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLineageLogicalObjectWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.
+ *
+ * @param request GetLineageObjectNameRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLineageObjectNameResponse
+ */
+GetLineageObjectNameResponse Client::getLineageObjectNameWithOptions(const GetLineageObjectNameRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasColumn()) {
+    query["Column"] = request.getColumn();
+  }
+
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasSchema()) {
+    query["Schema"] = request.getSchema();
+  }
+
+  if (!!request.hasTable()) {
+    query["Table"] = request.getTable();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetLineageObjectName"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLineageObjectNameResponse>();
+}
+
+/**
+ * @summary Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.
+ *
+ * @param request GetLineageObjectNameRequest
+ * @return GetLineageObjectNameResponse
+ */
+GetLineageObjectNameResponse Client::getLineageObjectName(const GetLineageObjectNameRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLineageObjectNameWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the log synchronization configuration.
  *
- * @description - Central public endpoint: `adb.aliyuncs.com`.
- * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * @description - The central public endpoint: `adb.aliyuncs.com`.
+ * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request GetLogSyncToSLSRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11480,9 +11762,9 @@ GetLogSyncToSLSResponse Client::getLogSyncToSLSWithOptions(const GetLogSyncToSLS
 /**
  * @summary Retrieves the log synchronization configuration.
  *
- * @description - Central public endpoint: `adb.aliyuncs.com`.
- * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * @description - The central public endpoint: `adb.aliyuncs.com`.
+ * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request GetLogSyncToSLSRequest
  * @return GetLogSyncToSLSResponse
@@ -11493,7 +11775,61 @@ GetLogSyncToSLSResponse Client::getLogSyncToSLS(const GetLogSyncToSLSRequest &re
 }
 
 /**
- * @summary Retrieves the details of a semantic view.
+ * @summary 查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。
+ *
+ * @param request GetOperatorTaskRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetOperatorTaskResponse
+ */
+GetOperatorTaskResponse Client::getOperatorTaskWithOptions(const GetOperatorTaskRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasIncludeData()) {
+    query["IncludeData"] = request.getIncludeData();
+  }
+
+  if (!!request.hasItemIds()) {
+    query["ItemIds"] = request.getItemIds();
+  }
+
+  if (!!request.hasTaskId()) {
+    query["TaskId"] = request.getTaskId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetOperatorTask"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetOperatorTaskResponse>();
+}
+
+/**
+ * @summary 查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。
+ *
+ * @param request GetOperatorTaskRequest
+ * @return GetOperatorTaskResponse
+ */
+GetOperatorTaskResponse Client::getOperatorTask(const GetOperatorTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getOperatorTaskWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries a semantic view.
  *
  * @param request GetSemanticViewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11532,7 +11868,7 @@ GetSemanticViewResponse Client::getSemanticViewWithOptions(const GetSemanticView
 }
 
 /**
- * @summary Retrieves the details of a semantic view.
+ * @summary Queries a semantic view.
  *
  * @param request GetSemanticViewRequest
  * @return GetSemanticViewResponse
@@ -13055,10 +13391,10 @@ KillSparkSQLEngineResponse Client::killSparkSQLEngine(const KillSparkSQLEngineRe
 }
 
 /**
- * @summary Queries the webhook configurations for a specified database cluster.
+ * @summary Queries the webhook configuration information for a specified database cluster.
  *
- * @description Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
- * Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.
+ * @description Retrieves a list of configured webhooks based on `RegionId`, `DBClusterId`, and the optional `JobType`. The `JobType` parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+ * Note: Ensure that the `RegionId` and `DBClusterId` you provide are correct. Otherwise, the webhook information may not be retrieved correctly.
  *
  * @param request ListApsWebhookRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13097,10 +13433,10 @@ ListApsWebhookResponse Client::listApsWebhookWithOptions(const ListApsWebhookReq
 }
 
 /**
- * @summary Queries the webhook configurations for a specified database cluster.
+ * @summary Queries the webhook configuration information for a specified database cluster.
  *
- * @description Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
- * Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.
+ * @description Retrieves a list of configured webhooks based on `RegionId`, `DBClusterId`, and the optional `JobType`. The `JobType` parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+ * Note: Ensure that the `RegionId` and `DBClusterId` you provide are correct. Otherwise, the webhook information may not be retrieved correctly.
  *
  * @param request ListApsWebhookRequest
  * @return ListApsWebhookResponse
@@ -13108,6 +13444,68 @@ ListApsWebhookResponse Client::listApsWebhookWithOptions(const ListApsWebhookReq
 ListApsWebhookResponse Client::listApsWebhook(const ListApsWebhookRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listApsWebhookWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.
+ *
+ * @param request ListEdgeEvidenceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListEdgeEvidenceResponse
+ */
+ListEdgeEvidenceResponse Client::listEdgeEvidenceWithOptions(const ListEdgeEvidenceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAfterProcessId()) {
+    query["AfterProcessId"] = request.getAfterProcessId();
+  }
+
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasSourceObjectName()) {
+    query["SourceObjectName"] = request.getSourceObjectName();
+  }
+
+  if (!!request.hasTargetObjectName()) {
+    query["TargetObjectName"] = request.getTargetObjectName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListEdgeEvidence"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListEdgeEvidenceResponse>();
+}
+
+/**
+ * @summary Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.
+ *
+ * @param request ListEdgeEvidenceRequest
+ * @return ListEdgeEvidenceResponse
+ */
+ListEdgeEvidenceResponse Client::listEdgeEvidence(const ListEdgeEvidenceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listEdgeEvidenceWithOptions(request, runtime);
 }
 
 /**
@@ -13277,7 +13675,7 @@ ListKnowledgeUploadUserResponse Client::listKnowledgeUploadUser(const ListKnowle
 }
 
 /**
- * @summary Queries a list of lake storages.
+ * @summary Lists lake storage instances.
  *
  * @param request ListLakeStoragesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13304,7 +13702,7 @@ ListLakeStoragesResponse Client::listLakeStoragesWithOptions(const ListLakeStora
 }
 
 /**
- * @summary Queries a list of lake storages.
+ * @summary Lists lake storage instances.
  *
  * @param request ListLakeStoragesRequest
  * @return ListLakeStoragesResponse
@@ -13315,7 +13713,7 @@ ListLakeStoragesResponse Client::listLakeStorages(const ListLakeStoragesRequest 
 }
 
 /**
- * @summary Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.
+ * @summary Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.
  *
  * @param tmpReq ListResultExportJobHistoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13392,7 +13790,7 @@ ListResultExportJobHistoryResponse Client::listResultExportJobHistoryWithOptions
 }
 
 /**
- * @summary Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.
+ * @summary Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.
  *
  * @param request ListResultExportJobHistoryRequest
  * @return ListResultExportJobHistoryResponse
@@ -13403,9 +13801,9 @@ ListResultExportJobHistoryResponse Client::listResultExportJobHistory(const List
 }
 
 /**
- * @summary Query the list of semantic views
+ * @summary Queries a list of semantic views.
  *
- * @description For the endpoints of the service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request ListSemanticViewNamesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13440,9 +13838,9 @@ ListSemanticViewNamesResponse Client::listSemanticViewNamesWithOptions(const Lis
 }
 
 /**
- * @summary Query the list of semantic views
+ * @summary Queries a list of semantic views.
  *
- * @description For the endpoints of the service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+ * @description For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
  * @param request ListSemanticViewNamesRequest
  * @return ListSemanticViewNamesResponse
@@ -14743,13 +15141,13 @@ ModifyCompactionServiceSwitchResponse Client::modifyCompactionServiceSwitch(cons
 }
 
 /**
- * @summary Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.
+ * @summary Upgrades or downgrades a Data Lakehouse Edition cluster.
  *
  * @description ### Precautions
- * - During scaling, the `submit job` command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
- * - Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.
- * - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.
- * - Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
+ * - During scale-out or scale-in, the `submit job` operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
+ * - Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.
+ * - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.
+ * - Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
  * - You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.
  * - For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
@@ -14800,6 +15198,14 @@ ModifyDBClusterResponse Client::modifyDBClusterWithOptions(const ModifyDBCluster
     query["ReservedNodeSize"] = request.getReservedNodeSize();
   }
 
+  if (!!request.hasRoutingControllerNodeCountPaid()) {
+    query["RoutingControllerNodeCountPaid"] = request.getRoutingControllerNodeCountPaid();
+  }
+
+  if (!!request.hasRoutingControllerNodeSize()) {
+    query["RoutingControllerNodeSize"] = request.getRoutingControllerNodeSize();
+  }
+
   if (!!request.hasStorageResource()) {
     query["StorageResource"] = request.getStorageResource();
   }
@@ -14822,13 +15228,13 @@ ModifyDBClusterResponse Client::modifyDBClusterWithOptions(const ModifyDBCluster
 }
 
 /**
- * @summary Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.
+ * @summary Upgrades or downgrades a Data Lakehouse Edition cluster.
  *
  * @description ### Precautions
- * - During scaling, the `submit job` command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
- * - Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.
- * - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.
- * - Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
+ * - During scale-out or scale-in, the `submit job` operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
+ * - Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.
+ * - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.
+ * - Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
  * - You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.
  * - For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
  *
@@ -15823,11 +16229,11 @@ ModifyUserEniVswitchOptionsResponse Client::modifyUserEniVswitchOptions(const Mo
 }
 
 /**
- * @summary Enables log synchronization to Simple Log Service (SLS).
+ * @summary Enables log synchronization to Simple Log Service.
  *
- * @description - Central public endpoint: `adb.aliyuncs.com`.
- * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * @description - The central public endpoint: `adb.aliyuncs.com`.
+ * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request OpenLogSyncToSLSRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15874,11 +16280,11 @@ OpenLogSyncToSLSResponse Client::openLogSyncToSLSWithOptions(const OpenLogSyncTo
 }
 
 /**
- * @summary Enables log synchronization to Simple Log Service (SLS).
+ * @summary Enables log synchronization to Simple Log Service.
  *
- * @description - Central public endpoint: `adb.aliyuncs.com`.
- * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
- * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+ * @description - The central public endpoint: `adb.aliyuncs.com`.
+ * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+ * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
  *
  * @param request OpenLogSyncToSLSRequest
  * @return OpenLogSyncToSLSResponse
@@ -16153,7 +16559,7 @@ ReleaseClusterPublicConnectionResponse Client::releaseClusterPublicConnection(co
 }
 
 /**
- * @summary Deletes the tags of a knowledge base document.
+ * @summary Deletes tags from a knowledge base document.
  *
  * @param request RemoveKnowledgeTagsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16196,7 +16602,7 @@ RemoveKnowledgeTagsResponse Client::removeKnowledgeTagsWithOptions(const RemoveK
 }
 
 /**
- * @summary Deletes the tags of a knowledge base document.
+ * @summary Deletes tags from a knowledge base document.
  *
  * @param request RemoveKnowledgeTagsRequest
  * @return RemoveKnowledgeTagsResponse
@@ -16207,7 +16613,7 @@ RemoveKnowledgeTagsResponse Client::removeKnowledgeTags(const RemoveKnowledgeTag
 }
 
 /**
- * @summary Deletes authorized users of a knowledge base document.
+ * @summary Deletes authorized users from a knowledge base document.
  *
  * @param request RemoveKnowledgeUploadUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16250,7 +16656,7 @@ RemoveKnowledgeUploadUserResponse Client::removeKnowledgeUploadUserWithOptions(c
 }
 
 /**
- * @summary Deletes authorized users of a knowledge base document.
+ * @summary Deletes authorized users from a knowledge base document.
  *
  * @param request RemoveKnowledgeUploadUserRequest
  * @return RemoveKnowledgeUploadUserResponse
@@ -16963,6 +17369,72 @@ StopFormationCrawlerResponse Client::stopFormationCrawler(const StopFormationCra
 }
 
 /**
+ * @summary Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.
+ *
+ * @param request SubmitOperatorTaskRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitOperatorTaskResponse
+ */
+SubmitOperatorTaskResponse Client::submitOperatorTaskWithOptions(const SubmitOperatorTaskRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasIdempotencyKey()) {
+    query["IdempotencyKey"] = request.getIdempotencyKey();
+  }
+
+  if (!!request.hasInputs()) {
+    query["Inputs"] = request.getInputs();
+  }
+
+  if (!!request.hasOperator()) {
+    query["Operator"] = request.getOperator();
+  }
+
+  if (!!request.hasOutput()) {
+    query["Output"] = request.getOutput();
+  }
+
+  if (!!request.hasParameters()) {
+    query["Parameters"] = request.getParameters();
+  }
+
+  if (!!request.hasVersion()) {
+    query["Version"] = request.getVersion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitOperatorTask"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitOperatorTaskResponse>();
+}
+
+/**
+ * @summary Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.
+ *
+ * @param request SubmitOperatorTaskRequest
+ * @return SubmitOperatorTaskResponse
+ */
+SubmitOperatorTaskResponse Client::submitOperatorTask(const SubmitOperatorTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitOperatorTaskWithOptions(request, runtime);
+}
+
+/**
  * @summary Submits an SQL query and exports a result set.
  *
  * @description 提交结果集导出任务。调用前须先调用 ConfigureResultExport 配置导出目标（SLS 或 OSS），否则接口返回 APS.NotExists 错误。
@@ -17207,7 +17679,7 @@ SuspendApsJobResponse Client::suspendApsJob(const SuspendApsJobRequest &request)
 }
 
 /**
- * @summary Submits a reparse task for a knowledge base file.
+ * @summary Submits a task to reparse a knowledge base file.
  *
  * @param request TriggerKnowledgeFileParseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17246,7 +17718,7 @@ TriggerKnowledgeFileParseResponse Client::triggerKnowledgeFileParseWithOptions(c
 }
 
 /**
- * @summary Submits a reparse task for a knowledge base file.
+ * @summary Submits a task to reparse a knowledge base file.
  *
  * @param request TriggerKnowledgeFileParseRequest
  * @return TriggerKnowledgeFileParseResponse
@@ -17526,6 +17998,60 @@ UpdateFormationCrawlerScheduleStateResponse Client::updateFormationCrawlerSchedu
 UpdateFormationCrawlerScheduleStateResponse Client::updateFormationCrawlerScheduleState(const UpdateFormationCrawlerScheduleStateRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateFormationCrawlerScheduleStateWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies or restores the title of a knowledge base document.
+ *
+ * @param request UpdateKnowledgeFileTitleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateKnowledgeFileTitleResponse
+ */
+UpdateKnowledgeFileTitleResponse Client::updateKnowledgeFileTitleWithOptions(const UpdateKnowledgeFileTitleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBClusterId()) {
+    query["DBClusterId"] = request.getDBClusterId();
+  }
+
+  if (!!request.hasFileId()) {
+    query["FileId"] = request.getFileId();
+  }
+
+  if (!!request.hasFileLocation()) {
+    query["FileLocation"] = request.getFileLocation();
+  }
+
+  if (!!request.hasTitle()) {
+    query["Title"] = request.getTitle();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateKnowledgeFileTitle"},
+    {"version" , "2021-12-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateKnowledgeFileTitleResponse>();
+}
+
+/**
+ * @summary Modifies or restores the title of a knowledge base document.
+ *
+ * @param request UpdateKnowledgeFileTitleRequest
+ * @return UpdateKnowledgeFileTitleResponse
+ */
+UpdateKnowledgeFileTitleResponse Client::updateKnowledgeFileTitle(const UpdateKnowledgeFileTitleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateKnowledgeFileTitleWithOptions(request, runtime);
 }
 
 /**

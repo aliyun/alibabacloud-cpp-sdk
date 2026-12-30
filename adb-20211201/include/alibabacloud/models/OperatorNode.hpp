@@ -190,13 +190,13 @@ namespace Models
     shared_ptr<vector<OperatorNode>> children_ {};
     // The operator ID.
     shared_ptr<int32_t> id_ {};
-    // The total number of nodes at the tree level of the operator.
+    // The number of nodes at the tree level where the operator is located.
     shared_ptr<int32_t> levelWidth_ {};
     // The level of the operator in the tree.
     shared_ptr<int32_t> nodeDepth_ {};
     // The operator name.
     shared_ptr<string> nodeName_ {};
-    // The left-to-right position of the node at the corresponding level.
+    // The position of the node from left to right at the corresponding level.
     shared_ptr<int32_t> nodeWidth_ {};
     // The parent operator ID.
     shared_ptr<int32_t> parentId_ {};

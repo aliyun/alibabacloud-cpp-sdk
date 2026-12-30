@@ -94,26 +94,26 @@ namespace Models
 
 
   protected:
-    // The end time of the second time window. The time is in the yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.
+    // The end time of the second time window. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ.
     // 
     // This parameter is required.
     shared_ptr<string> compareEndTime_ {};
-    // The start time of the second time window. The time is in the yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.
+    // The start time of the second time window. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ.
     // 
     // This parameter is required.
     shared_ptr<string> compareStartTime_ {};
-    // The ID of the AnalyticDB for MySQL instance.
+    // The ID of the AnalyticDB for MySQL cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The end time of the first time window. The time is in the yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.
+    // The end time of the first time window. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The report type. Valid values:
+    // The type of the report. Valid values:
     // 
-    // - `NEW`: SQL patterns added in the second time window
-    // - `CHANGED`: SQL patterns that exist in both time windows and have an increased average value in at least one dimension
+    // - `NEW`: SQL patterns that are added in the second time window.
+    // - `CHANGED`: SQL patterns that exist in both time windows and have an increased average value in at least one dimension.
     // 
     // This parameter is required.
     shared_ptr<string> patternType_ {};
@@ -121,7 +121,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The start time of the first time window. The time is in the yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.
+    // The start time of the first time window. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

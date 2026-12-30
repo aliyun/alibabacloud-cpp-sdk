@@ -94,9 +94,9 @@ namespace Models
 
 
   protected:
-    // API status or POP error code.
+    // The API status or POP error code.
     shared_ptr<string> code_ {};
-    // The cluster ID.
+    // The instance ID.
     shared_ptr<string> DBClusterId_ {};
     // The returned data.
     shared_ptr<string> data_ {};
@@ -104,9 +104,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The returned message.
     shared_ptr<string> message_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

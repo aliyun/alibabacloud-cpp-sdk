@@ -130,7 +130,7 @@ namespace Models
       shared_ptr<string> destinationEndpointInstanceID_ {};
       // The region of the target instance.
       shared_ptr<string> destinationEndpointRegion_ {};
-      // The partition list.
+      // The list of partitions.
       shared_ptr<string> partitionList_ {};
       // The instance ID of the source database.
       shared_ptr<string> sourceEndpointInstanceID_ {};

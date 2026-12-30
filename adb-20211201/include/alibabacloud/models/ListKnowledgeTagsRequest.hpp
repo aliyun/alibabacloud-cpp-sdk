@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The ADB instance ID.
+    // The ID of the ADB instance.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The file ID.
+    // The ID of the file.
     shared_ptr<string> fileId_ {};
-    // The location of the knowledge base document.
+    // The address of the knowledge base document.
     shared_ptr<string> fileLocation_ {};
   };
 

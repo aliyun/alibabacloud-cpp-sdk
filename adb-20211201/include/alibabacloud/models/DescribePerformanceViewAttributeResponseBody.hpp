@@ -155,6 +155,12 @@ namespace Models
 
 
         protected:
+          // The multi-cluster automatic scaling (AutoMC) status of the resource groups to which the monitoring metrics apply.
+          // 
+          // - `true`: matches resource groups with AutoMC enabled.
+          // - `false`: matches resource groups with AutoMC disabled.
+          // 
+          // If this field is not returned, the metrics are not filtered by AutoMC status. The chart for this metric is displayed only when `Selected` is `true` and all configured filter conditions are met.
           shared_ptr<bool> enableAutoMc_ {};
           // The list of applicable cluster engines.
           shared_ptr<vector<string>> engine_ {};
@@ -306,7 +312,7 @@ namespace Models
     shared_ptr<bool> fillOriginViewKeys_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The details of the monitoring view.
+    // The monitoring view details.
     shared_ptr<DescribePerformanceViewAttributeResponseBody::ViewDetail> viewDetail_ {};
     // The name of the monitoring view.
     shared_ptr<string> viewName_ {};

@@ -71,7 +71,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
     // The node type. Valid values:
-    // - ResultExport: SLS or OSS export task.
+    // - ResultExport: SLS/OSS export task.
     // 
     // This parameter is required.
     shared_ptr<string> jobType_ {};

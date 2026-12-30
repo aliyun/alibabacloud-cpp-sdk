@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The time when the report was first canceled. The time is in UTC in the yyyy-MM-ddTHH:mmZ format.
+    // The time of the first cancellation. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
     shared_ptr<string> cancelTime_ {};
-    // Indicates whether the report is canceled. The value true is returned when the report is successfully canceled or canceled again.
+    // Indicates whether the report is canceled. Returns true upon successful or repeated cancellation.
     shared_ptr<bool> canceled_ {};
-    // The SQL Pattern comparison report ID.
+    // The ID of the SQL pattern comparison report.
     shared_ptr<int64_t> reportId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

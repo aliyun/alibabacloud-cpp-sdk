@@ -64,13 +64,13 @@ namespace Models
     shared_ptr<string> DBClusterId_ {};
     // The name of the resource group.
     // 
-    // >- To query the specifications supported by the elastic plan of an Interactive resource group (compute resource type), you must specify the resource group name. To query the specifications supported by the elastic plan of the storage acceleration service (EIU), you do not need to specify the resource group name.
+    // >- To query the specifications supported by the elastic plan of an Interactive resource group (compute resource type), you must specify the resource group name. To query the specifications supported by the elastic plan of a storage acceleration service (EIU), you do not need to specify the resource group name.
     // - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the resource group name of a specific cluster.
     shared_ptr<string> resourceGroupName_ {};
     // The type of the elastic plan. Valid values:
     // 
     // - EXECUTOR: Interactive resource group, which is the compute resource type.
-    // - WORKER: storage acceleration service (EIU).
+    // - WORKER: Storage acceleration service (EIU).
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

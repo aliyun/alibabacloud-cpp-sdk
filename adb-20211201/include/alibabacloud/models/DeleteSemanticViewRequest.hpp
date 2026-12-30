@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The name of the schema.
+    // The schema name.
     // 
     // This parameter is required.
     shared_ptr<string> schemaName_ {};

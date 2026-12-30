@@ -149,28 +149,28 @@ namespace Models
 
 
   protected:
-    // The advanced configuration.
+    // The advanced configurations.
     shared_ptr<string> advancedConfig_ {};
-    // The policy for handling databases and tables with the same name at the destination.
+    // The policy for handling databases or tables with the same name at the destination.
     shared_ptr<string> conflictStrategy_ {};
-    // The AnalyticDB for MySQL cluster ID.
+    // The ID of the AnalyticDB for MySQL cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The data source ID.
+    // The ID of the data source.
     shared_ptr<int64_t> datasourceId_ {};
-    // The number of AnalyticDB compute units (ACUs) required for the migration.
+    // The number of ACUs required for the migration.
     // 
     // This parameter is required.
     shared_ptr<string> fullComputeUnit_ {};
-    // The destination lakehouse address, which is a full OSS path.
+    // The full OSS path of the destination data lakehouse.
     // 
     // This parameter is required.
     shared_ptr<string> ossLocation_ {};
     // The number of parallel tasks.
     shared_ptr<int32_t> parallelism_ {};
-    // The region ID of the O&M event.
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
+    // The ID of the region where the O&M event is located.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view the regions and zones supported by AnalyticDB for MySQL, including region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
@@ -178,13 +178,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> resourceGroup_ {};
-    // The expression that specifies the objects allowed for synchronization.
+    // The expression for allowed synchronization objects.
     shared_ptr<string> syncAllowExpression_ {};
-    // The expression that specifies the objects allowed for synchronization.
+    // The expression for allowed synchronization objects.
     shared_ptr<string> syncDenyExpression_ {};
-    // The destination type.
+    // The type of the destination.
     shared_ptr<string> targetType_ {};
-    // The workload name.
+    // The name of the workload.
     // 
     // This parameter is required.
     shared_ptr<string> workloadName_ {};

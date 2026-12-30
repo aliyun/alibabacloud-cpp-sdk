@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The access denial details.
     // > This field is returned only when RAM authentication fails.
     shared_ptr<string> accessDeniedDetail_ {};
-    // The deletion result. Valid values:
+    // Indicates whether the deletion was successful. Valid values:
     // 
-    // - **SUCCESS**: Succeeded.
-    // - **FAILED**: Failed.
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> deleteStatus_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

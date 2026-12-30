@@ -200,42 +200,40 @@ namespace Models
 
 
       protected:
-        // A reserved parameter.
+        // The reserved parameter. This parameter is not applicable.
         // 
         // This parameter is required.
         shared_ptr<string> clusterMode_ {};
-        // A reserved parameter.
+        // The reserved parameter. This parameter is not applicable.
         shared_ptr<string> clusterSizeResource_ {};
-        // Indicates whether the preemptible instance feature is enabled for the resource group. After the preemptible instance feature is enabled, you are charged for resources at a lower unit price but the resources are probably released. Valid values:
+        // Specifies whether the spot instance feature is enabled for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:
+        // - **True**: The spot instance feature is enabled.
+        // - **False**: The spot instance feature is disabled.
         // 
-        // *   **true**
-        // *   **false**
-        // 
-        // The True value is returned only for job resource groups.
+        // This parameter can be set to True only for job resource groups.
         shared_ptr<bool> enableSpot_ {};
-        // A reserved parameter.
+        // The reserved parameter. This parameter is not applicable.
         shared_ptr<int32_t> maxClusterCount_ {};
-        // The maximum amount of reserved computing resources.
+        // The maximum reserved compute resources, in ACUs.
         shared_ptr<string> maxComputeResource_ {};
-        // A reserved parameter.
+        // The reserved parameter. This parameter is not applicable.
         shared_ptr<int32_t> minClusterCount_ {};
-        // The minimum amount of reserved computing resources.
+        // The minimum reserved compute resources, in ACUs.
         shared_ptr<string> minComputeResource_ {};
         // The resource group ID.
         shared_ptr<int64_t> poolId_ {};
-        // The name of the resource group.
+        // The resource group name.
         shared_ptr<string> poolName_ {};
-        // The type of the resource group.
+        // The resource group type.
         shared_ptr<string> poolType_ {};
-        // The user of the resource group.
+        // The users in the resource group.
         shared_ptr<string> poolUsers_ {};
-        // A reserved parameter.
+        // The reserved parameter. This parameter is not applicable.
         shared_ptr<int32_t> runningClusterCount_ {};
-        // The status of the resource group. Valid values:
-        // 
-        // *   **running**
-        // *   **deleting**
-        // *   **scaling**
+        // The resource group status. Valid values:
+        // - **running**: The resource group is running.
+        // - **deleting**: The resource group is being deleted.
+        // - **scaling**: The resource group is undergoing a specification change.
         shared_ptr<string> status_ {};
       };
 
@@ -279,15 +277,15 @@ namespace Models
 
 
     protected:
-      // The amount of reserved computing resources. Unit: AnalyticDB compute units (ACUs). Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+      // The reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.
       shared_ptr<string> computeResource_ {};
       // The cluster ID.
       shared_ptr<string> DBClusterId_ {};
-      // The amount of idle reserved computing resources. Unit: ACUs. Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+      // The idle reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.
       shared_ptr<string> freeComputeResource_ {};
-      // The resource groups.
+      // The list of resource groups.
       shared_ptr<vector<Data::ResourceGroupList>> resourceGroupList_ {};
-      // The amount of reserved storage resources. Unit: ACUs. Valid values: 0 to 2064. The value must be in increments of 24 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+      // The reserved storage resources. Valid values: 0 to 2064 ACUs, in steps of 24. One ACU is approximately equal to 1 core and 4 GB of memory.
       shared_ptr<string> storageResource_ {};
     };
 
@@ -317,9 +315,9 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The operation status or POP error code.
     shared_ptr<int32_t> code_ {};
-    // The queried resource usage.
+    // The detailed usage of cluster resources.
     shared_ptr<DescribeClusterResourceDetailResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

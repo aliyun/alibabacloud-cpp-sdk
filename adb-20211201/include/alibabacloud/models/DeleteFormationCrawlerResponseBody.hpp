@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The status code.
     shared_ptr<string> code_ {};
-    // Indicates whether the deletion is successful. Valid values: - true: The deletion is successful. - false: The deletion fails.
+    // Indicates whether the task is deleted. Valid values: - true: Deleted. - false: Deletion failed.
     shared_ptr<bool> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

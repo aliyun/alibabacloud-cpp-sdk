@@ -256,7 +256,7 @@ namespace Models
 
 
     protected:
-      // The creation time.
+      // The creation time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).
       shared_ptr<string> createTime_ {};
       // The UID of the creator.
       shared_ptr<string> creatorUid_ {};
@@ -282,7 +282,7 @@ namespace Models
       shared_ptr<int64_t> rowCount_ {};
       // The number of databases and tables.
       shared_ptr<int32_t> tableCount_ {};
-      // The update time.
+      // The update time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).
       shared_ptr<string> updateTime_ {};
     };
 
@@ -337,15 +337,15 @@ namespace Models
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<GetLakeStorageResponseBody::Data> data_ {};
-    // The HTTP status code returned for the request. A value of 200 indicates that the request was successful.
+    // The HTTP status code. A value of 200 indicates that the request was successful.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The additional information about the call result. Valid values:
-    // - If the request is normal, **Ok** is returned.                                
-    // - If the request is abnormal, a specific error code is returned.
+    // - **Ok**: The request was successful.                                
+    // - Specific error code: An exception occurred.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Specifies whether the call was successful. Valid values:
     // - **true**: The call was successful.
     // - **false**: The call failed.
     shared_ptr<bool> success_ {};

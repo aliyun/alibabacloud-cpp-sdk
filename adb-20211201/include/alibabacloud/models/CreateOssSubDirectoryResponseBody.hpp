@@ -93,9 +93,9 @@ namespace Models
 
 
     protected:
-      // The client CRC check value.
+      // The client CRC checksum.
       shared_ptr<int64_t> clientCRC_ {};
-      // The ETag of the OSS path.
+      // The tag of the OSS path.
       shared_ptr<string> ETag_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
@@ -145,17 +145,17 @@ namespace Models
   protected:
     // The returned data.
     shared_ptr<CreateOssSubDirectoryResponseBody::Data> data_ {};
-    // The HTTP status code returned. A value of 200 indicates that the request was successful.
+    // The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.
     shared_ptr<int64_t> httpStatusCode_ {};
     // The additional information about the call result. Valid values:
-    // - If the request was successful, **Success** is returned.                                
-    // - If the request failed, a specific error code is returned.
+    // - **Success**: The request is successful.                                
+    // - Specific error code: Returned when an exception occurs.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // Indicates whether the call is successful. Valid values:
+    // - **true**: The call is successful.
+    // - **false**: The call fails.
     shared_ptr<bool> success_ {};
   };
 

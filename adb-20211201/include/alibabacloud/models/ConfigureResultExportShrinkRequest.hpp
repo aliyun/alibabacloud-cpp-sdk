@@ -76,22 +76,22 @@ namespace Models
 
   protected:
     // The cluster ID.
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
     // The export type. Valid values:
     // 
-    // - SLS: Exports data to SLS.
-    // - OSS: Exports data to OSS.
+    // - SLS: Exports data to Simple Log Service (SLS).
+    // - OSS: Exports data to Object Storage Service (OSS).
     shared_ptr<string> exportType_ {};
-    // The OSS configuration information when the export destination is OSS.
+    // The OSS configuration information when the export type is OSS.
     shared_ptr<string> ossInfoShrink_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The SLS configuration information when the export destination is SLS.
+    // The SLS configuration information when the export type is SLS.
     shared_ptr<string> slsInfoShrink_ {};
   };
 

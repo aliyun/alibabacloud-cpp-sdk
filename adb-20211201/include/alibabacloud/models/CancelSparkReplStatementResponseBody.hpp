@@ -170,17 +170,17 @@ namespace Models
       shared_ptr<string> codeType_ {};
       // The column names of the table when the output is a table.
       shared_ptr<vector<string>> columns_ {};
-      // The end time of the execution, in milliseconds.
+      // The end time of the execution. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
       // The error message.
       shared_ptr<string> error_ {};
       // The code execution result. The value is a JSON-formatted string that complies with the Apache Livy output standard.
       shared_ptr<string> output_ {};
       // The serialization format of the execution result. The structure is a JSON object. Valid values:
-      // - TEXT: The output is text content that complies with the Apache Livy standard.
-      // - TABLE: The output is table content that complies with the Apache Livy standard.
+      // - TEXT: The output is text content based on the Apache Livy standard.
+      // - TABLE: The output is table content based on the Apache Livy standard.
       shared_ptr<string> outputType_ {};
-      // The start time of the execution, in milliseconds.
+      // The start time of the execution. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
       // The unique ID of the code block in the Spark job.
       shared_ptr<int64_t> statementId_ {};

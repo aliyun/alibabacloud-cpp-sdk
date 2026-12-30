@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The details of the semantic view.
+    // The returned data.
     shared_ptr<SemanticViewModel> data_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

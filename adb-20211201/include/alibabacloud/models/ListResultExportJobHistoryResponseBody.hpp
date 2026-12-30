@@ -249,9 +249,9 @@ namespace Models
 
 
     protected:
-      // The ID of the Resource Access Management (RAM) user.
+      // The ID of the Resource Access Management (RAM) users.
       shared_ptr<string> aliUid_ {};
-      // The time when the result set export task was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.
+      // The time when the result set export node was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.
       shared_ptr<string> createTime_ {};
       // The ID of the AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
       shared_ptr<string> DBClusterId_ {};
@@ -262,43 +262,43 @@ namespace Models
       shared_ptr<string> endTime_ {};
       // The engine used to execute the task. Only XIHE is supported.
       shared_ptr<string> engine_ {};
-      // The unique identifier of the result set export task.
+      // The unique identifier of the result set export node.
       shared_ptr<string> exportJobId_ {};
-      // The complete address of the result set.
+      // The full path of the result set.
       shared_ptr<string> exportPath_ {};
-      // The number of exported rows. This parameter is returned only when the operation call is successful.
+      // The number of exported rows. This parameter is returned only when the operation is successful.
       shared_ptr<string> exportRows_ {};
       // The export type.
       shared_ptr<string> exportType_ {};
-      // Indicates whether the task has expired. Valid values:
+      // Indicates whether the job has expired. Valid values:
       // 
-      // - **false**: The task has not expired.
-      // - **true**: The task has expired.
+      // - **false**: The job has not expired.
+      // - **true**: The job has expired.
       shared_ptr<bool> isExpired_ {};
-      // The error message of the SQL execution for the result set export. This message is returned only when the task fails.
+      // The error message of the SQL execution for the result set export. This parameter is returned only when the task fails.
       shared_ptr<string> message_ {};
-      // The SQL query ID returned for diagnostics.
+      // The ID of the SQL query, which is returned for diagnostics.
       // > You can call the [DescribeDiagnosisSQLInfo](https://help.aliyun.com/document_detail/612495.html) operation to diagnose the query.
       shared_ptr<string> processId_ {};
-      // The export progress. Unit: percentage (%). Valid values: 0 to 100.
+      // The export progress. Unit: %. Valid values: 0 to 100.
       shared_ptr<string> progress_ {};
       // The resource group in which the task is executed.
       shared_ptr<string> resourceGroup_ {};
       // The name of the database.
       shared_ptr<string> schema_ {};
-      // The details of the SQL statement used in the result set export task.
+      // The details of the SQL statement used in the result set export node.
       shared_ptr<string> sql_ {};
       // The start time of the task. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
       shared_ptr<string> startTime_ {};
-      // The execution status of the export task. Valid values:
-      // 1. **SUBMITTED**: The task is submitted.
-      // 2. **RUNNING**: The task is running.
-      // 3. **SUCCEEDED**: The task succeeded.
-      // 4. **FAILED**: The task failed.
+      // The execution status of the export job. Valid values:
+      // 1. **SUBMITTED**: Export task is submitted.
+      // 2. **RUNNING**: Export task is running.
+      // 3. **SUCCEEDED**: Export task succeeded.
+      // 4. **FAILED**: Export task failed.
       shared_ptr<string> status_ {};
-      // The time consumed for data export, in milliseconds.
+      // The duration of the data export, in milliseconds.
       // 
-      // > The time is calculated from the start of the data export task to the end of the export.
+      // > The duration is calculated from the start of the data export node to the end of the export.
       shared_ptr<int64_t> timeCost_ {};
     };
 
@@ -373,15 +373,15 @@ namespace Models
   protected:
     // The operation status code or POP error code.
     shared_ptr<string> code_ {};
-    // The HTTP status code returned. A status code of 200 indicates that the request was successful.
+    // The HTTP status code. A status code of 200 indicates that the request was successful.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list details.
     shared_ptr<vector<ListResultExportJobHistoryResponseBody::Items>> items_ {};
     // The additional information about the call result. Valid values:
     // - **Ok**: The request is normal.                                
-    // - Specific error code: An exception occurred.
+    // - Specific error code: The request is abnormal.
     shared_ptr<string> message_ {};
-    // The page number, which is the same as the value passed in the request.
+    // The page number, which is the same as the value of the request parameter.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries on the current page.
     shared_ptr<int32_t> pageSize_ {};

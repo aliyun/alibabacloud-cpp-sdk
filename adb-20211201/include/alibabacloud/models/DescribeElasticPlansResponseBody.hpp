@@ -122,32 +122,27 @@ namespace Models
 
 
     protected:
-      // Indicates whether **Proportional Default Scaling for EIUs** is enabled. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
+      // Specifies whether to **enable default proportional elastic scaling for the storage acceleration service (EIU)**. Valid values:
+      // - **true**: Enabled.
+      // - **false**: Not enabled.
       shared_ptr<bool> autoScale_ {};
-      // The name of the scaling plan.
+      // The name of the elastic plan.
       shared_ptr<string> elasticPlanName_ {};
-      // Indicates whether the scaling plan is immediately enabled after the plan is created. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
+      // Specifies whether to immediately enable the elastic plan after it is created. Valid values:
+      // - **true**: Immediately enabled.
+      // - **false**: Not enabled.
       shared_ptr<bool> enabled_ {};
-      // The time when the next scheduling is performed.
-      // 
-      // > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The next scheduling time.
+      // > The time follows the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> nextScheduleTime_ {};
       // The name of the resource group.
-      // 
-      // > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the name of a resource group within a cluster.
+      // > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the resource group name of the cluster.
       shared_ptr<string> resourceGroupName_ {};
-      // The amount of elastic resources after scaling.
+      // The target specifications.
       shared_ptr<string> targetSize_ {};
-      // The type of the scaling plan. Valid values:
-      // 
-      // *   **EXECUTOR**: the interactive resource group type, which specifies the computing resource type.
-      // *   **WORKER**: the EIU type.
+      // The type of the elastic plan. Valid values:
+      // - **EXECUTORE**: Interactive resource group type, which is a compute resource type.
+      // - **WORKER**: Storage acceleration service (EIU).
       shared_ptr<string> type_ {};
     };
 
@@ -191,7 +186,7 @@ namespace Models
 
 
   protected:
-    // The queried scaling plans.
+    // The list of elastic plans.
     shared_ptr<vector<DescribeElasticPlansResponseBody::ElasticPlans>> elasticPlans_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -199,7 +194,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of elastic plans.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -75,12 +75,12 @@ namespace Models
 
 
   protected:
-    // The templatetype of the application. Valid values:
+    // The type of the application. Valid values:
     // - **SQL**: SQL application
     // - **STREAMING**: streaming application
     // - **BATCH**: batch application
     // 
-    // > You do not need to configure this parameter when the application template type is folder.
+    // > When the application templatetype is folder, this parameter is not required.
     shared_ptr<string> appType_ {};
     // <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
     // <props="intl">The ID of the Data Lakehouse Edition cluster.
@@ -96,7 +96,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> parentId_ {};
-    // The templatetype of the application template. Valid values:
+    // The application templatetype. Valid values:
     // - **folder**: folder
     // - **file**: application
     // 

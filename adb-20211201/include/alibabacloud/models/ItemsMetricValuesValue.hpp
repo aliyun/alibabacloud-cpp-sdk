@@ -106,15 +106,15 @@ namespace Models
 
 
     protected:
-      // The change rate of the peak value in a single minute bucket, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.
+      // The change rate of the peak value of a single minute bucket, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.
       shared_ptr<double> changeRatePercent_ {};
-      // The peak value in a single minute bucket for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The peak value of a single minute bucket in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> time1Value_ {};
-      // The display string of the peak value in a single minute bucket for Time 1, with the unit included.
+      // The display string for the peak value of a single minute bucket in Time 1, including the unit.
       shared_ptr<string> time1DisplayValue_ {};
-      // The peak value in a single minute bucket for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The peak value of a single minute bucket in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> time2Value_ {};
-      // The display string of the peak value in a single minute bucket for Time 2, with the unit included.
+      // The display string for the peak value of a single minute bucket in Time 2, including the unit.
       shared_ptr<string> time2DisplayValue_ {};
     };
 
@@ -202,19 +202,19 @@ namespace Models
 
 
     protected:
-      // The change rate of the sum of metric values across active query minute buckets, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.
+      // The change rate of the sum of metric values for valid query minute buckets, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.
       shared_ptr<double> changeRatePercent_ {};
-      // The sum of metric values across active query minute buckets for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The sum of metric values for valid query minute buckets in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> time1Value_ {};
-      // The display string of the sum of metric values across active query minute buckets for Time 1, with the unit included.
+      // The display string for the sum of metric values for valid query minute buckets in Time 1, including the unit.
       shared_ptr<string> time1DisplayValue_ {};
-      // The percentage of this Pattern\\"s Time 1 sum of metric values across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.
+      // The percentage of the Time 1 sum of metric values for valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.
       shared_ptr<double> time1RatioPercent_ {};
-      // The sum of metric values across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The sum of metric values for valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> time2Value_ {};
-      // The display string of the sum of metric values across active query minute buckets for Time 2, with the unit included.
+      // The display string for the sum of metric values for valid query minute buckets in Time 2, including the unit.
       shared_ptr<string> time2DisplayValue_ {};
-      // The percentage of this Pattern\\"s Time 2 sum of metric values across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.
+      // The percentage of the Time 2 sum of metric values for valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.
       shared_ptr<double> time2RatioPercent_ {};
     };
 
@@ -302,19 +302,19 @@ namespace Models
 
 
     protected:
-      // The change rate of the average value across active query minute buckets, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.
+      // The change rate of the average value of valid query minute buckets, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.
       shared_ptr<double> changeRatePercent_ {};
-      // The average value across active query minute buckets for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The average value of valid query minute buckets in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> time1Value_ {};
-      // The display string of the average value across active query minute buckets for Time 1, with the unit included.
+      // The display string for the average value of valid query minute buckets in Time 1, including the unit.
       shared_ptr<string> time1DisplayValue_ {};
-      // The percentage of this Pattern\\"s Time 1 average value across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.
+      // The percentage of the Time 1 average value of valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.
       shared_ptr<double> time1RatioPercent_ {};
-      // The average value across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The average value of valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> time2Value_ {};
-      // The display string of the average value across active query minute buckets for Time 2, with the unit included.
+      // The display string for the average value of valid query minute buckets in Time 2, including the unit.
       shared_ptr<string> time2DisplayValue_ {};
-      // The percentage of this Pattern\\"s Time 2 average value across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.
+      // The percentage of the Time 2 average value of valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.
       shared_ptr<double> time2RatioPercent_ {};
     };
 
@@ -411,21 +411,21 @@ namespace Models
 
 
     protected:
-      // The sum of metric values across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The sum of metric values for valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> sumValue_ {};
-      // The display string of the total sum for Time 2, with the unit included.
+      // The display string for the Time 2 sum, including the unit.
       shared_ptr<string> sumDisplayValue_ {};
-      // The average value across active query minute buckets for Time 2, calculated as the total sum divided by the number of minute buckets that contain queries for this Pattern. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The average value of valid query minute buckets in Time 2, calculated by dividing the sum by the number of minute buckets that contain queries for this pattern. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> avgValue_ {};
-      // The display string of the average value across active query minute buckets for Time 2, with the unit included.
+      // The display string for the average value of valid query minute buckets in Time 2, including the unit.
       shared_ptr<string> avgDisplayValue_ {};
-      // The maximum metric value in a single minute bucket for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.
+      // The maximum metric value of a single minute bucket in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).
       shared_ptr<double> maxValue_ {};
-      // The display string of the peak value in a single minute bucket for Time 2, with the unit included.
+      // The display string for the peak value of a single minute bucket in Time 2, including the unit.
       shared_ptr<string> maxDisplayValue_ {};
-      // The percentage of this Pattern\\"s Time 2 total sum relative to the total sum of all results before dimension filtering in the current report. A value of 10 indicates 10%.
+      // The percentage of the Time 2 sum for this pattern in the total sum of the unfiltered result set for the current report and dimension. A value of 10 indicates 10%.
       shared_ptr<double> sumRatioPercent_ {};
-      // The percentage of this Pattern\\"s Time 2 average value relative to the sum of average values across all Patterns before dimension filtering in the current report. A value of 10 indicates 10%.
+      // The percentage of the Time 2 average value for this pattern in the sum of the average values of all patterns before filtering for the current report and dimension. A value of 10 indicates 10%.
       shared_ptr<double> avgRatioPercent_ {};
     };
 
@@ -490,31 +490,31 @@ namespace Models
 
 
   protected:
-    // The primary metric code, which matches the key in `MetricValues` and the `MetricType` request parameter. Valid values:
+    // The primary metric code, which is consistent with the key of MetricValues and the MetricType request parameter. Valid values:
     // 
-    // - `QUERY_COUNT`: the number of query executions.
-    // - `CPU_COST`: the CPU consumption.
-    // - `SHUFFLE_SIZE`: the shuffle data volume.
-    // - `PEAK_MEMORY`: the peak memory consumption.
-    // - `SCAN_SIZE`: the scan data volume.
+    // - QUERY_COUNT: The number of query executions.
+    // - CPU_COST: The CPU consumption.
+    // - SHUFFLE_SIZE: The shuffle data volume.
+    // - PEAK_MEMORY: The peak memory consumption.
+    // - SCAN_SIZE: The scan data volume.
     shared_ptr<string> metricCode_ {};
-    // The primary metric name. The mapping is as follows:
+    // The primary metric name. The mappings are as follows:
     // 
-    // - `QUERY_COUNT`: `QueryCount`.
-    // - `CPU_COST`: `OperatorCost`.
-    // - `SHUFFLE_SIZE`: `ShuffleSize`.
-    // - `PEAK_MEMORY`: `PeakMemory`.
-    // - `SCAN_SIZE`: `ScanSize`.
+    // - QUERY_COUNT: QueryCount.
+    // - CPU_COST: OperatorCost.
+    // - SHUFFLE_SIZE: ShuffleSize.
+    // - PEAK_MEMORY: PeakMemory.
+    // - SCAN_SIZE: ScanSize.
     shared_ptr<string> metricName_ {};
-    // Indicates whether this is the primary metric for the current analysis dimension. The current value is true.
+    // Indicates whether the metric is the primary metric for the current analysis dimension. Currently, true is returned.
     shared_ptr<bool> primary_ {};
-    // The aggregated result for Time 2 in the NEW report. This field is returned only for NEW reports.
+    // The Time 2 aggregation result for NEW reports. Returned only in NEW reports.
     shared_ptr<ItemsMetricValuesValue::Time2> time2_ {};
-    // The dual-window comparison of the average value across active query minute buckets for the CHANGED report. This field is returned only for CHANGED reports.
+    // The dual-window comparison of the average value of valid query minute buckets for CHANGED reports. Returned only in CHANGED reports.
     shared_ptr<ItemsMetricValuesValue::Avg> avg_ {};
-    // The dual-window comparison of the sum of metric values across active query minute buckets for the CHANGED report. This field is returned only for CHANGED reports.
+    // The dual-window comparison of the sum of metric values for valid query minute buckets for CHANGED reports. Returned only in CHANGED reports.
     shared_ptr<ItemsMetricValuesValue::Sum> sum_ {};
-    // The dual-window comparison of the peak value in a single minute bucket for the CHANGED report. This field is returned only for CHANGED reports.
+    // The dual-window comparison of the peak value of a single minute bucket for CHANGED reports. Returned only in CHANGED reports.
     shared_ptr<ItemsMetricValuesValue::Max> max_ {};
   };
 

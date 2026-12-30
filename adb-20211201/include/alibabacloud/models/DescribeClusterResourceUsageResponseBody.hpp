@@ -99,13 +99,12 @@ namespace Models
 
 
       protected:
-        // The resource usage metric. Valid values:
-        // 
-        // *   `TotalAcuNumber`: the total number of ACUs.
-        // *   `ReservedAcuNumber`: the number of ACUs for the reserved resources.
-        // *   `ReservedAcuUsageNumber`: the number of ACUs for the reserved resources that are used.
+        // The state of the corresponding metric value. Valid values:
+        // - `TotalAcuNumber`: The total number of ACUs.
+        // - `ReservedAcuNumber`: The number of reserved ACUs.
+        // - `ReservedAcuUsageNumber`: The number of used reserved ACUs.
         shared_ptr<string> name_ {};
-        // The values of the metric at specific points in time.
+        // The specific values of the corresponding metric at each time point.
         shared_ptr<vector<string>> values_ {};
       };
 
@@ -142,13 +141,13 @@ namespace Models
 
 
     protected:
-      // The AnalyticDB compute unit (ACU) usage of the cluster.
+      // The ACU resource usage of the cluster.
       shared_ptr<vector<Data::AcuInfo>> acuInfo_ {};
       // The cluster ID.
       shared_ptr<string> DBClusterId_ {};
-      // The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+      // The end time of the query in UTC. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
       shared_ptr<string> endTime_ {};
-      // The start time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+      // The start time of the query in UTC. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
       shared_ptr<string> startTime_ {};
     };
 
@@ -178,9 +177,9 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code of the API operation or the POP error code.
     shared_ptr<int32_t> code_ {};
-    // The queried resource usage.
+    // The details of the cluster resource usage.
     shared_ptr<DescribeClusterResourceUsageResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

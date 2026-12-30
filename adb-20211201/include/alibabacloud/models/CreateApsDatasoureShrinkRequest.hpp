@@ -173,7 +173,7 @@ namespace Models
     shared_ptr<string> mode_ {};
     // The PolarDB for MySQL data source information.
     shared_ptr<string> polarDBMysqlInfoShrink_ {};
-    // The PolarDB-X data source information.
+    // **[Deprecated]** The PolarDB-X data source information. This parameter is not required.
     shared_ptr<string> polarDBXInfoShrink_ {};
     // The ApsaraDB RDS for MySQL data source information.
     shared_ptr<string> rdsMysqlInfoShrink_ {};

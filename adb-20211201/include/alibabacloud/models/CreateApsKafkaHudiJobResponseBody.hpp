@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The code, which is the same as the HTTP status code.
+    // The status code. The value is the same as the HTTP status code.
     shared_ptr<string> code_ {};
     // The ID of the created task.
     shared_ptr<string> data_ {};
@@ -95,8 +95,8 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
-    // - True: successful.
-    // - False: unsuccessful.
+    // true: The request is successful.
+    // false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

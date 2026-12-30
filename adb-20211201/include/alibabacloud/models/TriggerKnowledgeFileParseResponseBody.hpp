@@ -96,15 +96,15 @@ namespace Models
 
 
     protected:
-      // The ID of the file submitted for reparsing, which is a decimal string. This parameter is returned only when the request is successful.
+      // The ID of the file submitted for reparsing. The value is a decimal string. This parameter is returned only when the operation is successful.
       shared_ptr<string> fileId_ {};
       // The description of the operation result. If the operation fails, this parameter indicates the cause or the security error code.
       shared_ptr<string> message_ {};
-      // The status before submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, and DUPLICATED. This parameter is returned only when the request is successful.
+      // The status before submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, or DUPLICATED. This parameter is returned only when the operation is successful.
       shared_ptr<string> previousStatus_ {};
-      // The status after submission. The value is fixed to PENDING. This parameter is returned only when the request is successful.
+      // The status after submission. The value is fixed to PENDING. This parameter is returned only when the operation is successful.
       shared_ptr<string> processStatus_ {};
-      // Indicates whether the operation is successful. If the operation fails, the Data parameter contains only the Success and Message parameters.
+      // Indicates whether the operation was successful. If the operation fails, Data contains only Success and Message.
       shared_ptr<bool> success_ {};
     };
 

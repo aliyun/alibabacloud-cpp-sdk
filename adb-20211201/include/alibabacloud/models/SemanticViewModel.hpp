@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The annotation for the semantic view
+    // The comment for the semantic view.
     shared_ptr<string> comment_ {};
-    // The YAML definition of the semantic view
+    // The YAML definition of the semantic view.
     shared_ptr<string> definition_ {};
-    // The vector retrieval match score (defaults to 1; during retrieval queries, it is a decimal between 0 and 1 representing vector similarity)
+    // The AISearch match score. The default value is 1. When you retrieve, the value is a decimal between 0 and 1 indicating the vector match score.
     shared_ptr<double> score_ {};
-    // The name of the semantic view
+    // The name of the semantic view.
     shared_ptr<string> viewName_ {};
-    // The schema where the semantic view resides
+    // The schema that contains the semantic view.
     shared_ptr<string> viewSchema_ {};
   };
 

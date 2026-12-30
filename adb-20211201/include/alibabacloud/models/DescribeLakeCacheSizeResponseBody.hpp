@@ -101,11 +101,11 @@ namespace Models
 
 
     protected:
-      // The size of the lake storage acceleration cache space, in GB.
+      // The size of the lake storage acceleration cache space. Unit: GB.
       shared_ptr<int64_t> capacity_ {};
       // The cluster ID.
       shared_ptr<string> DBClusterId_ {};
-      // The used capacity of the lake storage cache space, in GB.
+      // The used capacity of the lake storage cache space. Unit: GB.
       shared_ptr<int64_t> dataSize_ {};
       // Indicates whether lake storage acceleration is enabled.
       shared_ptr<bool> enableLakeCache_ {};

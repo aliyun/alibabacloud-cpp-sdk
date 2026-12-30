@@ -121,10 +121,10 @@ namespace Models
 
 
   protected:
-    // The type of the original monitoring dashboard from which the current monitoring dashboard is copied. Valid values:
+    // The type of the original monitoring view from which the current monitoring view is copied. Valid values:
     // 
-    // - **Basic**: basic dashboard.
-    // - **Advanced**: advanced dashboard.
+    // - **Basic**: basic view
+    // - **Advanced**: advanced view
     shared_ptr<string> createFromViewType_ {};
     // <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
     // <props="intl">The ID of the Data Lakehouse Edition cluster.
@@ -133,24 +133,24 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // Specifies whether to populate the keys from the original monitoring dashboard when viewing the monitoring dashboard. Valid values:
-    // - **true**
-    // - **false**
+    // Specifies whether to populate the keys completed in the original monitoring view when viewing the monitoring view. Valid values:
+    // - **true**: Yes.
+    // - **false**: No.
     shared_ptr<bool> fillOriginViewKeys_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The region ID.
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the supported regions and zones, including region IDs.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query information about supported regions and zones, including region IDs.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The details of the monitoring dashboard.
+    // The details of the monitoring view.
     // 
     // This parameter is required.
     shared_ptr<string> viewDetailShrink_ {};
-    // The name of the monitoring dashboard.
+    // The name of the monitoring view.
     // 
     // This parameter is required.
     shared_ptr<string> viewName_ {};

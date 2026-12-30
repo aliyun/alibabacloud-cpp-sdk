@@ -13,6 +13,7 @@ namespace Models
   class GetKnowledgeRecallRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const GetKnowledgeRecallRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(Config, config_);
       DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_TO_JSON(Images, images_);
       DARABONBA_PTR_TO_JSON(Path, path_);
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(User, user_);
     };
     friend void from_json(const Darabonba::Json& j, GetKnowledgeRecallRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(Config, config_);
       DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
       DARABONBA_PTR_FROM_JSON(Images, images_);
       DARABONBA_PTR_FROM_JSON(Path, path_);
@@ -43,9 +45,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->DBClusterId_ == nullptr
-        && this->images_ == nullptr && this->path_ == nullptr && this->question_ == nullptr && this->semanticRules_ == nullptr && this->tags_ == nullptr
-        && this->topk_ == nullptr && this->user_ == nullptr; };
+    virtual bool empty() const override { return this->config_ == nullptr
+        && this->DBClusterId_ == nullptr && this->images_ == nullptr && this->path_ == nullptr && this->question_ == nullptr && this->semanticRules_ == nullptr
+        && this->tags_ == nullptr && this->topk_ == nullptr && this->user_ == nullptr; };
+    // config Field Functions 
+    bool hasConfig() const { return this->config_ != nullptr;};
+    void deleteConfig() { this->config_ = nullptr;};
+    inline string getConfig() const { DARABONBA_PTR_GET_DEFAULT(config_, "") };
+    inline GetKnowledgeRecallRequest& setConfig(string config) { DARABONBA_PTR_SET_VALUE(config_, config) };
+
+
     // DBClusterId Field Functions 
     bool hasDBClusterId() const { return this->DBClusterId_ != nullptr;};
     void deleteDBClusterId() { this->DBClusterId_ = nullptr;};
@@ -103,11 +112,13 @@ namespace Models
 
 
   protected:
+    // The query configuration for retrieval. Use the k1=v1;k2=v2 format and separate configuration items with semicolons.
+    shared_ptr<string> config_ {};
     // The ID of the AnalyticDB for MySQL cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The array of images to search for image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image and the mime_type key to the image format. For more information, see the examples.
+    // The array of images to search for during image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image result and the mime_type key to the image format. For more information, see the examples.
     shared_ptr<string> images_ {};
     // The file path prefix. Only files that match the path prefix are retrieved.
     shared_ptr<string> path_ {};

@@ -135,11 +135,11 @@ namespace Models
     // <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
     // <props="intl">The ID of the Data Lakehouse Edition cluster.
     // 
-    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all clusters in the specified region.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all clusters in the target region.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The end time of the query. The end time must be later than the start time. Specify the time in the yyyy-MM-ddTHH:mmZ format.
+    // The end time of the query. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
@@ -159,7 +159,7 @@ namespace Models
     shared_ptr<bool> remote_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The start time of the query. Specify the time in the yyyy-MM-ddTHH:mmZ format.
+    // The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

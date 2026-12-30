@@ -157,11 +157,11 @@ namespace Models
 
 
     protected:
-      // The ID of the task.
+      // The ID of the APS task.
       shared_ptr<string> apsJobId_ {};
-      // The name of the task.
+      // The name of the APS task.
       shared_ptr<string> apsJobName_ {};
-      // The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
+      // The creation time. The format is yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> createTime_ {};
       // The synchronization latency.
       shared_ptr<int64_t> delay_ {};
@@ -248,15 +248,15 @@ namespace Models
 
 
   protected:
-    // The list of tasks.
+    // The list of APS tasks.
     shared_ptr<vector<DescribeApsJobsResponseBody::APSJobs>> APSJobs_ {};
     // The backend error code.
     shared_ptr<string> code_ {};
     // The HTTP status code. A status code of 200 indicates that the request was successful.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The additional information about the call result. Valid values:
-    // - If the request is normal, **Success** is returned. 
-    // - If the request is abnormal, a specific error code is returned.
+    // - If the request is successful, **Success** is returned. 
+    // - If the request fails, a specific error code is returned.
     shared_ptr<string> message_ {};
     // The page number.
     shared_ptr<string> pageNumber_ {};

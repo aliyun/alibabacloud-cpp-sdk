@@ -87,7 +87,7 @@ namespace Models
       shared_ptr<string> expireDate_ {};
       // The kernel version number of the cluster. Example: **3.1.9**.
       shared_ptr<string> kernelVersion_ {};
-      // The release time of the kernel version. The time format is yyyy-MM-DD HH:mm:ss.
+      // The release time of the kernel version. The time is in the yyyy-MM-DD HH:mm:ss format.
       shared_ptr<string> releaseDate_ {};
     };
 
@@ -130,7 +130,7 @@ namespace Models
     shared_ptr<string> expireDate_ {};
     // The kernel version number of the cluster. Example: **3.1.8**.
     shared_ptr<string> kernelVersion_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

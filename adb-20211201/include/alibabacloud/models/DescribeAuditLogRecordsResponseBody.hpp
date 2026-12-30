@@ -45,6 +45,8 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Items& obj) { 
         DARABONBA_PTR_TO_JSON(ConnId, connId_);
         DARABONBA_PTR_TO_JSON(DBName, DBName_);
+        DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
+        DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
         DARABONBA_PTR_TO_JSON(ExecuteTime, executeTime_);
         DARABONBA_PTR_TO_JSON(ExecuteTimestamp, executeTimestamp_);
         DARABONBA_PTR_TO_JSON(HasDiagnosticInfo, hasDiagnosticInfo_);
@@ -59,6 +61,8 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Items& obj) { 
         DARABONBA_PTR_FROM_JSON(ConnId, connId_);
         DARABONBA_PTR_FROM_JSON(DBName, DBName_);
+        DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
+        DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
         DARABONBA_PTR_FROM_JSON(ExecuteTime, executeTime_);
         DARABONBA_PTR_FROM_JSON(ExecuteTimestamp, executeTimestamp_);
         DARABONBA_PTR_FROM_JSON(HasDiagnosticInfo, hasDiagnosticInfo_);
@@ -82,9 +86,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->connId_ == nullptr
-        && this->DBName_ == nullptr && this->executeTime_ == nullptr && this->executeTimestamp_ == nullptr && this->hasDiagnosticInfo_ == nullptr && this->hostAddress_ == nullptr
-        && this->processID_ == nullptr && this->SQLText_ == nullptr && this->SQLType_ == nullptr && this->succeed_ == nullptr && this->totalTime_ == nullptr
-        && this->user_ == nullptr; };
+        && this->DBName_ == nullptr && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->executeTime_ == nullptr && this->executeTimestamp_ == nullptr
+        && this->hasDiagnosticInfo_ == nullptr && this->hostAddress_ == nullptr && this->processID_ == nullptr && this->SQLText_ == nullptr && this->SQLType_ == nullptr
+        && this->succeed_ == nullptr && this->totalTime_ == nullptr && this->user_ == nullptr; };
       // connId Field Functions 
       bool hasConnId() const { return this->connId_ != nullptr;};
       void deleteConnId() { this->connId_ = nullptr;};
@@ -97,6 +101,20 @@ namespace Models
       void deleteDBName() { this->DBName_ = nullptr;};
       inline string getDBName() const { DARABONBA_PTR_GET_DEFAULT(DBName_, "") };
       inline Items& setDBName(string DBName) { DARABONBA_PTR_SET_VALUE(DBName_, DBName) };
+
+
+      // errorCode Field Functions 
+      bool hasErrorCode() const { return this->errorCode_ != nullptr;};
+      void deleteErrorCode() { this->errorCode_ = nullptr;};
+      inline string getErrorCode() const { DARABONBA_PTR_GET_DEFAULT(errorCode_, "") };
+      inline Items& setErrorCode(string errorCode) { DARABONBA_PTR_SET_VALUE(errorCode_, errorCode) };
+
+
+      // errorMessage Field Functions 
+      bool hasErrorMessage() const { return this->errorMessage_ != nullptr;};
+      void deleteErrorMessage() { this->errorMessage_ = nullptr;};
+      inline string getErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(errorMessage_, "") };
+      inline Items& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
 
 
       // executeTime Field Functions 
@@ -172,11 +190,17 @@ namespace Models
     protected:
       // The communication ID.
       shared_ptr<string> connId_ {};
-      // The name of the database on which the target SQL statement is executed.
+      // The name of the database in which the target SQL statement is executed.
       shared_ptr<string> DBName_ {};
-      // The start time of the target SQL statement execution. The time is displayed in local time and in the yyyy-MM-dd HH:mm:ss format.
+      // - For Serverless SQL execution, this field is returned and indicates the error code if an exception occurs.
+      // - For data warehouse instance SQL execution, this field is not returned if an exception occurs.
+      shared_ptr<string> errorCode_ {};
+      // - For Serverless SQL execution, this field is returned and indicates the error message if an exception occurs.
+      // - For data warehouse instance SQL execution, this field is not returned if an exception occurs.
+      shared_ptr<string> errorMessage_ {};
+      // The start time when the target SQL statement is executed. The time is displayed in the local time zone and in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> executeTime_ {};
-      // The start time of the target SQL statement execution, represented as a millisecond timestamp.
+      // The start time when the target SQL statement is executed. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> executeTimestamp_ {};
       // Indicates whether diagnostic information is included.
       shared_ptr<bool> hasDiagnosticInfo_ {};
@@ -188,13 +212,13 @@ namespace Models
       shared_ptr<string> SQLText_ {};
       // The type of the target SQL statement.
       shared_ptr<string> SQLType_ {};
-      // Indicates whether the target SQL statement is executed successfully. Valid values:
-      // - **true**: The SQL statement is executed successfully.
-      // - **false**: The SQL statement fails to be executed.
+      // Indicates whether the target SQL statement is successfully executed. Valid values:
+      // - **true**: The execution is successful.
+      // - **false**: The execution fails.
       shared_ptr<string> succeed_ {};
-      // The execution duration of the target SQL statement. Unit: milliseconds (ms).
+      // The execution duration of the target SQL statement. Unit: milliseconds.
       shared_ptr<string> totalTime_ {};
-      // The username that executes the target SQL statement.
+      // The username of the user who executes the target SQL statement.
       shared_ptr<string> user_ {};
     };
 
@@ -245,8 +269,8 @@ namespace Models
 
 
   protected:
-    // <props="china">The cluster ID of an Enterprise Edition, Basic Edition, or Lakehouse Edition cluster.
-    // <props="intl">The cluster ID of a Lakehouse Edition cluster.
+    // <props="china">The ID of the cluster. The cluster is of Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+    // <props="intl">The ID of the Data Lakehouse Edition cluster.
     shared_ptr<string> DBClusterId_ {};
     // The list.
     shared_ptr<vector<DescribeAuditLogRecordsResponseBody::Items>> items_ {};
@@ -256,7 +280,7 @@ namespace Models
     shared_ptr<string> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<string> totalCount_ {};
   };
 

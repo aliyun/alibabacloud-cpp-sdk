@@ -51,7 +51,7 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The status of the built-in dataset. Valid values:
-    // - **SUCCEED**: Loaded successfully.
+    // - **SUCCEED**: Loaded.
     // 
     // - **INIT**: Loading.
     // 

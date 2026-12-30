@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The result returned by the node. Valid values:
+    // The node return result. Valid values:
     // - **true**: The current Resource Access Management (RAM) user is attached to a database account.
     // - **false**: The current Resource Access Management (RAM) user is not attached to a database account.
     shared_ptr<bool> result_ {};

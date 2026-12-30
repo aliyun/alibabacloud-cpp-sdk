@@ -133,13 +133,13 @@ namespace Models
 
 
     protected:
-      // Indicates whether **proportional default elastic scaling for the storage acceleration service (EIU)** is enabled.
+      // Indicates whether **Elastic IO Unit (EIU) proportional elastic scaling** is enabled.
       // Valid values:
-      // - true: Enabled. After this feature is enabled, storage resources scale in or out along with the elastic scaling of compute resources.
+      // - true: Enabled. After this feature is enabled, storage resources scale along with compute resources.
       // - false: Disabled.
-      // > Only one storage elastic plan with proportional default elastic scaling for the storage acceleration service (EIU) can be enabled for the entire cluster. After this type of elastic plan is enabled, no other storage elastic plans can be enabled.
+      // > Only one storage elastic plan with EIU proportional elastic scaling can be enabled for a cluster. After this type of elastic plan is enabled, no other storage elastic plans can be enabled.
       shared_ptr<bool> autoScale_ {};
-      // The cron expression, which indicates the scaling cycle and scaling time of the elastic plan.
+      // The cron expression, which specifies the scaling cycle and time of the elastic plan.
       shared_ptr<string> cronExpression_ {};
       // The name of the elastic plan.
       shared_ptr<string> elasticPlanName_ {};
@@ -182,7 +182,7 @@ namespace Models
   protected:
     // The elastic plan.
     shared_ptr<DescribeElasticPlanAttributeResponseBody::ElasticPlan> elasticPlan_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

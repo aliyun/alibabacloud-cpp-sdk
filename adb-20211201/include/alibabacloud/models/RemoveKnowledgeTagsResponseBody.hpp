@@ -87,13 +87,13 @@ namespace Models
 
 
     protected:
-      // The knowledge base file location.
+      // The location of the knowledge base file.
       shared_ptr<string> fileLocation_ {};
-      // The API message.
+      // The message returned by the API.
       shared_ptr<string> message_ {};
-      // The number of tags successfully deleted.
+      // The number of tags that were successfully deleted.
       shared_ptr<int32_t> removed_ {};
-      // Indicates whether the request is successful. Valid values:
+      // Indicates whether the request was successful. Valid values:
       // - **true**: Successful.
       // - **false**: Failed.
       shared_ptr<bool> success_ {};

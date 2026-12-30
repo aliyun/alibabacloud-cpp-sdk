@@ -142,7 +142,7 @@ namespace Models
       shared_ptr<string> reservedACU_ {};
       // The specifications of reserved storage resources.
       shared_ptr<int64_t> storageResource_ {};
-      // The zone ID of the cluster.
+      // The ID of the zone where the cluster is deployed.
       shared_ptr<string> zoneId_ {};
     };
 
@@ -219,7 +219,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The list of items.
+    // The list.
     shared_ptr<vector<DescribeAPSADBInstancesResponseBody::Items>> items_ {};
     // The additional information about the call result. Valid values:
     // - If the request is normal, **Success** is returned. 
@@ -235,7 +235,7 @@ namespace Models
     // - **true**: The call was successful.
     // - **false**: The call failed.
     shared_ptr<bool> success_ {};
-    // The total number of returned entries.
+    // The total number of entries returned.
     shared_ptr<string> totalCount_ {};
   };
 

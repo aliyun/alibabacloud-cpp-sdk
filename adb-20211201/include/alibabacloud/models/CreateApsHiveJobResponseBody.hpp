@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The API status code or POP error code.
+    // The operation status code or POP error code.
     shared_ptr<string> code_ {};
     // The data returned for the workload.
     shared_ptr<string> data_ {};
-    // The HTTP status code. A value of 200 indicates that the request was successful.
+    // The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.
     shared_ptr<string> httpStatusCode_ {};
-    // The additional information about the result. Valid values:
-    // - If the request was successful, **Success** is returned.
-    // - If the request failed, the specific error code is returned.
+    // The additional information about the call result. Valid values:
+    // - If the request is successful, Success is returned.
+    // - If an exception occurs, a specific error code is returned.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // - **True**: The request was successful.

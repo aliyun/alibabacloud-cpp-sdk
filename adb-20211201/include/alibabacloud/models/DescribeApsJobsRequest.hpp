@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The name of the task.
+    // The name of the APS task.
     shared_ptr<string> apsJobName_ {};
     // The end of the creation time range.
     shared_ptr<string> createTimeEnd_ {};

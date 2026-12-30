@@ -158,62 +158,43 @@ namespace Models
 
 
     protected:
-      // The amount of elastic resources.
-      // 
-      // > 
-      // 
-      // *   If Type is set to EXECUTOR, ElasticAcu indicates the amount of elastic resources in the current resource group.
-      // 
-      // *   If Type is set to WORKER, ElasticAcu indicates the total amount of elastic storage resources in the current cluster.
+      // The elastic resources.
+      // > - If Type is set to EXECUTOR, this parameter indicates the elastic resources of the current resource group.
+      // > - If Type is set to WORKER, this parameter indicates the total elastic storage resources of the current cluster.
       shared_ptr<string> elasticAcu_ {};
-      // The name of the scaling plan.
+      // The name of the elastic plan.
       shared_ptr<string> elasticPlanName_ {};
-      // The end time of the scaling plan job.
+      // The end time of the job.
       // 
-      // >  The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+      // > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> endTime_ {};
-      // The number of compute nodes or storage replica sets.
-      // 
-      // > 
-      // 
-      // *   If Type is set to EXECUTOR, InstanceSize indicates the number of compute nodes in the cluster.
-      // 
-      // *   If Type is set to EXECUTOR, InstanceSize indicates the number of storage replica sets in the cluster.
+      // The number of instances.
+      // > - If Type is set to EXECUTOR, this parameter indicates the current number of compute nodes.
+      // > - If Type is set to WORKER, this parameter indicates the number of storage replica sets in the current cluster.
       shared_ptr<int32_t> instanceSize_ {};
-      // The amount of reserved resources.
-      // 
-      // > 
-      // 
-      // *   If Type is set to EXECUTOR, ReserveAcu indicates the amount of reserved resources in the current resource group.
-      // 
-      // *   If Type is set to WORKER, ReserveAcu indicates the total amount of reserved storage resources in the current cluster.
+      // The reserved resources.
+      // > - If Type is set to EXECUTOR, this parameter indicates the reserved resources of the current resource group.
+      // > - If Type is set to WORKER, this parameter indicates the total reserved storage resources of the current cluster.
       shared_ptr<string> reserveAcu_ {};
       // The name of the resource group.
       shared_ptr<string> resourceGroupName_ {};
-      // The start time of the scaling plan job.
-      // 
-      // >  The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+      // The start time of the job.
+      // > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
       shared_ptr<string> startTime_ {};
-      // The state of the scaling plan job. Valid values:
-      // 
-      // *   RUNNING
-      // *   SUCCESSFUL
-      // *   FAILED
+      // The job status. Valid values:
+      // - RUNNING: The job is running.
+      // - SUCCESSFUL: The job succeeded.
+      // - FAILED: The job failed.
       shared_ptr<string> status_ {};
-      // The desired specifications of elastic resources after scaling.
+      // The target specifications.
       shared_ptr<string> targetSize_ {};
-      // The total amount of resources.
-      // 
-      // > 
-      // 
-      // *   If Type is set to EXECUTOR, TotalAcu indicates the total amount of computing resources in the current resource group.
-      // 
-      // *   If Type is set to WORKER, TotalAcu indicates the total amount of storage resources in the cluster.
+      // The total resources.
+      // > - If Type is set to EXECUTOR, this parameter indicates the total compute resources of the resource group.
+      // > - If Type is set to WORKER, this parameter indicates the total storage resources of the cluster.
       shared_ptr<string> totalAcu_ {};
-      // The type of the scaling plan job. Valid values:
-      // 
-      // *   EXECUTOR: the interactive resource group type, which indicates the computing resource type.
-      // *   WORKER: the EIU type.
+      // The elastic plan job type. Valid values:
+      // - EXECUTORE: The Interactive resource group type, which is the compute resource type.
+      // - WORKER: The storage acceleration service (EIU).
       shared_ptr<string> type_ {};
     };
 
@@ -257,7 +238,7 @@ namespace Models
 
 
   protected:
-    // The queried scaling plan jobs.
+    // The list of jobs.
     shared_ptr<vector<DescribeElasticPlanJobsResponseBody::Jobs>> jobs_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -265,7 +246,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of scaling plan jobs.
+    // The total number of jobs.
     shared_ptr<int32_t> totalCount_ {};
   };
 

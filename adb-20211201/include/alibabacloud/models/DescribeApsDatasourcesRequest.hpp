@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The ADB instance ID. This parameter is required when you invoke the operation. You can invoke the DescribeDBClusters operation to query the cluster ID in the target region.
+    // The ADB instance ID. This parameter is required. You can invoke the DescribeDBClusters operation to query the cluster ID in the target region.
     shared_ptr<string> DBClusterId_ {};
     // The name of the data source.
     shared_ptr<string> datasourceName_ {};
@@ -115,7 +115,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The page size.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

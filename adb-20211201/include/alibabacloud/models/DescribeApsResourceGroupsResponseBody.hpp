@@ -146,36 +146,27 @@ namespace Models
 
       protected:
         // Indicates whether the resource group is available. Valid values:
-        // 
-        // - **True**
-        // 
-        // - **False**
+        // - **True**: Available.
+        // - **False**: Unavailable.
         shared_ptr<bool> available_ {};
-        // The resource gradient values.
+        // The list of resource gradient values.
         shared_ptr<vector<int64_t>> cuOptions_ {};
         // The name of the resource group.
         shared_ptr<string> groupName_ {};
         // The type of the resource group. Valid values:
-        // 
         // - **Interactive**
-        // 
         // - **Job**
-        // 
-        // > For more information about resource groups in Data Lakehouse Edition, see [Resource groups](https://help.aliyun.com/document_detail/428610.html).
+        // > For more information about Data Lakehouse Edition resource groups, see [Resource group overview](https://help.aliyun.com/document_detail/428610.html).
         shared_ptr<string> groupType_ {};
-        // The remaining computing resources, in ACU.
+        // The remaining compute resource. Unit: ACU.
         shared_ptr<int32_t> leftComputeResource_ {};
-        // The maximum reserved computing resources, in ACU.
-        // 
-        // - If GroupType is **Interactive**, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 16 ACU.
-        // 
-        // - If GroupType is **Job**, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 8 ACU.
+        // The maximum reserved compute resource. Unit: ACU.
+        // - When GroupType is **Interactive**, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 16 ACU.
+        // - When GroupType is **Job**, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 8 ACU.
         shared_ptr<int32_t> maxComputeResource_ {};
-        // The minimum reserved computing resources, in ACU.
-        // 
-        // - If GroupType is **Interactive**, the minimum reserved computing resources are 16 ACU.
-        // 
-        // - If GroupType is **Job**, the minimum reserved computing resources are 0 ACU.
+        // The minimum reserved compute resource. Unit: ACU.
+        // - When GroupType is **Interactive**, the minimum reserved compute resource is 16 ACU.
+        // - When GroupType is **Job**, the minimum reserved compute resource is 0 ACU.
         shared_ptr<int32_t> minComputeResource_ {};
       };
 
@@ -198,13 +189,11 @@ namespace Models
 
 
     protected:
-      // The resource groups.
+      // The list of resource groups.
       shared_ptr<vector<Data::ResourceGroups>> resourceGroups_ {};
-      // The step size of the resource group, in ACU.
-      // 
-      // - If GroupType is **Interactive**, the step size is 16 ACU.
-      // 
-      // - If GroupType is **Job**, the step size is 8 ACU.
+      // The step size of the resource group. Unit: ACU.
+      // - When GroupType is **Interactive**, the step size is 16 ACU.
+      // - When GroupType is **Job**, the step size is 8 ACU.
       shared_ptr<int64_t> step_ {};
     };
 
@@ -248,23 +237,19 @@ namespace Models
 
 
   protected:
-    // The information about the resource groups.
+    // The list of resource group information.
     shared_ptr<DescribeApsResourceGroupsResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int64_t> httpStatusCode_ {};
-    // Additional information about the call. Valid values:
-    // 
-    // - Success is returned if the request is successful.
-    // 
-    // - An error code is returned if the request fails.
+    // The additional information about the call result. Valid values:
+    // - Success: The request is successful.
+    // - Specific error code: An exception occurred during the request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // - **True**
-    // 
-    // - **False**
+    // Indicates whether the request is successful. Valid values:
+    // - **True**: Successful.
+    // - **False**: Failed.
     shared_ptr<bool> success_ {};
   };
 

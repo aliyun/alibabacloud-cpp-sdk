@@ -66,7 +66,8 @@ namespace Models
 
 
   protected:
-    // The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.
+    // <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+    // <props="intl">The ID of the Data Lakehouse Edition cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
@@ -76,7 +77,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The name of the database.
     shared_ptr<string> schemaName_ {};
-    // The name of the table.
+    // The name of the table to query.
     shared_ptr<string> tableName_ {};
   };
 

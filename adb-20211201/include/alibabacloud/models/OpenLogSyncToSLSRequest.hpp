@@ -90,7 +90,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The Simple Log Service LogStore.
+    // The Simple Log Service Logstore.
     // 
     // This parameter is required.
     shared_ptr<string> targetLogStore_ {};

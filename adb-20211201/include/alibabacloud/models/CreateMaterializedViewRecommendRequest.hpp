@@ -175,7 +175,7 @@ namespace Models
     shared_ptr<string> description_ {};
     // The minimum number of slow queries matched by a pattern.
     shared_ptr<int32_t> minRewriteQueryCount_ {};
-    // The minimum number of patterns that can be accelerated.
+    // The minimum number of accelerable patterns.
     shared_ptr<int32_t> minRewriteQueryPattern_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -183,9 +183,9 @@ namespace Models
     shared_ptr<string> regionId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The scan time range. Unit: days. Default value: 3.
+    // The time range to scan, in days. Default value: 3.
     shared_ptr<int32_t> scanQueriesRange_ {};
-    // Valid only when SchedulingPolicy is set to weekly. Valid values:
+    // The days of the week when the task is scheduled. This parameter takes effect only when SchedulingPolicy is set to weekly. Valid values:
     // 
     // - Monday
     // - Tuesday
@@ -195,19 +195,18 @@ namespace Models
     // - Saturday
     // - Sunday
     // 
-    // Separate multiple days with commas.
+    // Separate multiple days with commas (,).
     shared_ptr<string> schedulingDay_ {};
-    // The recommendation policy. Valid values:
+    // The scheduling policy. Valid values:
     // 
-    // daily: scheduled on a daily basis.
-    // 
-    // weekly: scheduled on a weekly basis.
+    // - daily: Scheduled daily.
+    // - weekly: Scheduled weekly.
     // 
     // This parameter is required.
     shared_ptr<string> schedulingPolicy_ {};
     // The slow query threshold.
     shared_ptr<int32_t> slowQueryThreshold_ {};
-    // The execution time of the task. Format: HH:MM:SS.
+    // The execution time of the task. Specify the time in the HH:MM:SS format.
     // 
     // This parameter is required.
     shared_ptr<string> specifiedTime_ {};

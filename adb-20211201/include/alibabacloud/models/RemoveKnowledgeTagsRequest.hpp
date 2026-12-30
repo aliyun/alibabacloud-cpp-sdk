@@ -72,9 +72,9 @@ namespace Models
     shared_ptr<string> DBClusterId_ {};
     // The file ID.
     shared_ptr<string> fileId_ {};
-    // The knowledge base document location.
+    // The location of the knowledge base document.
     shared_ptr<string> fileLocation_ {};
-    // The JSON string of the tag array to be deleted.
+    // The JSON string of the array of tags to delete.
     shared_ptr<string> tags_ {};
   };
 

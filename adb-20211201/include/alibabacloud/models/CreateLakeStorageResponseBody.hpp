@@ -88,9 +88,9 @@ namespace Models
     shared_ptr<string> code_ {};
     // The details of cluster resource usage.
     shared_ptr<string> data_ {};
-    // The HTTP status code returned. 200 indicates that the request was successful.
+    // The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The explicit job ID returned if the creation operation is asynchronous.
+    // The job ID returned if the creation operation is implemented asynchronously.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

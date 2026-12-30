@@ -90,13 +90,13 @@ namespace Models
     shared_ptr<string> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The job ID returned if the creation API is implemented asynchronously.
+    // The explicit job ID returned if the creation API is implemented asynchronously.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful.
-    // - **true**: The call is successful.
-    // - **false**: The call failed.
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

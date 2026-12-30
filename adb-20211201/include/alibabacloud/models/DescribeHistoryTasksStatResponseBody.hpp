@@ -90,7 +90,7 @@ namespace Models
       // 
       // - **Failed**: Failed.
       // 
-      // - **Cancelling**: Cancelling.
+      // - **Cancelling**: Canceling.
       // 
       // - **Canceled**: Canceled.
       // 
@@ -195,12 +195,12 @@ namespace Models
       // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
       // The type of the access policy denial. Valid values:
-      // - **ImplicitDeny**: The resource owner has not configured a relevant access policy for the current user, and unauthorized operations are denied by default.
+      // - **ImplicitDeny**: The resource owner has not configured a relevant access policy for the current user. Unauthorized operations are denied by default.
       // - **ExplicitDeny**: The RAM policy configured by the resource owner explicitly denies the current user access to the corresponding resource.
       shared_ptr<string> noPermissionType_ {};
       // The type of the policy that caused the permission denial. Valid values:
       // - **ControlPolicy**: Control policy.
-      // - **SessionPolicy**: An additional permission policy added to the temporary token.
+      // - **SessionPolicy**: An additional permission policy attached to the temporary token.
       // - **AssumeRolePolicy**: The trust policy of the RAM role.
       // - **AccountLevelIdentityBasedPolicy**: The identity-access policy at the account level, including custom policies and system policies.
       // - **ResourceGroupLevelIdentityBasedPolicy**: The identity-access policy at the resource group level, including custom policies and system policies.
@@ -270,7 +270,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The list of tasks.
+    // The list of task information.
     shared_ptr<vector<DescribeHistoryTasksStatResponseBody::Items>> items_ {};
     // The additional information about the call result. Valid values:
     // 
@@ -280,8 +280,8 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // - **true**: Successful.
+    // - **false**: Failed.
     shared_ptr<bool> success_ {};
   };
 

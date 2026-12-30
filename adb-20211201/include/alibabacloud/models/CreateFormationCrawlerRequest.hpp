@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> crawlerInfo_ {};
-    // The ID of the ADB instance. This parameter specifies the resource-level scope of the operation.
+    // The ID of the AnalyticDB for MySQL instance. This parameter specifies the resource-level scope of the operation.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};

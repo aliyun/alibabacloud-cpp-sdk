@@ -23,6 +23,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ReservedNodeCount, reservedNodeCount_);
       DARABONBA_PTR_TO_JSON(ReservedNodeSize, reservedNodeSize_);
+      DARABONBA_PTR_TO_JSON(RoutingControllerNodeCountPaid, routingControllerNodeCountPaid_);
+      DARABONBA_PTR_TO_JSON(RoutingControllerNodeSize, routingControllerNodeSize_);
       DARABONBA_PTR_TO_JSON(StorageResource, storageResource_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyDBClusterRequest& obj) { 
@@ -36,6 +38,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ReservedNodeCount, reservedNodeCount_);
       DARABONBA_PTR_FROM_JSON(ReservedNodeSize, reservedNodeSize_);
+      DARABONBA_PTR_FROM_JSON(RoutingControllerNodeCountPaid, routingControllerNodeCountPaid_);
+      DARABONBA_PTR_FROM_JSON(RoutingControllerNodeSize, routingControllerNodeSize_);
       DARABONBA_PTR_FROM_JSON(StorageResource, storageResource_);
     };
     ModifyDBClusterRequest() = default ;
@@ -51,7 +55,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->AINodeNumber_ == nullptr
         && this->AINodeSpec_ == nullptr && this->computeResource_ == nullptr && this->DBClusterId_ == nullptr && this->enableDefaultResourcePool_ == nullptr && this->productForm_ == nullptr
-        && this->productVersion_ == nullptr && this->regionId_ == nullptr && this->reservedNodeCount_ == nullptr && this->reservedNodeSize_ == nullptr && this->storageResource_ == nullptr; };
+        && this->productVersion_ == nullptr && this->regionId_ == nullptr && this->reservedNodeCount_ == nullptr && this->reservedNodeSize_ == nullptr && this->routingControllerNodeCountPaid_ == nullptr
+        && this->routingControllerNodeSize_ == nullptr && this->storageResource_ == nullptr; };
     // AINodeNumber Field Functions 
     bool hasAINodeNumber() const { return this->AINodeNumber_ != nullptr;};
     void deleteAINodeNumber() { this->AINodeNumber_ = nullptr;};
@@ -122,6 +127,20 @@ namespace Models
     inline ModifyDBClusterRequest& setReservedNodeSize(string reservedNodeSize) { DARABONBA_PTR_SET_VALUE(reservedNodeSize_, reservedNodeSize) };
 
 
+    // routingControllerNodeCountPaid Field Functions 
+    bool hasRoutingControllerNodeCountPaid() const { return this->routingControllerNodeCountPaid_ != nullptr;};
+    void deleteRoutingControllerNodeCountPaid() { this->routingControllerNodeCountPaid_ = nullptr;};
+    inline int32_t getRoutingControllerNodeCountPaid() const { DARABONBA_PTR_GET_DEFAULT(routingControllerNodeCountPaid_, 0) };
+    inline ModifyDBClusterRequest& setRoutingControllerNodeCountPaid(int32_t routingControllerNodeCountPaid) { DARABONBA_PTR_SET_VALUE(routingControllerNodeCountPaid_, routingControllerNodeCountPaid) };
+
+
+    // routingControllerNodeSize Field Functions 
+    bool hasRoutingControllerNodeSize() const { return this->routingControllerNodeSize_ != nullptr;};
+    void deleteRoutingControllerNodeSize() { this->routingControllerNodeSize_ = nullptr;};
+    inline string getRoutingControllerNodeSize() const { DARABONBA_PTR_GET_DEFAULT(routingControllerNodeSize_, "") };
+    inline ModifyDBClusterRequest& setRoutingControllerNodeSize(string routingControllerNodeSize) { DARABONBA_PTR_SET_VALUE(routingControllerNodeSize_, routingControllerNodeSize) };
+
+
     // storageResource Field Functions 
     bool hasStorageResource() const { return this->storageResource_ != nullptr;};
     void deleteStorageResource() { this->storageResource_ = nullptr;};
@@ -134,15 +153,15 @@ namespace Models
     shared_ptr<int32_t> AINodeNumber_ {};
     // The AI node specifications.
     shared_ptr<string> AINodeSpec_ {};
-    // The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-    // > Include the unit when you specify this parameter.
+    // The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+    // > Specify the unit when you set this parameter.
     shared_ptr<string> computeResource_ {};
     // The ID of the Data Lakehouse Edition cluster.
     // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the ID of the Data Lakehouse Edition cluster.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:
+    // Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:
     // - true (default): Yes.
     // - false: No.
     shared_ptr<bool> enableDefaultResourcePool_ {};
@@ -150,21 +169,25 @@ namespace Models
     // - **IntegrationForm**: Integration form.
     // - **LegacyForm**: Data Lakehouse Edition.
     shared_ptr<string> productForm_ {};
-    // The target product version. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.
+    // The target product edition. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version, and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.
     shared_ptr<string> productVersion_ {};
     // The region ID.
     // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of the specified Data Lakehouse Edition cluster.
     shared_ptr<string> regionId_ {};
     // The number of reserved nodes. 
-    // - For Enterprise Edition, the default value is 3 and the step is 3.
+    // - For Enterprise Edition, the default value is 3, and the step size is 3.
     // - For Basic Edition, the default value is 1.
-    // > Specify this parameter only when ProductForm is set to IntegrationForm.
+    // > This parameter is required only when ProductForm is set to IntegrationForm.
     shared_ptr<int32_t> reservedNodeCount_ {};
     // The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.
-    // > Include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.
+    // > Specify the unit when you set this parameter. This parameter is required only when ProductForm is set to IntegrationForm.
     shared_ptr<string> reservedNodeSize_ {};
-    // The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-    // > Include the unit when you specify this parameter.
+    // The total number of paid routing controller (RC) nodes after the specification change. Valid values: 0 to 128. The actual available quantity is subject to instance limits. You can set this parameter to 0 when applicable, and free nodes are calculated separately. You can omit this parameter if you do not want to change the quantity. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must purchase at least one paid routing controller node and specify this parameter together with RoutingControllerNodeSize.
+    shared_ptr<int32_t> routingControllerNodeCountPaid_ {};
+    // The target specification of a single routing controller (RC) node after the specification change, in ACUs. Pass a pure numeric string. For example, `4` indicates 4 ACUs. The available specifications are subject to the sales configurations in the region where the instance resides. You can omit this parameter if you do not want to change the specification. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must specify this parameter together with RoutingControllerNodeCountPaid.
+    shared_ptr<string> routingControllerNodeSize_ {};
+    // The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step size: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+    // > Specify the unit when you set this parameter.
     shared_ptr<string> storageResource_ {};
   };
 

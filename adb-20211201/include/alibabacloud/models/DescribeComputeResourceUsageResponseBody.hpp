@@ -103,13 +103,12 @@ namespace Models
 
 
       protected:
-        // The resource usage metric. Valid values:
-        // 
-        // *   `TotalAcuNumber`: the total number of ACUs.
-        // *   `ReservedAcuNumber`: the number of ACUs for the reserved resources.
-        // *   `ReservedAcuUsageNumber`: the number of ACUs for the reserved resources that are used.
+        // The status of the corresponding metric value. Valid values:
+        // - `TotalAcuNumber`: The total number of ACU resources.
+        // - `ReservedAcuNumber`: The number of reserved ACU resources.
+        // - `ReservedAcuUsageNumber`: The number of used reserved ACU resources.
         shared_ptr<string> name_ {};
-        // The values of the metric at specific points in time.
+        // The list of values for the corresponding metric at each time point.
         shared_ptr<vector<string>> values_ {};
       };
 
@@ -160,17 +159,17 @@ namespace Models
 
 
     protected:
-      // The AnalyticDB compute unit (ACU) usage of the cluster.
+      // The ACU resource usage of the cluster.
       shared_ptr<vector<Data::AcuInfo>> acuInfo_ {};
       // The cluster ID.
       shared_ptr<string> DBClusterId_ {};
-      // The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+      // The end time of the query. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
       shared_ptr<string> endTime_ {};
       // The name of the resource group.
       shared_ptr<string> resourceGroupName_ {};
       // The type of the resource group.
       shared_ptr<string> resourceGroupType_ {};
-      // The start time of the query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+      // The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
       shared_ptr<string> startTime_ {};
     };
 
@@ -200,9 +199,9 @@ namespace Models
 
 
   protected:
-    // The HTTP status code.
+    // The status code or POP error code.
     shared_ptr<int32_t> code_ {};
-    // The queried resource usage.
+    // The returned data.
     shared_ptr<DescribeComputeResourceUsageResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

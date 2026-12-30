@@ -99,21 +99,18 @@ namespace Models
 
 
     protected:
-      // The ID of the download task.
+      // The download task ID.
       shared_ptr<int64_t> downloadId_ {};
-      // The exception message returned if the download task fails.
+      // The exception message returned when the download task fails.
       shared_ptr<string> exceptionMsg_ {};
       // The name of the downloaded file.
       shared_ptr<string> fileName_ {};
       // The task status. Valid values:
-      // 
-      // - **running**: The task is in progress.
-      // 
-      // - **finished**: The task is complete.
-      // 
-      // - **failed**: The task failed.
+      // - **running**: Downloading.
+      // - **finished**: Completed.
+      // - **failed**: Failed.
       shared_ptr<string> status_ {};
-      // The download URL of the result file.
+      // The file download URL.
       shared_ptr<string> url_ {};
     };
 
@@ -143,9 +140,9 @@ namespace Models
 
 
   protected:
-    // The authentication failure message.
+    // The authentication failure information.
     shared_ptr<string> accessDeniedDetail_ {};
-    // A list of download tasks.
+    // The details.
     shared_ptr<vector<DescribeDownloadRecordsResponseBody::Records>> records_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -95,18 +95,13 @@ namespace Models
 
   protected:
     // The cluster ID.
-    // 
-    // >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+    // > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The name of the scaling plan.
-    // 
-    // > 
-    // 
-    // *   If you do not specify this parameter, all scaling plans of the cluster are queried.
-    // 
-    // *   You can call the [DescribeElasticPlans](https://help.aliyun.com/document_detail/601334.html) operation to query the names of scaling plans.
+    // The name of the elastic plan.
+    // > - If you do not specify the elastic plan name, all elastic plans are queried.
+    // - You can call the [DescribeElasticPlans](https://help.aliyun.com/document_detail/601334.html) operation to view the elastic plan names of the cluster.
     shared_ptr<string> elasticPlanName_ {};
     // The page number.
     // 
@@ -117,22 +112,16 @@ namespace Models
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
     // The name of the resource group.
-    // 
-    // > 
-    // 
-    // *   If you do not specify this parameter, the scaling plans of all resource groups are queried, including the interactive resource group and elastic I/O unit (EIU) types.
-    // 
-    // *   You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the resource group name for a cluster.
+    // > - If you do not specify this parameter, elastic plans of all resource groups are queried, including the Interactive resource group type and the storage acceleration service (EIU).
+    // - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the resource group names of the cluster.
     shared_ptr<string> resourceGroupName_ {};
-    // The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+    // The start time. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format.
     shared_ptr<string> startTime_ {};
-    // The state of the scaling plan job. Valid values:
-    // 
-    // *   RUNNING
-    // *   SUCCESSFUL
-    // *   FAILED
-    // 
-    // >  If you do not specify this parameter, the scaling plans in all states are queried.
+    // The job status. Valid values:
+    // - RUNNING: The job is running.
+    // - SUCCESSFUL: The job succeeded.
+    // - FAILED: The job failed.
+    // > If you do not specify this parameter, elastic plans in all statuses are queried.
     shared_ptr<string> status_ {};
   };
 

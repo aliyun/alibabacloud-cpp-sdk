@@ -181,7 +181,7 @@ namespace Models
 
 
       protected:
-        // The time when the file was added to the knowledge base. The time is in the yyyy-MM-dd HH:mm:ss format.
+        // The time when the file was added to the knowledge base. The format is yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> createdAt_ {};
         // The ID of the file.
         shared_ptr<int64_t> fileId_ {};
@@ -189,7 +189,7 @@ namespace Models
         shared_ptr<int64_t> fileSizeBytes_ {};
         // The OSS URL of the file.
         shared_ptr<string> fileUrl_ {};
-        // The format of the file.
+        // The format.
         shared_ptr<string> format_ {};
         // Indicates whether the file is a directory.
         shared_ptr<bool> isDirectory_ {};
@@ -201,11 +201,11 @@ namespace Models
         shared_ptr<string> processMessage_ {};
         // The status of the file in the knowledge base. Valid values:
         // 
-        // - Processing: The file is being processed.
+        // - Processing: In progress.
         // 
-        // - Finished: The file has been processed.
+        // - Finished: Completed.
         shared_ptr<string> processStatus_ {};
-        // The time when the file was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+        // The update time. The format is yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> updatedAt_ {};
       };
 
@@ -262,13 +262,13 @@ namespace Models
       shared_ptr<string> message_ {};
       // The current page number.
       shared_ptr<int32_t> page_ {};
-      // The number of entries per page.
+      // The number of records per page.
       shared_ptr<int32_t> pageSize_ {};
       // Indicates whether the request is successful. Valid values:
-      // - **true**: The request is successful.
-      // - **false**: The request fails.
+      // - **true**: Successful.
+      // - **false**: Failed.
       shared_ptr<bool> success_ {};
-      // The total number of entries.
+      // The total number of records.
       shared_ptr<int64_t> total_ {};
     };
 

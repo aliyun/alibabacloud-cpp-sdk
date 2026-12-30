@@ -243,9 +243,9 @@ namespace Models
 
 
     protected:
-      // The advanced configuration.
+      // The advanced configurations.
       shared_ptr<string> advancedConfig_ {};
-      // The handling strategy for databases or tables with the same name in the destination.
+      // The handling strategy for databases or tables with the same name at the destination.
       shared_ptr<string> conflictStrategy_ {};
       // The creation time.
       shared_ptr<string> createTime_ {};

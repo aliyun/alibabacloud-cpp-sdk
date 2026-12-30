@@ -260,9 +260,9 @@ namespace Models
     // - MultiCluster
     // - AI
     shared_ptr<string> classification_ {};
-    // The reserved parameter. This parameter is not applicable.
+    // The reserved parameter.
     shared_ptr<string> clusterMode_ {};
-    // The reserved parameter. This parameter is not applicable.
+    // The reserved parameter.
     shared_ptr<string> clusterSizeResource_ {};
     // The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
     // 
@@ -295,7 +295,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groupType_ {};
-    // The reserved parameter. This parameter is not applicable.
+    // The reserved parameter.
     shared_ptr<int32_t> maxClusterCount_ {};
     // The maximum reserved computing resources, in ACUs.
     // - If the resource group type is Interactive, the maximum reserved computing resources are the currently unallocated resources of the cluster, and the step size is 16 ACUs.
@@ -303,7 +303,7 @@ namespace Models
     shared_ptr<string> maxComputeResource_ {};
     // The maximum number of GPUs.
     shared_ptr<int32_t> maxGpuQuantity_ {};
-    // The reserved parameter. This parameter is not applicable.
+    // The reserved parameter.
     shared_ptr<int32_t> minClusterCount_ {};
     // The minimum reserved computing resources, in ACUs.
     // - If the resource group type is Interactive, the minimum reserved computing resources are 16 ACUs.
@@ -318,16 +318,16 @@ namespace Models
     // 
     // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612393.html) operation to query the region ID of an AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
     shared_ptr<string> regionId_ {};
-    // The job routing rules.
+    // The job delivery rules.
     shared_ptr<string> rulesShrink_ {};
-    // The scale-out policy for the resource group. Valid values:
-    // - AutoScaling: enables the AutoScaling policy for auto scaling.
-    // - Disable: disables auto scaling.
-    // - MultiCluster: enables the MultiCluster policy for auto scaling.
+    // The scale-out policy of the resource group. Valid values:
+    // - AutoScaling: enables the AutoScaling auto-elastic policy.
+    // - Disable: disables auto-elasticity.
+    // - MultiCluster: enables the MultiCluster auto-elastic policy.
     shared_ptr<string> scalePolicy_ {};
     // The specification name.
     shared_ptr<string> specName_ {};
-    // The name of the target resource group.
+    // The name of the destination resource group.
     shared_ptr<string> targetResourceGroupName_ {};
   };
 

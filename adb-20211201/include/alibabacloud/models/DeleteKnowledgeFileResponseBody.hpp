@@ -82,9 +82,9 @@ namespace Models
       shared_ptr<string> fileLocation_ {};
       // The message.
       shared_ptr<string> message_ {};
-      // Indicates whether the request is successful. Valid values:
-      // - **true**: The request is successful.
-      // - **false**: The request fails.
+      // Specifies whether the request is successful. Valid values:
+      // - **true**: Successful.
+      // - **false**: Failed.
       shared_ptr<bool> success_ {};
     };
 

@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The response data.
     shared_ptr<SparkBatchSQL> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

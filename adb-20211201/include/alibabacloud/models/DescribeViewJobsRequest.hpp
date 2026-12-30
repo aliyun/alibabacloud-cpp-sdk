@@ -116,7 +116,7 @@ namespace Models
     shared_ptr<string> DBClusterId_ {};
     // The owner.
     shared_ptr<string> filterOwner_ {};
-    // The name of the view.
+    // The view name.
     shared_ptr<string> filterViewName_ {};
     // The view type. Valid values:
     // - VIRTUAL_VIEW
@@ -126,7 +126,7 @@ namespace Models
     // The sort field. Valid values for the sort order:
     // - Asc
     // - Desc
-    // Valid values for the field:
+    // Valid values for the sort field:
     // - StartTime
     // - EndTime
     // - ScheduledStartTime
@@ -137,7 +137,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The name of the database.
+    // The database name.
     shared_ptr<string> schemaName_ {};
   };
 

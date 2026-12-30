@@ -137,7 +137,7 @@ namespace Models
       shared_ptr<string> project_ {};
       // The region ID of the source cluster.
       shared_ptr<string> sourceRegionId_ {};
-      // The Simple Log Service (SLS) Logstore.
+      // The SLS Logstore name.
       shared_ptr<string> store_ {};
     };
 
@@ -215,7 +215,7 @@ namespace Models
 
 
     protected:
-      // The endpoint of the read-only instance.
+      // The connection endpoint of the ApsaraDB RDS for MySQL read-only instance, in the format of jdbc:mysql://<hostname>:<port>. Replace the hostname and port in the example with actual values.
       shared_ptr<string> connectUrl_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
@@ -257,7 +257,7 @@ namespace Models
 
 
     protected:
-      // The OceanBase cluster ID.
+      // **[Deprecated]** The PolarDB-X instance ID. This parameter is not required.
       shared_ptr<string> instanceId_ {};
     };
 
@@ -372,7 +372,7 @@ namespace Models
       shared_ptr<string> acrossRole_ {};
       // The cross-account UID.
       shared_ptr<string> acrossUid_ {};
-      // The private custom RDS endpoint.
+      // The connection endpoint of the PolarDB for MySQL data source, in the format of jdbc:polar://<hostname>:<port>. Replace the hostname and port in the example with actual values.
       shared_ptr<string> connectUrl_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
@@ -497,7 +497,7 @@ namespace Models
     protected:
       // The instance ID.
       shared_ptr<string> clusterId_ {};
-      // The host configuration.
+      // The IP address and hostname mapping for the Hive data source. Separate the IP address and hostname in each pair with a space, and separate multiple pairs with commas. Replace the IP address and hostname in the example with actual values.
       shared_ptr<string> hostConfig_ {};
       // The metastore endpoint.
       shared_ptr<string> metaStoreUri_ {};
@@ -685,7 +685,7 @@ namespace Models
     shared_ptr<string> mode_ {};
     // The PolarDB for MySQL data source information.
     shared_ptr<CreateApsDatasoureRequest::PolarDBMysqlInfo> polarDBMysqlInfo_ {};
-    // The PolarDB-X data source information.
+    // **[Deprecated]** The PolarDB-X data source information. This parameter is not required.
     shared_ptr<CreateApsDatasoureRequest::PolarDBXInfo> polarDBXInfo_ {};
     // The ApsaraDB RDS for MySQL data source information.
     shared_ptr<CreateApsDatasoureRequest::RdsMysqlInfo> rdsMysqlInfo_ {};

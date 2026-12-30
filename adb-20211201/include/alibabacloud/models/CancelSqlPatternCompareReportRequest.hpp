@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The AnalyticDB for MySQL instance ID.
+    // The ID of the AnalyticDB for MySQL instance.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The SQL Pattern comparison report ID.
+    // The ID of the SQL pattern comparison report.
     // 
     // This parameter is required.
     shared_ptr<int64_t> reportId_ {};

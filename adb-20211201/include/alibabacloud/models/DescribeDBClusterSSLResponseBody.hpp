@@ -66,16 +66,15 @@ namespace Models
 
 
   protected:
-    // The endpoint that is protected by SSL encryption.
+    // The SSL-protected connection endpoint.
     shared_ptr<string> connectionString_ {};
-    // The validity period of the SSL certificate. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+    // The validity period of the SSL certificate. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
     shared_ptr<string> expireTime_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether SSL encryption is enabled. Default value: true. Valid values:
-    // 
-    // *   true: enabled
-    // *   false: disabled
+    // Specifies whether SSL is enabled. Valid values: 
+    // - true: Enabled.
+    // - false: Disabled.
     shared_ptr<bool> SSLEnabled_ {};
   };
 
