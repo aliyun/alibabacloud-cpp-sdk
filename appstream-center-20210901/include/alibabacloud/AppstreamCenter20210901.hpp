@@ -2320,7 +2320,7 @@ namespace AppstreamCenter20210901
       Models::ListModelTemplatesResponse listModelTemplates(const Models::ListModelTemplatesRequest &request);
 
       /**
-       * @summary Queries the resource specifications available for purchase when creating a delivery group.
+       * @summary Queries the available resource specifications for purchase when creating a delivery group.
        *
        * @param request ListNodeInstanceTypeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2329,7 +2329,7 @@ namespace AppstreamCenter20210901
       Models::ListNodeInstanceTypeResponse listNodeInstanceTypeWithOptions(const Models::ListNodeInstanceTypeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the resource specifications available for purchase when creating a delivery group.
+       * @summary Queries the available resource specifications for purchase when creating a delivery group.
        *
        * @param request ListNodeInstanceTypeRequest
        * @return ListNodeInstanceTypeResponse

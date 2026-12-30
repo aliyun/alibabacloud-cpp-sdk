@@ -19,12 +19,22 @@ namespace AppstreamCenter20210901
 {
 
 AlibabaCloud::AppstreamCenter20210901::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "appstream-center";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("appstream-center", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -6929,7 +6939,7 @@ ListModelTemplatesResponse Client::listModelTemplates(const ListModelTemplatesRe
 }
 
 /**
- * @summary Queries the resource specifications available for purchase when creating a delivery group.
+ * @summary Queries the available resource specifications for purchase when creating a delivery group.
  *
  * @param request ListNodeInstanceTypeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7036,7 +7046,7 @@ ListNodeInstanceTypeResponse Client::listNodeInstanceTypeWithOptions(const ListN
 }
 
 /**
- * @summary Queries the resource specifications available for purchase when creating a delivery group.
+ * @summary Queries the available resource specifications for purchase when creating a delivery group.
  *
  * @param request ListNodeInstanceTypeRequest
  * @return ListNodeInstanceTypeResponse

@@ -44,6 +44,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const NodeInstanceTypeModels& obj) { 
         DARABONBA_PTR_TO_JSON(Cpu, cpu_);
         DARABONBA_PTR_TO_JSON(EcsGpuMemory, ecsGpuMemory_);
+        DARABONBA_PTR_TO_JSON(FixedSystemDiskSize, fixedSystemDiskSize_);
         DARABONBA_PTR_TO_JSON(Gpu, gpu_);
         DARABONBA_PTR_TO_JSON(GpuMemory, gpuMemory_);
         DARABONBA_PTR_TO_JSON(GpuSpec, gpuSpec_);
@@ -58,6 +59,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, NodeInstanceTypeModels& obj) { 
         DARABONBA_PTR_FROM_JSON(Cpu, cpu_);
         DARABONBA_PTR_FROM_JSON(EcsGpuMemory, ecsGpuMemory_);
+        DARABONBA_PTR_FROM_JSON(FixedSystemDiskSize, fixedSystemDiskSize_);
         DARABONBA_PTR_FROM_JSON(Gpu, gpu_);
         DARABONBA_PTR_FROM_JSON(GpuMemory, gpuMemory_);
         DARABONBA_PTR_FROM_JSON(GpuSpec, gpuSpec_);
@@ -293,31 +295,31 @@ namespace Models
 
 
       protected:
-        // The default inference engine for the model under the current specification. This parameter is empty if not configured.
+        // The default inference engine of the model under the current specification. This parameter is empty when not configured.
         shared_ptr<string> defaultInferenceEngine_ {};
-        // The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.
+        // The model description returned in the requested language. This parameter falls back to zh-CN when the corresponding text is missing.
         shared_ptr<string> description_ {};
-        // The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.
+        // The model display properties for the current specification, such as the output resolution and the reference duration for video generation.
         Darabonba::Json displayProperties_ {};
-        // The reference first token latency, in seconds. This parameter is empty if not evaluated.
+        // The reference first token latency, in seconds. This parameter is empty when not evaluated.
         shared_ptr<double> firstTokenLatencySeconds_ {};
-        // The ID of the central image used by the model for the current specification.
+        // The ID of the central image used by the model under the current specification.
         shared_ptr<string> imageId_ {};
         // The list of input modalities.
         shared_ptr<vector<string>> inputModalities_ {};
-        // The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
+        // The reference input processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.
         shared_ptr<int64_t> machineInputTokensPerSecond_ {};
-        // The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
+        // The reference output processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.
         shared_ptr<int64_t> machineOutputTokensPerSecond_ {};
-        // The default maximum context, in tokens.
+        // The default maximum context length, in tokens.
         shared_ptr<int64_t> maxModelLen_ {};
-        // The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.
+        // The upper limit of the configurable maximum contextual length, in tokens, including the border.
         shared_ptr<int64_t> maxModelLenMax_ {};
-        // The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.
+        // The lower limit of the configurable maximum contextual length, in tokens, including the border.
         shared_ptr<int64_t> maxModelLenMin_ {};
-        // The upper limit of the configurable maximum concurrency. The boundary value is included.
+        // The upper limit of the configurable maximum concurrency, inclusive.
         shared_ptr<int32_t> maxNumSeqsMax_ {};
-        // The lower limit of the configurable maximum concurrency. The boundary value is included.
+        // The lower limit of the configurable maximum concurrency, inclusive.
         shared_ptr<int32_t> maxNumSeqsMin_ {};
         // The model ID.
         shared_ptr<string> modelId_ {};
@@ -325,7 +327,7 @@ namespace Models
         shared_ptr<string> modelName_ {};
         // The list of output modalities.
         shared_ptr<vector<string>> outputModalities_ {};
-        // Specifies whether the current specification is recommended for the model. The default value is false if not configured.
+        // Specifies whether the model is recommended to use the current specification. The default value is false when not configured.
         shared_ptr<bool> recommended_ {};
         // The recommended maximum concurrency.
         shared_ptr<int32_t> recommendedMaxNumSeqs_ {};
@@ -336,9 +338,9 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->cpu_ == nullptr
-        && this->ecsGpuMemory_ == nullptr && this->gpu_ == nullptr && this->gpuMemory_ == nullptr && this->gpuSpec_ == nullptr && this->maxCapacity_ == nullptr
-        && this->memory_ == nullptr && this->nodeInstanceType_ == nullptr && this->nodeInstanceTypeFamily_ == nullptr && this->nodeTypeName_ == nullptr && this->requestId_ == nullptr
-        && this->wuyingServerModelMetaInfo_ == nullptr; };
+        && this->ecsGpuMemory_ == nullptr && this->fixedSystemDiskSize_ == nullptr && this->gpu_ == nullptr && this->gpuMemory_ == nullptr && this->gpuSpec_ == nullptr
+        && this->maxCapacity_ == nullptr && this->memory_ == nullptr && this->nodeInstanceType_ == nullptr && this->nodeInstanceTypeFamily_ == nullptr && this->nodeTypeName_ == nullptr
+        && this->requestId_ == nullptr && this->wuyingServerModelMetaInfo_ == nullptr; };
       // cpu Field Functions 
       bool hasCpu() const { return this->cpu_ != nullptr;};
       void deleteCpu() { this->cpu_ = nullptr;};
@@ -351,6 +353,13 @@ namespace Models
       void deleteEcsGpuMemory() { this->ecsGpuMemory_ = nullptr;};
       inline int32_t getEcsGpuMemory() const { DARABONBA_PTR_GET_DEFAULT(ecsGpuMemory_, 0) };
       inline NodeInstanceTypeModels& setEcsGpuMemory(int32_t ecsGpuMemory) { DARABONBA_PTR_SET_VALUE(ecsGpuMemory_, ecsGpuMemory) };
+
+
+      // fixedSystemDiskSize Field Functions 
+      bool hasFixedSystemDiskSize() const { return this->fixedSystemDiskSize_ != nullptr;};
+      void deleteFixedSystemDiskSize() { this->fixedSystemDiskSize_ = nullptr;};
+      inline int32_t getFixedSystemDiskSize() const { DARABONBA_PTR_GET_DEFAULT(fixedSystemDiskSize_, 0) };
+      inline NodeInstanceTypeModels& setFixedSystemDiskSize(int32_t fixedSystemDiskSize) { DARABONBA_PTR_SET_VALUE(fixedSystemDiskSize_, fixedSystemDiskSize) };
 
 
       // gpu Field Functions 
@@ -428,32 +437,34 @@ namespace Models
     protected:
       // The number of vCPUs.
       shared_ptr<string> cpu_ {};
-      // The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.
+      // The GPU memory capacity of a single full card, in MB. This parameter is empty when not configured.
       shared_ptr<int32_t> ecsGpuMemory_ {};
+      // The fixed system cloud disk size of the instance type, in GiB. This parameter is not returned if the size is not limited.
+      shared_ptr<int32_t> fixedSystemDiskSize_ {};
       // The number of GPUs.
       shared_ptr<string> gpu_ {};
       // The size of the GPU memory, in MB.
       shared_ptr<int64_t> gpuMemory_ {};
-      // The GPU model for specifications with optional models.
+      // The GPU model for the optional model specification.
       shared_ptr<string> gpuSpec_ {};
-      // The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
+      // The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the user experience of the application may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
       // 
-      // - appstreaming.general.2c4g: 1.
-      // - appstreaming.general.4c8g: 1 to 2.
-      // - appstreaming.general.8c16g: 1 to 4.
-      // - appstreaming.vgpu.8c16g.4g: 1 to 4.
-      // - appstreaming.vgpu.8c31g.16g: 1 to 4.
-      // - appstreaming.vgpu.14c93g.12g: 1 to 7.
-      // - appstreaming.vgpu.4c10g.2gt4: 1 to 2.
-      // - appstreaming.vgpu.4c16g.2ga10: 1 to 2.
-      // - appstreaming.vgpu.8c16g.4g: 1 to 4.
-      // - appstreaming.vgpu.8c31g.16g: 1 to 4.
-      // - appstreaming.vgpu.8c16g.4gt4: 1 to 4.
-      // - appstreaming.vgpu.8c32g.4ga10: 1 to 4.
-      // - appstreaming.vgpu.12c46g.11g28: 1 to 6.
-      // - appstreaming.vgpu.14c93g.12g: 1 to 7.
-      // - appstreaming.vgpu.16c32g.8g: 1 to 8.
-      // - appstreaming.vgpu.16c62g.8ga10: 1 to 8.
+      // - appstreaming.general.2c4g: 1
+      // - appstreaming.general.4c8g: 1 to 2
+      // - appstreaming.general.8c16g: 1 to 4
+      // - appstreaming.vgpu.8c16g.4g: 1 to 4
+      // - appstreaming.vgpu.8c31g.16g: 1 to 4
+      // - appstreaming.vgpu.14c93g.12g: 1 to 7
+      // - appstreaming.vgpu.4c10g.2gt4: 1 to 2
+      // - appstreaming.vgpu.4c16g.2ga10: 1 to 2
+      // - appstreaming.vgpu.8c16g.4g: 1 to 4
+      // - appstreaming.vgpu.8c31g.16g: 1 to 4
+      // - appstreaming.vgpu.8c16g.4gt4: 1 to 4
+      // - appstreaming.vgpu.8c32g.4ga10: 1 to 4
+      // - appstreaming.vgpu.12c46g.11g28: 1 to 6
+      // - appstreaming.vgpu.14c93g.12g: 1 to 7
+      // - appstreaming.vgpu.16c32g.8g: 1 to 8
+      // - appstreaming.vgpu.16c62g.8ga10: 1 to 8
       shared_ptr<int32_t> maxCapacity_ {};
       // The memory size. Unit: MB.
       shared_ptr<int64_t> memory_ {};
@@ -465,7 +476,7 @@ namespace Models
       shared_ptr<string> nodeTypeName_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
-      // The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.
+      // The deployment parameters of the selected model under the current specification. This parameter is returned when a model is selected.
       shared_ptr<NodeInstanceTypeModels::WuyingServerModelMetaInfo> wuyingServerModelMetaInfo_ {};
     };
 
@@ -511,7 +522,7 @@ namespace Models
   protected:
     // The list of resource specifications.
     shared_ptr<vector<ListNodeInstanceTypeResponseBody::NodeInstanceTypeModels>> nodeInstanceTypeModels_ {};
-    // The current page number of the query results.
+    // The page number of the current query results.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of query results per page.
     shared_ptr<int32_t> pageSize_ {};

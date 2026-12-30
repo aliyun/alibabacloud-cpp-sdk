@@ -213,19 +213,19 @@ namespace Models
 
 
   protected:
-    // The region ID of the resource. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
+    // The ID of the region to which the resource belongs. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
     shared_ptr<string> bizRegionId_ {};
-    // This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+    // The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
     shared_ptr<int32_t> bizType_ {};
-    // The billing method. When pay-as-you-go purchases are disabled for WUYING Model Server, purchase queries are filtered by PrePaid by default. If you specify PostPaid, an empty list is returned.
+    // The billing method.
     shared_ptr<string> chargeType_ {};
     // The number of CPU cores.
     shared_ptr<float> cpu_ {};
     // The number of GPUs.
     shared_ptr<float> gpu_ {};
-    // The GPU memory size. This value is applicable to GPU-accelerated cloud computers. Unit: MB.
+    // The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.
     shared_ptr<int32_t> gpuMemory_ {};
-    // The GPU model for exact match. This parameter takes effect only when you configure WUYING Model Server by model.
+    // The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a WUYING Model Server by model.
     shared_ptr<string> gpuSpec_ {};
     // The current specification of the instance to be modified.
     shared_ptr<string> instanceTypeForModify_ {};
@@ -233,7 +233,7 @@ namespace Models
     shared_ptr<string> language_ {};
     // The memory size. Unit: MB.
     shared_ptr<int32_t> memory_ {};
-    // The model ID. Specify this parameter when you configure WUYING Model Server by model.
+    // The model ID. This parameter is required when you configure a WUYING Model Server by model.
     shared_ptr<string> modelId_ {};
     // The resource specification type to query. If you do not specify this parameter, all specification types are returned.
     shared_ptr<string> nodeInstanceType_ {};
@@ -245,11 +245,11 @@ namespace Models
     shared_ptr<string> orderType_ {};
     // The supported operating system type.
     shared_ptr<string> osType_ {};
-    // The page number of the returned results.
+    // The page number of the query result to return.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Valid values: 1 to 100.
+    // The number of entries to return on each page. Valid values: 1 to 100.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
