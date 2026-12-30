@@ -45,6 +45,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Permission, permission_);
         DARABONBA_PTR_TO_JSON(PublishedVersion, publishedVersion_);
         DARABONBA_PTR_TO_JSON(Revision, revision_);
+        DARABONBA_PTR_TO_JSON(ThumbnailUrl, thumbnailUrl_);
         DARABONBA_PTR_TO_JSON(Title, title_);
       };
       friend void from_json(const Darabonba::Json& j, Dashboard& obj) { 
@@ -57,6 +58,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Permission, permission_);
         DARABONBA_PTR_FROM_JSON(PublishedVersion, publishedVersion_);
         DARABONBA_PTR_FROM_JSON(Revision, revision_);
+        DARABONBA_PTR_FROM_JSON(ThumbnailUrl, thumbnailUrl_);
         DARABONBA_PTR_FROM_JSON(Title, title_);
       };
       Dashboard() = default ;
@@ -72,7 +74,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->dashboardId_ == nullptr
         && this->description_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->latestVersion_ == nullptr && this->name_ == nullptr
-        && this->permission_ == nullptr && this->publishedVersion_ == nullptr && this->revision_ == nullptr && this->title_ == nullptr; };
+        && this->permission_ == nullptr && this->publishedVersion_ == nullptr && this->revision_ == nullptr && this->thumbnailUrl_ == nullptr && this->title_ == nullptr; };
       // dashboardId Field Functions 
       bool hasDashboardId() const { return this->dashboardId_ != nullptr;};
       void deleteDashboardId() { this->dashboardId_ = nullptr;};
@@ -136,6 +138,13 @@ namespace Models
       inline Dashboard& setRevision(string revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
 
 
+      // thumbnailUrl Field Functions 
+      bool hasThumbnailUrl() const { return this->thumbnailUrl_ != nullptr;};
+      void deleteThumbnailUrl() { this->thumbnailUrl_ = nullptr;};
+      inline string getThumbnailUrl() const { DARABONBA_PTR_GET_DEFAULT(thumbnailUrl_, "") };
+      inline Dashboard& setThumbnailUrl(string thumbnailUrl) { DARABONBA_PTR_SET_VALUE(thumbnailUrl_, thumbnailUrl) };
+
+
       // title Field Functions 
       bool hasTitle() const { return this->title_ != nullptr;};
       void deleteTitle() { this->title_ = nullptr;};
@@ -146,23 +155,25 @@ namespace Models
     protected:
       // The unique identifier of the dashboard.
       shared_ptr<string> dashboardId_ {};
-      // The description of the dashboard. The length cannot exceed 2,000 characters. If not set, it is an empty string.
+      // The description of the dashboard. It can be up to 2,000 characters in length. If not set, it is an empty string.
       shared_ptr<string> description_ {};
-      // The time when the dashboard was created. The value is a UNIX timestamp in milliseconds.
+      // The time when the dashboard was created (UNIX timestamp in milliseconds).
       shared_ptr<int64_t> gmtCreate_ {};
-      // The time when the dashboard was last modified. The value is a UNIX timestamp in milliseconds.
+      // The time when the dashboard was last modified (UNIX timestamp in milliseconds).
       shared_ptr<int64_t> gmtModified_ {};
       // The latest saved version number of the dashboard, which monotonically increases starting from 1.
       shared_ptr<string> latestVersion_ {};
-      // The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and the length is 1 to 128 characters.
+      // The URL name of the dashboard, which must be unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length.
       shared_ptr<string> name_ {};
-      // The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including the override permission of the primary account administrator), `EDIT` (editable), and `READ` (read-only).
+      // The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override right of the primary account administrator), EDIT (editable), and READ (read-only).
       shared_ptr<string> permission_ {};
       // The currently published version number. This field is not returned if the dashboard has not been published.
       shared_ptr<string> publishedVersion_ {};
-      // The concurrency control version number of the dashboard as an opaque string. You must pass it as is for `ExpectedRevision` when performing subsequent write operations.
+      // The concurrency control version number of the dashboard (opaque string). You must pass it as is for ExpectedRevision when performing subsequent write operations.
       shared_ptr<string> revision_ {};
-      // The display title of the dashboard. The length is 1 to 128 characters.
+      // The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). This field is not returned if the thumbnail has not been generated. In common metadata and list queries: READ reads only the published version. OWNER or EDIT prioritizes reading the latest version and falls back to the published version if the image is missing. When DashboardVersion is specified in GetDashboard(IncludeContent=true), only the target snapshot is signed (no fallback if the image is missing, and READ can only read the published version). When UpdateDashboard binds a thumbnail, the response directly signs the bound thumbnail.
+      shared_ptr<string> thumbnailUrl_ {};
+      // The display title of the dashboard. It must be 1 to 128 characters in length.
       shared_ptr<string> title_ {};
     };
 
@@ -196,7 +207,7 @@ namespace Models
     shared_ptr<CreateDashboardResponseBody::Dashboard> dashboard_ {};
     // The unique identity of the request, which is used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The initial version number generated for the newly created dashboard, which is typically `1`.
+    // The initial version number generated for the newly created dashboard, which is usually 1.
     shared_ptr<string> version_ {};
   };
 

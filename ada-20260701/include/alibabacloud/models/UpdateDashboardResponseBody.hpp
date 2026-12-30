@@ -47,6 +47,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Permission, permission_);
         DARABONBA_PTR_TO_JSON(PublishedVersion, publishedVersion_);
         DARABONBA_PTR_TO_JSON(Revision, revision_);
+        DARABONBA_PTR_TO_JSON(ThumbnailUrl, thumbnailUrl_);
         DARABONBA_PTR_TO_JSON(Title, title_);
       };
       friend void from_json(const Darabonba::Json& j, Dashboard& obj) { 
@@ -59,6 +60,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Permission, permission_);
         DARABONBA_PTR_FROM_JSON(PublishedVersion, publishedVersion_);
         DARABONBA_PTR_FROM_JSON(Revision, revision_);
+        DARABONBA_PTR_FROM_JSON(ThumbnailUrl, thumbnailUrl_);
         DARABONBA_PTR_FROM_JSON(Title, title_);
       };
       Dashboard() = default ;
@@ -74,7 +76,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->dashboardId_ == nullptr
         && this->description_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->latestVersion_ == nullptr && this->name_ == nullptr
-        && this->permission_ == nullptr && this->publishedVersion_ == nullptr && this->revision_ == nullptr && this->title_ == nullptr; };
+        && this->permission_ == nullptr && this->publishedVersion_ == nullptr && this->revision_ == nullptr && this->thumbnailUrl_ == nullptr && this->title_ == nullptr; };
       // dashboardId Field Functions 
       bool hasDashboardId() const { return this->dashboardId_ != nullptr;};
       void deleteDashboardId() { this->dashboardId_ = nullptr;};
@@ -138,6 +140,13 @@ namespace Models
       inline Dashboard& setRevision(string revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
 
 
+      // thumbnailUrl Field Functions 
+      bool hasThumbnailUrl() const { return this->thumbnailUrl_ != nullptr;};
+      void deleteThumbnailUrl() { this->thumbnailUrl_ = nullptr;};
+      inline string getThumbnailUrl() const { DARABONBA_PTR_GET_DEFAULT(thumbnailUrl_, "") };
+      inline Dashboard& setThumbnailUrl(string thumbnailUrl) { DARABONBA_PTR_SET_VALUE(thumbnailUrl_, thumbnailUrl) };
+
+
       // title Field Functions 
       bool hasTitle() const { return this->title_ != nullptr;};
       void deleteTitle() { this->title_ = nullptr;};
@@ -146,7 +155,7 @@ namespace Models
 
 
     protected:
-      // The dashboard ID.
+      // The ID of the dashboard.
       shared_ptr<string> dashboardId_ {};
       // The dashboard description.
       shared_ptr<string> description_ {};
@@ -164,6 +173,8 @@ namespace Models
       shared_ptr<string> publishedVersion_ {};
       // The concurrency control version number.
       shared_ptr<string> revision_ {};
+      // The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). Not returned if no thumbnail has been generated. In common metadata and list queries: `READ` only reads the published version; `OWNER` and `EDIT` prioritize reading the latest version and fall back to the published version if the image is missing. In `GetDashboard(IncludeContent=true)` with a specified `DashboardVersion`, only the target snapshot is signed (no fallback if the image is missing, and `READ` can only read the published version). In `UpdateDashboard`, the response for binding a thumbnail directly signs the thumbnail bound in this request.
+      shared_ptr<string> thumbnailUrl_ {};
       // The display title.
       shared_ptr<string> title_ {};
     };

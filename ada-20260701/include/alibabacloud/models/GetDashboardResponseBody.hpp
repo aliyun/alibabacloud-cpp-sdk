@@ -191,7 +191,7 @@ namespace Models
       shared_ptr<int64_t> dataUpdateTime_ {};
       // The SQL dialect.
       shared_ptr<string> dialect_ {};
-      // The JSON string of the execution configuration.
+      // The JSON string for the execution configuration.
       shared_ptr<string> executionConfig_ {};
       // The list of filter bindings.
       Darabonba::Json filterBindings_ {};
@@ -219,6 +219,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Permission, permission_);
         DARABONBA_PTR_TO_JSON(PublishedVersion, publishedVersion_);
         DARABONBA_PTR_TO_JSON(Revision, revision_);
+        DARABONBA_PTR_TO_JSON(ThumbnailUrl, thumbnailUrl_);
         DARABONBA_PTR_TO_JSON(Title, title_);
       };
       friend void from_json(const Darabonba::Json& j, Dashboard& obj) { 
@@ -231,6 +232,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Permission, permission_);
         DARABONBA_PTR_FROM_JSON(PublishedVersion, publishedVersion_);
         DARABONBA_PTR_FROM_JSON(Revision, revision_);
+        DARABONBA_PTR_FROM_JSON(ThumbnailUrl, thumbnailUrl_);
         DARABONBA_PTR_FROM_JSON(Title, title_);
       };
       Dashboard() = default ;
@@ -246,7 +248,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->dashboardId_ == nullptr
         && this->description_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->latestVersion_ == nullptr && this->name_ == nullptr
-        && this->permission_ == nullptr && this->publishedVersion_ == nullptr && this->revision_ == nullptr && this->title_ == nullptr; };
+        && this->permission_ == nullptr && this->publishedVersion_ == nullptr && this->revision_ == nullptr && this->thumbnailUrl_ == nullptr && this->title_ == nullptr; };
       // dashboardId Field Functions 
       bool hasDashboardId() const { return this->dashboardId_ != nullptr;};
       void deleteDashboardId() { this->dashboardId_ = nullptr;};
@@ -310,6 +312,13 @@ namespace Models
       inline Dashboard& setRevision(string revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
 
 
+      // thumbnailUrl Field Functions 
+      bool hasThumbnailUrl() const { return this->thumbnailUrl_ != nullptr;};
+      void deleteThumbnailUrl() { this->thumbnailUrl_ = nullptr;};
+      inline string getThumbnailUrl() const { DARABONBA_PTR_GET_DEFAULT(thumbnailUrl_, "") };
+      inline Dashboard& setThumbnailUrl(string thumbnailUrl) { DARABONBA_PTR_SET_VALUE(thumbnailUrl_, thumbnailUrl) };
+
+
       // title Field Functions 
       bool hasTitle() const { return this->title_ != nullptr;};
       void deleteTitle() { this->title_ = nullptr;};
@@ -320,23 +329,25 @@ namespace Models
     protected:
       // The unique identifier of the dashboard.
       shared_ptr<string> dashboardId_ {};
-      // The description of the dashboard. It can be up to 2,000 characters in length. If not specified, an empty string is returned.
+      // The description of the dashboard. It can be up to 2,000 characters in length. If not set, an empty string is returned.
       shared_ptr<string> description_ {};
       // The time when the dashboard was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtCreate_ {};
       // The time when the dashboard was last modified. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtModified_ {};
-      // The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
+      // The latest saved version number of the dashboard, which monotonically increases starting from 1.
       shared_ptr<string> latestVersion_ {};
       // The URL name of the dashboard. It must be unique within the same tenant, contain only lowercase letters, digits, underscores, and hyphens, and be 1 to 128 characters in length.
       shared_ptr<string> name_ {};
-      // The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override rights of the primary account administrator), EDIT (editable), and READ (read-only).
+      // The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override permission of the primary account administrator), EDIT (editable), and READ (read-only).
       shared_ptr<string> permission_ {};
       // The currently published version number. This field is not returned if the dashboard has not been published.
       shared_ptr<string> publishedVersion_ {};
-      // The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to the ExpectedRevision parameter in subsequent write operations.
+      // The concurrency control revision of the dashboard, which is an opaque string. You must pass this value as is to ExpectedRevision when performing subsequent write operations.
       shared_ptr<string> revision_ {};
-      // The display title of the dashboard. It must be 1 to 128 characters in length.
+      // The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit on the server). This field is not returned if the thumbnail has not been generated. In standard metadata and list queries, the `READ` role only reads the published version, while the `OWNER` or `EDIT` role prioritizes the latest version and falls back to the published version if the image is missing. When `DashboardVersion` is specified in `GetDashboard(IncludeContent=true)`, only the target snapshot is signed (no fallback if the image is missing, and the `READ` role can only read the published version). When a thumbnail is bound in the `UpdateDashboard` response, the bound thumbnail is directly signed.
+      shared_ptr<string> thumbnailUrl_ {};
+      // The display title of the dashboard, which is 1 to 128 characters in length.
       shared_ptr<string> title_ {};
     };
 
@@ -497,27 +508,27 @@ namespace Models
 
 
   protected:
-    // The source of the change.
+    // The change source.
     shared_ptr<string> changeOrigin_ {};
     // The commit message for the version.
     shared_ptr<string> commitMessage_ {};
-    // The secure runtime payload compiled by the server, which is returned when IncludeContent=true. The payload includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
+    // The secure runtime payload compiled by the server, which is returned when IncludeContent=true. It includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
     shared_ptr<string> content_ {};
-    // The dashboard metadata object, which includes the current permissions and the concurrency control version number Revision.
+    // The dashboard metadata object, including the current permission and the concurrency control revision Revision.
     shared_ptr<GetDashboardResponseBody::Dashboard> dashboard_ {};
     // The data update time.
     shared_ptr<int64_t> dataUpdateTime_ {};
-    // The JSON string of the confirmed filter values.
+    // The JSON string for the confirmed filter values.
     shared_ptr<string> filterValues_ {};
-    // The JSON string of the global filter definition.
+    // The JSON string for the global filter definition.
     shared_ptr<string> filters_ {};
     // The time when the version was created.
     shared_ptr<int64_t> gmtCreate_ {};
     // Indicates whether unpublished changes exist.
     shared_ptr<bool> hasUnpublishedChanges_ {};
-    // The JSON string of the insight slot configuration.
+    // The JSON string for the insight slot configuration.
     shared_ptr<string> insightSlots_ {};
-    // The current permissions.
+    // The current permission.
     shared_ptr<string> permission_ {};
     // The current published version number.
     shared_ptr<string> publishedVersion_ {};
@@ -531,7 +542,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The source version number for the restoration.
     shared_ptr<string> restoredFromVersion_ {};
-    // The JSON string of the author source code.
+    // The JSON string for the author source code.
     shared_ptr<string> source_ {};
     // The time zone.
     shared_ptr<string> timeZone_ {};

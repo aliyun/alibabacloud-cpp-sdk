@@ -20,12 +20,22 @@ namespace Ada20260701
 {
 
 AlibabaCloud::Ada20260701::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "Ada";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("ada", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -508,12 +518,12 @@ CreateAgentSessionResponse Client::createAgentSession(const CreateAgentSessionRe
 /**
  * @summary Creates a dashboard and saves the initial version.
  *
- * @description - You must specify either `Source` or `SourceUploadId`, but not both. To use the upload method, first call `CreateDashboardSourceUpload` to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass the `SourceUploadId`.
- * - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor.
- * - `Title` and `Description` are persisted in the dashboard body and override the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overrides `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
- * - `Name` must be unique within the current tenant. If `Name` is not provided, the server defaults to the generated `DashboardId`.
- * - Repeated calls using the same `SourceUploadId` are idempotent and return the same dashboard and initial version.
- * - Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (`ExecuteDashboardQueries(AutoPin=true)` → poll `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`), and then call `PublishDashboardVersion`.
+ * @description - You must specify either Source or SourceUploadId, but not both. To use the upload method, first call CreateDashboardSourceUpload to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass SourceUploadId.
+ * - If the uploaded envelope already contains filterValues, do not pass FilterValues again in the request. If FilterValues is omitted, the server automatically populates it with the default filter values from the descriptor object.
+ * - Title and Description are persisted in the dashboard body and overwrite the fields with the same names in Source.descriptor.metadata. CommitMessage similarly overwrites descriptor.commitMessage. To modify metadata later, call UpdateDashboard.
+ * - Name must be unique within the current tenant. If Name is not provided, the server uses the generated DashboardId by default.
+ * - Repeated calls using the same SourceUploadId are idempotent and return the same dashboard and initial version.
+ * - Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results (ExecuteDashboardQueries(AutoPin=true) → poll GetDashboardExecution until Status=SUCCEEDED and AutoPinStatus=PINNED), and then call PublishDashboardVersion.
  *
  * @param request CreateDashboardRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -570,12 +580,12 @@ CreateDashboardResponse Client::createDashboardWithOptions(const CreateDashboard
 /**
  * @summary Creates a dashboard and saves the initial version.
  *
- * @description - You must specify either `Source` or `SourceUploadId`, but not both. To use the upload method, first call `CreateDashboardSourceUpload` to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass the `SourceUploadId`.
- * - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor.
- * - `Title` and `Description` are persisted in the dashboard body and override the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overrides `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
- * - `Name` must be unique within the current tenant. If `Name` is not provided, the server defaults to the generated `DashboardId`.
- * - Repeated calls using the same `SourceUploadId` are idempotent and return the same dashboard and initial version.
- * - Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (`ExecuteDashboardQueries(AutoPin=true)` → poll `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`), and then call `PublishDashboardVersion`.
+ * @description - You must specify either Source or SourceUploadId, but not both. To use the upload method, first call CreateDashboardSourceUpload to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass SourceUploadId.
+ * - If the uploaded envelope already contains filterValues, do not pass FilterValues again in the request. If FilterValues is omitted, the server automatically populates it with the default filter values from the descriptor object.
+ * - Title and Description are persisted in the dashboard body and overwrite the fields with the same names in Source.descriptor.metadata. CommitMessage similarly overwrites descriptor.commitMessage. To modify metadata later, call UpdateDashboard.
+ * - Name must be unique within the current tenant. If Name is not provided, the server uses the generated DashboardId by default.
+ * - Repeated calls using the same SourceUploadId are idempotent and return the same dashboard and initial version.
+ * - Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results (ExecuteDashboardQueries(AutoPin=true) → poll GetDashboardExecution until Status=SUCCEEDED and AutoPinStatus=PINNED), and then call PublishDashboardVersion.
  *
  * @param request CreateDashboardRequest
  * @return CreateDashboardResponse
@@ -586,11 +596,11 @@ CreateDashboardResponse Client::createDashboard(const CreateDashboardRequest &re
 }
 
 /**
- * @summary Creates a temporary upload ticket for the dashboard author source.
+ * @summary Creates a temporary upload ticket for dashboard authoring source.
  *
- * @description - If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned `FormFields` and `UploadUrl`. Finally, pass the `UploadId` to the `SourceUploadId` parameter of `CreateDashboard` or `UpdateDashboard`.
- * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the `SizeBytes` value passed in the request (1 byte to 2 MiB).
- * - `UploadUrl`, `FormFields`, and `UploadId` contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
+ * @description - If the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP POST request with multipart/form-data to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
+ * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).
+ * - UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
  *
  * @param request CreateDashboardSourceUploadRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -601,6 +611,10 @@ CreateDashboardSourceUploadResponse Client::createDashboardSourceUploadWithOptio
   json body = {};
   if (!!request.hasEndpoint()) {
     body["Endpoint"] = request.getEndpoint();
+  }
+
+  if (!!request.hasPurpose()) {
+    body["Purpose"] = request.getPurpose();
   }
 
   if (!!request.hasSizeBytes()) {
@@ -625,11 +639,11 @@ CreateDashboardSourceUploadResponse Client::createDashboardSourceUploadWithOptio
 }
 
 /**
- * @summary Creates a temporary upload ticket for the dashboard author source.
+ * @summary Creates a temporary upload ticket for dashboard authoring source.
  *
- * @description - If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned `FormFields` and `UploadUrl`. Finally, pass the `UploadId` to the `SourceUploadId` parameter of `CreateDashboard` or `UpdateDashboard`.
- * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the `SizeBytes` value passed in the request (1 byte to 2 MiB).
- * - `UploadUrl`, `FormFields`, and `UploadId` contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
+ * @description - If the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP POST request with multipart/form-data to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
+ * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).
+ * - UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
  *
  * @param request CreateDashboardSourceUploadRequest
  * @return CreateDashboardSourceUploadResponse
@@ -1416,12 +1430,12 @@ GetAgentSessionModelResponse Client::getAgentSessionModel(const GetAgentSessionM
 /**
  * @summary Retrieves the metadata or unified version content of a single dashboard.
  *
- * @description - Supports querying by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight metadata `Dashboard` is returned.
+ * @description - You can query by `DashboardId` or `Name` (mutually exclusive; do not specify both). If `IncludeContent` is not specified or is set to `false`, only the lightweight `Dashboard` metadata is returned.
  * - When `IncludeContent` is set to `true`, the response parameters are filtered based on the permissions of the caller:
- *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime content `Content`, dashboard configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
- *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, `GmtCreate`, and `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
- * - Callers with only `READ` permissions can only read `PublishedVersion`. A `403 Forbidden.Dashboard` error is returned for unpublished versions, unauthorized access, non-existent `Name` values, or when an unpublished `DashboardVersion` is specified.
- * - Data retrieval workflow: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
+ *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime content `Content`, host configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
+ *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, `GmtCreate`, and `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are strictly excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
+ * - Callers with only `READ` permissions can only read `PublishedVersion`. A `403 Forbidden.Dashboard` error is returned for unpublished versions, unauthorized access, non-existent `Name` values, or when a non-published `DashboardVersion` is specified.
+ * - Data reading loop: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by using `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
  *
  * @param request GetDashboardRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1466,12 +1480,12 @@ GetDashboardResponse Client::getDashboardWithOptions(const GetDashboardRequest &
 /**
  * @summary Retrieves the metadata or unified version content of a single dashboard.
  *
- * @description - Supports querying by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight metadata `Dashboard` is returned.
+ * @description - You can query by `DashboardId` or `Name` (mutually exclusive; do not specify both). If `IncludeContent` is not specified or is set to `false`, only the lightweight `Dashboard` metadata is returned.
  * - When `IncludeContent` is set to `true`, the response parameters are filtered based on the permissions of the caller:
- *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime content `Content`, dashboard configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
- *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, `GmtCreate`, and `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
- * - Callers with only `READ` permissions can only read `PublishedVersion`. A `403 Forbidden.Dashboard` error is returned for unpublished versions, unauthorized access, non-existent `Name` values, or when an unpublished `DashboardVersion` is specified.
- * - Data retrieval workflow: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
+ *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime content `Content`, host configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
+ *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, `GmtCreate`, and `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are strictly excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
+ * - Callers with only `READ` permissions can only read `PublishedVersion`. A `403 Forbidden.Dashboard` error is returned for unpublished versions, unauthorized access, non-existent `Name` values, or when a non-published `DashboardVersion` is specified.
+ * - Data reading loop: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by using `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
  *
  * @param request GetDashboardRequest
  * @return GetDashboardResponse
@@ -2053,11 +2067,11 @@ ListDashboardVersionsResponse Client::listDashboardVersions(const ListDashboardV
 }
 
 /**
- * @summary Performs a paged query to list the dashboards accessible to the current invoker with paging support.
+ * @summary Queries the list of dashboards accessible to the current caller by using paging.
  *
- * @description - Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
- * - Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.
- * - Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.
+ * @description - Returns only dashboards that the current caller has permissions to access: dashboards with `OWNER` or `EDIT` permissions are visible, while dashboards with only `READ` permission are visible only if at least one version has been published.
+ * - Supports exact match by `Name`, substring match by `Keyword` on the display title (or URL name if no title is set), and sorting by update time or creation time.
+ * - Uses cursor-based pagination: when the response returns a non-empty `NextToken`, pass it as the `NextToken` in the next request to fetch the next page. When there are no more results, `NextToken` is empty or not returned.
  *
  * @param request ListDashboardsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2108,11 +2122,11 @@ ListDashboardsResponse Client::listDashboardsWithOptions(const ListDashboardsReq
 }
 
 /**
- * @summary Performs a paged query to list the dashboards accessible to the current invoker with paging support.
+ * @summary Queries the list of dashboards accessible to the current caller by using paging.
  *
- * @description - Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
- * - Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.
- * - Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.
+ * @description - Returns only dashboards that the current caller has permissions to access: dashboards with `OWNER` or `EDIT` permissions are visible, while dashboards with only `READ` permission are visible only if at least one version has been published.
+ * - Supports exact match by `Name`, substring match by `Keyword` on the display title (or URL name if no title is set), and sorting by update time or creation time.
+ * - Uses cursor-based pagination: when the response returns a non-empty `NextToken`, pass it as the `NextToken` in the next request to fetch the next page. When there are no more results, `NextToken` is empty or not returned.
  *
  * @param request ListDashboardsRequest
  * @return ListDashboardsResponse
@@ -3600,9 +3614,9 @@ UpdateAgentResponse Client::updateAgent(const UpdateAgentRequest &request) {
  *
  * @description - Supports two types of updates (both protected by the `ExpectedRevision` optimistic concurrency lock):
  *   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description` (at least one is required). This does not create a new version or change the currently published version number. `FilterValues` or `CommitMessage` cannot be passed alone.
- *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch` (choose one; can be passed along with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`). After static compilation and security validation on the server side, a new version is created and the `Version` and latest `Revision` are returned. `Patch` is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries` (direct modification of HTML is not supported).
- * - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have permissions, a `403 Forbidden.Dashboard` error is returned.
- * - An optimistic concurrency conflict returns `409 Conflict.ResourceVersion`. The caller should call `GetDashboard` again to obtain the latest `Revision` and then retry.
+ *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch` (choose one; can be combined with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`). The server performs static compilation and security validation, creates a new version, and returns the `Version` and the latest `Revision`. The `Patch` size is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries` (direct modification of HTML is not supported).
+ * - Requires `OWNER` or `EDIT` permissions for the dashboard. Returns `403 Forbidden.Dashboard` if you do not have the required permissions.
+ * - Returns `409 Conflict.ResourceVersion` on optimistic concurrency conflicts. The caller should call `GetDashboard` to obtain the latest `Revision` and then retry.
  *
  * @param request UpdateDashboardRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3647,6 +3661,14 @@ UpdateDashboardResponse Client::updateDashboardWithOptions(const UpdateDashboard
     body["SourceUploadId"] = request.getSourceUploadId();
   }
 
+  if (!!request.hasThumbnailUploadId()) {
+    body["ThumbnailUploadId"] = request.getThumbnailUploadId();
+  }
+
+  if (!!request.hasThumbnailVersion()) {
+    body["ThumbnailVersion"] = request.getThumbnailVersion();
+  }
+
   if (!!request.hasTitle()) {
     body["Title"] = request.getTitle();
   }
@@ -3673,9 +3695,9 @@ UpdateDashboardResponse Client::updateDashboardWithOptions(const UpdateDashboard
  *
  * @description - Supports two types of updates (both protected by the `ExpectedRevision` optimistic concurrency lock):
  *   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description` (at least one is required). This does not create a new version or change the currently published version number. `FilterValues` or `CommitMessage` cannot be passed alone.
- *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch` (choose one; can be passed along with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`). After static compilation and security validation on the server side, a new version is created and the `Version` and latest `Revision` are returned. `Patch` is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries` (direct modification of HTML is not supported).
- * - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have permissions, a `403 Forbidden.Dashboard` error is returned.
- * - An optimistic concurrency conflict returns `409 Conflict.ResourceVersion`. The caller should call `GetDashboard` again to obtain the latest `Revision` and then retry.
+ *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch` (choose one; can be combined with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`). The server performs static compilation and security validation, creates a new version, and returns the `Version` and the latest `Revision`. The `Patch` size is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries` (direct modification of HTML is not supported).
+ * - Requires `OWNER` or `EDIT` permissions for the dashboard. Returns `403 Forbidden.Dashboard` if you do not have the required permissions.
+ * - Returns `409 Conflict.ResourceVersion` on optimistic concurrency conflicts. The caller should call `GetDashboard` to obtain the latest `Revision` and then retry.
  *
  * @param request UpdateDashboardRequest
  * @return UpdateDashboardResponse

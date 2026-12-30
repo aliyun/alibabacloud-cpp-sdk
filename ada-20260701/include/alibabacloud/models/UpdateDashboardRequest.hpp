@@ -22,6 +22,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Patch, patch_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(SourceUploadId, sourceUploadId_);
+      DARABONBA_PTR_TO_JSON(ThumbnailUploadId, thumbnailUploadId_);
+      DARABONBA_PTR_TO_JSON(ThumbnailVersion, thumbnailVersion_);
       DARABONBA_PTR_TO_JSON(Title, title_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateDashboardRequest& obj) { 
@@ -34,6 +36,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Patch, patch_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(SourceUploadId, sourceUploadId_);
+      DARABONBA_PTR_FROM_JSON(ThumbnailUploadId, thumbnailUploadId_);
+      DARABONBA_PTR_FROM_JSON(ThumbnailVersion, thumbnailVersion_);
       DARABONBA_PTR_FROM_JSON(Title, title_);
     };
     UpdateDashboardRequest() = default ;
@@ -49,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->commitMessage_ == nullptr
         && this->dashboardId_ == nullptr && this->description_ == nullptr && this->expectedRevision_ == nullptr && this->filterValues_ == nullptr && this->name_ == nullptr
-        && this->patch_ == nullptr && this->source_ == nullptr && this->sourceUploadId_ == nullptr && this->title_ == nullptr; };
+        && this->patch_ == nullptr && this->source_ == nullptr && this->sourceUploadId_ == nullptr && this->thumbnailUploadId_ == nullptr && this->thumbnailVersion_ == nullptr
+        && this->title_ == nullptr; };
     // commitMessage Field Functions 
     bool hasCommitMessage() const { return this->commitMessage_ != nullptr;};
     void deleteCommitMessage() { this->commitMessage_ = nullptr;};
@@ -113,6 +118,20 @@ namespace Models
     inline UpdateDashboardRequest& setSourceUploadId(string sourceUploadId) { DARABONBA_PTR_SET_VALUE(sourceUploadId_, sourceUploadId) };
 
 
+    // thumbnailUploadId Field Functions 
+    bool hasThumbnailUploadId() const { return this->thumbnailUploadId_ != nullptr;};
+    void deleteThumbnailUploadId() { this->thumbnailUploadId_ = nullptr;};
+    inline string getThumbnailUploadId() const { DARABONBA_PTR_GET_DEFAULT(thumbnailUploadId_, "") };
+    inline UpdateDashboardRequest& setThumbnailUploadId(string thumbnailUploadId) { DARABONBA_PTR_SET_VALUE(thumbnailUploadId_, thumbnailUploadId) };
+
+
+    // thumbnailVersion Field Functions 
+    bool hasThumbnailVersion() const { return this->thumbnailVersion_ != nullptr;};
+    void deleteThumbnailVersion() { this->thumbnailVersion_ = nullptr;};
+    inline string getThumbnailVersion() const { DARABONBA_PTR_GET_DEFAULT(thumbnailVersion_, "") };
+    inline UpdateDashboardRequest& setThumbnailVersion(string thumbnailVersion) { DARABONBA_PTR_SET_VALUE(thumbnailVersion_, thumbnailVersion) };
+
+
     // title Field Functions 
     bool hasTitle() const { return this->title_ != nullptr;};
     void deleteTitle() { this->title_ = nullptr;};
@@ -121,15 +140,15 @@ namespace Models
 
 
   protected:
-    // The version commit message.
+    // The commit message for the version.
     shared_ptr<string> commitMessage_ {};
-    // The dashboard ID.
+    // The ID of the dashboard.
     // 
     // This parameter is required.
     shared_ptr<string> dashboardId_ {};
-    // The new description of the dashboard. The length cannot exceed 2,000 characters. Pass an empty string to clear the description.
+    // The new description of the dashboard. The description can be up to 2,000 characters in length. Pass an empty string to clear the description.
     shared_ptr<string> description_ {};
-    // Pass the current `Revision` of the dashboard as is for optimistic lock validation. If it does not match, a `409 Conflict.ResourceVersion` error is returned.
+    // The current `Revision` of the dashboard, passed as-is for optimistic lock validation. Returns `409 Conflict.ResourceVersion` if the version does not match.
     // 
     // This parameter is required.
     shared_ptr<string> expectedRevision_ {};
@@ -141,9 +160,13 @@ namespace Models
     shared_ptr<string> patch_ {};
     // The inline author source code JSON string.
     shared_ptr<string> source_ {};
-    // The `dsu_` prefixed upload ticket ID returned by `CreateDashboardSourceUpload`. It is used to create a new version for large source code. It is mutually exclusive with `Source` and `Patch` (choose one of the three).
+    // The `dsu_`-prefixed upload ticket ID returned by `CreateDashboardSourceUpload`. Used to create a new version for large source code. Mutually exclusive with `Source` and `Patch` (choose one of the three).
     shared_ptr<string> sourceUploadId_ {};
-    // The new display title of the dashboard. The length is 1 to 128 characters. It cannot contain only whitespace characters.
+    // The `dsu_`-prefixed upload ticket ID returned by `CreateDashboardSourceUpload` (with `Purpose=THUMBNAIL`). Used to persistently bind a WebP thumbnail to the dashboard. Mutually exclusive with `Source`, `SourceUploadId`, and `Patch`. When passed alone, it requires `EDIT` or `OWNER` permissions and a matching `ExpectedRevision`. It does not increment the `Revision` or create a new version (`ExpectedRevision` only prevents changes to the dashboard body; concurrent double-writes within the same version follow a last-write-wins rule, and cross-version writes do not overwrite each other. If the result is unknown, read back the target version first by calling `GetDashboard(IncludeContent=true, DashboardVersion=...)`). It can be combined with `Name`, `Title`, or `Description` (passing `Name` only increments the `Revision`, while passing `Title` or `Description` creates a new version and increments the `Revision`. If `ThumbnailVersion` is omitted, the former binds to the current latest version, and the latter binds to the newly created version). During the binding phase, the actual object size (≤ 512 KiB) and RIFF/WEBP file header are validated, and the response directly signs the thumbnail bound in this request.
+    shared_ptr<string> thumbnailUploadId_ {};
+    // The dashboard version number to which the thumbnail is bound. Valid only when `ThumbnailUploadId` is also passed. If omitted: binding alone or combined with `Name` binds to the current latest version, while combined with `Title` or `Description` binds to the newly created version. If explicitly specified, it must be an existing version of the same tenant and dashboard prior to this update.
+    shared_ptr<string> thumbnailVersion_ {};
+    // The new display title of the dashboard. The title must be 1 to 128 characters in length and cannot contain only whitespace characters.
     shared_ptr<string> title_ {};
   };
 

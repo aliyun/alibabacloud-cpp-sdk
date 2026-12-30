@@ -48,6 +48,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Permission, permission_);
         DARABONBA_PTR_TO_JSON(PublishedVersion, publishedVersion_);
         DARABONBA_PTR_TO_JSON(Revision, revision_);
+        DARABONBA_PTR_TO_JSON(ThumbnailUrl, thumbnailUrl_);
         DARABONBA_PTR_TO_JSON(Title, title_);
       };
       friend void from_json(const Darabonba::Json& j, Dashboards& obj) { 
@@ -60,6 +61,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Permission, permission_);
         DARABONBA_PTR_FROM_JSON(PublishedVersion, publishedVersion_);
         DARABONBA_PTR_FROM_JSON(Revision, revision_);
+        DARABONBA_PTR_FROM_JSON(ThumbnailUrl, thumbnailUrl_);
         DARABONBA_PTR_FROM_JSON(Title, title_);
       };
       Dashboards() = default ;
@@ -75,7 +77,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->dashboardId_ == nullptr
         && this->description_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->latestVersion_ == nullptr && this->name_ == nullptr
-        && this->permission_ == nullptr && this->publishedVersion_ == nullptr && this->revision_ == nullptr && this->title_ == nullptr; };
+        && this->permission_ == nullptr && this->publishedVersion_ == nullptr && this->revision_ == nullptr && this->thumbnailUrl_ == nullptr && this->title_ == nullptr; };
       // dashboardId Field Functions 
       bool hasDashboardId() const { return this->dashboardId_ != nullptr;};
       void deleteDashboardId() { this->dashboardId_ = nullptr;};
@@ -139,6 +141,13 @@ namespace Models
       inline Dashboards& setRevision(string revision) { DARABONBA_PTR_SET_VALUE(revision_, revision) };
 
 
+      // thumbnailUrl Field Functions 
+      bool hasThumbnailUrl() const { return this->thumbnailUrl_ != nullptr;};
+      void deleteThumbnailUrl() { this->thumbnailUrl_ = nullptr;};
+      inline string getThumbnailUrl() const { DARABONBA_PTR_GET_DEFAULT(thumbnailUrl_, "") };
+      inline Dashboards& setThumbnailUrl(string thumbnailUrl) { DARABONBA_PTR_SET_VALUE(thumbnailUrl_, thumbnailUrl) };
+
+
       // title Field Functions 
       bool hasTitle() const { return this->title_ != nullptr;};
       void deleteTitle() { this->title_ = nullptr;};
@@ -149,26 +158,25 @@ namespace Models
     protected:
       // The unique identifier of the dashboard.
       shared_ptr<string> dashboardId_ {};
-      // The description of the dashboard. The description can be up to 2,000 characters in length. If not set, an empty string is returned.
+      // The description of the dashboard. The length cannot exceed 2,000 characters. If not set, an empty string is returned.
       shared_ptr<string> description_ {};
       // The time when the dashboard was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtCreate_ {};
       // The time when the dashboard was last modified. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtModified_ {};
-      // The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
+      // The latest saved version number of the dashboard. It monotonically increases starting from 1.
       shared_ptr<string> latestVersion_ {};
-      // The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The name must be 1 to 128 characters in length.
+      // The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The length must be 1 to 128 characters.
       shared_ptr<string> name_ {};
-      // The permission level of the current caller on the dashboard. Valid values:
-      // - OWNER: Owner, including override rights for the primary account administrator.
-      // - EDIT: Editable.
-      // - READ: Read-only.
+      // The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including override rights for the primary account administrator), `EDIT` (editable), and `READ` (read-only).
       shared_ptr<string> permission_ {};
       // The currently published version number. This field is not returned if no version has been published.
       shared_ptr<string> publishedVersion_ {};
-      // The concurrency control version of the dashboard. This is an opaque string. You must pass this value as ExpectedRevision in subsequent write operations.
+      // The concurrency control version number of the dashboard (opaque string). You must pass this value exactly as `ExpectedRevision` when performing subsequent write operations.
       shared_ptr<string> revision_ {};
-      // The display title of the dashboard. The title must be 1 to 128 characters in length.
+      // The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). This field is not returned if the thumbnail has not been generated. In the list, `READ` permission only retrieves the thumbnail of the published version, while `OWNER` or `EDIT` permission prioritizes the latest version and falls back to the published version if the thumbnail is missing.
+      shared_ptr<string> thumbnailUrl_ {};
+      // The display title of the dashboard. The length must be 1 to 128 characters.
       shared_ptr<string> title_ {};
     };
 
@@ -205,13 +213,13 @@ namespace Models
 
 
   protected:
-    // The list of accessible dashboard metadata on the current page.
+    // The list of metadata for accessible dashboards on the current page.
     shared_ptr<vector<ListDashboardsResponseBody::Dashboards>> dashboards_ {};
     // The actual maximum number of results per page applied in this query.
     shared_ptr<int32_t> maxResults_ {};
-    // The opaque pagination token required to query the next page. This field is empty or not returned if the last page is reached.
+    // The opaque pagination token required to query the next page. This field is empty or not returned when the last page is reached.
     shared_ptr<string> nextToken_ {};
-    // The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
+    // The unique identity of the request, used for tracing and troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 
