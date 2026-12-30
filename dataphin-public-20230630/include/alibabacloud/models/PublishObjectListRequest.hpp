@@ -37,12 +37,14 @@ namespace Models
     class PublishCommand : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const PublishCommand& obj) { 
+        DARABONBA_PTR_TO_JSON(ApplyReason, applyReason_);
         DARABONBA_PTR_TO_JSON(Comment, comment_);
         DARABONBA_PTR_TO_JSON(OpenPublishApprove, openPublishApprove_);
         DARABONBA_PTR_TO_JSON(ProjectId, projectId_);
         DARABONBA_PTR_TO_JSON(SubmitIdList, submitIdList_);
       };
       friend void from_json(const Darabonba::Json& j, PublishCommand& obj) { 
+        DARABONBA_PTR_FROM_JSON(ApplyReason, applyReason_);
         DARABONBA_PTR_FROM_JSON(Comment, comment_);
         DARABONBA_PTR_FROM_JSON(OpenPublishApprove, openPublishApprove_);
         DARABONBA_PTR_FROM_JSON(ProjectId, projectId_);
@@ -59,8 +61,15 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->comment_ == nullptr
-        && this->openPublishApprove_ == nullptr && this->projectId_ == nullptr && this->submitIdList_ == nullptr; };
+      virtual bool empty() const override { return this->applyReason_ == nullptr
+        && this->comment_ == nullptr && this->openPublishApprove_ == nullptr && this->projectId_ == nullptr && this->submitIdList_ == nullptr; };
+      // applyReason Field Functions 
+      bool hasApplyReason() const { return this->applyReason_ != nullptr;};
+      void deleteApplyReason() { this->applyReason_ = nullptr;};
+      inline string getApplyReason() const { DARABONBA_PTR_GET_DEFAULT(applyReason_, "") };
+      inline PublishCommand& setApplyReason(string applyReason) { DARABONBA_PTR_SET_VALUE(applyReason_, applyReason) };
+
+
       // comment Field Functions 
       bool hasComment() const { return this->comment_ != nullptr;};
       void deleteComment() { this->comment_ = nullptr;};
@@ -92,7 +101,9 @@ namespace Models
 
 
     protected:
-      // The publish information. The maximum length of the string is 1,024 characters.
+      // The publish remark.
+      shared_ptr<string> applyReason_ {};
+      // The publish comment. The maximum string length is 1,024 characters.
       // 
       // This parameter is required.
       shared_ptr<string> comment_ {};
@@ -102,7 +113,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<int64_t> projectId_ {};
-      // The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.
+      // The list of IDs for the pending submit records to be published. A maximum of 50 submit IDs are supported.
       // 
       // This parameter is required.
       shared_ptr<vector<int64_t>> submitIdList_ {};
@@ -138,7 +149,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operator.
+    // The operator user ID.
     shared_ptr<string> opUserId_ {};
     // The publish command.
     // 

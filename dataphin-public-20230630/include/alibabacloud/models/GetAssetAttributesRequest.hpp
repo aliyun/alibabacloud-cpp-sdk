@@ -76,7 +76,7 @@ namespace Models
 
 
     protected:
-      // The list of property codes to return. If this parameter is not specified, all custom properties of the asset are returned.
+      // Specifies the list of attribute codes to return. If not specified, all custom attributes of the asset are returned.
       shared_ptr<vector<string>> attributeCodeList_ {};
       // The list of asset GUIDs. A maximum of 50 GUIDs are supported.
       // 
@@ -114,9 +114,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operator user.
+    // The user ID of the operator.
     shared_ptr<string> opUserId_ {};
-    // The query instruction.
+    // The query command.
     // 
     // This parameter is required.
     shared_ptr<GetAssetAttributesRequest::QueryCommand> queryCommand_ {};

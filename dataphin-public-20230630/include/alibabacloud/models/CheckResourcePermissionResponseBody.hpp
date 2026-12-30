@@ -78,7 +78,7 @@ namespace Models
 
 
     protected:
-      // Indicates whether the user has the specified resource permissions.
+      // Indicates whether the user has the specified resource permission.
       shared_ptr<bool> hasPermission_ {};
       // The resource ID.
       shared_ptr<string> resourceId_ {};

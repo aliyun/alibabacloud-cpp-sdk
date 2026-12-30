@@ -37,17 +37,23 @@ namespace Models
     class GrantCommand : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const GrantCommand& obj) { 
+        DARABONBA_PTR_TO_JSON(AccountType, accountType_);
+        DARABONBA_PTR_TO_JSON(AuthScope, authScope_);
         DARABONBA_PTR_TO_JSON(EffectiveEnd, effectiveEnd_);
         DARABONBA_PTR_TO_JSON(OperateList, operateList_);
         DARABONBA_PTR_TO_JSON(Reason, reason_);
+        DARABONBA_PTR_TO_JSON(ResourceEnv, resourceEnv_);
         DARABONBA_PTR_TO_JSON(ResourceList, resourceList_);
         DARABONBA_PTR_TO_JSON(ResourceType, resourceType_);
         DARABONBA_PTR_TO_JSON(UserIdList, userIdList_);
       };
       friend void from_json(const Darabonba::Json& j, GrantCommand& obj) { 
+        DARABONBA_PTR_FROM_JSON(AccountType, accountType_);
+        DARABONBA_PTR_FROM_JSON(AuthScope, authScope_);
         DARABONBA_PTR_FROM_JSON(EffectiveEnd, effectiveEnd_);
         DARABONBA_PTR_FROM_JSON(OperateList, operateList_);
         DARABONBA_PTR_FROM_JSON(Reason, reason_);
+        DARABONBA_PTR_FROM_JSON(ResourceEnv, resourceEnv_);
         DARABONBA_PTR_FROM_JSON(ResourceList, resourceList_);
         DARABONBA_PTR_FROM_JSON(ResourceType, resourceType_);
         DARABONBA_PTR_FROM_JSON(UserIdList, userIdList_);
@@ -66,9 +72,11 @@ namespace Models
       class ResourceList : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ResourceList& obj) { 
+          DARABONBA_PTR_TO_JSON(ResourceEnv, resourceEnv_);
           DARABONBA_PTR_TO_JSON(ResourceId, resourceId_);
         };
         friend void from_json(const Darabonba::Json& j, ResourceList& obj) { 
+          DARABONBA_PTR_FROM_JSON(ResourceEnv, resourceEnv_);
           DARABONBA_PTR_FROM_JSON(ResourceId, resourceId_);
         };
         ResourceList() = default ;
@@ -82,7 +90,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->resourceId_ == nullptr; };
+        virtual bool empty() const override { return this->resourceEnv_ == nullptr
+        && this->resourceId_ == nullptr; };
+        // resourceEnv Field Functions 
+        bool hasResourceEnv() const { return this->resourceEnv_ != nullptr;};
+        void deleteResourceEnv() { this->resourceEnv_ = nullptr;};
+        inline string getResourceEnv() const { DARABONBA_PTR_GET_DEFAULT(resourceEnv_, "") };
+        inline ResourceList& setResourceEnv(string resourceEnv) { DARABONBA_PTR_SET_VALUE(resourceEnv_, resourceEnv) };
+
+
         // resourceId Field Functions 
         bool hasResourceId() const { return this->resourceId_ != nullptr;};
         void deleteResourceId() { this->resourceId_ = nullptr;};
@@ -91,12 +107,29 @@ namespace Models
 
 
       protected:
+        // The authorization environment for the current project or data block. Valid values: DEV and PROD. This field takes precedence over GrantCommand.ResourceEnv. For example, if DEV is specified at the request level and PROD is specified for a specific resource item, the item is authorized in the PROD environment. To grant both DEV and PROD permissions for the same project or block, include two identical ResourceIds in ResourceList and specify DEV and PROD for each. Example: `{"ResourceId":"20001","ResourceEnv":"PROD"}` authorizes the item in the PROD environment.
+        shared_ptr<string> resourceEnv_ {};
         // The resource ID.
         shared_ptr<string> resourceId_ {};
       };
 
-      virtual bool empty() const override { return this->effectiveEnd_ == nullptr
-        && this->operateList_ == nullptr && this->reason_ == nullptr && this->resourceList_ == nullptr && this->resourceType_ == nullptr && this->userIdList_ == nullptr; };
+      virtual bool empty() const override { return this->accountType_ == nullptr
+        && this->authScope_ == nullptr && this->effectiveEnd_ == nullptr && this->operateList_ == nullptr && this->reason_ == nullptr && this->resourceEnv_ == nullptr
+        && this->resourceList_ == nullptr && this->resourceType_ == nullptr && this->userIdList_ == nullptr; };
+      // accountType Field Functions 
+      bool hasAccountType() const { return this->accountType_ != nullptr;};
+      void deleteAccountType() { this->accountType_ = nullptr;};
+      inline string getAccountType() const { DARABONBA_PTR_GET_DEFAULT(accountType_, "") };
+      inline GrantCommand& setAccountType(string accountType) { DARABONBA_PTR_SET_VALUE(accountType_, accountType) };
+
+
+      // authScope Field Functions 
+      bool hasAuthScope() const { return this->authScope_ != nullptr;};
+      void deleteAuthScope() { this->authScope_ = nullptr;};
+      inline string getAuthScope() const { DARABONBA_PTR_GET_DEFAULT(authScope_, "") };
+      inline GrantCommand& setAuthScope(string authScope) { DARABONBA_PTR_SET_VALUE(authScope_, authScope) };
+
+
       // effectiveEnd Field Functions 
       bool hasEffectiveEnd() const { return this->effectiveEnd_ != nullptr;};
       void deleteEffectiveEnd() { this->effectiveEnd_ = nullptr;};
@@ -118,6 +151,13 @@ namespace Models
       void deleteReason() { this->reason_ = nullptr;};
       inline string getReason() const { DARABONBA_PTR_GET_DEFAULT(reason_, "") };
       inline GrantCommand& setReason(string reason) { DARABONBA_PTR_SET_VALUE(reason_, reason) };
+
+
+      // resourceEnv Field Functions 
+      bool hasResourceEnv() const { return this->resourceEnv_ != nullptr;};
+      void deleteResourceEnv() { this->resourceEnv_ = nullptr;};
+      inline string getResourceEnv() const { DARABONBA_PTR_GET_DEFAULT(resourceEnv_, "") };
+      inline GrantCommand& setResourceEnv(string resourceEnv) { DARABONBA_PTR_SET_VALUE(resourceEnv_, resourceEnv) };
 
 
       // resourceList Field Functions 
@@ -146,16 +186,20 @@ namespace Models
 
 
     protected:
-      // The timestamp for the end of the validity period, in milliseconds.
-      // 
-      // This parameter is required.
+      // Specifies the account type for the entire UserIdList. Valid values: PERSONAL for individual accounts, USER_GROUP for user groups, and PRODUCE for production accounts. If omitted, the server identifies individual and production accounts one by one. When granting permissions to a user group, you must explicitly pass USER_GROUP. For full-scope authorization, you can omit this field or pass PRODUCE, and the server will still verify the actual account type for each ID. Example: `"PRODUCE"` corresponds to a production account, `"USER_GROUP"` corresponds to a user group, and `"PERSONAL"` corresponds to an individual account.
+      shared_ptr<string> accountType_ {};
+      // If omitted, permissions are granted based on the specific resources listed in ResourceList. For single-engine tenants, you can pass projectAllTable to grant permissions on all tables in the selected environment of the project, or pass bizUnitAllLogicTable to grant permissions on all logical tables in the selected environment of the data block. Both full-scope authorizations require that every ID in UserIdList corresponds to a real production account. If any account does not meet this requirement, the entire batch is rejected. Example: `"projectAllTable"` grants full-scope permissions for the project, `"bizUnitAllLogicTable"` grants full-scope permissions for the block, and this field can be omitted when authorizing only a single table.
+      shared_ptr<string> authScope_ {};
+      // The expiration timestamp in milliseconds.
       shared_ptr<string> effectiveEnd_ {};
-      // The operation types.
+      // The operation type.
       // 
       // This parameter is required.
       shared_ptr<vector<string>> operateList_ {};
       // The reason for authorization.
       shared_ptr<string> reason_ {};
+      // The request-level default environment for full-scope authorization of a project or block. Valid values: DEV for the development environment and PROD for the production environment. Each resource item prioritizes its own ResourceEnv. If omitted at the item level, this field is used. If omitted in both places, PROD is used. Example: `"DEV"` authorizes resources without item-specific environments to the development environment, and `"PROD"` authorizes them to the production environment.
+      shared_ptr<string> resourceEnv_ {};
       // The resources.
       // 
       // This parameter is required.
@@ -204,7 +248,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operator.
+    // The operator ID.
     shared_ptr<string> opUserId_ {};
   };
 

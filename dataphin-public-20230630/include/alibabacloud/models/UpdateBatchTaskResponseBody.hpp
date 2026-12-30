@@ -67,7 +67,7 @@ namespace Models
 
 
     protected:
-      // The ID of the node in the task directory tree.
+      // The ID of the task directory tree node.
       shared_ptr<int64_t> fileId_ {};
     };
 
@@ -124,7 +124,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

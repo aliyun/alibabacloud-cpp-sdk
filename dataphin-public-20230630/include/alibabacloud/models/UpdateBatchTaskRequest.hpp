@@ -45,6 +45,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ContextParamList, contextParamList_);
         DARABONBA_PTR_TO_JSON(CpuResource, cpuResource_);
         DARABONBA_PTR_TO_JSON(CronExpression, cronExpression_);
+        DARABONBA_PTR_TO_JSON(CustomCronExpression, customCronExpression_);
         DARABONBA_PTR_TO_JSON(CustomScheduleConfig, customScheduleConfig_);
         DARABONBA_PTR_TO_JSON(DataSourceCatalog, dataSourceCatalog_);
         DARABONBA_PTR_TO_JSON(DataSourceId, dataSourceId_);
@@ -90,6 +91,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ContextParamList, contextParamList_);
         DARABONBA_PTR_FROM_JSON(CpuResource, cpuResource_);
         DARABONBA_PTR_FROM_JSON(CronExpression, cronExpression_);
+        DARABONBA_PTR_FROM_JSON(CustomCronExpression, customCronExpression_);
         DARABONBA_PTR_FROM_JSON(CustomScheduleConfig, customScheduleConfig_);
         DARABONBA_PTR_FROM_JSON(DataSourceCatalog, dataSourceCatalog_);
         DARABONBA_PTR_FROM_JSON(DataSourceId, dataSourceId_);
@@ -213,10 +215,10 @@ namespace Models
           // The period offset. This parameter is required when dependencyPeriodType is set to LAST_N_PERIOD.
           shared_ptr<int32_t> periodOffset_ {};
           // The dependency period type. Valid values:
-          // - CURRENT_PERIOD: Current period.
-          // - LAST_PERIOD: Last period.
-          // - LAST_N_PERIOD: Last N days.
-          // - LAST_24_HOUR: Last 24 hours.
+          // - CURRENT_PERIOD: current period
+          // - LAST_PERIOD: previous period
+          // - LAST_N_PERIOD: last N days
+          // - LAST_24_HOUR: last 24 hours
           // 
           // This parameter is required.
           shared_ptr<string> periodType_ {};
@@ -296,18 +298,18 @@ namespace Models
         // The dependency period.
         shared_ptr<UpStreamList::DependPeriod> dependPeriod_ {};
         // The dependency strategy. Valid values:
-        // - ALL: All.
-        // - FIRST: First.
-        // - LAST: Last.
-        // - NEAR: Nearest.
+        // - ALL: all
+        // - FIRST: first
+        // - LAST: last
+        // - NEAR: nearest
         shared_ptr<string> dependStrategy_ {};
         // The dependent logical table fields.
         shared_ptr<vector<string>> fieldList_ {};
-        // The upstream dependency node type. Valid values:
-        // - PHYSICAL: Physical node.
-        // - LOGICAL: Logical table dependency.
+        // The type of the upstream dependency node. Valid values:
+        // - PHYSICAL: physical node
+        // - LOGICAL: logical table dependency
         shared_ptr<string> nodeType_ {};
-        // The period difference. A value of 0 indicates a same-period dependency. A positive number indicates a dependency on the previous N periods.
+        // The period difference. A value of 0 indicates a dependency on the same period. A positive number indicates a dependency on the previous N periods.
         // 
         // This parameter is required.
         shared_ptr<int32_t> periodDiff_ {};
@@ -498,7 +500,7 @@ namespace Models
       protected:
         // The custom retry interval.
         shared_ptr<string> customRerunInterval_ {};
-        // The custom retry count.
+        // The custom number of retries.
         shared_ptr<string> customRerunTimes_ {};
         // Specifies whether to follow the system retry configuration.
         shared_ptr<bool> followSystem_ {};
@@ -583,7 +585,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> intervalUnit_ {};
-        // The scheduling cycle. Valid values:
+        // The scheduling period. Valid values:
         // - YEARLY: Yearly.
         // - MONTHLY: Monthly.
         // - WEEKLY: Weekly.
@@ -738,35 +740,35 @@ namespace Models
 
 
       protected:
-        // The condition name.
+        // The name of the condition.
         shared_ptr<string> conditionName_ {};
         // The cron expression used after the condition is met.
         shared_ptr<string> cronExpression_ {};
         // Specifies whether to enable the condition.
         shared_ptr<bool> enable_ {};
-        // Specifies whether to follow the main scheduling parameters.
+        // Specifies whether to follow the primary scheduling parameters.
         shared_ptr<bool> followScheduleParam_ {};
-        // The node scheduling status after the condition is met. Valid values:
+        // The scheduling status of the node after the condition is met. Valid values:
         // - 1: Normal.
         // - 2: Paused.
         // - 3: Dry run.
         shared_ptr<int32_t> nodeStatus_ {};
-        // The JSON string of the conditional expression tree. The keys use lower camel case characters and must be parsed by the invoker.
+        // The JSON string of the conditional expression tree. The key names use lower camel case characters and must be parsed by the invoker.
         shared_ptr<string> scheduleConditionJson_ {};
-        // The schedule time used after the condition is met.
+        // The scheduling time used after the condition is met.
         shared_ptr<string> scheduleTime_ {};
       };
 
       virtual bool empty() const override { return this->baseScheduleTemplateId_ == nullptr
         && this->code_ == nullptr && this->conditionScheduleEnable_ == nullptr && this->conditionScheduleParamList_ == nullptr && this->conditionScheduleTemplateId_ == nullptr && this->contextParamList_ == nullptr
-        && this->cpuResource_ == nullptr && this->cronExpression_ == nullptr && this->customScheduleConfig_ == nullptr && this->dataSourceCatalog_ == nullptr && this->dataSourceId_ == nullptr
-        && this->dataSourceSchema_ == nullptr && this->devHttpPath_ == nullptr && this->devResourceGroupId_ == nullptr && this->developOwnerIdList_ == nullptr && this->engine_ == nullptr
-        && this->executeRerunConfig_ == nullptr && this->executeTimeOutConfig_ == nullptr && this->fileId_ == nullptr && this->memoryResource_ == nullptr && this->name_ == nullptr
-        && this->nodeDescription_ == nullptr && this->nodeOutputNameList_ == nullptr && this->nodeStatus_ == nullptr && this->opsOwnerIdList_ == nullptr && this->paramList_ == nullptr
-        && this->priority_ == nullptr && this->prodHttpPath_ == nullptr && this->projectId_ == nullptr && this->pythonModuleList_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->resourceReferenceList_ == nullptr && this->retryOnTimeoutEnable_ == nullptr && this->schedulePeriod_ == nullptr && this->sparkClientInfo_ == nullptr && this->sparkDynamicResourceSwitch_ == nullptr
-        && this->sparkResourceEffectScope_ == nullptr && this->sparkSqlResourceConfigMap_ == nullptr && this->taskTagList_ == nullptr && this->taskType_ == nullptr && this->upStreamList_ == nullptr
-        && this->validEndDate_ == nullptr && this->validStartDate_ == nullptr; };
+        && this->cpuResource_ == nullptr && this->cronExpression_ == nullptr && this->customCronExpression_ == nullptr && this->customScheduleConfig_ == nullptr && this->dataSourceCatalog_ == nullptr
+        && this->dataSourceId_ == nullptr && this->dataSourceSchema_ == nullptr && this->devHttpPath_ == nullptr && this->devResourceGroupId_ == nullptr && this->developOwnerIdList_ == nullptr
+        && this->engine_ == nullptr && this->executeRerunConfig_ == nullptr && this->executeTimeOutConfig_ == nullptr && this->fileId_ == nullptr && this->memoryResource_ == nullptr
+        && this->name_ == nullptr && this->nodeDescription_ == nullptr && this->nodeOutputNameList_ == nullptr && this->nodeStatus_ == nullptr && this->opsOwnerIdList_ == nullptr
+        && this->paramList_ == nullptr && this->priority_ == nullptr && this->prodHttpPath_ == nullptr && this->projectId_ == nullptr && this->pythonModuleList_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->resourceReferenceList_ == nullptr && this->retryOnTimeoutEnable_ == nullptr && this->schedulePeriod_ == nullptr && this->sparkClientInfo_ == nullptr
+        && this->sparkDynamicResourceSwitch_ == nullptr && this->sparkResourceEffectScope_ == nullptr && this->sparkSqlResourceConfigMap_ == nullptr && this->taskTagList_ == nullptr && this->taskType_ == nullptr
+        && this->upStreamList_ == nullptr && this->validEndDate_ == nullptr && this->validStartDate_ == nullptr; };
       // baseScheduleTemplateId Field Functions 
       bool hasBaseScheduleTemplateId() const { return this->baseScheduleTemplateId_ != nullptr;};
       void deleteBaseScheduleTemplateId() { this->baseScheduleTemplateId_ = nullptr;};
@@ -825,6 +827,13 @@ namespace Models
       void deleteCronExpression() { this->cronExpression_ = nullptr;};
       inline string getCronExpression() const { DARABONBA_PTR_GET_DEFAULT(cronExpression_, "") };
       inline UpdateCommand& setCronExpression(string cronExpression) { DARABONBA_PTR_SET_VALUE(cronExpression_, cronExpression) };
+
+
+      // customCronExpression Field Functions 
+      bool hasCustomCronExpression() const { return this->customCronExpression_ != nullptr;};
+      void deleteCustomCronExpression() { this->customCronExpression_ = nullptr;};
+      inline bool getCustomCronExpression() const { DARABONBA_PTR_GET_DEFAULT(customCronExpression_, false) };
+      inline UpdateCommand& setCustomCronExpression(bool customCronExpression) { DARABONBA_PTR_SET_VALUE(customCronExpression_, customCronExpression) };
 
 
       // customScheduleConfig Field Functions 
@@ -1097,7 +1106,7 @@ namespace Models
 
 
     protected:
-      // The base schedule template ID. This parameter applies when the configuration method is set to schedule template. If this parameter is not specified and no other scheduling fields are specified, the original binding is retained.
+      // The ID of the base schedule template. This parameter applies when the configuration method is set to schedule template. If this parameter and all other schedule fields are not specified, the original binding is retained.
       shared_ptr<int64_t> baseScheduleTemplateId_ {};
       // The task code.
       // 
@@ -1105,40 +1114,42 @@ namespace Models
       shared_ptr<string> code_ {};
       // Specifies whether to enable conditional scheduling.
       shared_ptr<bool> conditionScheduleEnable_ {};
-      // The conditional scheduling configuration details. This parameter fully overwrites the existing configuration. If this parameter is not specified, the original configuration remains unchanged. This parameter is supported only for periodic tasks.
+      // The details of the conditional scheduling configurations. This parameter fully overwrites the existing configurations. If you do not specify this parameter, the original configurations remain unchanged. This parameter is supported only for periodic nodes.
       shared_ptr<vector<UpdateCommand::ConditionScheduleParamList>> conditionScheduleParamList_ {};
-      // The conditional scheduling template ID.
+      // The ID of the conditional schedule template.
       shared_ptr<int64_t> conditionScheduleTemplateId_ {};
-      // The cross-node parameters, which are the output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If this parameter is not specified, the original parameters remain unchanged.
+      // The list of cross-node parameters. These are output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If you do not specify this parameter, the original parameters remain unchanged.
       shared_ptr<vector<UpdateCommand::ContextParamList>> contextParamList_ {};
       // The amount of CPU resources.
       shared_ptr<string> cpuResource_ {};
       // The cron expression for automatic scheduling. You can refer to Linux cron expressions.
       shared_ptr<string> cronExpression_ {};
+      // Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when you explicitly set this parameter to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 * * ?|0 6 5 * * ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.
+      shared_ptr<bool> customCronExpression_ {};
       // The custom scheduling interval configuration.
       shared_ptr<UpdateCommand::CustomScheduleConfig> customScheduleConfig_ {};
-      // The data source catalog for database SQL tasks. This parameter takes effect only for data source types that require a catalog, such as Presto.
+      // The data source catalog for database SQL nodes. This parameter takes effect only for data source types that require a catalog, such as Presto.
       shared_ptr<string> dataSourceCatalog_ {};
-      // The data source ID for database SQL tasks.
+      // The data source ID for database SQL nodes.
       shared_ptr<string> dataSourceId_ {};
-      // The data source schema for database SQL tasks. This parameter takes effect only for data source types that require a schema, such as Oracle.
+      // The data source schema for database SQL nodes. This parameter takes effect only for data source types that require a schema, such as Oracle.
       shared_ptr<string> dataSourceSchema_ {};
-      // The HTTP path in the development environment for Databricks tasks.
+      // The HTTP path in the development environment. This parameter is used for Databricks nodes.
       shared_ptr<string> devHttpPath_ {};
-      // The schedule resource group ID for development tasks.
+      // The ID of the schedule resource group for development nodes.
       shared_ptr<string> devResourceGroupId_ {};
-      // The list of lead developer IDs.
+      // The list of development owner IDs.
       shared_ptr<vector<string>> developOwnerIdList_ {};
-      // The task execution engine, such as Python tasks. Valid values:
-      // - PYTHON2_7: Python 2.7.
-      // - PYTHON3_7: Python 3.7.
-      // - PYTHON3_11: Python 3.11.
+      // The execution engine of the task, such as Python. Valid values:
+      // - PYTHON2_7
+      // - PYTHON3_7
+      // - PYTHON3_11
       shared_ptr<string> engine_ {};
-      // The failure retry configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.
+      // The failure retry configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.
       shared_ptr<UpdateCommand::ExecuteRerunConfig> executeRerunConfig_ {};
-      // The execution timeout configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.
+      // The execution timeout configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.
       shared_ptr<UpdateCommand::ExecuteTimeOutConfig> executeTimeOutConfig_ {};
-      // The ID of the node in the task directory tree.
+      // The ID of the task directory tree node.
       // 
       // This parameter is required.
       shared_ptr<int64_t> fileId_ {};
@@ -1148,54 +1159,54 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
-      // The description of the node.
+      // The task description.
       shared_ptr<string> nodeDescription_ {};
       // The list of node output names.
       shared_ptr<vector<string>> nodeOutputNameList_ {};
-      // The status of the node. Valid values:
+      // The node status. Valid values:
       // - 1: Normal.
       // - 2: Paused.
       // - 3: Dry run.
       shared_ptr<int32_t> nodeStatus_ {};
-      // The list of O&M owner IDs. If not specified, the O&M owners are not modified.
+      // The list of O&M owner IDs. If you do not specify this parameter, the O&M owners are not modified.
       shared_ptr<vector<string>> opsOwnerIdList_ {};
       // The list of custom parameters.
       shared_ptr<vector<UpdateCommand::ParamList>> paramList_ {};
-      // The scheduling priority of the node. Valid values: 1 to 9. A larger value indicates a lower priority.
+      // The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.
       shared_ptr<int32_t> priority_ {};
       // The HTTP path in the production environment. This parameter is used for Databricks nodes.
       shared_ptr<string> prodHttpPath_ {};
-      // The ID of the project to which the node belongs.
+      // The ID of the project to which the task belongs.
       // 
       // This parameter is required.
       shared_ptr<int64_t> projectId_ {};
-      // The third-party Python packages that the node depends on.
+      // The Python third-party packages that the node depends on.
       shared_ptr<vector<string>> pythonModuleList_ {};
-      // The ID of the scheduling resource group for production nodes.
+      // The ID of the schedule resource group for production nodes.
       shared_ptr<string> resourceGroupId_ {};
-      // The list of referenced resources, specified by resource name.
+      // The list of referenced resources by resource name.
       shared_ptr<vector<string>> resourceReferenceList_ {};
-      // Specifies whether to retry the node upon timeout.
+      // Specifies whether to retry upon timeout.
       shared_ptr<bool> retryOnTimeoutEnable_ {};
-      // The scheduling cycle. Valid values:
-      // - YEARLY
-      // - MONTHLY
-      // - WEEKLY
-      // - DAILY
-      // - HOURLY
-      // - MINUTELY
+      // The scheduling period. Valid values:
+      // - YEARLY: Yearly.
+      // - MONTHLY: Monthly.
+      // - WEEKLY: Weekly.
+      // - DAILY: Daily.
+      // - HOURLY: Hourly.
+      // - MINUTELY: Minutely.
       shared_ptr<string> schedulePeriod_ {};
       // The Spark client.
       shared_ptr<UpdateCommand::SparkClientInfo> sparkClientInfo_ {};
-      // The switch for Spark dynamic resources.
+      // Specifies whether to enable dynamic resources for Spark.
       shared_ptr<bool> sparkDynamicResourceSwitch_ {};
       // The effective scope of the Spark resource configuration.
       shared_ptr<string> sparkResourceEffectScope_ {};
-      // The resource configuration for the Spark node. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
+      // The resource configuration for the Spark task. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
       shared_ptr<string> sparkSqlResourceConfigMap_ {};
-      // The list of node tag names. This parameter overwrites all existing tags. If not specified, the original tags remain unchanged.
+      // The list of task tag names. This parameter fully overwrites the existing tags. If you do not specify this parameter, the original tags remain unchanged.
       shared_ptr<vector<string>> taskTagList_ {};
-      // The type of the node. Valid values:
+      // The task type. Valid values:
       // - 1: Hive_SQL.
       // - 5: MaxCompute_SQL.
       // - 10: Shell.
@@ -1205,9 +1216,9 @@ namespace Models
       shared_ptr<int32_t> taskType_ {};
       // The upstream dependencies.
       shared_ptr<vector<UpdateCommand::UpStreamList>> upStreamList_ {};
-      // The end date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.
+      // The effective end date. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.
       shared_ptr<string> validEndDate_ {};
-      // The start date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.
+      // The effective start date. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.
       shared_ptr<string> validStartDate_ {};
     };
 
@@ -1241,7 +1252,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator ID.
+    // The ID of the operator.
     shared_ptr<string> opUserId_ {};
     // The update request.
     // 

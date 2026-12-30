@@ -67,6 +67,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(AssetType, assetType_);
           DARABONBA_PTR_TO_JSON(ModifyTime, modifyTime_);
           DARABONBA_PTR_TO_JSON(Owners, owners_);
+          DARABONBA_PTR_TO_JSON(Status, status_);
           DARABONBA_PTR_TO_JSON(TopicDescription, topicDescription_);
           DARABONBA_PTR_TO_JSON(TopicId, topicId_);
           DARABONBA_PTR_TO_JSON(TopicName, topicName_);
@@ -78,6 +79,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(AssetType, assetType_);
           DARABONBA_PTR_FROM_JSON(ModifyTime, modifyTime_);
           DARABONBA_PTR_FROM_JSON(Owners, owners_);
+          DARABONBA_PTR_FROM_JSON(Status, status_);
           DARABONBA_PTR_FROM_JSON(TopicDescription, topicDescription_);
           DARABONBA_PTR_FROM_JSON(TopicId, topicId_);
           DARABONBA_PTR_FROM_JSON(TopicName, topicName_);
@@ -229,8 +231,8 @@ namespace Models
         };
 
         virtual bool empty() const override { return this->assetType_ == nullptr
-        && this->modifyTime_ == nullptr && this->owners_ == nullptr && this->topicDescription_ == nullptr && this->topicId_ == nullptr && this->topicName_ == nullptr
-        && this->visibilityType_ == nullptr && this->visibleUserGroups_ == nullptr && this->visibleUsers_ == nullptr; };
+        && this->modifyTime_ == nullptr && this->owners_ == nullptr && this->status_ == nullptr && this->topicDescription_ == nullptr && this->topicId_ == nullptr
+        && this->topicName_ == nullptr && this->visibilityType_ == nullptr && this->visibleUserGroups_ == nullptr && this->visibleUsers_ == nullptr; };
         // assetType Field Functions 
         bool hasAssetType() const { return this->assetType_ != nullptr;};
         void deleteAssetType() { this->assetType_ = nullptr;};
@@ -252,6 +254,13 @@ namespace Models
         inline vector<TopicList::Owners> getOwners() { DARABONBA_PTR_GET(owners_, vector<TopicList::Owners>) };
         inline TopicList& setOwners(const vector<TopicList::Owners> & owners) { DARABONBA_PTR_SET_VALUE(owners_, owners) };
         inline TopicList& setOwners(vector<TopicList::Owners> && owners) { DARABONBA_PTR_SET_RVALUE(owners_, owners) };
+
+
+        // status Field Functions 
+        bool hasStatus() const { return this->status_ != nullptr;};
+        void deleteStatus() { this->status_ = nullptr;};
+        inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+        inline TopicList& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
         // topicDescription Field Functions 
@@ -303,17 +312,19 @@ namespace Models
       protected:
         // The asset type.
         shared_ptr<string> assetType_ {};
-        // The last modified time.
+        // The last modification time. Format: YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> modifyTime_ {};
         // The topic administrators.
         shared_ptr<vector<TopicList::Owners>> owners_ {};
+        // The topic status. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+        shared_ptr<string> status_ {};
         // The topic description.
         shared_ptr<string> topicDescription_ {};
         // The topic ID.
         shared_ptr<int64_t> topicId_ {};
         // The topic name.
         shared_ptr<string> topicName_ {};
-        // The visibility scope. Valid values: PUBLIC, SPECIFIED.
+        // The visibility scope. Valid values: PUBLIC and SPECIFIED.
         shared_ptr<string> visibilityType_ {};
         // The explicitly visible user groups. Returns null for PUBLIC topics.
         shared_ptr<vector<TopicList::VisibleUserGroups>> visibleUserGroups_ {};
@@ -340,9 +351,9 @@ namespace Models
 
 
     protected:
-      // The list of topics.
+      // The topic list.
       shared_ptr<vector<Data::TopicList>> topicList_ {};
-      // The total number of records that match the query conditions.
+      // The total number of records that meet the conditions.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -399,11 +410,11 @@ namespace Models
     shared_ptr<ListAssetTopicsResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The details of the backend exception.
+    // The backend exception details.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

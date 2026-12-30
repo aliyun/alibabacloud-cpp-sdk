@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The query conditions.
+    // The search criteria.
     // 
     // This parameter is required.
     shared_ptr<string> listQueryShrink_ {};

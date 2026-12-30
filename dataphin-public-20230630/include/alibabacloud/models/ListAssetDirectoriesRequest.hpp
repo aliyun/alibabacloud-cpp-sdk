@@ -41,6 +41,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Page, page_);
         DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
         DARABONBA_PTR_TO_JSON(ParentDirectoryId, parentDirectoryId_);
+        DARABONBA_PTR_TO_JSON(SearchScope, searchScope_);
         DARABONBA_PTR_TO_JSON(TopicId, topicId_);
       };
       friend void from_json(const Darabonba::Json& j, ListQuery& obj) { 
@@ -49,6 +50,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Page, page_);
         DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
         DARABONBA_PTR_FROM_JSON(ParentDirectoryId, parentDirectoryId_);
+        DARABONBA_PTR_FROM_JSON(SearchScope, searchScope_);
         DARABONBA_PTR_FROM_JSON(TopicId, topicId_);
       };
       ListQuery() = default ;
@@ -63,7 +65,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->keyword_ == nullptr
-        && this->maxLevel_ == nullptr && this->page_ == nullptr && this->pageSize_ == nullptr && this->parentDirectoryId_ == nullptr && this->topicId_ == nullptr; };
+        && this->maxLevel_ == nullptr && this->page_ == nullptr && this->pageSize_ == nullptr && this->parentDirectoryId_ == nullptr && this->searchScope_ == nullptr
+        && this->topicId_ == nullptr; };
       // keyword Field Functions 
       bool hasKeyword() const { return this->keyword_ != nullptr;};
       void deleteKeyword() { this->keyword_ = nullptr;};
@@ -99,6 +102,13 @@ namespace Models
       inline ListQuery& setParentDirectoryId(int64_t parentDirectoryId) { DARABONBA_PTR_SET_VALUE(parentDirectoryId_, parentDirectoryId) };
 
 
+      // searchScope Field Functions 
+      bool hasSearchScope() const { return this->searchScope_ != nullptr;};
+      void deleteSearchScope() { this->searchScope_ = nullptr;};
+      inline string getSearchScope() const { DARABONBA_PTR_GET_DEFAULT(searchScope_, "") };
+      inline ListQuery& setSearchScope(string searchScope) { DARABONBA_PTR_SET_VALUE(searchScope_, searchScope) };
+
+
       // topicId Field Functions 
       bool hasTopicId() const { return this->topicId_ != nullptr;};
       void deleteTopicId() { this->topicId_ = nullptr;};
@@ -107,7 +117,7 @@ namespace Models
 
 
     protected:
-      // The folder name keyword. Maximum length: 128 characters.
+      // The keyword for the directory name. Maximum length: 128 characters.
       shared_ptr<string> keyword_ {};
       // The maximum number of expansion levels. This parameter takes effect only in browse mode. Valid values: 1 to 10.
       shared_ptr<int32_t> maxLevel_ {};
@@ -115,8 +125,10 @@ namespace Models
       shared_ptr<int32_t> page_ {};
       // The number of entries per page. Default value: 50. Valid values: 1 to 200.
       shared_ptr<int32_t> pageSize_ {};
-      // The parent folder ID. This parameter takes effect only in browse mode.
+      // The ID of the parent directory. This parameter takes effect only in browse mode.
       shared_ptr<int64_t> parentDirectoryId_ {};
+      // The keyword scope. Default value: NAME. Valid values: NAME, NAME_AND_DESCRIPTION.
+      shared_ptr<string> searchScope_ {};
       // The topic ID.
       // 
       // This parameter is required.
@@ -157,7 +169,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operator user.
+    // The operator user ID.
     shared_ptr<string> opUserId_ {};
   };
 

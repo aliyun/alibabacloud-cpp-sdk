@@ -38,6 +38,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const UpdateCommand& obj) { 
         DARABONBA_PTR_TO_JSON(Abbreviation, abbreviation_);
         DARABONBA_PTR_TO_JSON(BizUnitId, bizUnitId_);
+        DARABONBA_PTR_TO_JSON(ClearParent, clearParent_);
         DARABONBA_PTR_TO_JSON(DataDomainId, dataDomainId_);
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
@@ -47,6 +48,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, UpdateCommand& obj) { 
         DARABONBA_PTR_FROM_JSON(Abbreviation, abbreviation_);
         DARABONBA_PTR_FROM_JSON(BizUnitId, bizUnitId_);
+        DARABONBA_PTR_FROM_JSON(ClearParent, clearParent_);
         DARABONBA_PTR_FROM_JSON(DataDomainId, dataDomainId_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
@@ -65,8 +67,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->abbreviation_ == nullptr
-        && this->bizUnitId_ == nullptr && this->dataDomainId_ == nullptr && this->description_ == nullptr && this->displayName_ == nullptr && this->name_ == nullptr
-        && this->parentId_ == nullptr; };
+        && this->bizUnitId_ == nullptr && this->clearParent_ == nullptr && this->dataDomainId_ == nullptr && this->description_ == nullptr && this->displayName_ == nullptr
+        && this->name_ == nullptr && this->parentId_ == nullptr; };
       // abbreviation Field Functions 
       bool hasAbbreviation() const { return this->abbreviation_ != nullptr;};
       void deleteAbbreviation() { this->abbreviation_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
       void deleteBizUnitId() { this->bizUnitId_ = nullptr;};
       inline int64_t getBizUnitId() const { DARABONBA_PTR_GET_DEFAULT(bizUnitId_, 0L) };
       inline UpdateCommand& setBizUnitId(int64_t bizUnitId) { DARABONBA_PTR_SET_VALUE(bizUnitId_, bizUnitId) };
+
+
+      // clearParent Field Functions 
+      bool hasClearParent() const { return this->clearParent_ != nullptr;};
+      void deleteClearParent() { this->clearParent_ = nullptr;};
+      inline bool getClearParent() const { DARABONBA_PTR_GET_DEFAULT(clearParent_, false) };
+      inline UpdateCommand& setClearParent(bool clearParent) { DARABONBA_PTR_SET_VALUE(clearParent_, clearParent) };
 
 
       // dataDomainId Field Functions 
@@ -125,6 +134,8 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<int64_t> bizUnitId_ {};
+      // Specifies whether to clear the parent relationship. If you omit this parameter or set it to false, the parent relationship is not cleared. If you set it to true, the data domain is moved to the root level. In this case, you must omit ParentId. Otherwise, the request fails.
+      shared_ptr<bool> clearParent_ {};
       // The data domain ID.
       // 
       // This parameter is required.

@@ -146,14 +146,14 @@ namespace Models
         protected:
           // The alert reason.
           shared_ptr<string> failReason_ {};
-          // The delivery content.
+          // The delivered content.
           shared_ptr<string> sendContent_ {};
           // The delivery time.
           shared_ptr<string> sendTime_ {};
-          // The delivery status. Valid values:
-          // - SUCCESS: Delivered successfully.
-          // - FAILE: Delivery failed.
-          // - SENDING: Delivering.
+          // The push status. Valid values:
+          // - SUCCESS: Sent successfully
+          // - FAILE: Failed to send
+          // - SENDING: Sending
           shared_ptr<string> status_ {};
         };
 
@@ -214,7 +214,7 @@ namespace Models
 
 
           protected:
-            // The alert recipient name.
+            // The name of the alert recipient.
             shared_ptr<string> name_ {};
           };
 
@@ -266,26 +266,26 @@ namespace Models
 
         protected:
           // The push channel type. Valid values:
-          // - VOICE: Voice calls.
-          // - SMS: Text messages.
+          // - VOICE: Voice call.
+          // - SMS: SMS message.
           // - MAIL: Email.
-          // - DINGTALK_ROBOT: DingTalk robot.
+          // - DINGTALK_ROBOT: DingTalk chatbot.
           // - DINGDING: DingTalk work notification.
           // - CUSTOM: Custom message channel.
           // - WECHAT: WeCom.
           // - FEISHU: Lark.
           // - SILENCE: No notification.
           shared_ptr<string> alertChannelType_ {};
-          // The custom message channel ID.
+          // The ID of the custom message channel.
           shared_ptr<string> customAlertChannelId_ {};
-          // The on-call schedule ID.
+          // The ID of the on-call schedule.
           shared_ptr<string> onCallTableId_ {};
-          // The on-call schedule name.
+          // The name of the on-call schedule.
           shared_ptr<string> onCallTableName_ {};
-          // The alert recipient type. Valid values:
-          // - ON_CALL_TABLE: On-call schedule.
-          // - USER_DEFINED: Custom user.
-          // - OWNER: Owner.
+          // The type of the alert recipient. Valid values:
+          // - ON_CALL_TABLE: On-call schedule
+          // - USER_DEFINED: Custom user
+          // - OWNER: Owner
           shared_ptr<string> type_ {};
           // The user information.
           shared_ptr<AlertReceiver::User> user_ {};
@@ -354,9 +354,9 @@ namespace Models
 
 
           protected:
-            // The alert parameter name.
+            // The name of the alert parameter.
             shared_ptr<string> key_ {};
-            // The alert parameter value.
+            // The value of the alert parameter.
             shared_ptr<string> value_ {};
           };
 
@@ -397,7 +397,7 @@ namespace Models
           shared_ptr<vector<AlertReason::AlertReasonParamList>> alertReasonParamList_ {};
           // The business date.
           shared_ptr<string> bizDate_ {};
-          // The alert reason type. Valid values:
+          // The alert cause type. Valid values:
           // - DQE_COLUMN: Field rule exception.
           // - DQE_DATA_SOURCE: Data source rule exception.
           // - DQE_CUSTOMIZE: Custom rule exception.
@@ -414,17 +414,17 @@ namespace Models
           // - STREAM_TPS_OUT_RANGE: TPS out of range.
           // - STREAM_CHECKPOINT_FAILURE: Checkpoint failures exceed configuration.
           // - STREAM_BACKPRESSURE: Backpressure duration exceeds configuration.
-          // - STREAM_JOB_FAILURE: Execution failed.
+          // - STREAM_JOB_FAILURE: Job execution failed.
           // - VDM_BATCH_ERROR: Error occurred.
           // - VDM_BATCH_FINISH: Completed.
           // - VDM_BATCH_TIME_OUT: Execution timed out.
-          // - VDM_BATCH_UNDONE: Incomplete.
+          // - VDM_BATCH_UNDONE: Not completed.
           // - VDM_BATCH_LOGIC_DATA_DELAY: Data delay.
           // - QD_DECISION_CALL_TIMES: Decision call count exception.
           // - QD_DECISION_MAX_RESPONSE: Maximum response time exception.
           // - QD_DECISION_ERROR_RATE: Error rate exception.
-          // - QD_DECISION_PARAM_COUNT: Decision parameter statistics count exception.
-          // - QD_DECISION_PARAM_PERCENTAGE: Decision parameter statistics percentage exception.
+          // - QD_DECISION_PARAM_COUNT: Decision parameter count exception.
+          // - QD_DECISION_PARAM_PERCENTAGE: Decision parameter percentage exception.
           // - QD_DECISION_PARAM_SUM: Decision parameter sum exception.
           // - QD_DECISION_PARAM_AVG: Decision parameter average exception.
           // - LOGICAL_INSTANCE_GENERATION: Logical instance generation monitoring.
@@ -485,7 +485,7 @@ namespace Models
 
 
         protected:
-          // The object name.
+          // The name of the object.
           shared_ptr<string> name_ {};
           // The source system. Valid values:
           // - ALL: All.
@@ -499,32 +499,33 @@ namespace Models
           // etc.
           shared_ptr<string> sourceSystemType_ {};
           // The alert object type. Valid values:
-          // - OS_API: API operation.
-          // - OS_APPLICATION_SERVICE: Service application.
-          // - STREAM_TASK: Real-time computing.
-          // - REAL_TIME_PIPELINE_TASK: Real-time integration.
-          // - VDM_BATCH_SHELL: SHELL.
-          // - VDM_BATCH_PYTHON: PYTHON.
-          // - VDM_BATCH_DATAX: DATAX.
-          // - VDM_BATCH_DLINK: DLINK.
-          // - VDM_BATCH_VIRTUAL: VIRTUAL.
-          // - VDM_BATCH_PYTHON37: PYTHON37.
-          // - VDM_BATCH_PYTHON311: PYTHON311.
-          // - VDM_BATCH_MAX_COMPUTE_SQL: MAXCOMPUTE_SQL.
-          // - VDM_BATCH_MAX_COMPUTE_MR: MAXCOMPUTE_MR.
-          // - VDM_BATCH_SPARK_JAR_ON_MAX_COMPUTE: SPARK_JAR_ON_MAX_COMPUTE.
-          // - VDM_BATCH_HIVE_SQL: HIVE_SQL.
-          // - VDM_BATCH_HADOOP_MR: HADOOP_MR.
-          // - VDM_BATCH_SPARK_JAR_ON_HIVE: SPARK_JAR_ON_HIVE.
-          // - VDM_BATCH_SPARK_SQL_ON_HIVE: SPARK_SQL_ON_HIVE.
-          // - VDM_BATCH_SPARK_SQL: VDM_BATCH_SPARK_SQL.
-          // - DQE_LOGICAL_TABLE: Logical table.
-          // - DQE_PHYSICAL_TABLE: Physical table.
-          // - DQE_REALTIME_TABLE: Real-time metadata table.
-          // - DQE_DATA_SOURCE: Data source.
-          // - DQE_INDEX: Metric.
-          // - QD_DECISION_INVOKE: QD decision invocation.
-          // - BASELINE: Baseline.
+          // - OS_API: API operation
+          // - OS_APPLICATION_SERVICE: Service application
+          // - STREAM_TASK: Real-time computing
+          // - REAL_TIME_PIPELINE_TASK: Real-time integration
+          // - VDM_BATCH_SHELL: SHELL
+          // - VDM_BATCH_PYTHON: PYTHON
+          // - VDM_BATCH_DATAX: DATAX
+          // - VDM_BATCH_DLINK: DLINK
+          // - VDM_BATCH_VIRTUAL: VIRTUAL
+          // - VDM_BATCH_PYTHON37: PYTHON37
+          // - VDM_BATCH_PYTHON311: PYTHON311
+          // - VDM_BATCH_MAX_COMPUTE_SQL: MAXCOMPUTE_SQL
+          // - VDM_BATCH_MAX_COMPUTE_MR: MAXCOMPUTE_MR
+          // - VDM_BATCH_SPARK_JAR_ON_MAX_COMPUTE: SPARK_JAR_ON_MAX_COMPUTE
+          // - VDM_BATCH_HIVE_SQL: HIVE_SQL
+          // - VDM_BATCH_HADOOP_MR: HADOOP_MR
+          // - VDM_BATCH_SPARK_JAR_ON_HIVE: SPARK_JAR_ON_HIVE
+          // - VDM_BATCH_SPARK_SQL_ON_HIVE: SPARK_SQL_ON_HIVE
+          // - VDM_BATCH_SPARK_SQL: VDM_BATCH_SPARK_SQL
+          // - DQE_LOGICAL_TABLE: Logical table
+          // - DQE_PHYSICAL_TABLE: Physical table
+          // - DQE_REALTIME_TABLE: Real-time metadata table
+          // - DQE_DATA_SOURCE: Data source
+          // - DQE_INDEX: Metric
+          // - QD_DECISION_INVOKE: QD decision invocation
+          // - BASELINE: Baseline
+          // etc.
           shared_ptr<string> type_ {};
         };
 
@@ -574,7 +575,7 @@ namespace Models
 
 
       protected:
-        // The alert event ID.
+        // The ID of the alert event.
         shared_ptr<string> alertEventId_ {};
         // The alert object.
         shared_ptr<Data::AlertObject> alertObject_ {};
@@ -658,7 +659,7 @@ namespace Models
 
 
   protected:
-    // The error code. OK indicates that the request is successful.
+    // The error code. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};

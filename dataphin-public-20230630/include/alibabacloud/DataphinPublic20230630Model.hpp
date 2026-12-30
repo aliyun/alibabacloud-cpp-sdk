@@ -1567,6 +1567,10 @@
 #include <alibabacloud/models/UpdatePipelineByAsyncShrinkRequest.hpp>
 #include <alibabacloud/models/UpdatePipelineByAsyncResponseBody.hpp>
 #include <alibabacloud/models/UpdatePipelineByAsyncResponse.hpp>
+#include <alibabacloud/models/UpdatePipelineIncrementallyByAsyncRequest.hpp>
+#include <alibabacloud/models/UpdatePipelineIncrementallyByAsyncShrinkRequest.hpp>
+#include <alibabacloud/models/UpdatePipelineIncrementallyByAsyncResponseBody.hpp>
+#include <alibabacloud/models/UpdatePipelineIncrementallyByAsyncResponse.hpp>
 #include <alibabacloud/models/UpdateProjectMemberRequest.hpp>
 #include <alibabacloud/models/UpdateProjectMemberShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateProjectMemberResponseBody.hpp>

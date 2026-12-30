@@ -144,13 +144,13 @@ namespace Models
 
 
         protected:
-          // The property code.
+          // The attribute code.
           shared_ptr<string> attributeCode_ {};
-          // The display name of the property.
+          // The display name of the attribute.
           shared_ptr<string> attributeName_ {};
-          // Indicates whether the property is required.
+          // Indicates whether the attribute is required.
           shared_ptr<bool> required_ {};
-          // The list of property values.
+          // The list of attribute values.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -198,11 +198,11 @@ namespace Models
         shared_ptr<string> assetName_ {};
         // The asset type.
         shared_ptr<string> assetType_ {};
-        // The list of property values.
+        // The list of attribute values.
         shared_ptr<vector<AssetAttributeList::AttributeList>> attributeList_ {};
         // The unique identifier of the asset.
         shared_ptr<string> guid_ {};
-        // The last modified time, in the format of yyyy-MM-dd HH:mm:ss.
+        // The last modified time, in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> lastModifiedTime_ {};
       };
 
@@ -217,7 +217,7 @@ namespace Models
 
 
     protected:
-      // The list of asset properties.
+      // The list of asset attributes.
       shared_ptr<vector<Data::AssetAttributeList>> assetAttributeList_ {};
     };
 
@@ -274,11 +274,11 @@ namespace Models
     shared_ptr<GetAssetAttributesResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The details of the backend exception.
+    // The backend exception details.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

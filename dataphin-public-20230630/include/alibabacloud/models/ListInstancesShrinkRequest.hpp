@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The environment identifier. Valid values:
     // - DEV: Development environment. 
-    // - PROD (default): Production environment.
+    // - PROD: Production environment. This is the default value.
     shared_ptr<string> env_ {};
     // The query request.
     shared_ptr<string> listQueryShrink_ {};
@@ -76,7 +76,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator user ID.
+    // The operator ID.
     shared_ptr<string> opUserId_ {};
   };
 

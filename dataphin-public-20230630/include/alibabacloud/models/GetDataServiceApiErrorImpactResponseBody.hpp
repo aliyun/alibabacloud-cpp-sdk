@@ -123,18 +123,20 @@ namespace Models
         shared_ptr<int64_t> appKey_ {};
         // The name of the application.
         shared_ptr<string> appName_ {};
-        // The number of errors for the application.
+        // The number of exceptions for the application.
         shared_ptr<int64_t> errorCount_ {};
       };
 
       class ErrorApiList : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ErrorApiList& obj) { 
+          DARABONBA_PTR_TO_JSON(ApiId, apiId_);
           DARABONBA_PTR_TO_JSON(ApiName, apiName_);
           DARABONBA_PTR_TO_JSON(AppId, appId_);
           DARABONBA_PTR_TO_JSON(ErrorCount, errorCount_);
         };
         friend void from_json(const Darabonba::Json& j, ErrorApiList& obj) { 
+          DARABONBA_PTR_FROM_JSON(ApiId, apiId_);
           DARABONBA_PTR_FROM_JSON(ApiName, apiName_);
           DARABONBA_PTR_FROM_JSON(AppId, appId_);
           DARABONBA_PTR_FROM_JSON(ErrorCount, errorCount_);
@@ -150,8 +152,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->apiName_ == nullptr
-        && this->appId_ == nullptr && this->errorCount_ == nullptr; };
+        virtual bool empty() const override { return this->apiId_ == nullptr
+        && this->apiName_ == nullptr && this->appId_ == nullptr && this->errorCount_ == nullptr; };
+        // apiId Field Functions 
+        bool hasApiId() const { return this->apiId_ != nullptr;};
+        void deleteApiId() { this->apiId_ = nullptr;};
+        inline int64_t getApiId() const { DARABONBA_PTR_GET_DEFAULT(apiId_, 0L) };
+        inline ErrorApiList& setApiId(int64_t apiId) { DARABONBA_PTR_SET_VALUE(apiId_, apiId) };
+
+
         // apiName Field Functions 
         bool hasApiName() const { return this->apiName_ != nullptr;};
         void deleteApiName() { this->apiName_ = nullptr;};
@@ -174,11 +183,13 @@ namespace Models
 
 
       protected:
+        // The API code.
+        shared_ptr<int64_t> apiId_ {};
         // The name of the API.
         shared_ptr<string> apiName_ {};
-        // The code of the API.
+        // The API code.
         shared_ptr<int64_t> appId_ {};
-        // The number of errors for the API.
+        // The number of exceptions for the API.
         shared_ptr<int64_t> errorCount_ {};
       };
 
@@ -203,9 +214,9 @@ namespace Models
 
 
     protected:
-      // The APIs impacted by errors.
+      // The APIs affected by exceptions.
       shared_ptr<vector<Data::ErrorApiList>> errorApiList_ {};
-      // The applications impacted by errors.
+      // The applications affected by exceptions.
       shared_ptr<vector<Data::ErrorAppList>> errorAppList_ {};
     };
 
@@ -256,13 +267,13 @@ namespace Models
 
 
   protected:
-    // The backend status code.
+    // The backend response code.
     shared_ptr<string> code_ {};
-    // The summary of invocation error impacts.
+    // The exception impact summary.
     shared_ptr<GetDataServiceApiErrorImpactResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The backend error details.
+    // The backend exception details.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

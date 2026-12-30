@@ -39,11 +39,15 @@ namespace Models
         DARABONBA_PTR_TO_JSON(DatasourceId, datasourceId_);
         DARABONBA_PTR_TO_JSON(Ddl, ddl_);
         DARABONBA_PTR_TO_JSON(DropTable, dropTable_);
+        DARABONBA_PTR_TO_JSON(Engine, engine_);
+        DARABONBA_PTR_TO_JSON(TableFormat, tableFormat_);
       };
       friend void from_json(const Darabonba::Json& j, DDLCommand& obj) { 
         DARABONBA_PTR_FROM_JSON(DatasourceId, datasourceId_);
         DARABONBA_PTR_FROM_JSON(Ddl, ddl_);
         DARABONBA_PTR_FROM_JSON(DropTable, dropTable_);
+        DARABONBA_PTR_FROM_JSON(Engine, engine_);
+        DARABONBA_PTR_FROM_JSON(TableFormat, tableFormat_);
       };
       DDLCommand() = default ;
       DDLCommand(const DDLCommand &) = default ;
@@ -142,26 +146,13 @@ namespace Models
       protected:
         // The catalog of the data source or compute cluster. This parameter is required only in OneCatalog scenarios.
         shared_ptr<string> catalog_ {};
-        // The data source category. Valid values:
-        // 
-        // - DATA_SOURCE: physical data source.
-        // - PROJECT_COMPUTE_SOURCE: compute source bound to a project.
-        // - ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog).
-        // - DATA_SET: dataset.
-        // 
-        // This parameter is optional. The system automatically infers the category based on other fields if this parameter is not specified.
+        // The data source category. Valid values: DATA_SOURCE: physical data source. PROJECT_COMPUTE_SOURCE: compute source bound to a project. ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog). DATA_SET: dataset. If this parameter is left empty, the system automatically infers the value based on other fields.
         shared_ptr<string> dsCategory_ {};
-        // The ID of the data source, compute source, or dataset. This parameter is optional when DsCategory is set to PROJECT_COMPUTE_SOURCE.
+        // The ID of the data source, compute source, or dataset. You do not need to specify the compute source ID for a project compute source.
         shared_ptr<string> dsId_ {};
-        // The environment. Valid values:
-        // 
-        // - DEV: development environment.
-        // - PROD: production environment.
+        // The environment. Valid values: DEV: development environment. PROD: production environment.
         shared_ptr<string> env_ {};
-        // The catalog type when DsCategory is set to ONE_CATALOG. Valid values:
-        // 
-        // - COMPUTE_CLUSTER: compute cluster.
-        // - DATA_SOURCE: physical data source.
+        // The catalog type when DsCategory is set to ONE_CATALOG. Valid values: COMPUTE_CLUSTER: compute cluster. DATA_SOURCE: physical data source.
         shared_ptr<string> oneCatalogType_ {};
         // The ID of the project bound to the compute source. This parameter is required only when DsCategory is set to PROJECT_COMPUTE_SOURCE.
         shared_ptr<int64_t> projectId_ {};
@@ -170,7 +161,7 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->datasourceId_ == nullptr
-        && this->ddl_ == nullptr && this->dropTable_ == nullptr; };
+        && this->ddl_ == nullptr && this->dropTable_ == nullptr && this->engine_ == nullptr && this->tableFormat_ == nullptr; };
       // datasourceId Field Functions 
       bool hasDatasourceId() const { return this->datasourceId_ != nullptr;};
       void deleteDatasourceId() { this->datasourceId_ = nullptr;};
@@ -194,6 +185,20 @@ namespace Models
       inline DDLCommand& setDropTable(bool dropTable) { DARABONBA_PTR_SET_VALUE(dropTable_, dropTable) };
 
 
+      // engine Field Functions 
+      bool hasEngine() const { return this->engine_ != nullptr;};
+      void deleteEngine() { this->engine_ = nullptr;};
+      inline string getEngine() const { DARABONBA_PTR_GET_DEFAULT(engine_, "") };
+      inline DDLCommand& setEngine(string engine) { DARABONBA_PTR_SET_VALUE(engine_, engine) };
+
+
+      // tableFormat Field Functions 
+      bool hasTableFormat() const { return this->tableFormat_ != nullptr;};
+      void deleteTableFormat() { this->tableFormat_ = nullptr;};
+      inline string getTableFormat() const { DARABONBA_PTR_GET_DEFAULT(tableFormat_, "") };
+      inline DDLCommand& setTableFormat(string tableFormat) { DARABONBA_PTR_SET_VALUE(tableFormat_, tableFormat) };
+
+
     protected:
       // The identifier of the data source, compute source, or dataset used for table creation.
       // 
@@ -205,6 +210,10 @@ namespace Models
       shared_ptr<string> ddl_ {};
       // Specifies whether to drop the table if it already exists.
       shared_ptr<bool> dropTable_ {};
+      // The execution engine. Valid values: spark and hive.
+      shared_ptr<string> engine_ {};
+      // The lakehouse table format. Valid values: hudi, iceberg, and paimon.
+      shared_ptr<string> tableFormat_ {};
     };
 
     class Context : public Darabonba::Model {
@@ -245,10 +254,7 @@ namespace Models
 
 
     protected:
-      // The current operating environment. Valid values:
-      // 
-      // - DEV: development environment.
-      // - PROD: production environment.
+      // The current operation environment. Valid values: DEV: the development environment. PROD: the production environment.
       // 
       // This parameter is required.
       shared_ptr<string> env_ {};

@@ -70,7 +70,7 @@ namespace Models
 
 
     protected:
-      // The list of pending publish record IDs.
+      // The list of submit record IDs.
       shared_ptr<vector<int64_t>> submitIdList_ {};
     };
 

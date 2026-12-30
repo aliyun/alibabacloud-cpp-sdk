@@ -40,12 +40,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Keyword, keyword_);
         DARABONBA_PTR_TO_JSON(Page, page_);
         DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+        DARABONBA_PTR_TO_JSON(Status, status_);
       };
       friend void from_json(const Darabonba::Json& j, ListQuery& obj) { 
         DARABONBA_PTR_FROM_JSON(AssetType, assetType_);
         DARABONBA_PTR_FROM_JSON(Keyword, keyword_);
         DARABONBA_PTR_FROM_JSON(Page, page_);
         DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+        DARABONBA_PTR_FROM_JSON(Status, status_);
       };
       ListQuery() = default ;
       ListQuery(const ListQuery &) = default ;
@@ -59,7 +61,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->assetType_ == nullptr
-        && this->keyword_ == nullptr && this->page_ == nullptr && this->pageSize_ == nullptr; };
+        && this->keyword_ == nullptr && this->page_ == nullptr && this->pageSize_ == nullptr && this->status_ == nullptr; };
       // assetType Field Functions 
       bool hasAssetType() const { return this->assetType_ != nullptr;};
       void deleteAssetType() { this->assetType_ = nullptr;};
@@ -88,8 +90,15 @@ namespace Models
       inline ListQuery& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+      // status Field Functions 
+      bool hasStatus() const { return this->status_ != nullptr;};
+      void deleteStatus() { this->status_ = nullptr;};
+      inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+      inline ListQuery& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
     protected:
-      // The asset type. Valid values: TABLE, INDEX, API, DASHBOARD.
+      // The asset type. Valid values: TABLE, INDEX, API, and DASHBOARD.
       // 
       // This parameter is required.
       shared_ptr<string> assetType_ {};
@@ -99,6 +108,8 @@ namespace Models
       shared_ptr<int32_t> page_ {};
       // The number of entries per page. Default value: 50. Valid values: 1 to 200.
       shared_ptr<int32_t> pageSize_ {};
+      // The topic status. If this parameter is not specified, topics in all statuses are returned. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+      shared_ptr<string> status_ {};
     };
 
     virtual bool empty() const override { return this->listQuery_ == nullptr

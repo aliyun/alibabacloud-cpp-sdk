@@ -46,12 +46,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(DirectoryList, directoryList_);
         DARABONBA_PTR_TO_JSON(TopicId, topicId_);
         DARABONBA_PTR_TO_JSON(TopicName, topicName_);
+        DARABONBA_PTR_TO_JSON(TopicStatus, topicStatus_);
         DARABONBA_PTR_TO_JSON(TotalCount, totalCount_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(DirectoryList, directoryList_);
         DARABONBA_PTR_FROM_JSON(TopicId, topicId_);
         DARABONBA_PTR_FROM_JSON(TopicName, topicName_);
+        DARABONBA_PTR_FROM_JSON(TopicStatus, topicStatus_);
         DARABONBA_PTR_FROM_JSON(TotalCount, totalCount_);
       };
       Data() = default ;
@@ -235,32 +237,32 @@ namespace Models
 
 
       protected:
-        // The folder description.
+        // The directory description.
         shared_ptr<string> directoryDescription_ {};
-        // The folder ID.
+        // The directory ID.
         shared_ptr<int64_t> directoryId_ {};
-        // The folder name.
+        // The directory name.
         shared_ptr<string> directoryName_ {};
         // The display path.
         shared_ptr<string> fullPath_ {};
-        // The ID path from the top level to the current folder.
+        // The ID path from the top level to the current directory.
         shared_ptr<vector<int64_t>> fullPathIds_ {};
-        // The name path from the top level to the current folder.
+        // The name path from the top level to the current directory.
         shared_ptr<vector<string>> fullPathNames_ {};
-        // Indicates whether published direct child folders exist.
+        // Indicates whether published direct child directories exist.
         shared_ptr<bool> hasChildren_ {};
-        // The absolute level of the folder.
+        // The absolute level of the directory.
         shared_ptr<int32_t> level_ {};
         // The last modifier.
         shared_ptr<DirectoryList::Modifier> modifier_ {};
-        // The last modified time.
+        // The last modification time. The format is YYYY-MM-DD HH:mm:ss.
         shared_ptr<string> modifyTime_ {};
-        // The parent folder ID.
+        // The parent directory ID.
         shared_ptr<int64_t> parentDirectoryId_ {};
       };
 
       virtual bool empty() const override { return this->directoryList_ == nullptr
-        && this->topicId_ == nullptr && this->topicName_ == nullptr && this->totalCount_ == nullptr; };
+        && this->topicId_ == nullptr && this->topicName_ == nullptr && this->topicStatus_ == nullptr && this->totalCount_ == nullptr; };
       // directoryList Field Functions 
       bool hasDirectoryList() const { return this->directoryList_ != nullptr;};
       void deleteDirectoryList() { this->directoryList_ = nullptr;};
@@ -284,6 +286,13 @@ namespace Models
       inline Data& setTopicName(string topicName) { DARABONBA_PTR_SET_VALUE(topicName_, topicName) };
 
 
+      // topicStatus Field Functions 
+      bool hasTopicStatus() const { return this->topicStatus_ != nullptr;};
+      void deleteTopicStatus() { this->topicStatus_ = nullptr;};
+      inline string getTopicStatus() const { DARABONBA_PTR_GET_DEFAULT(topicStatus_, "") };
+      inline Data& setTopicStatus(string topicStatus) { DARABONBA_PTR_SET_VALUE(topicStatus_, topicStatus) };
+
+
       // totalCount Field Functions 
       bool hasTotalCount() const { return this->totalCount_ != nullptr;};
       void deleteTotalCount() { this->totalCount_ = nullptr;};
@@ -292,13 +301,15 @@ namespace Models
 
 
     protected:
-      // The folder list.
+      // The directory list.
       shared_ptr<vector<Data::DirectoryList>> directoryList_ {};
       // The topic ID.
       shared_ptr<int64_t> topicId_ {};
       // The topic name.
       shared_ptr<string> topicName_ {};
-      // The total number of records that match the conditions.
+      // The status of the associated topic. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+      shared_ptr<string> topicStatus_ {};
+      // The total number of records that meet the specified conditions.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -351,7 +362,7 @@ namespace Models
   protected:
     // The backend response code.
     shared_ptr<string> code_ {};
-    // The paginated result of asset topic folders.
+    // The paged results of asset topic directories.
     shared_ptr<ListAssetDirectoriesResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
@@ -359,7 +370,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The user resource permission check command.
+    // Checks the resource permissions of a user.
     // 
     // This parameter is required.
     shared_ptr<string> checkCommandShrink_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operator.
+    // The operator ID.
     shared_ptr<string> opUserId_ {};
   };
 

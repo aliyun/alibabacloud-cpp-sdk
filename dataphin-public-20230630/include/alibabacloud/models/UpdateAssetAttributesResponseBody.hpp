@@ -121,13 +121,13 @@ namespace Models
 
 
       protected:
-        // The error code returned when the update fails. This value is empty when the update succeeds.
+        // The error code returned when the update fails. This parameter is empty when the update is successful.
         shared_ptr<string> errorCode_ {};
-        // The error message returned when the update fails. This value is empty when the update succeeds.
+        // The error message returned when the update fails. This parameter is empty when the update is successful.
         shared_ptr<string> errorMessage_ {};
-        // The globally unique identifier (GUID) of the asset.
+        // The GUID of the asset.
         shared_ptr<string> guid_ {};
-        // Indicates whether the asset was updated successfully.
+        // Indicates whether the asset is successfully updated.
         shared_ptr<bool> success_ {};
       };
 
@@ -164,11 +164,11 @@ namespace Models
 
 
     protected:
-      // The number of assets that failed to be updated.
+      // The number of assets that fail to be updated.
       shared_ptr<int32_t> failCount_ {};
-      // The update results for each asset.
+      // The itemized update results. A successful request does not mean that every item is successfully updated. Check the Success and ErrorCode fields by GUID.
       shared_ptr<vector<Data::ResultList>> resultList_ {};
-      // The number of assets that were updated successfully.
+      // The number of assets that are successfully updated.
       shared_ptr<int32_t> successCount_ {};
       // The total number of assets.
       shared_ptr<int32_t> totalCount_ {};
@@ -223,15 +223,15 @@ namespace Models
   protected:
     // The backend response code.
     shared_ptr<string> code_ {};
-    // The result of updating asset property values.
+    // The result of updating the asset attribute values.
     shared_ptr<UpdateAssetAttributesResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The backend exception details.
+    // The details of the backend exception.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

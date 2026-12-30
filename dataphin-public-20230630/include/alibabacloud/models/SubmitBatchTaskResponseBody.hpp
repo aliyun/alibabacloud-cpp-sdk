@@ -77,7 +77,7 @@ namespace Models
 
 
     protected:
-      // The ID of the task scheduling node.
+      // The ID of the scheduling node.
       shared_ptr<string> nodeId_ {};
       // The ID of the object to be published.
       shared_ptr<int64_t> submitId_ {};
@@ -130,13 +130,13 @@ namespace Models
 
 
   protected:
-    // The error code. OK indicates that the request is successful.
+    // The error code returned. A value of OK indicates that the request is normal.
     shared_ptr<string> code_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The error message.
+    // The error message returned.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The submission result.
     shared_ptr<SubmitBatchTaskResponseBody::SubmitResult> submitResult_ {};

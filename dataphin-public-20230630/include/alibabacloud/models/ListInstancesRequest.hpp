@@ -252,21 +252,20 @@ namespace Models
 
     protected:
       // The business type. Valid values:
-      // 
       // - SCRIPT: Script instance.
       // - LOGICAL_TABLE: Logical table.
       shared_ptr<string> bizType_ {};
-      // The business unit ID. Required when querying aggregate logical tables.
+      // The business unit ID. This parameter is required when you query aggregate logical tables.
       shared_ptr<int64_t> bizUnitId_ {};
-      // The workflow ID.
+      // The task flow ID.
       shared_ptr<string> flowId_ {};
-      // The end business date and time. The time format must match the partition format specified by the business unit.
+      // The end business date and time. The time format must comply with the partition format specified by the business unit.
       shared_ptr<string> maxBizDate_ {};
-      // The maximum instance run time.
+      // The maximum instance run time, in the YYYY-MM-DD format.
       shared_ptr<string> maxRunDate_ {};
-      // The start business date and time. The time format must match the partition format specified by the business unit.
+      // The start business date and time. The time format must comply with the partition format specified by the business unit.
       shared_ptr<string> minBizDate_ {};
-      // The minimum instance run time.
+      // The minimum instance run time, in the YYYY-MM-DD format.
       shared_ptr<string> minRunDate_ {};
       // The node ID.
       shared_ptr<string> nodeId_ {};
@@ -276,11 +275,11 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<int32_t> page_ {};
-      // The number of entries per page.
+      // The number of records per page.
       // 
       // This parameter is required.
       shared_ptr<int32_t> pageSize_ {};
-      // The priority. Valid values:
+      // The priorities. Valid values:
       // - HIGHEST
       // - HIGH
       // - MIDDLE
@@ -292,18 +291,18 @@ namespace Models
       // This parameter is required.
       shared_ptr<int64_t> projectId_ {};
       // The run status. Valid values:
-      // - INIT: Init.
-      // - WAIT_SUBMISSION: Waiting for submission.
-      // - WAIT_SCHEDULE: Waiting for schedule time.
+      // - INIT: Initialization.
+      // - WAIT_SUBMISSION: Waiting for commit.
+      // - WAIT_SCHEDULE: Waiting for the scheduling time.
       // - DISPATCH_BLOCKED: Throttled.
-      // - WAIT_RESOURCE: Waiting for schedule resource.
+      // - WAIT_RESOURCE: Waiting for scheduling resources.
       // - RUNNING: Running.
       // - SUCCESS: Succeeded.
       // - FAILED: Failed.
       shared_ptr<vector<string>> runStatusList_ {};
       // Specifies whether scheduling is paused.
       shared_ptr<bool> schedulePaused_ {};
-      // The scheduling period. Valid values:
+      // The scheduling periods. Valid values:
       // - YEARLY
       // - MONTHLY
       // - WEEKLY
@@ -317,9 +316,9 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> scheduleType_ {};
-      // Fuzzy match by node name or exact match by node ID.
+      // The search text for fuzzy matching by node name or exact matching by node ID.
       shared_ptr<string> searchText_ {};
-      // The sub-business type. Valid values:
+      // The sub-business types. Valid values:
       // - MAX_COMPUTE_SQL
       // - HIVE_SQL
       // - SHELL
@@ -327,7 +326,7 @@ namespace Models
       // - ONE_SERVICE_SQL
       // - DATABASE_SQL
       shared_ptr<vector<string>> subBizTypeList_ {};
-      // The node tag filter list. Each element is a numeric string of a node tag ID (such as "123"). Filters the instance list by node tags. If not specified or empty, no filtering is applied and all instances are returned. Multiple tags use OR logic. Invalid elements (non-numeric or overflow) are ignored.
+      // The task tag filter list. Elements are numeric strings of task tag IDs, such as "123". Filters the instance list by task tags. If this parameter is not specified or is empty, no filtering is applied and all instances are returned. If multiple tags are specified, instances matching any of the tags are returned (OR logic). Invalid elements, such as non-numeric values or values that exceed the maximum length, are ignored.
       shared_ptr<vector<string>> tagList_ {};
     };
 
@@ -366,7 +365,7 @@ namespace Models
   protected:
     // The environment identifier. Valid values:
     // - DEV: Development environment. 
-    // - PROD (default): Production environment.
+    // - PROD: Production environment. This is the default value.
     shared_ptr<string> env_ {};
     // The query request.
     shared_ptr<ListInstancesRequest::ListQuery> listQuery_ {};
@@ -374,7 +373,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator user ID.
+    // The operator ID.
     shared_ptr<string> opUserId_ {};
   };
 

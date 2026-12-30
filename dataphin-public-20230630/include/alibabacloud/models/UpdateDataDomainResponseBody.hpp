@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The error code. A value of OK indicates that the request is successful.
+    // The error code. A value of OK indicates that the request is normal.
     shared_ptr<string> code_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};

@@ -120,13 +120,9 @@ namespace Models
 
 
         protected:
-          // The default value to be backfilled for the property.
-          // 
-          // This parameter is required.
+          // The default value of the property to be backfilled.
           shared_ptr<string> defaultValue_ {};
           // The property code.
-          // 
-          // This parameter is required.
           shared_ptr<string> propertyCode_ {};
         };
 
@@ -163,21 +159,15 @@ namespace Models
 
 
       protected:
-        // The default value backfill policy for properties. This policy takes effect only when the policy type is BackFillDefault.
-        // 
-        // This parameter is required.
+        // The backfill property default value policy. This parameter is valid only when PolicyType is set to BackFillDefault.
         shared_ptr<DataAdjustmentPolicies::BackFillDefaultValuePolicy> backFillDefaultValuePolicy_ {};
-        // The policy type. Valid value: BackFillDefault (backfills default values when a property changes from optional to required).
+        // The policy type. Valid values: BackFillDefault: backfills default values when a property changes from optional to required.
         // 
         // This parameter is required.
         shared_ptr<string> policyType_ {};
-        // The policy scope. Valid values: ENTITY (applies to entity types) and RELATION (applies to relationship types).
-        // 
-        // This parameter is required.
+        // The policy effective type. Valid values: ENTITY: applies to entity types. RELATION: applies to relation types.
         shared_ptr<string> type_ {};
-        // The code of the entity type or relationship type.
-        // 
-        // This parameter is required.
+        // The code of the entity type or relation type.
         shared_ptr<string> typeCode_ {};
       };
 

@@ -41,6 +41,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Granularity, granularity_);
         DARABONBA_PTR_TO_JSON(OperateList, operateList_);
         DARABONBA_PTR_TO_JSON(Reason, reason_);
+        DARABONBA_PTR_TO_JSON(ResourceEnv, resourceEnv_);
         DARABONBA_PTR_TO_JSON(ResourceList, resourceList_);
         DARABONBA_PTR_TO_JSON(ResourceType, resourceType_);
       };
@@ -49,6 +50,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Granularity, granularity_);
         DARABONBA_PTR_FROM_JSON(OperateList, operateList_);
         DARABONBA_PTR_FROM_JSON(Reason, reason_);
+        DARABONBA_PTR_FROM_JSON(ResourceEnv, resourceEnv_);
         DARABONBA_PTR_FROM_JSON(ResourceList, resourceList_);
         DARABONBA_PTR_FROM_JSON(ResourceType, resourceType_);
       };
@@ -66,10 +68,12 @@ namespace Models
       class ResourceList : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ResourceList& obj) { 
+          DARABONBA_PTR_TO_JSON(Children, children_);
           DARABONBA_PTR_TO_JSON(ColumnList, columnList_);
           DARABONBA_PTR_TO_JSON(ResourceId, resourceId_);
         };
         friend void from_json(const Darabonba::Json& j, ResourceList& obj) { 
+          DARABONBA_PTR_FROM_JSON(Children, children_);
           DARABONBA_PTR_FROM_JSON(ColumnList, columnList_);
           DARABONBA_PTR_FROM_JSON(ResourceId, resourceId_);
         };
@@ -84,8 +88,49 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->columnList_ == nullptr
-        && this->resourceId_ == nullptr; };
+        class Children : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Children& obj) { 
+            DARABONBA_PTR_TO_JSON(ResourceId, resourceId_);
+          };
+          friend void from_json(const Darabonba::Json& j, Children& obj) { 
+            DARABONBA_PTR_FROM_JSON(ResourceId, resourceId_);
+          };
+          Children() = default ;
+          Children(const Children &) = default ;
+          Children(Children &&) = default ;
+          Children(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Children() = default ;
+          Children& operator=(const Children &) = default ;
+          Children& operator=(Children &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->resourceId_ == nullptr; };
+          // resourceId Field Functions 
+          bool hasResourceId() const { return this->resourceId_ != nullptr;};
+          void deleteResourceId() { this->resourceId_ = nullptr;};
+          inline string getResourceId() const { DARABONBA_PTR_GET_DEFAULT(resourceId_, "") };
+          inline Children& setResourceId(string resourceId) { DARABONBA_PTR_SET_VALUE(resourceId_, resourceId) };
+
+
+        protected:
+          // Required when submitting child resources of a rule.
+          shared_ptr<string> resourceId_ {};
+        };
+
+        virtual bool empty() const override { return this->children_ == nullptr
+        && this->columnList_ == nullptr && this->resourceId_ == nullptr; };
+        // children Field Functions 
+        bool hasChildren() const { return this->children_ != nullptr;};
+        void deleteChildren() { this->children_ = nullptr;};
+        inline const vector<ResourceList::Children> & getChildren() const { DARABONBA_PTR_GET_CONST(children_, vector<ResourceList::Children>) };
+        inline vector<ResourceList::Children> getChildren() { DARABONBA_PTR_GET(children_, vector<ResourceList::Children>) };
+        inline ResourceList& setChildren(const vector<ResourceList::Children> & children) { DARABONBA_PTR_SET_VALUE(children_, children) };
+        inline ResourceList& setChildren(vector<ResourceList::Children> && children) { DARABONBA_PTR_SET_RVALUE(children_, children) };
+
+
         // columnList Field Functions 
         bool hasColumnList() const { return this->columnList_ != nullptr;};
         void deleteColumnList() { this->columnList_ = nullptr;};
@@ -103,9 +148,11 @@ namespace Models
 
 
       protected:
-        // The list of column names specified for column-level permissions. This parameter is required when the granularity is COLUMN.
+        // The selected child resources of the rule. Required only for row-level permission applications.
+        shared_ptr<vector<ResourceList::Children>> children_ {};
+        // The list of column names specified for column-level permissions. Required when the granularity is set to COLUMN.
         shared_ptr<vector<string>> columnList_ {};
-        // The resource ID, which is the GUID of the table metadata.
+        // The resource ID. If you apply for row-level permissions, specify the row permission object ID. For tables, this is the table metadata GUID.
         // 
         // This parameter is required.
         shared_ptr<string> resourceId_ {};
@@ -182,9 +229,9 @@ namespace Models
         shared_ptr<string> accountType_ {};
         // The expiration date of the permission. Format: yyyy-MM-dd.
         shared_ptr<string> periodEnd_ {};
-        // The type of the permission validity period.
+        // The permission validity period type.
         shared_ptr<string> periodType_ {};
-        // The project ID of the production account. This parameter is required when the account type is PRODUCE.
+        // The project ID of the production account. Required when the account type is set to PRODUCE.
         shared_ptr<string> projectId_ {};
         // The user ID.
         // 
@@ -193,7 +240,8 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->grantToUsers_ == nullptr
-        && this->granularity_ == nullptr && this->operateList_ == nullptr && this->reason_ == nullptr && this->resourceList_ == nullptr && this->resourceType_ == nullptr; };
+        && this->granularity_ == nullptr && this->operateList_ == nullptr && this->reason_ == nullptr && this->resourceEnv_ == nullptr && this->resourceList_ == nullptr
+        && this->resourceType_ == nullptr; };
       // grantToUsers Field Functions 
       bool hasGrantToUsers() const { return this->grantToUsers_ != nullptr;};
       void deleteGrantToUsers() { this->grantToUsers_ = nullptr;};
@@ -226,6 +274,13 @@ namespace Models
       inline ApplyCommand& setReason(string reason) { DARABONBA_PTR_SET_VALUE(reason_, reason) };
 
 
+      // resourceEnv Field Functions 
+      bool hasResourceEnv() const { return this->resourceEnv_ != nullptr;};
+      void deleteResourceEnv() { this->resourceEnv_ = nullptr;};
+      inline string getResourceEnv() const { DARABONBA_PTR_GET_DEFAULT(resourceEnv_, "") };
+      inline ApplyCommand& setResourceEnv(string resourceEnv) { DARABONBA_PTR_SET_VALUE(resourceEnv_, resourceEnv) };
+
+
       // resourceList Field Functions 
       bool hasResourceList() const { return this->resourceList_ != nullptr;};
       void deleteResourceList() { this->resourceList_ = nullptr;};
@@ -247,18 +302,18 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<vector<ApplyCommand::GrantToUsers>> grantToUsers_ {};
-      // The permission granularity. Valid values: TABLE (table-level permissions) and COLUMN (column-level permissions).
-      // 
-      // This parameter is required.
+      // The permission granularity. Required for table resources. Valid values: TABLE for table-level permissions, and COLUMN for column-level permissions.
       shared_ptr<string> granularity_ {};
       // The list of operation types.
       // 
       // This parameter is required.
       shared_ptr<vector<string>> operateList_ {};
-      // The reason for the application. This parameter is required and cannot be empty or contain only whitespace characters.
+      // The reason for the application. Required. It cannot be empty or contain only whitespace characters.
       // 
       // This parameter is required.
       shared_ptr<string> reason_ {};
+      // The resource environment. Required for function resources. Valid values: DEV and PROD.
+      shared_ptr<string> resourceEnv_ {};
       // The list of resources for which permissions are applied.
       // 
       // This parameter is required.

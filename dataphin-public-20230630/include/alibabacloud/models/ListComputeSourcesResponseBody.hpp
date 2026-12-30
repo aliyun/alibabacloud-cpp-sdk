@@ -67,6 +67,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(BindProject, bindProject_);
           DARABONBA_PTR_TO_JSON(BindProjectId, bindProjectId_);
           DARABONBA_PTR_TO_JSON(BindProjectName, bindProjectName_);
+          DARABONBA_PTR_TO_JSON(ConfigList, configList_);
           DARABONBA_PTR_TO_JSON(Creator, creator_);
           DARABONBA_PTR_TO_JSON(CreatorName, creatorName_);
           DARABONBA_PTR_TO_JSON(Description, description_);
@@ -83,6 +84,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(BindProject, bindProject_);
           DARABONBA_PTR_FROM_JSON(BindProjectId, bindProjectId_);
           DARABONBA_PTR_FROM_JSON(BindProjectName, bindProjectName_);
+          DARABONBA_PTR_FROM_JSON(ConfigList, configList_);
           DARABONBA_PTR_FROM_JSON(Creator, creator_);
           DARABONBA_PTR_FROM_JSON(CreatorName, creatorName_);
           DARABONBA_PTR_FROM_JSON(Description, description_);
@@ -106,10 +108,54 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class ConfigList : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const ConfigList& obj) { 
+            DARABONBA_PTR_TO_JSON(Key, key_);
+            DARABONBA_PTR_TO_JSON(Value, value_);
+          };
+          friend void from_json(const Darabonba::Json& j, ConfigList& obj) { 
+            DARABONBA_PTR_FROM_JSON(Key, key_);
+            DARABONBA_PTR_FROM_JSON(Value, value_);
+          };
+          ConfigList() = default ;
+          ConfigList(const ConfigList &) = default ;
+          ConfigList(ConfigList &&) = default ;
+          ConfigList(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~ConfigList() = default ;
+          ConfigList& operator=(const ConfigList &) = default ;
+          ConfigList& operator=(ConfigList &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->key_ == nullptr
+        && this->value_ == nullptr; };
+          // key Field Functions 
+          bool hasKey() const { return this->key_ != nullptr;};
+          void deleteKey() { this->key_ = nullptr;};
+          inline string getKey() const { DARABONBA_PTR_GET_DEFAULT(key_, "") };
+          inline ConfigList& setKey(string key) { DARABONBA_PTR_SET_VALUE(key_, key) };
+
+
+          // value Field Functions 
+          bool hasValue() const { return this->value_ != nullptr;};
+          void deleteValue() { this->value_ = nullptr;};
+          inline string getValue() const { DARABONBA_PTR_GET_DEFAULT(value_, "") };
+          inline ConfigList& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
+
+
+        protected:
+          // The name of the configuration item.
+          shared_ptr<string> key_ {};
+          // The value of the configuration item.
+          shared_ptr<string> value_ {};
+        };
+
         virtual bool empty() const override { return this->bindProject_ == nullptr
-        && this->bindProjectId_ == nullptr && this->bindProjectName_ == nullptr && this->creator_ == nullptr && this->creatorName_ == nullptr && this->description_ == nullptr
-        && this->displayName_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->id_ == nullptr && this->name_ == nullptr
-        && this->owner_ == nullptr && this->ownerName_ == nullptr && this->type_ == nullptr; };
+        && this->bindProjectId_ == nullptr && this->bindProjectName_ == nullptr && this->configList_ == nullptr && this->creator_ == nullptr && this->creatorName_ == nullptr
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->id_ == nullptr
+        && this->name_ == nullptr && this->owner_ == nullptr && this->ownerName_ == nullptr && this->type_ == nullptr; };
         // bindProject Field Functions 
         bool hasBindProject() const { return this->bindProject_ != nullptr;};
         void deleteBindProject() { this->bindProject_ = nullptr;};
@@ -129,6 +175,15 @@ namespace Models
         void deleteBindProjectName() { this->bindProjectName_ = nullptr;};
         inline string getBindProjectName() const { DARABONBA_PTR_GET_DEFAULT(bindProjectName_, "") };
         inline ComputeSourceList& setBindProjectName(string bindProjectName) { DARABONBA_PTR_SET_VALUE(bindProjectName_, bindProjectName) };
+
+
+        // configList Field Functions 
+        bool hasConfigList() const { return this->configList_ != nullptr;};
+        void deleteConfigList() { this->configList_ = nullptr;};
+        inline const vector<ComputeSourceList::ConfigList> & getConfigList() const { DARABONBA_PTR_GET_CONST(configList_, vector<ComputeSourceList::ConfigList>) };
+        inline vector<ComputeSourceList::ConfigList> getConfigList() { DARABONBA_PTR_GET(configList_, vector<ComputeSourceList::ConfigList>) };
+        inline ComputeSourceList& setConfigList(const vector<ComputeSourceList::ConfigList> & configList) { DARABONBA_PTR_SET_VALUE(configList_, configList) };
+        inline ComputeSourceList& setConfigList(vector<ComputeSourceList::ConfigList> && configList) { DARABONBA_PTR_SET_RVALUE(configList_, configList) };
 
 
         // creator Field Functions 
@@ -215,6 +270,8 @@ namespace Models
         shared_ptr<int64_t> bindProjectId_ {};
         // The name of the bound project.
         shared_ptr<string> bindProjectName_ {};
+        // The effective configurations of the compute source. Requires tenant-level configuration viewing permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.
+        shared_ptr<vector<ComputeSourceList::ConfigList>> configList_ {};
         // The creator.
         shared_ptr<string> creator_ {};
         // The creator.
@@ -258,9 +315,9 @@ namespace Models
 
 
     protected:
-      // The paginated list of compute sources.
+      // The list of compute sources.
       shared_ptr<vector<PageResult::ComputeSourceList>> computeSourceList_ {};
-      // The total number of entries.
+      // The total number of records.
       shared_ptr<int32_t> totalCount_ {};
     };
 

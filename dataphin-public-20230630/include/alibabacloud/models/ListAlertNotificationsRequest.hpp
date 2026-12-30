@@ -176,7 +176,7 @@ namespace Models
 
 
     protected:
-      // The list of alert reasons.
+      // The list of alert causes.
       shared_ptr<vector<string>> alertReasonList_ {};
       // The list of push channel types.
       shared_ptr<vector<string>> channelTypeList_ {};
