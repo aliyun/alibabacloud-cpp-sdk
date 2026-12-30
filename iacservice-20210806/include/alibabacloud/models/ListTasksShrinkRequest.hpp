@@ -125,24 +125,23 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The keyword used to perform a fuzzy search by task ID or task name.
     shared_ptr<string> keyword_ {};
-    // The key ID.
+    // The KMS key ID.
     shared_ptr<string> kmsKeyId_ {};
-    // The template ID.
+    // The module ID.
     shared_ptr<string> moduleId_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
+    // The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
     // The project ID.
     shared_ptr<string> projectId_ {};
     // The job status. Valid values:
-    // 
-    // - Planning: The job is in the Plan execution phase.
-    // - Planned: The job has completed the Plan execution.
-    // - PlannedAndFinished: After the Plan execution is complete, no diff is found. The job is in a final state.
-    // - Applying: The job is in the Apply execution phase.
-    // - Applied: The job has completed the Apply execution.
-    // - Errored: The job execution encountered an error and entered a final state.
+    // - Planning: The job is in the plan execution phase.
+    // - Planned: The job has completed the plan execution.
+    // - PlannedAndFinished: The job is in the final state because no differences are found after the plan execution.
+    // - Applying: The job is in the apply execution phase.
+    // - Applied: The job has completed the apply execution.
+    // - Errored: The job has encountered an error during execution and entered the final state.
     shared_ptr<string> status_ {};
     // The list of task tags.
     shared_ptr<string> tagShrink_ {};

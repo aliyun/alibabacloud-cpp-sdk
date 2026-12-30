@@ -127,7 +127,7 @@ namespace Models
         shared_ptr<string> jobResult_ {};
         // The job status corresponding to the deployment. For example, `Planning` indicates that a plan is being generated, `Planned` indicates that the plan has been generated, and `Applied` indicates that the changes have been applied.
         shared_ptr<string> status_ {};
-        // The URL to view the execution details of the deployment.
+        // The URL used to view the execution details of the deployment.
         shared_ptr<string> url_ {};
       };
 
@@ -186,19 +186,19 @@ namespace Models
 
 
     protected:
-      // The list of deployment details for the current stack. This list may be empty if deployment records have not been generated.
+      // The list of deployment details for the current stack. This list may be empty if the deployment records have not been generated.
       shared_ptr<vector<StackResult::Deployments>> deployments_ {};
-      // The error code returned when the execution of the current stack fails. For example, `StackDeployment.NotFound` may be returned if no deployment record is found.
+      // The error code returned when the execution of the current stack fails. For example, `StackDeployment.NotFound` may be returned if no deployment records are found.
       shared_ptr<string> errorCode_ {};
-      // The description of the execution result of the current stack. If the execution fails, you can troubleshoot the issue based on the error code and deployment details.
+      // The description of the execution results for the current stack. If the execution fails, you can troubleshoot the cause by checking the error code and deployment details.
       shared_ptr<string> message_ {};
       // The ID of the stack. You must use the stack ID specified during the trigger operation to query the results.
       shared_ptr<string> stackId_ {};
       // The name of the stack.
       shared_ptr<string> stackName_ {};
-      // The execution status of the current stack. For example, `Waiting` indicates that the execution is pending, `Deploying` indicates that the execution is in progress, `Deployed` indicates that the current operation is completed, and `Errored` indicates that the execution failed. `Deployed` may also be returned when a plan is completed. Refer to the deployment details to determine whether the resource changes have been applied.
+      // The execution status of the current stack. For example, `Waiting` indicates that the execution is pending, `Deploying` indicates that the execution is in progress, `Deployed` indicates that the current operation is complete, and `Errored` indicates that the execution failed. `Deployed` may also be returned when a plan is complete. Check the deployment details to determine whether the resource changes have been executed.
       shared_ptr<string> stackStatus_ {};
-      // The overall status of the trigger event. For example, `Running` indicates that the execution is in progress, `Success` indicates success, `Errored` indicates that the event failed, and `Canceled` indicates that the event is canceled. This field may not be returned in history records.
+      // The overall status of the trigger event. For example, `Running` indicates that the event continues to execute, `Success` indicates success, `Errored` indicates that the event failed, and `Canceled` indicates that the event was canceled. This field may not be returned for a historical record.
       shared_ptr<string> triggeredStatus_ {};
     };
 
@@ -228,11 +228,11 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the request. It is used for troubleshooting.
+    // The unique identifier of the request, which is used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The execution results of the specified stack in this trigger operation.
+    // The execution results of the specified stack in the current trigger operation.
     shared_ptr<GetStackTriggerResultResponseBody::StackResult> stackResult_ {};
-    // The ID of the trigger operation. It is used together with the stack ID to query the execution results of this operation.
+    // The ID of the trigger operation. This ID is used together with the stack ID to query the execution results.
     shared_ptr<string> triggerId_ {};
   };
 

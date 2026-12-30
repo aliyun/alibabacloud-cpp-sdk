@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(autoDestroy, autoDestroy_);
       DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(description, description_);
+      DARABONBA_PTR_TO_JSON(engineType, engineType_);
       DARABONBA_PTR_TO_JSON(groupInfo, groupInfo_);
       DARABONBA_PTR_TO_JSON(initModuleState, initModuleState_);
       DARABONBA_PTR_TO_JSON(moduleId, moduleId_);
@@ -39,6 +40,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(autoDestroy, autoDestroy_);
       DARABONBA_PTR_FROM_JSON(clientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(description, description_);
+      DARABONBA_PTR_FROM_JSON(engineType, engineType_);
       DARABONBA_PTR_FROM_JSON(groupInfo, groupInfo_);
       DARABONBA_PTR_FROM_JSON(initModuleState, initModuleState_);
       DARABONBA_PTR_FROM_JSON(moduleId, moduleId_);
@@ -210,10 +212,10 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->autoApply_ == nullptr
-        && this->autoDestroy_ == nullptr && this->clientToken_ == nullptr && this->description_ == nullptr && this->groupInfo_ == nullptr && this->initModuleState_ == nullptr
-        && this->moduleId_ == nullptr && this->moduleVersion_ == nullptr && this->name_ == nullptr && this->parameterSetIds_ == nullptr && this->protectionStrategy_ == nullptr
-        && this->ramRole_ == nullptr && this->skipPropertyValidation_ == nullptr && this->skipRegionValidation_ == nullptr && this->tags_ == nullptr && this->taskBackend_ == nullptr
-        && this->terraformProviderVersion_ == nullptr && this->terraformVersion_ == nullptr && this->triggerStrategy_ == nullptr; };
+        && this->autoDestroy_ == nullptr && this->clientToken_ == nullptr && this->description_ == nullptr && this->engineType_ == nullptr && this->groupInfo_ == nullptr
+        && this->initModuleState_ == nullptr && this->moduleId_ == nullptr && this->moduleVersion_ == nullptr && this->name_ == nullptr && this->parameterSetIds_ == nullptr
+        && this->protectionStrategy_ == nullptr && this->ramRole_ == nullptr && this->skipPropertyValidation_ == nullptr && this->skipRegionValidation_ == nullptr && this->tags_ == nullptr
+        && this->taskBackend_ == nullptr && this->terraformProviderVersion_ == nullptr && this->terraformVersion_ == nullptr && this->triggerStrategy_ == nullptr; };
     // autoApply Field Functions 
     bool hasAutoApply() const { return this->autoApply_ != nullptr;};
     void deleteAutoApply() { this->autoApply_ = nullptr;};
@@ -240,6 +242,13 @@ namespace Models
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline CreateTaskRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // engineType Field Functions 
+    bool hasEngineType() const { return this->engineType_ != nullptr;};
+    void deleteEngineType() { this->engineType_ = nullptr;};
+    inline string getEngineType() const { DARABONBA_PTR_GET_DEFAULT(engineType_, "") };
+    inline CreateTaskRequest& setEngineType(string engineType) { DARABONBA_PTR_SET_VALUE(engineType_, engineType) };
 
 
     // groupInfo Field Functions 
@@ -359,22 +368,24 @@ namespace Models
 
   protected:
     // Specifies whether to automatically execute the task. Default value: false.
-    // - true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.
-    // - false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.
+    // - true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.
+    // - false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.
     shared_ptr<bool> autoApply_ {};
-    // Specifies whether to automatically destroy resources after creation. Default value: false.
-    // - true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.
-    // - false: After the execution is complete (terraform apply), no further action is taken.
+    // Specifies whether to delete the resources after creation. Default value: false.
+    // - true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.
+    // - false: Performs no operation after the execution (terraform apply) is completed.
     shared_ptr<bool> autoDestroy_ {};
-    // The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
+    // The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // The task description.
+    // The description of the task.
     shared_ptr<string> description_ {};
+    // The task execution engine. Valid values: Terraform and OpenTofu. Default value: Terraform.
+    shared_ptr<string> engineType_ {};
     // The project group information.
     shared_ptr<CreateTaskRequest::GroupInfo> groupInfo_ {};
-    // Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.
+    // Specifies whether to use a state file. Default value: false. This parameter applies to templates sourced from resource exports. Only one task can use the state file.
     shared_ptr<bool> initModuleState_ {};
     // The template ID.
     // 
@@ -387,37 +398,38 @@ namespace Models
     // The task name. The name must meet the following requirements:
     // 
     // - The name must be 2 to 128 characters in length.
-    // - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.
-    // - The name must be unique among all tasks under the current account.
+    // - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.
+    // - The name must be unique among the task resources within the current account.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The collection of associated parameter set IDs.
+    // The associated parameter sets.
     shared_ptr<vector<string>> parameterSetIds_ {};
-    // The list of resource protection strategies.
+    // The list of resource protection policies.
     shared_ptr<vector<string>> protectionStrategy_ {};
     // The RAM role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
     shared_ptr<string> ramRole_ {};
-    // Specifies whether to skip enumeration value validation. Default value: false.
+    // Specifies whether to skip enum value validation. Default value: false.
     shared_ptr<bool> skipPropertyValidation_ {};
-    // Specifies whether to skip region validation. Valid values: true (skip) and false (do not skip).
+    // Specifies whether to skip region validation. Valid values:
+    // - true: Skips the validation.
+    // - false: Does not skip the validation.
     shared_ptr<bool> skipRegionValidation_ {};
     // The list of tags for the task.
     shared_ptr<vector<CreateTaskRequest::Tags>> tags_ {};
-    // The task configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.
+    // The task backend configuration. After this parameter is configured, the runtime log information is saved to the specified Object Storage Service (OSS) bucket.
     shared_ptr<CreateTaskRequest::TaskBackend> taskBackend_ {};
-    // The Terraform Provider version. You can call the **ListTerraformProviderVersions** operation to obtain the list of supported versions.
+    // The Terraform provider version. You can call the **ListTerraformProviderVersions** operation to query the supported versions.
     shared_ptr<string> terraformProviderVersion_ {};
-    // The Terraform version. You can call the **ListAvailableTerraformVersions** operation to obtain the list of supported versions. Default value: 1.5.7.
+    // The Terraform version. You can call the **ListAvailableTerraformVersions** operation to query the supported versions. Default value: 1.5.7.
     shared_ptr<string> terraformVersion_ {};
     // The job trigger method. Valid values:
+    // - Manual: Manual trigger. This is the default value.
+    // - NewVersion: Triggered when a new version of the template is published.
+    // - ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association relationship of the parameter set changes.
+    // - Auto: Automatically triggered when a property of the task itself changes, such as task creation, execution version, or job trigger policy (when changed from other values to Auto).
     // 
-    // - Manual: Manual trigger (default).
-    // - NewVersion: Triggered when a new template version is published.
-    // - ParameterSetUpdated: Triggered when the parameter set content changes or the parameter set binding relationship changes.
-    // - Auto: Automatically triggered when the task\"s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).
-    // 
-    // The **ramRole** parameter is required when the trigger method is not manual.
+    // The **ramRole** parameter is required when the trigger method is not Manual.
     shared_ptr<string> triggerStrategy_ {};
   };
 

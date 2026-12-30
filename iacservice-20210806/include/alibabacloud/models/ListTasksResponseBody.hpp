@@ -46,6 +46,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(currentJobId, currentJobId_);
         DARABONBA_PTR_TO_JSON(currentJobStatus, currentJobStatus_);
         DARABONBA_PTR_TO_JSON(deletionProtection, deletionProtection_);
+        DARABONBA_PTR_TO_JSON(engineType, engineType_);
         DARABONBA_PTR_TO_JSON(groupInfo, groupInfo_);
         DARABONBA_PTR_TO_JSON(latestModuleVersion, latestModuleVersion_);
         DARABONBA_PTR_TO_JSON(moduleId, moduleId_);
@@ -55,6 +56,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(tags, tags_);
         DARABONBA_PTR_TO_JSON(taskId, taskId_);
+        DARABONBA_PTR_TO_JSON(terraformVersion, terraformVersion_);
       };
       friend void from_json(const Darabonba::Json& j, Tasks& obj) { 
         DARABONBA_PTR_FROM_JSON(autoApply, autoApply_);
@@ -62,6 +64,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(currentJobId, currentJobId_);
         DARABONBA_PTR_FROM_JSON(currentJobStatus, currentJobStatus_);
         DARABONBA_PTR_FROM_JSON(deletionProtection, deletionProtection_);
+        DARABONBA_PTR_FROM_JSON(engineType, engineType_);
         DARABONBA_PTR_FROM_JSON(groupInfo, groupInfo_);
         DARABONBA_PTR_FROM_JSON(latestModuleVersion, latestModuleVersion_);
         DARABONBA_PTR_FROM_JSON(moduleId, moduleId_);
@@ -71,6 +74,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(tags, tags_);
         DARABONBA_PTR_FROM_JSON(taskId, taskId_);
+        DARABONBA_PTR_FROM_JSON(terraformVersion, terraformVersion_);
       };
       Tasks() = default ;
       Tasks(const Tasks &) = default ;
@@ -139,13 +143,13 @@ namespace Models
 
 
       protected:
-        // The task tag key.
+        // The tag key of the task.
         shared_ptr<string> key_ {};
-        // The tag key of the template.
+        // The tag key of the module.
         shared_ptr<string> tagKey_ {};
         // The tag value of the task.
         shared_ptr<string> tagValue_ {};
-        // The task tag value.
+        // The tag value of the task.
         shared_ptr<string> value_ {};
       };
 
@@ -216,9 +220,9 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->autoApply_ == nullptr
-        && this->createTime_ == nullptr && this->currentJobId_ == nullptr && this->currentJobStatus_ == nullptr && this->deletionProtection_ == nullptr && this->groupInfo_ == nullptr
-        && this->latestModuleVersion_ == nullptr && this->moduleId_ == nullptr && this->moduleName_ == nullptr && this->moduleVersion_ == nullptr && this->name_ == nullptr
-        && this->status_ == nullptr && this->tags_ == nullptr && this->taskId_ == nullptr; };
+        && this->createTime_ == nullptr && this->currentJobId_ == nullptr && this->currentJobStatus_ == nullptr && this->deletionProtection_ == nullptr && this->engineType_ == nullptr
+        && this->groupInfo_ == nullptr && this->latestModuleVersion_ == nullptr && this->moduleId_ == nullptr && this->moduleName_ == nullptr && this->moduleVersion_ == nullptr
+        && this->name_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr && this->taskId_ == nullptr && this->terraformVersion_ == nullptr; };
       // autoApply Field Functions 
       bool hasAutoApply() const { return this->autoApply_ != nullptr;};
       void deleteAutoApply() { this->autoApply_ = nullptr;};
@@ -252,6 +256,13 @@ namespace Models
       void deleteDeletionProtection() { this->deletionProtection_ = nullptr;};
       inline bool getDeletionProtection() const { DARABONBA_PTR_GET_DEFAULT(deletionProtection_, false) };
       inline Tasks& setDeletionProtection(bool deletionProtection) { DARABONBA_PTR_SET_VALUE(deletionProtection_, deletionProtection) };
+
+
+      // engineType Field Functions 
+      bool hasEngineType() const { return this->engineType_ != nullptr;};
+      void deleteEngineType() { this->engineType_ = nullptr;};
+      inline string getEngineType() const { DARABONBA_PTR_GET_DEFAULT(engineType_, "") };
+      inline Tasks& setEngineType(string engineType) { DARABONBA_PTR_SET_VALUE(engineType_, engineType) };
 
 
       // groupInfo Field Functions 
@@ -321,38 +332,48 @@ namespace Models
       inline Tasks& setTaskId(string taskId) { DARABONBA_PTR_SET_VALUE(taskId_, taskId) };
 
 
+      // terraformVersion Field Functions 
+      bool hasTerraformVersion() const { return this->terraformVersion_ != nullptr;};
+      void deleteTerraformVersion() { this->terraformVersion_ = nullptr;};
+      inline string getTerraformVersion() const { DARABONBA_PTR_GET_DEFAULT(terraformVersion_, "") };
+      inline Tasks& setTerraformVersion(string terraformVersion) { DARABONBA_PTR_SET_VALUE(terraformVersion_, terraformVersion) };
+
+
     protected:
-      // Indicates whether the task is automatically executed.
+      // Specifies whether to automatically execute the task.
       shared_ptr<bool> autoApply_ {};
-      // The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+      // The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
       // The job ID of the current task.
       shared_ptr<string> currentJobId_ {};
-      // The status of the current job.
+      // The current job status.
       shared_ptr<string> currentJobStatus_ {};
-      // Indicates whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources exist.
+      // Specifies whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources are involved.
       shared_ptr<bool> deletionProtection_ {};
-      // The task group information.
+      // The execution engine used by the task. Valid values: Terraform and OpenTofu.
+      shared_ptr<string> engineType_ {};
+      // The group information of the task.
       shared_ptr<Tasks::GroupInfo> groupInfo_ {};
-      // The latest version number of the template.
+      // The latest version number of the module.
       shared_ptr<string> latestModuleVersion_ {};
-      // The template ID.
+      // The module ID.
       shared_ptr<string> moduleId_ {};
-      // The template name.
+      // The module name.
       shared_ptr<string> moduleName_ {};
-      // The template version.
+      // The module version.
       shared_ptr<string> moduleVersion_ {};
       // The task name.
       shared_ptr<string> name_ {};
       // The task status. Valid values:
-      // 
-      // - Available: The task is in an available state with no job running.
-      // - Running: The task is in a running state with a current job in progress.
+      // - Available: The task is available and no jobs are running.
+      // - Running: The task is running and a job is currently running.
       shared_ptr<string> status_ {};
       // The list of task tags.
       shared_ptr<vector<Tasks::Tags>> tags_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
+      // The execution engine version used by the task. You can use this parameter in combination with engineType to determine whether the version belongs to Terraform or OpenTofu.
+      shared_ptr<string> terraformVersion_ {};
     };
 
     virtual bool empty() const override { return this->pageNumber_ == nullptr
@@ -397,7 +418,7 @@ namespace Models
   protected:
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
+    // The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

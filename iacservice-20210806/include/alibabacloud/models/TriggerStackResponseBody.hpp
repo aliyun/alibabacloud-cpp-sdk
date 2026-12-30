@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the request. You can use this ID to troubleshoot issues.
+    // The unique identifier of the request. This parameter is used for troubleshooting.
     shared_ptr<string> requestId_ {};
     // The trigger ID of the operation. Save this ID to query the execution result or confirm the corresponding plan.
     shared_ptr<string> triggerId_ {};

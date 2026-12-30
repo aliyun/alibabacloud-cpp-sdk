@@ -384,7 +384,7 @@ namespace IaCService20210806
       /**
        * @summary Creates a task.
        *
-       * @description Single-user call frequency: 100 calls per second.
+       * @description The rate limit per user is 100 calls per second.
        *
        * @param request CreateTaskRequest
        * @param headers map
@@ -396,7 +396,7 @@ namespace IaCService20210806
       /**
        * @summary Creates a task.
        *
-       * @description Single-user call frequency: 100 calls per second.
+       * @description The rate limit per user is 100 calls per second.
        *
        * @param request CreateTaskRequest
        * @return CreateTaskResponse
@@ -1261,7 +1261,7 @@ namespace IaCService20210806
        * @summary Queries the status and deployment details of a trigger operation for a specified stack.
        *
        * @description Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
-       * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+       * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not represent the execution result of each stack.
        *
        * @param request GetStackTriggerResultRequest
        * @param headers map
@@ -1274,7 +1274,7 @@ namespace IaCService20210806
        * @summary Queries the status and deployment details of a trigger operation for a specified stack.
        *
        * @description Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
-       * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+       * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not represent the execution result of each stack.
        *
        * @param request GetStackTriggerResultRequest
        * @return GetStackTriggerResultResponse
@@ -1284,7 +1284,7 @@ namespace IaCService20210806
       /**
        * @summary Retrieves the details of a task.
        *
-       * @description Per-user call frequency: 100 calls per second.
+       * @description Rate limit per user: 100 calls per second.
        *
        * @param request GetTaskRequest
        * @param headers map
@@ -1296,7 +1296,7 @@ namespace IaCService20210806
       /**
        * @summary Retrieves the details of a task.
        *
-       * @description Per-user call frequency: 100 calls per second.
+       * @description Rate limit per user: 100 calls per second.
        *
        * @param request GetTaskRequest
        * @return GetTaskResponse
@@ -1858,7 +1858,7 @@ namespace IaCService20210806
       /**
        * @summary Retrieves a list of tasks.
        *
-       * @description Per-user call frequency: 100 calls per second.
+       * @description Rate limit per user: 100 calls per second.
        *
        * @param tmpReq ListTasksRequest
        * @param headers map
@@ -1870,7 +1870,7 @@ namespace IaCService20210806
       /**
        * @summary Retrieves a list of tasks.
        *
-       * @description Per-user call frequency: 100 calls per second.
+       * @description Rate limit per user: 100 calls per second.
        *
        * @param request ListTasksRequest
        * @return ListTasksResponse
@@ -2006,8 +2006,8 @@ namespace IaCService20210806
       /**
        * @summary Generates a plan, confirms changes, or detects resource status for a specified stack.
        *
-       * @description Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
-       * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+       * @description Executes operations on a specified stack. Grant the caller the TriggerStack permission for the stack first. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+       * Code sources for OSS and IaCService modules support generating single-stack plans that can be confirmed. Other code sources follow the original refresh process when executing a plan. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
        *
        * @param request TriggerStackRequest
        * @param headers map
@@ -2019,8 +2019,8 @@ namespace IaCService20210806
       /**
        * @summary Generates a plan, confirms changes, or detects resource status for a specified stack.
        *
-       * @description Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
-       * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+       * @description Executes operations on a specified stack. Grant the caller the TriggerStack permission for the stack first. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+       * Code sources for OSS and IaCService modules support generating single-stack plans that can be confirmed. Other code sources follow the original refresh process when executing a plan. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
        *
        * @param request TriggerStackRequest
        * @return TriggerStackResponse
@@ -2280,9 +2280,9 @@ namespace IaCService20210806
       Models::UpdateStackResponse updateStack(const string &stackId, const Models::UpdateStackRequest &request);
 
       /**
-       * @summary Updates the attributes of a node.
+       * @summary Updates the attributes of a task.
        *
-       * @description Single-user call frequency: 100 calls per second.
+       * @description The rate limit per user is 100 calls per second.
        *
        * @param request UpdateTaskAttributeRequest
        * @param headers map
@@ -2292,9 +2292,9 @@ namespace IaCService20210806
       Models::UpdateTaskAttributeResponse updateTaskAttributeWithOptions(const string &taskId, const Models::UpdateTaskAttributeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the attributes of a node.
+       * @summary Updates the attributes of a task.
        *
-       * @description Single-user call frequency: 100 calls per second.
+       * @description The rate limit per user is 100 calls per second.
        *
        * @param request UpdateTaskAttributeRequest
        * @return UpdateTaskAttributeResponse

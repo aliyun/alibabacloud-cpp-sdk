@@ -42,6 +42,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(currentJobStatus, currentJobStatus_);
         DARABONBA_PTR_TO_JSON(deletionProtection, deletionProtection_);
         DARABONBA_PTR_TO_JSON(description, description_);
+        DARABONBA_PTR_TO_JSON(engineType, engineType_);
         DARABONBA_PTR_TO_JSON(groupInfo, groupInfo_);
         DARABONBA_PTR_TO_JSON(initModuleState, initModuleState_);
         DARABONBA_PTR_TO_JSON(latestModuleVersion, latestModuleVersion_);
@@ -69,6 +70,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(currentJobStatus, currentJobStatus_);
         DARABONBA_PTR_FROM_JSON(deletionProtection, deletionProtection_);
         DARABONBA_PTR_FROM_JSON(description, description_);
+        DARABONBA_PTR_FROM_JSON(engineType, engineType_);
         DARABONBA_PTR_FROM_JSON(groupInfo, groupInfo_);
         DARABONBA_PTR_FROM_JSON(initModuleState, initModuleState_);
         DARABONBA_PTR_FROM_JSON(latestModuleVersion, latestModuleVersion_);
@@ -146,7 +148,7 @@ namespace Models
 
 
       protected:
-        // The endpoint information.
+        // The endpoint.
         shared_ptr<string> bucketEndpoint_ {};
         // The bucket name.
         shared_ptr<string> bucketName_ {};
@@ -266,10 +268,10 @@ namespace Models
 
       virtual bool empty() const override { return this->autoApply_ == nullptr
         && this->autoDestroy_ == nullptr && this->createTime_ == nullptr && this->currentJobId_ == nullptr && this->currentJobStatus_ == nullptr && this->deletionProtection_ == nullptr
-        && this->description_ == nullptr && this->groupInfo_ == nullptr && this->initModuleState_ == nullptr && this->latestModuleVersion_ == nullptr && this->moduleId_ == nullptr
-        && this->moduleName_ == nullptr && this->moduleVersion_ == nullptr && this->name_ == nullptr && this->protectionStrategy_ == nullptr && this->ramRole_ == nullptr
-        && this->skipPropertyValidation_ == nullptr && this->skipRegionValidation_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr && this->taskBackend_ == nullptr
-        && this->taskId_ == nullptr && this->taskOutputPath_ == nullptr && this->terraformVersion_ == nullptr && this->triggerStrategy_ == nullptr; };
+        && this->description_ == nullptr && this->engineType_ == nullptr && this->groupInfo_ == nullptr && this->initModuleState_ == nullptr && this->latestModuleVersion_ == nullptr
+        && this->moduleId_ == nullptr && this->moduleName_ == nullptr && this->moduleVersion_ == nullptr && this->name_ == nullptr && this->protectionStrategy_ == nullptr
+        && this->ramRole_ == nullptr && this->skipPropertyValidation_ == nullptr && this->skipRegionValidation_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr
+        && this->taskBackend_ == nullptr && this->taskId_ == nullptr && this->taskOutputPath_ == nullptr && this->terraformVersion_ == nullptr && this->triggerStrategy_ == nullptr; };
       // autoApply Field Functions 
       bool hasAutoApply() const { return this->autoApply_ != nullptr;};
       void deleteAutoApply() { this->autoApply_ = nullptr;};
@@ -317,6 +319,13 @@ namespace Models
       void deleteDescription() { this->description_ = nullptr;};
       inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
       inline Task& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+      // engineType Field Functions 
+      bool hasEngineType() const { return this->engineType_ != nullptr;};
+      void deleteEngineType() { this->engineType_ = nullptr;};
+      inline string getEngineType() const { DARABONBA_PTR_GET_DEFAULT(engineType_, "") };
+      inline Task& setEngineType(string engineType) { DARABONBA_PTR_SET_VALUE(engineType_, engineType) };
 
 
       // groupInfo Field Functions 
@@ -454,23 +463,25 @@ namespace Models
 
 
     protected:
-      // Indicates whether the task is automatically executed.
+      // Specifies whether the task is automatically executed.
       shared_ptr<bool> autoApply_ {};
-      // Indicates whether automatic deletion is enabled. When enabled, resources are automatically destroyed after the task is completed.
+      // Specifies whether resources are automatically destroyed when the task execution is complete.
       shared_ptr<bool> autoDestroy_ {};
-      // The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+      // The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
       // The job ID of the current task.
       shared_ptr<string> currentJobId_ {};
       // The current job status.
       shared_ptr<string> currentJobStatus_ {};
-      // Indicates whether deletion protection is enabled.
+      // Specifies whether deletion protection is enabled.
       shared_ptr<bool> deletionProtection_ {};
       // The description.
       shared_ptr<string> description_ {};
+      // The execution engine used by the current task. Valid values: Terraform and OpenTofu.
+      shared_ptr<string> engineType_ {};
       // The group information.
       shared_ptr<Task::GroupInfo> groupInfo_ {};
-      // Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.
+      // Specifies whether to use the state file. Default value: false. This parameter applies to templates that are sourced from resource exports. Only one task can use the state file.
       shared_ptr<bool> initModuleState_ {};
       // The latest version number of the template.
       shared_ptr<string> latestModuleVersion_ {};
@@ -482,22 +493,24 @@ namespace Models
       shared_ptr<string> moduleVersion_ {};
       // The task name.
       shared_ptr<string> name_ {};
-      // The list of resource protection strategies.
+      // The list of resource protection policies.
       shared_ptr<vector<string>> protectionStrategy_ {};
       // The RAM role.
       shared_ptr<string> ramRole_ {};
-      // Specifies whether to skip enumeration value validation. Default value: false.
+      // Specifies whether to skip enum value validation. Default value: false.
       shared_ptr<bool> skipPropertyValidation_ {};
-      // Specifies whether to skip region validation. Valid values: true and false.
+      // Specifies whether to skip region validation. Valid values:
+      // - true: Region validation is skipped.
+      // - false: Region validation is not skipped.
       shared_ptr<bool> skipRegionValidation_ {};
       // The task status. Valid values:
       // 
-      // - Available: the task is available and no job is running.
-      // - Running: the task is running and a job is in progress.
+      // - Available: The task is available and no jobs are running.
+      // - Running: The task is running and a job is currently running.
       shared_ptr<string> status_ {};
       // The list of task tags.
       shared_ptr<vector<Task::Tags>> tags_ {};
-      // The task backend configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.
+      // The task backend configuration. After this parameter is configured, runtime logs are saved to the specified OSS bucket.
       shared_ptr<Task::TaskBackend> taskBackend_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
@@ -507,10 +520,10 @@ namespace Models
       shared_ptr<string> terraformVersion_ {};
       // The job trigger method. Valid values:
       // 
-      // - Manual: manually triggered (default).
-      // - NewVersion: triggered when a new template version is published.
-      // - ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.
-      // - Auto: automatically triggered when the task properties change, such as task creation, execution version change, or job trigger policy change (when changed from another value to Auto).
+      // - Manual: The job is manually triggered. This is the default value.
+      // - NewVersion: The job is triggered when a new version of the template is published.
+      // - ParameterSetUpdated: The job is triggered when the parameter content of the parameter set or the association of the parameter set changes.
+      // - Auto: The job is automatically triggered when a property of the task itself changes, such as task creation, version execution, or the job trigger policy (when changed to Auto from another value).
       shared_ptr<string> triggerStrategy_ {};
     };
 
