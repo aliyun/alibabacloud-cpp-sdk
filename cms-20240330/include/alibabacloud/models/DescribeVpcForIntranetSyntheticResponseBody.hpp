@@ -80,7 +80,9 @@ namespace Models
 
 
     protected:
+      // The ID of the returned virtual private cloud (VPC).
       shared_ptr<string> vpcId_ {};
+      // The name of the returned virtual private cloud (VPC).
       shared_ptr<string> vpcName_ {};
     };
 
@@ -139,12 +141,21 @@ namespace Models
 
 
   protected:
+    // The description of the processing result for this request.
     shared_ptr<string> message_ {};
+    // The page number of the current query result. When queryAll is set to true, the page number of the merged result is 1.
     shared_ptr<int64_t> pageNumber_ {};
+    // The page size of the current query result. When queryAll is set to true, this value indicates the number of VPCs returned in the merged result.
     shared_ptr<int64_t> pageSize_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was processed successfully. Valid values:
+    // - true: The request was processed successfully.
+    // - false: The request failed.
     shared_ptr<bool> success_ {};
+    // The total number of VPCs that meet the query conditions. When queryAll is set to true, this value indicates the number of VPCs returned in the merged result.
     shared_ptr<int64_t> totalCount_ {};
+    // The list of virtual private clouds (VPCs) returned by the query. Each item includes the VPC ID and name.
     shared_ptr<vector<DescribeVpcForIntranetSyntheticResponseBody::Vpcs>> vpcs_ {};
   };
 

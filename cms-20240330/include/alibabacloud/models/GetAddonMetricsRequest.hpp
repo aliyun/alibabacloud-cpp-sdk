@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The locale. Default value: zh. Valid values: zh, en.
     shared_ptr<string> aliyunLang_ {};
+    // The environment.
     shared_ptr<string> environmentType_ {};
+    // The component version.
     shared_ptr<string> version_ {};
   };
 

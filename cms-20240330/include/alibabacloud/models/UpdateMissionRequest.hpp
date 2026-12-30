@@ -99,9 +99,9 @@ namespace Models
     protected:
       // The HIL IM notification channels.
       shared_ptr<map<string, vector<MissionConnectorTarget>>> hilChannels_ {};
-      // The region ID associated with the notification policy. This parameter must be provided together with `workspace`.
+      // The region ID associated with the notification policy. Provide this parameter in pairs with `workspace`.
       shared_ptr<string> region_ {};
-      // The name of the CloudMonitor workspace associated with the notification policy. This parameter must be provided together with `region`.
+      // The name of the CloudMonitor workspace associated with the notification policy. Provide this parameter in pairs with `region`.
       shared_ptr<string> workspace_ {};
     };
 
@@ -236,21 +236,21 @@ namespace Models
 
 
     protected:
-      // The list of reserved notification recipient IDs for voice call notifications. Omit this channel in the current call.
+      // The reserved list of Notification Recipient IDs for voice call notifications. Omit this channel when you invoke the operation.
       shared_ptr<vector<string>> call_ {};
       // The IM connector notification targets.
       shared_ptr<map<string, vector<MissionConnectorTarget>>> connector_ {};
-      // The list of reserved notification recipient IDs for alert contact group notifications. Omit this channel in the current call.
+      // The reserved list of Notification Recipient IDs for alert contact group notifications. Omit this channel when you invoke the operation.
       shared_ptr<vector<string>> contactGroup_ {};
       // The list of object IDs for CloudMonitor DingTalk chatbots.
       shared_ptr<vector<string>> dingtalk_ {};
-      // The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for each contact.
+      // The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for the contacts.
       shared_ptr<vector<string>> email_ {};
       // The list of object IDs for CloudMonitor Lark chatbots.
       shared_ptr<vector<string>> feishu_ {};
       // The list of object IDs for CloudMonitor Slack chatbots.
       shared_ptr<vector<string>> slack_ {};
-      // The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for each contact.
+      // The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for the contacts.
       shared_ptr<vector<string>> sms_ {};
       // The list of object IDs for CloudMonitor custom alert webhooks.
       shared_ptr<vector<string>> webhook_ {};
@@ -325,15 +325,15 @@ namespace Models
 
 
     protected:
-      // The reserved credit limit for the long-term mission. Currently, this configuration is only saved and echoed back.
+      // The reserved credit limit for the mission. Currently, this configuration is only saved and echoed back.
       shared_ptr<int32_t> credits_ {};
-      // The custom configuration of the long-term mission. It is represented as a JSON object, and the values are strings. The service saves and returns the submitted configuration content.
+      // The custom configuration of the mission. Use a JSON object to represent the configuration, where the values are strings. The service saves and returns the submitted configuration content.
       Darabonba::Json customConfig_ {};
-      // Specifies whether to enable the logon-free sharing link for task report artifacts. Set to `true` to enable, and `false` to disable.
+      // Specifies whether to enable the login-free sharing link for task report artifacts. Set to `true` to enable, or `false` to disable.
       shared_ptr<bool> enableShareToken_ {};
       // The model configuration, passed as a serialized JSON object string. When setting the model, both `provider` and `modelId` must be provided. You can also set only supported inference parameters such as `temperature`.
       shared_ptr<string> modelConfig_ {};
-      // The Markdown plan that guides the execution of the long-term mission. If not empty, the length must be 256 to 40,960 bytes.
+      // The Markdown plan that guides the execution of the mission. When not empty, the length must be 256 to 40,960 bytes.
       shared_ptr<string> plan_ {};
     };
 
@@ -512,31 +512,31 @@ namespace Models
       protected:
         // The concurrency policy for event triggers. `skip` skips the current trigger when the concurrency limit is reached. `queue` directly attempts to trigger in the current implementation.
         shared_ptr<string> concurrencyPolicy_ {};
-        // The debounce window for event aggregation, in seconds. Events within the window are aggregated before triggering a task.
+        // The aggregation debounce window for events, in seconds. Events within the window are aggregated before triggering a task.
         shared_ptr<int32_t> debounceSeconds_ {};
-        // The description of the event-based blueprint.
+        // The description of the event-triggered blueprint.
         shared_ptr<string> description_ {};
-        // The display name of the event-based blueprint.
+        // The display name of the event-triggered blueprint.
         shared_ptr<string> displayName_ {};
-        // The identifier of the event-based blueprint. The blueprint identifier must be unique within the same long-term mission.
+        // The identifier of the event-triggered blueprint. The blueprint identifier must be unique within the same mission.
         shared_ptr<string> id_ {};
-        // The name of the SLS Logstore for the custom event source, provided in pairs with `project`. When updating an existing event-based blueprint, the original Logstore is retained.
+        // The name of the SLS Logstore for the custom event source, provided in pairs with `project`. The original Logstore is retained when updating an existing event blueprint.
         shared_ptr<string> logstore_ {};
-        // The maximum number of concurrent tasks allowed for the event-based blueprint under the `skip` policy. When this concurrency limit is reached, new triggers are skipped.
+        // The maximum number of concurrent tasks allowed for the event blueprint under the `skip` policy. New triggers are skipped when this concurrency limit is reached.
         shared_ptr<int32_t> maxConcurrency_ {};
-        // The scheduling priority of the event task.
+        // The scheduling priority of the event-triggered task.
         shared_ptr<int32_t> priority_ {};
-        // The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with `logstore`. When updating an existing event-based blueprint, the original project is retained.
+        // The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with `logstore`. The original project is retained when updating an existing event blueprint.
         shared_ptr<string> project_ {};
-        // The execution instruction passed to the digital employee when the event trigger is fired.
+        // The execution instruction passed to the digital employee when the event trigger fires.
         shared_ptr<string> prompt_ {};
         // The Search Processing Language (SPL) filter statement for the event source, executed before triggering the digital employee. Use `*` as the input, followed by pipeline filter conditions. If left empty, all events are forwarded.
         shared_ptr<string> spl_ {};
-        // The timeout setting for the event-based blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.
+        // The timeout setting for the event blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The custom variables passed to the event task. The variables are represented as a JSON object, and the variable values are strings.
+        // The custom variables passed to the event task. Use a JSON object to represent the variables, where the values are strings.
         Darabonba::Json variables_ {};
-        // The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom `project` and `logstore`. When updating an existing default event source, the original workspace is retained.
+        // The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom `project` and `logstore`. The original workspace is retained when updating an existing default event source.
         shared_ptr<string> workspace_ {};
       };
 
@@ -672,7 +672,7 @@ namespace Models
 
 
       protected:
-        // The concurrent execution policy when cron triggers overlap. `skip` indicates that the current trigger is skipped, and `queue` indicates that the trigger is queued.
+        // The concurrent execution policy when cron triggers overlap. `skip` indicates skipping the current trigger, and `queue` indicates queuing.
         shared_ptr<string> concurrencyPolicy_ {};
         // The cron expression used to specify the trigger time of the blueprint.
         shared_ptr<string> cronExpression_ {};
@@ -682,11 +682,11 @@ namespace Models
         shared_ptr<string> description_ {};
         // The display name of the cron-based blueprint.
         shared_ptr<string> displayName_ {};
-        // The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same long-term mission.
+        // The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same mission.
         shared_ptr<string> id_ {};
-        // The scheduling priority of the cron task.
+        // The scheduling priority of the cron-triggered task.
         shared_ptr<int32_t> priority_ {};
-        // The execution instruction passed to the digital employee when the cron trigger is fired.
+        // The execution instruction passed to the digital employee when the cron trigger fires.
         shared_ptr<string> prompt_ {};
         // The reserved switch for immediate triggering. Omit this field in the current call.
         shared_ptr<bool> runImmediately_ {};
@@ -694,7 +694,7 @@ namespace Models
         shared_ptr<string> timeZone_ {};
         // The execution timeout duration for a single cron task, in seconds. Valid values: 60 to 7200.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // The custom variables passed to the cron task. The variables are represented as a JSON object, and the variable values are strings.
+        // The custom variables passed to the cron task. Use a JSON object to represent the variables, where the values are strings.
         Darabonba::Json variables_ {};
       };
 
@@ -830,19 +830,19 @@ namespace Models
 
 
       protected:
-        // Reserved. The concurrent execution policy of the calendar-based blueprint.
+        // Reserved. The concurrent execution policy of the calendar-triggered blueprint.
         shared_ptr<string> concurrencyPolicy_ {};
         // Reserved. The trigger delay for the calendar schedule, in seconds.
         shared_ptr<int32_t> delay_ {};
-        // Reserved. The description of the calendar-based blueprint.
+        // Reserved. The description of the calendar-triggered blueprint.
         shared_ptr<string> description_ {};
-        // Reserved. The display name of the calendar-based blueprint.
+        // Reserved. The display name of the calendar-triggered blueprint.
         shared_ptr<string> displayName_ {};
-        // Reserved. The unique identifier of the calendar-based blueprint in the long-term mission.
+        // Reserved. The unique identifier of the calendar-triggered blueprint in the mission.
         shared_ptr<string> id_ {};
-        // Reserved. The scheduling priority of the calendar-based blueprint.
+        // Reserved. The scheduling priority of the calendar-triggered blueprint.
         shared_ptr<int32_t> priority_ {};
-        // Reserved. The execution instruction passed to the digital employee when the calendar trigger is fired.
+        // Reserved. The execution instruction passed to the digital employee when the calendar trigger fires.
         shared_ptr<string> prompt_ {};
         // Reserved. The iCalendar recurrence rule expression for the calendar trigger.
         shared_ptr<string> rrule_ {};
@@ -852,7 +852,7 @@ namespace Models
         shared_ptr<string> timeZone_ {};
         // Reserved. The execution timeout setting for a single calendar schedule, in seconds.
         shared_ptr<int32_t> timeoutSeconds_ {};
-        // Reserved. The custom variables passed to the calendar-based blueprint. The variables are represented as a JSON object, and the variable values are strings.
+        // Reserved. The custom variables passed to the calendar blueprint. Use a JSON object to represent the variables, where the values are strings.
         Darabonba::Json variables_ {};
       };
 
@@ -886,11 +886,11 @@ namespace Models
 
 
     protected:
-      // The reserved list of calendar-based scheduling blueprints. Passing a non-empty list returns `400 NotSupported`. Omit this field when updating by using this operation.
+      // The reserved list of calendar scheduling blueprints. Passing a non-empty list returns `400 NotSupported`. Omit this field when updating through this operation.
       shared_ptr<vector<Blueprint::Calendar>> calendar_ {};
       // The list of blueprints executed on a schedule based on cron expressions. Each blueprint configures the execution content and scheduling parameters for the scheduled trigger.
       shared_ptr<vector<Blueprint::Cron>> cron_ {};
-      // The list of blueprints triggered by log or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.
+      // The list of blueprints triggered by logs or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.
       shared_ptr<vector<Blueprint::Event>> event_ {};
     };
 
@@ -971,25 +971,25 @@ namespace Models
 
 
   protected:
-    // The execution blueprints of the long-term mission. You can configure cron-based scheduled triggers and event-based triggers. When passed, the blueprint list is updated based on the submitted list, and existing blueprints retain their original trigger types.
+    // The execution blueprint for long-running tasks. You can configure cron-based scheduled triggers and event triggers. When this parameter is specified, the blueprints are updated based on the submitted list, and existing blueprints retain their original trigger types.
     shared_ptr<UpdateMissionRequest::Blueprint> blueprint_ {};
-    // The runtime configuration of the long-term mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.
+    // The runtime configuration of the mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.
     shared_ptr<UpdateMissionRequest::Configuration> configuration_ {};
-    // The description of the long-term mission, which can summarize the mission objectives and inspection content.
+    // The description of the mission, which can summarize the mission objectives and inspection content.
     shared_ptr<string> description_ {};
-    // The name of the digital employee currently bound to the long-term mission. Specify the original bound name to retain the binding during the update.
+    // The name of the digital employee currently bound to the mission. Enter the original bound name to retain the binding during the update.
     // 
     // This parameter is required.
     shared_ptr<string> digitalEmployeeName_ {};
-    // The display name of the long-term mission.
+    // The display name of the mission.
     shared_ptr<string> displayName_ {};
-    // The enablement status of the long-term task. Set to `true` to enable or `false` to disable. The setting is synchronized to subordinate blueprints. If omitted, the existing status is retained.
+    // The enabled status of the long-term task. Set to `true` to enable or `false` to disable. The settings are synchronized to the subordinate blueprints. If omitted, the existing enabled status is retained.
     shared_ptr<bool> enabled_ {};
-    // The notification settings for long-term tasks. You can specify CloudMonitor notification recipient IDs and the receiving targets for instant messaging connectors.
+    // The notification settings for long-term nodes. You can specify CloudMonitor Notification Recipient IDs and the accept targets of instant messaging connectors.
     shared_ptr<UpdateMissionRequest::Notification> notification_ {};
-    // The notification policy for the long-term task, including the routing region, workspace, and instant messaging notification channels for human intervention.
+    // The notification policy for long-term nodes, including the routing region, workspace, and instant messaging notification channels for human-in-the-loop (HIL) interventions.
     shared_ptr<UpdateMissionRequest::NotificationPolicy> notificationPolicy_ {};
-    // The custom variables at the long-term task level. The variables are represented as a JSON object with string values. The original variables of the task are retained during updates.
+    // The custom variables at the long-term task level. Represented as a JSON object, where variable values are strings. The original variables of the task are retained during updates.
     Darabonba::Json variables_ {};
   };
 

@@ -21,7 +21,6 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ownerInstanceId, ownerInstanceId_);
       DARABONBA_PTR_TO_JSON(product, product_);
       DARABONBA_PTR_TO_JSON(regionId, regionId_);
-      DARABONBA_PTR_TO_JSON(scope, scope_);
       DARABONBA_PTR_TO_JSON(source, source_);
       DARABONBA_PTR_TO_JSON(status, status_);
       DARABONBA_PTR_TO_JSON(subscriptionId, subscriptionId_);
@@ -36,7 +35,6 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ownerInstanceId, ownerInstanceId_);
       DARABONBA_PTR_FROM_JSON(product, product_);
       DARABONBA_PTR_FROM_JSON(regionId, regionId_);
-      DARABONBA_PTR_FROM_JSON(scope, scope_);
       DARABONBA_PTR_FROM_JSON(source, source_);
       DARABONBA_PTR_FROM_JSON(status, status_);
       DARABONBA_PTR_FROM_JSON(subscriptionId, subscriptionId_);
@@ -55,8 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->autoIntegration_ == nullptr
         && this->bindStorageInstanceId_ == nullptr && this->edition_ == nullptr && this->entityType_ == nullptr && this->instanceId_ == nullptr && this->ownerInstanceId_ == nullptr
-        && this->product_ == nullptr && this->regionId_ == nullptr && this->scope_ == nullptr && this->source_ == nullptr && this->status_ == nullptr
-        && this->subscriptionId_ == nullptr && this->workspace_ == nullptr; };
+        && this->product_ == nullptr && this->regionId_ == nullptr && this->source_ == nullptr && this->status_ == nullptr && this->subscriptionId_ == nullptr
+        && this->workspace_ == nullptr; };
     // autoIntegration Field Functions 
     bool hasAutoIntegration() const { return this->autoIntegration_ != nullptr;};
     void deleteAutoIntegration() { this->autoIntegration_ = nullptr;};
@@ -113,13 +111,6 @@ namespace Models
     inline CloudLensSubscription& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
-    // scope Field Functions 
-    bool hasScope() const { return this->scope_ != nullptr;};
-    void deleteScope() { this->scope_ = nullptr;};
-    inline string getScope() const { DARABONBA_PTR_GET_DEFAULT(scope_, "") };
-    inline CloudLensSubscription& setScope(string scope) { DARABONBA_PTR_SET_VALUE(scope_, scope) };
-
-
     // source Field Functions 
     bool hasSource() const { return this->source_ != nullptr;};
     void deleteSource() { this->source_ = nullptr;};
@@ -157,7 +148,6 @@ namespace Models
     shared_ptr<string> ownerInstanceId_ {};
     shared_ptr<string> product_ {};
     shared_ptr<string> regionId_ {};
-    shared_ptr<string> scope_ {};
     shared_ptr<string> source_ {};
     shared_ptr<string> status_ {};
     shared_ptr<string> subscriptionId_ {};

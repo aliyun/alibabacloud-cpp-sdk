@@ -75,7 +75,7 @@ namespace Cms20240330
       Models::AddMemoriesResponse addMemories(const string &workspace, const string &memoryStoreName, const Models::AddMemoriesRequest &request);
 
       /**
-       * @summary Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+       * @summary Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
        *
        * @param request ApplyAlertRuleTemplateRequest
        * @param headers map
@@ -85,7 +85,7 @@ namespace Cms20240330
       Models::ApplyAlertRuleTemplateResponse applyAlertRuleTemplateWithOptions(const Models::ApplyAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+       * @summary Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
        *
        * @param request ApplyAlertRuleTemplateRequest
        * @return ApplyAlertRuleTemplateResponse
@@ -315,6 +315,24 @@ namespace Cms20240330
        * @return CreateAlertRuleResponse
        */
       Models::CreateAlertRuleResponse createAlertRule(const Models::CreateAlertRuleRequest &request);
+
+      /**
+       * @summary Creates a custom alert rule template and returns the template information upon success.
+       *
+       * @param request CreateAlertRuleTemplateRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateAlertRuleTemplateResponse
+       */
+      Models::CreateAlertRuleTemplateResponse createAlertRuleTemplateWithOptions(const Models::CreateAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a custom alert rule template and returns the template information upon success.
+       *
+       * @param request CreateAlertRuleTemplateRequest
+       * @return CreateAlertRuleTemplateResponse
+       */
+      Models::CreateAlertRuleTemplateResponse createAlertRuleTemplate(const Models::CreateAlertRuleTemplateRequest &request);
 
       /**
        * @summary Creates a webhook.
@@ -661,10 +679,10 @@ namespace Cms20240330
       Models::CreateIntegrationPolicyResponse createIntegrationPolicy(const Models::CreateIntegrationPolicyRequest &request);
 
       /**
-       * @summary Creates a collection credential in a specified workspace.
+       * @summary Creates a collection credential in the specified workspace.
        *
-       * @description A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
-       * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+       * @description A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+       * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
        *
        * @param request CreateLicenseKeyRequest
        * @param headers map
@@ -674,10 +692,10 @@ namespace Cms20240330
       Models::CreateLicenseKeyResponse createLicenseKeyWithOptions(const string &workspace, const Models::CreateLicenseKeyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a collection credential in a specified workspace.
+       * @summary Creates a collection credential in the specified workspace.
        *
-       * @description A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
-       * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+       * @description A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+       * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
        *
        * @param request CreateLicenseKeyRequest
        * @return CreateLicenseKeyResponse
@@ -1265,6 +1283,24 @@ namespace Cms20240330
       Models::DeleteAlertRobotsResponse deleteAlertRobots(const Models::DeleteAlertRobotsRequest &request);
 
       /**
+       * @summary Deletes a specified custom alert rule template by its primary key ID.
+       *
+       * @param request DeleteAlertRuleTemplateRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteAlertRuleTemplateResponse
+       */
+      Models::DeleteAlertRuleTemplateResponse deleteAlertRuleTemplateWithOptions(const Models::DeleteAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a specified custom alert rule template by its primary key ID.
+       *
+       * @param request DeleteAlertRuleTemplateRequest
+       * @return DeleteAlertRuleTemplateResponse
+       */
+      Models::DeleteAlertRuleTemplateResponse deleteAlertRuleTemplate(const Models::DeleteAlertRuleTemplateRequest &request);
+
+      /**
        * @summary Deletes CloudMonitor 2.0 alert rules.
        *
        * @param tmpReq DeleteAlertRulesRequest
@@ -1639,10 +1675,10 @@ namespace Cms20240330
       Models::DeleteIntegrationPolicyResponse deleteIntegrationPolicy(const string &policyId, const Models::DeleteIntegrationPolicyRequest &request);
 
       /**
-       * @summary Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+       * @summary Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
        *
-       * @description **Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
-       * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+       * @description **Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential will fail authentication.
+       * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
        *
        * @param request DeleteLicenseKeyRequest
        * @param headers map
@@ -1652,10 +1688,10 @@ namespace Cms20240330
       Models::DeleteLicenseKeyResponse deleteLicenseKeyWithOptions(const string &workspace, const string &keyName, const Models::DeleteLicenseKeyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+       * @summary Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
        *
-       * @description **Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
-       * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+       * @description **Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential will fail authentication.
+       * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
        *
        * @param request DeleteLicenseKeyRequest
        * @return DeleteLicenseKeyResponse
@@ -2331,7 +2367,7 @@ namespace Cms20240330
       Models::DescribeSecurityGroupForIntranetSyntheticResponse describeSecurityGroupForIntranetSynthetic(const Models::DescribeSecurityGroupForIntranetSyntheticRequest &request);
 
       /**
-       * @summary 获取内网拨测可以使用的VPC列表
+       * @summary Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
        *
        * @param request DescribeVpcForIntranetSyntheticRequest
        * @param headers map
@@ -2341,7 +2377,7 @@ namespace Cms20240330
       Models::DescribeVpcForIntranetSyntheticResponse describeVpcForIntranetSyntheticWithOptions(const Models::DescribeVpcForIntranetSyntheticRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取内网拨测可以使用的VPC列表
+       * @summary Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
        *
        * @param request DescribeVpcForIntranetSyntheticRequest
        * @return DescribeVpcForIntranetSyntheticResponse
@@ -2871,9 +2907,9 @@ namespace Cms20240330
       Models::GetAddonCodeTemplateResponse getAddonCodeTemplate(const string &addonName, const Models::GetAddonCodeTemplateRequest &request);
 
       /**
-       * @summary 插件metrics详情(Addon)
+       * @summary Queries the details of add-on metrics.
        *
-       * @description 获取Addon的指标信息。
+       * @description Retrieves the metric information of an add-on.
        *
        * @param request GetAddonMetricsRequest
        * @param headers map
@@ -2883,9 +2919,9 @@ namespace Cms20240330
       Models::GetAddonMetricsResponse getAddonMetricsWithOptions(const string &addonName, const Models::GetAddonMetricsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 插件metrics详情(Addon)
+       * @summary Queries the details of add-on metrics.
        *
-       * @description 获取Addon的指标信息。
+       * @description Retrieves the metric information of an add-on.
        *
        * @param request GetAddonMetricsRequest
        * @return GetAddonMetricsResponse
@@ -3481,9 +3517,9 @@ namespace Cms20240330
       Models::GetIntegrationVersionForCSResponse getIntegrationVersionForCS(const Models::GetIntegrationVersionForCSRequest &request);
 
       /**
-       * @summary Queries the details of an access credential in a specified workspace, including the plaintext credential.
+       * @summary Queries the details of a collection credential in a specified workspace, including the plaintext credential.
        *
-       * @description The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+       * @description The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
        * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
        *
        * @param request GetLicenseKeyRequest
@@ -3494,9 +3530,9 @@ namespace Cms20240330
       Models::GetLicenseKeyResponse getLicenseKeyWithOptions(const string &workspace, const string &keyName, const Models::GetLicenseKeyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of an access credential in a specified workspace, including the plaintext credential.
+       * @summary Queries the details of a collection credential in a specified workspace, including the plaintext credential.
        *
-       * @description The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+       * @description The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
        * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
        *
        * @param request GetLicenseKeyRequest
@@ -4393,6 +4429,24 @@ namespace Cms20240330
       /**
        * @summary Queries alert rule templates.
        *
+       * @param tmpReq ListAlertRuleTemplateRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAlertRuleTemplateResponse
+       */
+      Models::ListAlertRuleTemplateResponse listAlertRuleTemplateWithOptions(const Models::ListAlertRuleTemplateRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries alert rule templates.
+       *
+       * @param request ListAlertRuleTemplateRequest
+       * @return ListAlertRuleTemplateResponse
+       */
+      Models::ListAlertRuleTemplateResponse listAlertRuleTemplate(const Models::ListAlertRuleTemplateRequest &request);
+
+      /**
+       * @summary Queries alert rule templates.
+       *
        * @param request ListAlertRuleTemplatesRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -5151,10 +5205,9 @@ namespace Cms20240330
       Models::ListIntegrationPolicyStorageRequirementsResponse listIntegrationPolicyStorageRequirements(const string &policyId, const Models::ListIntegrationPolicyStorageRequirementsRequest &request);
 
       /**
-       * @summary Lists the collection credentials in a specified workspace without returning the credential plaintext.
+       * @summary Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
        *
-       * @description Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
-       * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+       * @description Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
        *
        * @param request ListLicenseKeysRequest
        * @param headers map
@@ -5164,10 +5217,9 @@ namespace Cms20240330
       Models::ListLicenseKeysResponse listLicenseKeysWithOptions(const string &workspace, const Models::ListLicenseKeysRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the collection credentials in a specified workspace without returning the credential plaintext.
+       * @summary Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
        *
-       * @description Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
-       * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+       * @description Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
        *
        * @param request ListLicenseKeysRequest
        * @return ListLicenseKeysResponse
@@ -6447,6 +6499,24 @@ namespace Cms20240330
        * @return UpdateAlertRuleResponse
        */
       Models::UpdateAlertRuleResponse updateAlertRule(const string &alertRuleId, const Models::UpdateAlertRuleRequest &request);
+
+      /**
+       * @summary Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+       *
+       * @param request UpdateAlertRuleTemplateRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateAlertRuleTemplateResponse
+       */
+      Models::UpdateAlertRuleTemplateResponse updateAlertRuleTemplateWithOptions(const Models::UpdateAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+       *
+       * @param request UpdateAlertRuleTemplateRequest
+       * @return UpdateAlertRuleTemplateResponse
+       */
+      Models::UpdateAlertRuleTemplateResponse updateAlertRuleTemplate(const Models::UpdateAlertRuleTemplateRequest &request);
 
       /**
        * @summary Synchronizes ARMS alert rule templates of the current user to CloudMonitor 2.0 by creating new templates and updating existing ones, and returns the synchronization statistics.

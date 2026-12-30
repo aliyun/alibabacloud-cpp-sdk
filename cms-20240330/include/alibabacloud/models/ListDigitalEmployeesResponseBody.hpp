@@ -308,8 +308,9 @@ namespace Models
 
 
     protected:
+      // The attributes.
       shared_ptr<map<string, string>> attributes_ {};
-      // 数字员工渠道类型。
+      // The channel type.
       shared_ptr<string> channel_ {};
       // The creation time.
       // 
@@ -331,7 +332,7 @@ namespace Models
       shared_ptr<string> resourceGroupId_ {};
       // The ARN of the role.
       shared_ptr<string> roleArn_ {};
-      // 数字员工状态：0 表示正常，1 表示禁用。
+      // The status of the digital employee.
       shared_ptr<int32_t> status_ {};
       // The tags.
       shared_ptr<vector<Tag>> tags_ {};

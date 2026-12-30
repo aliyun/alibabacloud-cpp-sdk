@@ -289,6 +289,9 @@
 #include <alibabacloud/models/CreateAlertRuleRequest.hpp>
 #include <alibabacloud/models/CreateAlertRuleResponseBody.hpp>
 #include <alibabacloud/models/CreateAlertRuleResponse.hpp>
+#include <alibabacloud/models/CreateAlertRuleTemplateRequest.hpp>
+#include <alibabacloud/models/CreateAlertRuleTemplateResponseBody.hpp>
+#include <alibabacloud/models/CreateAlertRuleTemplateResponse.hpp>
 #include <alibabacloud/models/CreateAlertWebhookRequest.hpp>
 #include <alibabacloud/models/CreateAlertWebhookResponseBody.hpp>
 #include <alibabacloud/models/CreateAlertWebhookResponse.hpp>
@@ -432,6 +435,9 @@
 #include <alibabacloud/models/DeleteAlertRobotsShrinkRequest.hpp>
 #include <alibabacloud/models/DeleteAlertRobotsResponseBody.hpp>
 #include <alibabacloud/models/DeleteAlertRobotsResponse.hpp>
+#include <alibabacloud/models/DeleteAlertRuleTemplateRequest.hpp>
+#include <alibabacloud/models/DeleteAlertRuleTemplateResponseBody.hpp>
+#include <alibabacloud/models/DeleteAlertRuleTemplateResponse.hpp>
 #include <alibabacloud/models/DeleteAlertRulesRequest.hpp>
 #include <alibabacloud/models/DeleteAlertRulesShrinkRequest.hpp>
 #include <alibabacloud/models/DeleteAlertRulesResponseBody.hpp>
@@ -920,6 +926,10 @@
 #include <alibabacloud/models/ListAlertRobotsShrinkRequest.hpp>
 #include <alibabacloud/models/ListAlertRobotsResponseBody.hpp>
 #include <alibabacloud/models/ListAlertRobotsResponse.hpp>
+#include <alibabacloud/models/ListAlertRuleTemplateRequest.hpp>
+#include <alibabacloud/models/ListAlertRuleTemplateShrinkRequest.hpp>
+#include <alibabacloud/models/ListAlertRuleTemplateResponseBody.hpp>
+#include <alibabacloud/models/ListAlertRuleTemplateResponse.hpp>
 #include <alibabacloud/models/ListAlertRuleTemplatesRequest.hpp>
 #include <alibabacloud/models/ListAlertRuleTemplatesResponseBody.hpp>
 #include <alibabacloud/models/ListAlertRuleTemplatesResponse.hpp>
@@ -1253,6 +1263,9 @@
 #include <alibabacloud/models/UpdateAlertRuleRequest.hpp>
 #include <alibabacloud/models/UpdateAlertRuleResponseBody.hpp>
 #include <alibabacloud/models/UpdateAlertRuleResponse.hpp>
+#include <alibabacloud/models/UpdateAlertRuleTemplateRequest.hpp>
+#include <alibabacloud/models/UpdateAlertRuleTemplateResponseBody.hpp>
+#include <alibabacloud/models/UpdateAlertRuleTemplateResponse.hpp>
 #include <alibabacloud/models/UpdateAlertRuleTemplateArmsSyncRequest.hpp>
 #include <alibabacloud/models/UpdateAlertRuleTemplateArmsSyncResponseBody.hpp>
 #include <alibabacloud/models/UpdateAlertRuleTemplateArmsSyncResponse.hpp>

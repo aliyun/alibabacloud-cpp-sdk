@@ -132,15 +132,15 @@ namespace Models
     protected:
       // The number of failures recorded during the template conversion phase.
       shared_ptr<string> convertFailed_ {};
-      // The list of template information corresponding to the successfully created or updated alert rules. This list is empty if no rules are successfully created or updated.
+      // The list of template information corresponding to the alert rules that are successfully created or updated. This list is empty when no rules are successfully created or updated.
       shared_ptr<vector<AlertRuleTemplate>> data_ {};
-      // The number of alert rules that failed to be applied.
+      // The number of alert rules that fail to be applied.
       shared_ptr<string> failed_ {};
       // The list of processing details, such as the reasons for filter misses or alert rule delivery failures. This list is empty when there are no details.
       shared_ptr<vector<string>> messages_ {};
-      // The number of alert rules skipped during the current processing.
+      // The number of alert rules that are skipped during the current processing.
       shared_ptr<string> skipped_ {};
-      // The number of successfully created alert rules.
+      // The number of alert rules that are successfully created.
       shared_ptr<string> success_ {};
       // The total number of alert rules that enter the application process after conversion.
       shared_ptr<string> total_ {};
@@ -167,9 +167,9 @@ namespace Models
 
 
   protected:
-    // The application result of the alert rule template. For synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
+    // The application result of the alert rule template. When executed synchronously, this includes the rule processing statistics, processing details, and information about the successfully applied templates.
     shared_ptr<ApplyAlertRuleTemplateResponseBody::Data> data_ {};
-    // Id of the request
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
   };
 

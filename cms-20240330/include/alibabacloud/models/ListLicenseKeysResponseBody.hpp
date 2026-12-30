@@ -101,15 +101,15 @@ namespace Models
 
 
     protected:
-      // The creation time.
+      // The time when the credential was created.
       shared_ptr<string> createdAt_ {};
-      // The description of the purpose of the access credential. If not specified, null is returned.
+      // The description of the collection credential. If no description is provided, null is returned.
       shared_ptr<string> description_ {};
-      // Indicates whether the access credential is the default credential.
+      // Indicates whether the credential is the default collection credential.
       shared_ptr<bool> isDefault_ {};
-      // The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length.
+      // The name of the collection credential. The name is case-sensitive and must be 1 to 32 characters in length.
       shared_ptr<string> keyName_ {};
-      // The last modified time.
+      // The time when the credential was last modified.
       shared_ptr<string> updatedAt_ {};
     };
 
@@ -146,11 +146,11 @@ namespace Models
 
 
   protected:
-    // The list of access credential metadata in the workspace, excluding the credential plaintext.
+    // The list of collection credential metadata in the workspace. The plaintext of the credentials is not included.
     shared_ptr<vector<ListLicenseKeysResponseBody::Data>> data_ {};
-    // The maximum number of results per page.
+    // The maximum number of results to return per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The next page token.
+    // The token for the next page.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

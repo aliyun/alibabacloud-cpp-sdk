@@ -103,13 +103,13 @@ namespace Models
 
 
   protected:
-    // 按数字员工渠道类型过滤。不填时使用默认渠道。
+    // The channel type.
     shared_ptr<string> channel_ {};
     // The display name of the digital employee.
     shared_ptr<string> displayName_ {};
     // The type of the digital employee.
     shared_ptr<string> employeeType_ {};
-    // The page size.
+    // The maximum number of results to return per page.
     // Default value:
     // 	20
     // Maximum value:

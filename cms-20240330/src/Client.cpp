@@ -23,6 +23,7 @@ namespace Cms20240330
 {
 
 AlibabaCloud::Cms20240330::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "Cms";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
@@ -76,6 +77,15 @@ AlibabaCloud::Cms20240330::Client::Client(Config &config): OpenApiClient(config)
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("cms", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -275,7 +285,7 @@ AddMemoriesResponse Client::addMemories(const string &workspace, const string &m
 }
 
 /**
- * @summary Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+ * @summary Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
  *
  * @param request ApplyAlertRuleTemplateRequest
  * @param headers map
@@ -334,7 +344,7 @@ ApplyAlertRuleTemplateResponse Client::applyAlertRuleTemplateWithOptions(const A
 }
 
 /**
- * @summary Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+ * @summary Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
  *
  * @param request ApplyAlertRuleTemplateRequest
  * @return ApplyAlertRuleTemplateResponse
@@ -1362,6 +1372,56 @@ CreateAlertRuleResponse Client::createAlertRule(const CreateAlertRuleRequest &re
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return createAlertRuleWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Creates a custom alert rule template and returns the template information upon success.
+ *
+ * @param request CreateAlertRuleTemplateRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAlertRuleTemplateResponse
+ */
+CreateAlertRuleTemplateResponse Client::createAlertRuleTemplateWithOptions(const CreateAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBody()) {
+    query["body"] = request.getBody();
+  }
+
+  if (!!request.hasLang()) {
+    query["lang"] = request.getLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(request.getTemplateBody())}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateAlertRuleTemplate"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/alertRuleTemplate/create")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAlertRuleTemplateResponse>();
+}
+
+/**
+ * @summary Creates a custom alert rule template and returns the template information upon success.
+ *
+ * @param request CreateAlertRuleTemplateRequest
+ * @return CreateAlertRuleTemplateResponse
+ */
+CreateAlertRuleTemplateResponse Client::createAlertRuleTemplate(const CreateAlertRuleTemplateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createAlertRuleTemplateWithOptions(request, headers, runtime);
 }
 
 /**
@@ -2519,10 +2579,10 @@ CreateIntegrationPolicyResponse Client::createIntegrationPolicy(const CreateInte
 }
 
 /**
- * @summary Creates a collection credential in a specified workspace.
+ * @summary Creates a collection credential in the specified workspace.
  *
- * @description A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
- * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+ * @description A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+ * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
  *
  * @param request CreateLicenseKeyRequest
  * @param headers map
@@ -2559,10 +2619,10 @@ CreateLicenseKeyResponse Client::createLicenseKeyWithOptions(const string &works
 }
 
 /**
- * @summary Creates a collection credential in a specified workspace.
+ * @summary Creates a collection credential in the specified workspace.
  *
- * @description A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
- * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+ * @description A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+ * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
  *
  * @param request CreateLicenseKeyRequest
  * @return CreateLicenseKeyResponse
@@ -4321,6 +4381,63 @@ DeleteAlertRobotsResponse Client::deleteAlertRobots(const DeleteAlertRobotsReque
 }
 
 /**
+ * @summary Deletes a specified custom alert rule template by its primary key ID.
+ *
+ * @param request DeleteAlertRuleTemplateRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteAlertRuleTemplateResponse
+ */
+DeleteAlertRuleTemplateResponse Client::deleteAlertRuleTemplateWithOptions(const DeleteAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasForceDelete()) {
+    query["forceDelete"] = request.getForceDelete();
+  }
+
+  if (!!request.hasId()) {
+    query["id"] = request.getId();
+  }
+
+  if (!!request.hasLang()) {
+    query["lang"] = request.getLang();
+  }
+
+  if (!!request.hasUuid()) {
+    query["uuid"] = request.getUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteAlertRuleTemplate"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/alertRuleTemplate/delete")},
+    {"method" , "DELETE"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteAlertRuleTemplateResponse>();
+}
+
+/**
+ * @summary Deletes a specified custom alert rule template by its primary key ID.
+ *
+ * @param request DeleteAlertRuleTemplateRequest
+ * @return DeleteAlertRuleTemplateResponse
+ */
+DeleteAlertRuleTemplateResponse Client::deleteAlertRuleTemplate(const DeleteAlertRuleTemplateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return deleteAlertRuleTemplateWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Deletes CloudMonitor 2.0 alert rules.
  *
  * @param tmpReq DeleteAlertRulesRequest
@@ -5188,10 +5305,10 @@ DeleteIntegrationPolicyResponse Client::deleteIntegrationPolicy(const string &po
 }
 
 /**
- * @summary Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+ * @summary Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
  *
- * @description **Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
- * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+ * @description **Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential will fail authentication.
+ * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
  *
  * @param request DeleteLicenseKeyRequest
  * @param headers map
@@ -5218,10 +5335,10 @@ DeleteLicenseKeyResponse Client::deleteLicenseKeyWithOptions(const string &works
 }
 
 /**
- * @summary Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+ * @summary Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
  *
- * @description **Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
- * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+ * @description **Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential will fail authentication.
+ * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
  *
  * @param request DeleteLicenseKeyRequest
  * @return DeleteLicenseKeyResponse
@@ -6901,7 +7018,7 @@ DescribeSecurityGroupForIntranetSyntheticResponse Client::describeSecurityGroupF
 }
 
 /**
- * @summary 获取内网拨测可以使用的VPC列表
+ * @summary Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
  *
  * @param request DescribeVpcForIntranetSyntheticRequest
  * @param headers map
@@ -6958,7 +7075,7 @@ DescribeVpcForIntranetSyntheticResponse Client::describeVpcForIntranetSyntheticW
 }
 
 /**
- * @summary 获取内网拨测可以使用的VPC列表
+ * @summary Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
  *
  * @param request DescribeVpcForIntranetSyntheticRequest
  * @return DescribeVpcForIntranetSyntheticResponse
@@ -8276,9 +8393,9 @@ GetAddonCodeTemplateResponse Client::getAddonCodeTemplate(const string &addonNam
 }
 
 /**
- * @summary 插件metrics详情(Addon)
+ * @summary Queries the details of add-on metrics.
  *
- * @description 获取Addon的指标信息。
+ * @description Retrieves the metric information of an add-on.
  *
  * @param request GetAddonMetricsRequest
  * @param headers map
@@ -8319,9 +8436,9 @@ GetAddonMetricsResponse Client::getAddonMetricsWithOptions(const string &addonNa
 }
 
 /**
- * @summary 插件metrics详情(Addon)
+ * @summary Queries the details of add-on metrics.
  *
- * @description 获取Addon的指标信息。
+ * @description Retrieves the metric information of an add-on.
  *
  * @param request GetAddonMetricsRequest
  * @return GetAddonMetricsResponse
@@ -9705,9 +9822,9 @@ GetIntegrationVersionForCSResponse Client::getIntegrationVersionForCS(const GetI
 }
 
 /**
- * @summary Queries the details of an access credential in a specified workspace, including the plaintext credential.
+ * @summary Queries the details of a collection credential in a specified workspace, including the plaintext credential.
  *
- * @description The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+ * @description The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
  * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
  *
  * @param request GetLicenseKeyRequest
@@ -9735,9 +9852,9 @@ GetLicenseKeyResponse Client::getLicenseKeyWithOptions(const string &workspace, 
 }
 
 /**
- * @summary Queries the details of an access credential in a specified workspace, including the plaintext credential.
+ * @summary Queries the details of a collection credential in a specified workspace, including the plaintext credential.
  *
- * @description The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+ * @description The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
  * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
  *
  * @param request GetLicenseKeyRequest
@@ -12252,6 +12369,133 @@ ListAlertRobotsResponse Client::listAlertRobots(const ListAlertRobotsRequest &re
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listAlertRobotsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries alert rule templates.
+ *
+ * @param tmpReq ListAlertRuleTemplateRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAlertRuleTemplateResponse
+ */
+ListAlertRuleTemplateResponse Client::listAlertRuleTemplateWithOptions(const ListAlertRuleTemplateRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListAlertRuleTemplateShrinkRequest request = ListAlertRuleTemplateShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTags()) {
+    request.setTagsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTags(), "tags", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAlertType()) {
+    query["alertType"] = request.getAlertType();
+  }
+
+  if (!!request.hasDatasource()) {
+    query["datasource"] = request.getDatasource();
+  }
+
+  if (!!request.hasFilterBody()) {
+    query["filterBody"] = request.getFilterBody();
+  }
+
+  if (!!request.hasIsSystem()) {
+    query["isSystem"] = request.getIsSystem();
+  }
+
+  if (!!request.hasLabel()) {
+    query["label"] = request.getLabel();
+  }
+
+  if (!!request.hasLabels()) {
+    query["labels"] = request.getLabels();
+  }
+
+  if (!!request.hasLang()) {
+    query["lang"] = request.getLang();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProductCategory()) {
+    query["productCategory"] = request.getProductCategory();
+  }
+
+  if (!!request.hasResourceGroupId()) {
+    query["resourceGroupId"] = request.getResourceGroupId();
+  }
+
+  if (!!request.hasScenes()) {
+    query["scenes"] = request.getScenes();
+  }
+
+  if (!!request.hasSchemaVersion()) {
+    query["schemaVersion"] = request.getSchemaVersion();
+  }
+
+  if (!!request.hasSubType()) {
+    query["subType"] = request.getSubType();
+  }
+
+  if (!!request.hasTagsShrink()) {
+    query["tags"] = request.getTagsShrink();
+  }
+
+  if (!!request.hasTemplateName()) {
+    query["templateName"] = request.getTemplateName();
+  }
+
+  if (!!request.hasUuid()) {
+    query["uuid"] = request.getUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAlertRuleTemplate"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/alertruleTemplate/list")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAlertRuleTemplateResponse>();
+}
+
+/**
+ * @summary Queries alert rule templates.
+ *
+ * @param request ListAlertRuleTemplateRequest
+ * @return ListAlertRuleTemplateResponse
+ */
+ListAlertRuleTemplateResponse Client::listAlertRuleTemplate(const ListAlertRuleTemplateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAlertRuleTemplateWithOptions(request, headers, runtime);
 }
 
 /**
@@ -14835,10 +15079,9 @@ ListIntegrationPolicyStorageRequirementsResponse Client::listIntegrationPolicySt
 }
 
 /**
- * @summary Lists the collection credentials in a specified workspace without returning the credential plaintext.
+ * @summary Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
  *
- * @description Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
- * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+ * @description Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
  *
  * @param request ListLicenseKeysRequest
  * @param headers map
@@ -14875,10 +15118,9 @@ ListLicenseKeysResponse Client::listLicenseKeysWithOptions(const string &workspa
 }
 
 /**
- * @summary Lists the collection credentials in a specified workspace without returning the credential plaintext.
+ * @summary Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
  *
- * @description Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
- * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+ * @description Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
  *
  * @param request ListLicenseKeysRequest
  * @return ListLicenseKeysResponse
@@ -19153,6 +19395,60 @@ UpdateAlertRuleResponse Client::updateAlertRule(const string &alertRuleId, const
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateAlertRuleWithOptions(alertRuleId, request, headers, runtime);
+}
+
+/**
+ * @summary Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+ *
+ * @param request UpdateAlertRuleTemplateRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAlertRuleTemplateResponse
+ */
+UpdateAlertRuleTemplateResponse Client::updateAlertRuleTemplateWithOptions(const UpdateAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBody()) {
+    query["body"] = request.getBody();
+  }
+
+  if (!!request.hasLang()) {
+    query["lang"] = request.getLang();
+  }
+
+  if (!!request.hasUuid()) {
+    query["uuid"] = request.getUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(request.getTemplateBody())}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateAlertRuleTemplate"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/alertRuleTemplate/update")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAlertRuleTemplateResponse>();
+}
+
+/**
+ * @summary Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+ *
+ * @param request UpdateAlertRuleTemplateRequest
+ * @return UpdateAlertRuleTemplateResponse
+ */
+UpdateAlertRuleTemplateResponse Client::updateAlertRuleTemplate(const UpdateAlertRuleTemplateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateAlertRuleTemplateWithOptions(request, headers, runtime);
 }
 
 /**

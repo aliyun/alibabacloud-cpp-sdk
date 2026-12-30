@@ -107,15 +107,15 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<string> createdAt_ {};
-      // The description of the purpose of the access credential. If not specified, null is returned.
+      // The description of the access credential. If not specified, null is returned.
       shared_ptr<string> description_ {};
-      // Indicates whether the access credential is the default credential.
+      // Indicates whether the access credential is the default one.
       shared_ptr<bool> isDefault_ {};
       // The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length.
       shared_ptr<string> keyName_ {};
       // The plaintext value of the access credential. Keep it secure and avoid writing it to logs.
       shared_ptr<string> licenseKey_ {};
-      // The last modified time.
+      // The last update time.
       shared_ptr<string> updatedAt_ {};
     };
 

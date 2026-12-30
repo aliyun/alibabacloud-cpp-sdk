@@ -129,8 +129,11 @@ namespace Models
 
 
         protected:
+          // The description.
           shared_ptr<string> description_ {};
+          // The key of the metric label.
           shared_ptr<string> key_ {};
+          // The business source.
           shared_ptr<string> source_ {};
         };
 
@@ -174,10 +177,15 @@ namespace Models
 
 
       protected:
+        // The description.
         shared_ptr<string> description_ {};
+        // The list of label definitions for the metric.
         shared_ptr<vector<Metrics::Labels>> labels_ {};
+        // The name of the metric.
         shared_ptr<string> metric_ {};
+        // The metric type, such as `Counter` or `Gauge`.
         shared_ptr<string> type_ {};
+        // The unit.
         shared_ptr<string> unit_ {};
       };
 
@@ -228,8 +236,11 @@ namespace Models
 
 
       protected:
+        // The description of the group label.
         shared_ptr<string> description_ {};
+        // The key of the group label.
         shared_ptr<string> key_ {};
+        // The source identifier of the group label. This field is returned when the source value is not empty and is omitted when the value is empty.
         shared_ptr<string> source_ {};
       };
 
@@ -261,8 +272,11 @@ namespace Models
 
 
     protected:
+      // The name of the metric group.
       shared_ptr<string> group_ {};
+      // The list of label definitions for the metric group.
       shared_ptr<vector<Groups::Labels>> labels_ {};
+      // The list of metrics in the group.
       shared_ptr<vector<Groups::Metrics>> metrics_ {};
     };
 
@@ -285,7 +299,9 @@ namespace Models
 
 
   protected:
+    // The list of metric groups for the add-on.
     shared_ptr<vector<GetAddonMetricsResponseBody::Groups>> groups_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 
