@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyInstanceAutoRenewAttributeRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AutoRenew, autoRenew_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(Duration, duration_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
@@ -26,6 +27,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ModifyInstanceAutoRenewAttributeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AutoRenew, autoRenew_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(Duration, duration_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
@@ -48,13 +50,20 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->autoRenew_ == nullptr
-        && this->duration_ == nullptr && this->instanceId_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->periodUnit_ == nullptr
-        && this->regionId_ == nullptr && this->renewalStatus_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
+        && this->dryRun_ == nullptr && this->duration_ == nullptr && this->instanceId_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
+        && this->periodUnit_ == nullptr && this->regionId_ == nullptr && this->renewalStatus_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr; };
     // autoRenew Field Functions 
     bool hasAutoRenew() const { return this->autoRenew_ != nullptr;};
     void deleteAutoRenew() { this->autoRenew_ = nullptr;};
     inline bool getAutoRenew() const { DARABONBA_PTR_GET_DEFAULT(autoRenew_, false) };
     inline ModifyInstanceAutoRenewAttributeRequest& setAutoRenew(bool autoRenew) { DARABONBA_PTR_SET_VALUE(autoRenew_, autoRenew) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline ModifyInstanceAutoRenewAttributeRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // duration Field Functions 
@@ -121,39 +130,46 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable auto-renewal before the instance expires.
+    // Specifies whether auto-renewal is enabled before the instance expires. Valid values:
     // 
-    // - true: enables auto-renewal.
-    // - false: disables auto-renewal.
+    // - true: yes.
+    // - false: no.
     // 
     // Default value: false.
     shared_ptr<bool> autoRenew_ {};
+    // Specifies whether to only precheck the request. Valid values:
+    // 
+    // - true: A precheck request is sent, and the auto-renewal attributes are not modified. If the check succeeds, the DryRunOperation error code is returned.
+    // - false: A normal request is sent, and the auto-renewal attributes are modified if the check succeeds.
+    // 
+    // Default value: false.
+    shared_ptr<bool> dryRun_ {};
     // The auto-renewal duration of the instance.
     // 
     // <props="china">
-    // - If `PeriodUnit` is set to `Year`, valid values of `Duration` are: {"1", "2", "3", "4", "5"}.
-    // - If `PeriodUnit` is set to `Month`, valid values of `Duration` are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
-    // - If `PeriodUnit` is set to `Week`, valid values of `Duration` are: {"1", "2", "3", "4"}.
+    // - When PeriodUnit is set to Year, valid values of Duration are: {"1", "2", "3", "4", "5"}.
+    // - When PeriodUnit is set to Month, valid values of Duration are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
+    // - When PeriodUnit is set to Week, valid values of Duration are: {"1", "2", "3", "4"}.
     // 
     // 
     // 
     // <props="intl">
-    // - If `PeriodUnit` is set to `Year`, valid values of `Duration` are: {"1", "2", "3", "4", "5"}.
-    // - If `PeriodUnit` is set to `Month`, valid values of `Duration` are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
+    // - When PeriodUnit is set to Year, valid values of Duration are: {"1", "2", "3", "4", "5"}.
+    // - When PeriodUnit is set to Month, valid values of Duration are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
     // 
     // 
     // 
     // <props="partner">
-    // - If `PeriodUnit` is set to `Year`, valid values of `Duration` are: {"1", "2", "3", "4", "5"}.
-    // - If `PeriodUnit` is set to `Month`, valid values of `Duration` are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
+    // - When PeriodUnit is set to Year, valid values of Duration are: {"1", "2", "3", "4", "5"}.
+    // - When PeriodUnit is set to Month, valid values of Duration are: {"1", "2", "3", "6", "12", "24", "36", "48", "60"}.
     shared_ptr<int32_t> duration_ {};
-    // The instance IDs. You can specify up to 100 subscription instance IDs at a time. Separate multiple instance IDs with commas (,).
+    // The instance ID. You can specify up to 100 subscription instance IDs at a time. Separate multiple instance IDs with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The unit of the renewal duration specified by the `Duration` parameter. Valid values:
+    // The unit of the renewal duration, which is the unit of the Duration parameter. Valid values:
     // 
     // <props="china">
     // - Week
@@ -172,19 +188,19 @@ namespace Models
     // - Month (default)
     // - Year
     shared_ptr<string> periodUnit_ {};
-    // The region ID of the instances. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The auto-renewal status of ECS instance. Valid values:
+    // The auto-renewal status of the instance. Valid values:
     // 
-    // - AutoRenewal: enables auto-renewal.
+    // - AutoRenewal: The instance is automatically renewed.
     // 
-    // - Normal: disables auto-renewal.
+    // - Normal: Auto-renewal is disabled for the instance.
     // 
-    // - NotRenewal: does not renew ECS instance. After this value is specified, the system no longer sends expiration notifications. Only a non-renewal reminder is sent three days before ECS instance expires. You can change the value for an instance from NotRenewal to `Normal` and then manually renew ECS instance or configure auto-renewal.
+    // - NotRenewal: The instance is not renewed. After you set this parameter to NotRenewal, the system no longer sends expiration reminders, but sends a non-renewal reminder only on the third day before expiration. You can change the status of an ECS instance that is not renewed to Normal, and then manually renew the instance or enable auto-renewal for the instance.
     // 
-    // > The `RenewalStatus` parameter takes precedence over the `AutoRenew` parameter. If `RenewalStatus` is not specified, the `AutoRenew` parameter is used by default.
+    // > The RenewalStatus parameter takes precedence over the AutoRenew parameter. If you do not specify the RenewalStatus parameter, the AutoRenew parameter is used by default.
     shared_ptr<string> renewalStatus_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
