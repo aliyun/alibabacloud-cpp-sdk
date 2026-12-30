@@ -26,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CreatedAt, createdAt_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(ExpiredAt, expiredAt_);
+      DARABONBA_PTR_TO_JSON(PostApprovalExecution, postApprovalExecution_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(RequesterPrincipalId, requesterPrincipalId_);
@@ -49,6 +50,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CreatedAt, createdAt_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(ExpiredAt, expiredAt_);
+      DARABONBA_PTR_FROM_JSON(PostApprovalExecution, postApprovalExecution_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(RequesterPrincipalId, requesterPrincipalId_);
@@ -70,6 +72,67 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    class PostApprovalExecution : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const PostApprovalExecution& obj) { 
+        DARABONBA_PTR_TO_JSON(DefaultMode, defaultMode_);
+        DARABONBA_PTR_TO_JSON(SelectedMode, selectedMode_);
+        DARABONBA_PTR_TO_JSON(SupportedModes, supportedModes_);
+      };
+      friend void from_json(const Darabonba::Json& j, PostApprovalExecution& obj) { 
+        DARABONBA_PTR_FROM_JSON(DefaultMode, defaultMode_);
+        DARABONBA_PTR_FROM_JSON(SelectedMode, selectedMode_);
+        DARABONBA_PTR_FROM_JSON(SupportedModes, supportedModes_);
+      };
+      PostApprovalExecution() = default ;
+      PostApprovalExecution(const PostApprovalExecution &) = default ;
+      PostApprovalExecution(PostApprovalExecution &&) = default ;
+      PostApprovalExecution(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~PostApprovalExecution() = default ;
+      PostApprovalExecution& operator=(const PostApprovalExecution &) = default ;
+      PostApprovalExecution& operator=(PostApprovalExecution &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->defaultMode_ == nullptr
+        && this->selectedMode_ == nullptr && this->supportedModes_ == nullptr; };
+      // defaultMode Field Functions 
+      bool hasDefaultMode() const { return this->defaultMode_ != nullptr;};
+      void deleteDefaultMode() { this->defaultMode_ = nullptr;};
+      inline string getDefaultMode() const { DARABONBA_PTR_GET_DEFAULT(defaultMode_, "") };
+      inline PostApprovalExecution& setDefaultMode(string defaultMode) { DARABONBA_PTR_SET_VALUE(defaultMode_, defaultMode) };
+
+
+      // selectedMode Field Functions 
+      bool hasSelectedMode() const { return this->selectedMode_ != nullptr;};
+      void deleteSelectedMode() { this->selectedMode_ = nullptr;};
+      inline string getSelectedMode() const { DARABONBA_PTR_GET_DEFAULT(selectedMode_, "") };
+      inline PostApprovalExecution& setSelectedMode(string selectedMode) { DARABONBA_PTR_SET_VALUE(selectedMode_, selectedMode) };
+
+
+      // supportedModes Field Functions 
+      bool hasSupportedModes() const { return this->supportedModes_ != nullptr;};
+      void deleteSupportedModes() { this->supportedModes_ = nullptr;};
+      inline const vector<string> & getSupportedModes() const { DARABONBA_PTR_GET_CONST(supportedModes_, vector<string>) };
+      inline vector<string> getSupportedModes() { DARABONBA_PTR_GET(supportedModes_, vector<string>) };
+      inline PostApprovalExecution& setSupportedModes(const vector<string> & supportedModes) { DARABONBA_PTR_SET_VALUE(supportedModes_, supportedModes) };
+      inline PostApprovalExecution& setSupportedModes(vector<string> && supportedModes) { DARABONBA_PTR_SET_RVALUE(supportedModes_, supportedModes) };
+
+
+    protected:
+      // The default post-approval execution mode for the approval request. This default value is used when you call ProcessApproval to approve the request without specifying an execution mode. Valid values:
+      // - RequireConfirm: Secondary confirmation is required before execution after the request is approved.
+      // - AutoExecute: The request is automatically executed after approval without secondary confirmation.
+      shared_ptr<string> defaultMode_ {};
+      // The actual post-approval execution mode selected when the request is approved. This field is returned only when the status of the approval request is APPROVED and the execution mode is recorded. Valid values:
+      // - RequireConfirm: Secondary confirmation is required before execution after the request is approved.
+      // - AutoExecute: The request is automatically executed after approval without secondary confirmation.
+      shared_ptr<string> selectedMode_ {};
+      // The list of post-approval execution modes supported by the approval request.
+      shared_ptr<vector<string>> supportedModes_ {};
+    };
+
     class AssignedApproverInfo : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const AssignedApproverInfo& obj) { 
@@ -136,11 +199,11 @@ namespace Models
 
 
       protected:
-        // The principal identifier of the assigned approver.
+        // The ID of the assigned approver.
         shared_ptr<string> approverPrincipalId_ {};
-        // The RAM username of the assigned approver. This field is returned only when the username can be queried.
+        // The name of the RAM user who is the assigned approver. This field is returned only when the username can be queried.
         shared_ptr<string> approverPrincipalName_ {};
-        // The principal type of the assigned approver.
+        // The type of the assigned approver.
         shared_ptr<string> approverPrincipalType_ {};
       };
 
@@ -155,15 +218,16 @@ namespace Models
 
 
     protected:
-      // The list of assigned approvers. Each item describes a principal assigned to process the approval ticket.
+      // The list of assigned approvers. Each item describes a principal assigned to process the request.
       shared_ptr<vector<AssignedApproverInfo::Approvers>> approvers_ {};
     };
 
     virtual bool empty() const override { return this->actionPlan_ == nullptr
         && this->agentScene_ == nullptr && this->approvalReqId_ == nullptr && this->approvedAt_ == nullptr && this->approverPrincipalId_ == nullptr && this->approverPrincipalName_ == nullptr
         && this->approverPrincipalType_ == nullptr && this->assignedApproverInfo_ == nullptr && this->clientAgentName_ == nullptr && this->createdAt_ == nullptr && this->description_ == nullptr
-        && this->expiredAt_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr && this->requesterPrincipalId_ == nullptr && this->requesterPrincipalName_ == nullptr
-        && this->requesterPrincipalType_ == nullptr && this->riskSummary_ == nullptr && this->serverAgentName_ == nullptr && this->status_ == nullptr && this->title_ == nullptr; };
+        && this->expiredAt_ == nullptr && this->postApprovalExecution_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr && this->requesterPrincipalId_ == nullptr
+        && this->requesterPrincipalName_ == nullptr && this->requesterPrincipalType_ == nullptr && this->riskSummary_ == nullptr && this->serverAgentName_ == nullptr && this->status_ == nullptr
+        && this->title_ == nullptr; };
     // actionPlan Field Functions 
     bool hasActionPlan() const { return this->actionPlan_ != nullptr;};
     void deleteActionPlan() { this->actionPlan_ = nullptr;};
@@ -250,6 +314,15 @@ namespace Models
     inline GetApprovalResponseBody& setExpiredAt(string expiredAt) { DARABONBA_PTR_SET_VALUE(expiredAt_, expiredAt) };
 
 
+    // postApprovalExecution Field Functions 
+    bool hasPostApprovalExecution() const { return this->postApprovalExecution_ != nullptr;};
+    void deletePostApprovalExecution() { this->postApprovalExecution_ = nullptr;};
+    inline const GetApprovalResponseBody::PostApprovalExecution & getPostApprovalExecution() const { DARABONBA_PTR_GET_CONST(postApprovalExecution_, GetApprovalResponseBody::PostApprovalExecution) };
+    inline GetApprovalResponseBody::PostApprovalExecution getPostApprovalExecution() { DARABONBA_PTR_GET(postApprovalExecution_, GetApprovalResponseBody::PostApprovalExecution) };
+    inline GetApprovalResponseBody& setPostApprovalExecution(const GetApprovalResponseBody::PostApprovalExecution & postApprovalExecution) { DARABONBA_PTR_SET_VALUE(postApprovalExecution_, postApprovalExecution) };
+    inline GetApprovalResponseBody& setPostApprovalExecution(GetApprovalResponseBody::PostApprovalExecution && postApprovalExecution) { DARABONBA_PTR_SET_RVALUE(postApprovalExecution_, postApprovalExecution) };
+
+
     // regionId Field Functions 
     bool hasRegionId() const { return this->regionId_ != nullptr;};
     void deleteRegionId() { this->regionId_ = nullptr;};
@@ -316,40 +389,41 @@ namespace Models
   protected:
     // The action plan submitted for approval, which lists the actions to be executed.
     shared_ptr<string> actionPlan_ {};
-    // The execution scenario of the agent.
-    // 
+    // The execution scenario of the agent. Valid values:
     // - Chat
     // - ScheduledTask
     shared_ptr<string> agentScene_ {};
-    // The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.
+    // The ID of the approval request. You can use this ID to query the details of the approval request or process the approval request.
     shared_ptr<string> approvalReqId_ {};
-    // The time when the approval ticket was actually processed. This field may have a value when the ticket is approved, rejected, or recalled. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+    // The time when the approval request was actually processed. This field may have a value when the request is approved, rejected, or recalled. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
     shared_ptr<string> approvedAt_ {};
-    // The identifier of the principal that actually performed the approve, reject, or recall operation.
+    // The ID of the principal that actually approved, rejected, or recalled the request.
     shared_ptr<string> approverPrincipalId_ {};
-    // The RAM username of the user who actually processed the approval ticket. This field is returned only when the username can be queried.
+    // The name of the RAM user who actually processed the approval request. This field is returned only when the username can be queried.
     shared_ptr<string> approverPrincipalName_ {};
-    // The type of the principal that actually processed the approval ticket. This type and ApproverPrincipalId together identify the actual processor.
+    // The type of the principal that actually processed the approval request. This type is used together with ApproverPrincipalId to identify the actual processor.
     shared_ptr<string> approverPrincipalType_ {};
-    // The information about the assigned approvers configured for the approval ticket.
+    // The information about the assigned approvers configured for the approval request.
     shared_ptr<GetApprovalResponseBody::AssignedApproverInfo> assignedApproverInfo_ {};
     // The name of the client agent that initiated the operation.
     shared_ptr<string> clientAgentName_ {};
-    // The creation time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+    // The time when the approval request was created. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
     shared_ptr<string> createdAt_ {};
-    // The description of the action plan provided by the initiator when submitting the approval ticket.
+    // The description of the action plan provided by the initiator when submitting the approval request.
     shared_ptr<string> description_ {};
-    // The expiration time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+    // The expiration time of the approval request. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
     shared_ptr<string> expiredAt_ {};
-    // The ID of the Alibaba Cloud region to which the approval ticket belongs.
+    // The information about the post-approval execution policy, including the supported execution modes, the default execution mode, and the selected execution mode after approval. This field is returned only when a post-approval execution policy is configured during the creation of the approval request.
+    shared_ptr<GetApprovalResponseBody::PostApprovalExecution> postApprovalExecution_ {};
+    // The ID of the Alibaba Cloud region to which the approval request belongs.
     shared_ptr<string> regionId_ {};
-    // The ID of the request. You can use the ID to associate requests and troubleshoot issues.
+    // The ID of the request. You can use the ID to correlate requests and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The identifier of the principal that initiated the approval ticket. This ID and RequesterPrincipalType together identify the initiator.
+    // The ID of the principal that initiated the approval request. This ID is used together with RequesterPrincipalType to identify the initiator.
     shared_ptr<string> requesterPrincipalId_ {};
-    // The RAM username of the user who initiated the approval. This field is returned only when the username can be queried.
+    // The name of the RAM user who initiated the approval request. This field is returned only when the username can be queried.
     shared_ptr<string> requesterPrincipalName_ {};
-    // The type of the principal that initiated the approval ticket. Valid values:
+    // The type of the principal that initiated the approval request. Valid values:
     // - sub: RAM user.
     // - customer: Alibaba Cloud account.
     // - AssumedRoleUser: session principal that assumes a RAM role.
@@ -358,14 +432,14 @@ namespace Models
     shared_ptr<string> riskSummary_ {};
     // The name of the server agent involved in the operation.
     shared_ptr<string> serverAgentName_ {};
-    // The current status of the approval ticket. Valid values:
-    // - PENDING: Pending.
-    // - APPROVED: Approved.
-    // - REJECTED: Rejected.
-    // - RECALLED: Recalled.
-    // - EXPIRED: Expired.
+    // The current status of the approval request. Valid values:
+    // - PENDING: The request is pending.
+    // - APPROVED: The request is approved.
+    // - REJECTED: The request is rejected.
+    // - RECALLED: The request is recalled.
+    // - EXPIRED: The request has expired.
     shared_ptr<string> status_ {};
-    // The title of the approval ticket, which summarizes the action plan submitted for approval.
+    // The title of the approval request, which summarizes the action plan submitted for approval.
     shared_ptr<string> title_ {};
   };
 

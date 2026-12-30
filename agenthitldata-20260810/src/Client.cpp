@@ -19,12 +19,22 @@ namespace AgentHITLData20260810
 {
 
 AlibabaCloud::AgentHITLData20260810::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "AgentHITLData";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
   this->_endpointRule = "";
   checkConfig(config);
   this->_endpoint = getEndpoint("agenthitldata", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -41,7 +51,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Queries the details of an approval ticket by approval ticket ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval ticket ID by calling ListApprovals.
+ * @summary Queries the details of an approval request based on the approval request ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval request ID by calling ListApprovals.
  *
  * @param request GetApprovalRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -72,7 +82,7 @@ GetApprovalResponse Client::getApprovalWithOptions(const GetApprovalRequest &req
 }
 
 /**
- * @summary Queries the details of an approval ticket by approval ticket ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval ticket ID by calling ListApprovals.
+ * @summary Queries the details of an approval request based on the approval request ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval request ID by calling ListApprovals.
  *
  * @param request GetApprovalRequest
  * @return GetApprovalResponse
@@ -137,7 +147,7 @@ ListApprovalsResponse Client::listApprovals(const ListApprovalsRequest &request)
 }
 
 /**
- * @summary Approves, rejects, or recalls a pending approval request and returns the updated status. You can call GetApprovalDetail to view the operation plan, current status, and designated approvers.
+ * @summary Approves, rejects, or recalls a pending approval ticket and returns the processed status. You can use GetApprovalDetail to view the operation plan, current status, and designated approvers.
  *
  * @param request ProcessApprovalRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -152,6 +162,10 @@ ProcessApprovalResponse Client::processApprovalWithOptions(const ProcessApproval
 
   if (!!request.hasDecision()) {
     query["Decision"] = request.getDecision();
+  }
+
+  if (!!request.hasPostApprovalExecutionMode()) {
+    query["PostApprovalExecutionMode"] = request.getPostApprovalExecutionMode();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -172,7 +186,7 @@ ProcessApprovalResponse Client::processApprovalWithOptions(const ProcessApproval
 }
 
 /**
- * @summary Approves, rejects, or recalls a pending approval request and returns the updated status. You can call GetApprovalDetail to view the operation plan, current status, and designated approvers.
+ * @summary Approves, rejects, or recalls a pending approval ticket and returns the processed status. You can use GetApprovalDetail to view the operation plan, current status, and designated approvers.
  *
  * @param request ProcessApprovalRequest
  * @return ProcessApprovalResponse
