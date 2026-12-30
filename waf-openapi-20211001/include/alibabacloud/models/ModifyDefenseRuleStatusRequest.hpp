@@ -13,6 +13,7 @@ namespace Models
   class ModifyDefenseRuleStatusRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ModifyDefenseRuleStatusRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DefenseType, defenseType_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(TemplateId, templateId_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyDefenseRuleStatusRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DefenseType, defenseType_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
@@ -47,9 +49,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->defenseType_ == nullptr
-        && this->dryRun_ == nullptr && this->instanceId_ == nullptr && this->regionId_ == nullptr && this->resource_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr
-        && this->resourceType_ == nullptr && this->ruleId_ == nullptr && this->ruleStatus_ == nullptr && this->templateId_ == nullptr; };
+    virtual bool empty() const override { return this->clientToken_ == nullptr
+        && this->defenseType_ == nullptr && this->dryRun_ == nullptr && this->instanceId_ == nullptr && this->regionId_ == nullptr && this->resource_ == nullptr
+        && this->resourceManagerResourceGroupId_ == nullptr && this->resourceType_ == nullptr && this->ruleId_ == nullptr && this->ruleStatus_ == nullptr && this->templateId_ == nullptr; };
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline ModifyDefenseRuleStatusRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
     // defenseType Field Functions 
     bool hasDefenseType() const { return this->defenseType_ != nullptr;};
     void deleteDefenseType() { this->defenseType_ = nullptr;};
@@ -121,13 +130,25 @@ namespace Models
 
 
   protected:
+    // The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. You can use the client to generate the value, but you must ensure that it is unique among different requests. We recommend that you use a UUID. The token must be 1 to 64 characters in length, and can contain only letters, digits, and hyphens (-). It is case-sensitive.
+    // 
+    // - When you retry a request, use the same **ClientToken** and keep other business request parameters unchanged.
+    // 
+    // - Within the idempotence validity period, if the original request has been successfully executed, a repeated request returns the business result of the original request.
+    // 
+    // - If the original request is being processed, the **IdempotentRequestInProgress** error is returned. Try again later.
+    // 
+    // - If you use the same **ClientToken** but specify different business request parameters, the **IdempotentParameterMismatch** error is returned.
+    // 
+    // - The idempotence record of a successful request is valid for **10** minutes. After the validity period expires, a repeated request may be executed again.
+    shared_ptr<string> clientToken_ {};
     // The type of the protection rule.
     shared_ptr<string> defenseType_ {};
-    // Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is initiated. Valid values:
+    // Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:
     // 
-    // - **true**: initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the operations specified in the request. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+    // - **true**: Sends a dry run request. The system only checks whether the request meets the execution conditions and does not perform the operation specified by the request. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the Defense.Control.DryRunOperation error code is returned.
     // 
-    // - **false**: initiates a normal request. If the check succeeds, the operations specified in the request are performed.
+    // - **false**: Sends a normal request. If the check succeeds, the operation specified by the request is performed.
     shared_ptr<bool> dryRun_ {};
     // Instance ID of the WAF instance.
     // 
@@ -137,18 +158,18 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The region where the WAF instance resides. Valid values:
     // 
-    // - **cn-hangzhou**: the Chinese mainland.
+    // - **cn-hangzhou**: The Chinese mainland.
     // 
-    // - **ap-southeast-1**: outside the Chinese mainland.
+    // - **ap-southeast-1**: Outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The protection object or protection group. This parameter is used for protection rules whose **DefenseType** is **resource**. Specify the name of the protection object or protection group based on **ResourceType**.
+    // The protected object or protected group. This parameter is used for protection rules whose **DefenseType** is **resource**. Specify the name of the protected object or protected group based on **ResourceType**.
     shared_ptr<string> resource_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The type of the protection target. This parameter is applicable to rules whose **DefenseType** is **resource**. Valid values:
+    // The type of the protected target. This parameter is applicable to rules whose **DefenseType** is **resource**. Valid values:
     // 
-    // - **single (default)**: single protection object.
-    // - **group**: protection group.
+    // - **single (default)**: A single protected object.
+    // - **group**: A protected group.
     shared_ptr<string> resourceType_ {};
     // The ID of the protection rule to be modified.
     // 
@@ -156,9 +177,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> ruleId_ {};
-    // The status of the protection rule to be modified. Valid values: 
-    // - **0**: disabled  
-    // - **1**: enabled
+    // The target status of the protection rule. Valid values: 
+    // - **0**: Disabled.  
+    // - **1**: Enabled.
     // 
     // This parameter is required.
     shared_ptr<int32_t> ruleStatus_ {};

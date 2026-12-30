@@ -93,7 +93,7 @@ namespace WafOpenapi20211001
       Models::ClearMajorProtectionBlackIpResponse clearMajorProtectionBlackIp(const Models::ClearMajorProtectionBlackIpRequest &request);
 
       /**
-       * @summary Copies the current mitigation template and generates a new mitigation template.
+       * @summary Copies the current protection template and generates a new protection template.
        *
        * @param request CopyDefenseTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -102,7 +102,7 @@ namespace WafOpenapi20211001
       Models::CopyDefenseTemplateResponse copyDefenseTemplateWithOptions(const Models::CopyDefenseTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Copies the current mitigation template and generates a new mitigation template.
+       * @summary Copies the current protection template and generates a new protection template.
        *
        * @param request CopyDefenseTemplateRequest
        * @return CopyDefenseTemplateResponse
@@ -222,7 +222,7 @@ namespace WafOpenapi20211001
       Models::CreateDefenseResourceGroupResponse createDefenseResourceGroup(const Models::CreateDefenseResourceGroupRequest &request);
 
       /**
-       * @summary Creates a web core protection rule.
+       * @summary Creates a core web protection rule.
        *
        * @param request CreateDefenseRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -231,7 +231,7 @@ namespace WafOpenapi20211001
       Models::CreateDefenseRuleResponse createDefenseRuleWithOptions(const Models::CreateDefenseRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a web core protection rule.
+       * @summary Creates a core web protection rule.
        *
        * @param request CreateDefenseRuleRequest
        * @return CreateDefenseRuleResponse
@@ -2512,9 +2512,9 @@ namespace WafOpenapi20211001
       Models::DescribeIpAbroadCountryInfosResponse describeIpAbroadCountryInfos(const Models::DescribeIpAbroadCountryInfosRequest &request);
 
       /**
-       * @summary Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+       * @summary Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
        *
-       * @description Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+       * @description Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
        *
        * @param request DescribeLogAutoScalePolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2523,9 +2523,9 @@ namespace WafOpenapi20211001
       Models::DescribeLogAutoScalePolicyResponse describeLogAutoScalePolicyWithOptions(const Models::DescribeLogAutoScalePolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+       * @summary Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
        *
-       * @description Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+       * @description Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
        *
        * @param request DescribeLogAutoScalePolicyRequest
        * @return DescribeLogAutoScalePolicyResponse
@@ -4045,7 +4045,7 @@ namespace WafOpenapi20211001
       /**
        * @summary Modifies the status of a protection rule.
        *
-       * @description Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+       * @description Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
        *
        * @param request ModifyDefenseRuleStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4056,7 +4056,7 @@ namespace WafOpenapi20211001
       /**
        * @summary Modifies the status of a protection rule.
        *
-       * @description Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+       * @description Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
        *
        * @param request ModifyDefenseRuleStatusRequest
        * @return ModifyDefenseRuleStatusResponse
@@ -4334,9 +4334,9 @@ namespace WafOpenapi20211001
       Models::ModifyHybridCloudServerResponse modifyHybridCloudServer(const Models::ModifyHybridCloudServerRequest &request);
 
       /**
-       * @summary Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+       * @summary Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
        *
-       * @description Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+       * @description Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
        *
        * @param request ModifyLogAutoScalePolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4345,9 +4345,9 @@ namespace WafOpenapi20211001
       Models::ModifyLogAutoScalePolicyResponse modifyLogAutoScalePolicyWithOptions(const Models::ModifyLogAutoScalePolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+       * @summary Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
        *
-       * @description Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+       * @description Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
        *
        * @param request ModifyLogAutoScalePolicyRequest
        * @return ModifyLogAutoScalePolicyResponse
@@ -4496,7 +4496,7 @@ namespace WafOpenapi20211001
       Models::ModifyResourceLogStatusResponse modifyResourceLogStatus(const Models::ModifyResourceLogStatusRequest &request);
 
       /**
-       * @summary Associates or disassociates protected resources with or from a protection template.
+       * @summary Binds or unbinds protection resources to or from a protection template.
        *
        * @param request ModifyTemplateResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4505,7 +4505,7 @@ namespace WafOpenapi20211001
       Models::ModifyTemplateResourcesResponse modifyTemplateResourcesWithOptions(const Models::ModifyTemplateResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Associates or disassociates protected resources with or from a protection template.
+       * @summary Binds or unbinds protection resources to or from a protection template.
        *
        * @param request ModifyTemplateResourcesRequest
        * @return ModifyTemplateResourcesResponse

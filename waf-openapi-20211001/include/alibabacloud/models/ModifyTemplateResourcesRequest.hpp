@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BindAssets, bindAssets_);
       DARABONBA_PTR_TO_JSON(BindResourceGroups, bindResourceGroups_);
       DARABONBA_PTR_TO_JSON(BindResources, bindResources_);
+      DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BindAssets, bindAssets_);
       DARABONBA_PTR_FROM_JSON(BindResourceGroups, bindResourceGroups_);
       DARABONBA_PTR_FROM_JSON(BindResources, bindResources_);
+      DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
@@ -51,8 +53,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bindAssets_ == nullptr
-        && this->bindResourceGroups_ == nullptr && this->bindResources_ == nullptr && this->dryRun_ == nullptr && this->instanceId_ == nullptr && this->regionId_ == nullptr
-        && this->resourceManagerResourceGroupId_ == nullptr && this->templateId_ == nullptr && this->unbindAssets_ == nullptr && this->unbindResourceGroups_ == nullptr && this->unbindResources_ == nullptr; };
+        && this->bindResourceGroups_ == nullptr && this->bindResources_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr && this->instanceId_ == nullptr
+        && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr && this->templateId_ == nullptr && this->unbindAssets_ == nullptr && this->unbindResourceGroups_ == nullptr
+        && this->unbindResources_ == nullptr; };
     // bindAssets Field Functions 
     bool hasBindAssets() const { return this->bindAssets_ != nullptr;};
     void deleteBindAssets() { this->bindAssets_ = nullptr;};
@@ -78,6 +81,13 @@ namespace Models
     inline vector<string> getBindResources() { DARABONBA_PTR_GET(bindResources_, vector<string>) };
     inline ModifyTemplateResourcesRequest& setBindResources(const vector<string> & bindResources) { DARABONBA_PTR_SET_VALUE(bindResources_, bindResources) };
     inline ModifyTemplateResourcesRequest& setBindResources(vector<string> && bindResources) { DARABONBA_PTR_SET_RVALUE(bindResources_, bindResources) };
+
+
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline ModifyTemplateResourcesRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
 
 
     // dryRun Field Functions 
@@ -143,19 +153,31 @@ namespace Models
 
 
   protected:
-    // The IDs of the protected assets to associate, in the format of ["XX1","XX2",...].
+    // The IDs of the protection assets to bind. Specify the value in the ["XX1","XX2",...] format.
     shared_ptr<vector<string>> bindAssets_ {};
-    // The protected object groups to associate, in the format of [**"group1","group2",...**].
+    // The protection object groups to bind. Specify the value in the [**"group1","group2",...**] format.
     shared_ptr<vector<string>> bindResourceGroups_ {};
-    // The protected objects to associate, in the format of [**"XX1","XX2",...**].
+    // The protection objects to bind. Specify the value in the [**"XX1","XX2",...**] format.
     shared_ptr<vector<string>> bindResources_ {};
-    // Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:
-    // - **true**: A dry run request is sent. The system checks whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
-    // - **false**: A normal request is sent. The specified operation is performed after the request passes the check.
+    // The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. The client generates the token value and ensures that it is unique across different requests. Use a UUID. The token must be 1 to 64 characters in length and can contain only letters, digits, and hyphens (-). It is case-sensitive.
+    // 
+    // - When you retry a request, use the same **ClientToken** and keep other business request parameters unchanged.
+    // 
+    // - Within the idempotence validity period, if the original request is successfully executed, a repeated request returns the business result of the original request.
+    // 
+    // - If the original request is being processed, the **IdempotentRequestInProgress** error is returned. Try again later.
+    // 
+    // - If you use the same **ClientToken** but specify different business request parameters, the **IdempotentParameterMismatch** error is returned.
+    // 
+    // - The idempotence record of a successful request is valid for **10** minutes. After the validity period expires, a repeated request may be executed again.
+    shared_ptr<string> clientToken_ {};
+    // Specifies whether to enable the dry-run mode. If you do not specify this parameter, a normal request is initiated. Valid values:
+    // - **true**: initiates a dry-run request. The system only checks whether the request meets the execution conditions and does not perform the operations specified in the request. If the dry run fails, the system returns the corresponding error code. If the dry run succeeds, the system returns the Defense.Control.DryRunOperation error code.
+    // - **false**: initiates a normal request. If the check succeeds, the system performs the operations specified in the request.
     shared_ptr<bool> dryRun_ {};
     // Instance ID of the WAF instance.
     // 
-    // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the current WAF instance.
+    // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -171,11 +193,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> templateId_ {};
-    // The IDs of the protected assets to disassociate, in the format of ["XX1","XX2",...].
+    // The IDs of the protection assets to unbind. Specify the value in the ["XX1","XX2",...] format.
     shared_ptr<vector<string>> unbindAssets_ {};
-    // The protected object groups to disassociate, in the format of [**"group1","group2",...**].
+    // The protection object groups to unbind. Specify the value in the [**"group1","group2",...**] format.
     shared_ptr<vector<string>> unbindResourceGroups_ {};
-    // The protected objects to disassociate, in the format of [**"XX1","XX2",...**].
+    // The protection objects to unbind. Specify the value in the [**"XX1","XX2",...**] format.
     shared_ptr<vector<string>> unbindResources_ {};
   };
 

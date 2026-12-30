@@ -48,13 +48,13 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The log enabling status of the protected object. Valid values:
+    // The enabling status of logging for the protected object. Valid values:
     // 
     // - **true**: Enabled.
     // 
-    // - **false**: Not enabled.
+    // - **false**: Disabled.
     shared_ptr<bool> status_ {};
   };
 

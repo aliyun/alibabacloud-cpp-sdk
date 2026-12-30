@@ -19,6 +19,7 @@ namespace WafOpenapi20211001
 {
 
 AlibabaCloud::WafOpenapi20211001::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "waf-openapi";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
@@ -51,6 +52,15 @@ AlibabaCloud::WafOpenapi20211001::Client::Client(Config &config): OpenApiClient(
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("waf-openapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -291,7 +301,7 @@ ClearMajorProtectionBlackIpResponse Client::clearMajorProtectionBlackIp(const Cl
 }
 
 /**
- * @summary Copies the current mitigation template and generates a new mitigation template.
+ * @summary Copies the current protection template and generates a new protection template.
  *
  * @param request CopyDefenseTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -300,6 +310,10 @@ ClearMajorProtectionBlackIpResponse Client::clearMajorProtectionBlackIp(const Cl
 CopyDefenseTemplateResponse Client::copyDefenseTemplateWithOptions(const CopyDefenseTemplateRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDryRun()) {
     query["DryRun"] = request.getDryRun();
   }
@@ -338,7 +352,7 @@ CopyDefenseTemplateResponse Client::copyDefenseTemplateWithOptions(const CopyDef
 }
 
 /**
- * @summary Copies the current mitigation template and generates a new mitigation template.
+ * @summary Copies the current protection template and generates a new protection template.
  *
  * @param request CopyDefenseTemplateRequest
  * @return CopyDefenseTemplateResponse
@@ -795,7 +809,7 @@ CreateDefenseResourceGroupResponse Client::createDefenseResourceGroup(const Crea
 }
 
 /**
- * @summary Creates a web core protection rule.
+ * @summary Creates a core web protection rule.
  *
  * @param request CreateDefenseRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -804,6 +818,10 @@ CreateDefenseResourceGroupResponse Client::createDefenseResourceGroup(const Crea
 CreateDefenseRuleResponse Client::createDefenseRuleWithOptions(const CreateDefenseRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDefenseScene()) {
     query["DefenseScene"] = request.getDefenseScene();
   }
@@ -864,7 +882,7 @@ CreateDefenseRuleResponse Client::createDefenseRuleWithOptions(const CreateDefen
 }
 
 /**
- * @summary Creates a web core protection rule.
+ * @summary Creates a core web protection rule.
  *
  * @param request CreateDefenseRuleRequest
  * @return CreateDefenseRuleResponse
@@ -884,6 +902,10 @@ CreateDefenseRuleResponse Client::createDefenseRule(const CreateDefenseRuleReque
 CreateDefenseTemplateResponse Client::createDefenseTemplateWithOptions(const CreateDefenseTemplateRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDefenseScene()) {
     query["DefenseScene"] = request.getDefenseScene();
   }
@@ -2128,6 +2150,10 @@ DeleteDefenseResourceGroupResponse Client::deleteDefenseResourceGroup(const Dele
 DeleteDefenseRuleResponse Client::deleteDefenseRuleWithOptions(const DeleteDefenseRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDefenseType()) {
     query["DefenseType"] = request.getDefenseType();
   }
@@ -2260,6 +2286,10 @@ DeleteDefenseRuleBlockIpResponse Client::deleteDefenseRuleBlockIp(const DeleteDe
 DeleteDefenseTemplateResponse Client::deleteDefenseTemplateWithOptions(const DeleteDefenseTemplateRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDryRun()) {
     query["DryRun"] = request.getDryRun();
   }
@@ -9107,9 +9137,9 @@ DescribeIpAbroadCountryInfosResponse Client::describeIpAbroadCountryInfos(const 
 }
 
 /**
- * @summary Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+ * @summary Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
  *
- * @description Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+ * @description Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
  *
  * @param request DescribeLogAutoScalePolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9148,9 +9178,9 @@ DescribeLogAutoScalePolicyResponse Client::describeLogAutoScalePolicyWithOptions
 }
 
 /**
- * @summary Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+ * @summary Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
  *
- * @description Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+ * @description Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
  *
  * @param request DescribeLogAutoScalePolicyRequest
  * @return DescribeLogAutoScalePolicyResponse
@@ -14426,6 +14456,10 @@ ModifyDefenseResourceXffResponse Client::modifyDefenseResourceXff(const ModifyDe
 ModifyDefenseRuleResponse Client::modifyDefenseRuleWithOptions(const ModifyDefenseRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDefenseScene()) {
     query["DefenseScene"] = request.getDefenseScene();
   }
@@ -14557,7 +14591,7 @@ ModifyDefenseRuleCacheResponse Client::modifyDefenseRuleCache(const ModifyDefens
 /**
  * @summary Modifies the status of a protection rule.
  *
- * @description Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+ * @description Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
  *
  * @param request ModifyDefenseRuleStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14566,6 +14600,10 @@ ModifyDefenseRuleCacheResponse Client::modifyDefenseRuleCache(const ModifyDefens
 ModifyDefenseRuleStatusResponse Client::modifyDefenseRuleStatusWithOptions(const ModifyDefenseRuleStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDefenseType()) {
     query["DefenseType"] = request.getDefenseType();
   }
@@ -14626,7 +14664,7 @@ ModifyDefenseRuleStatusResponse Client::modifyDefenseRuleStatusWithOptions(const
 /**
  * @summary Modifies the status of a protection rule.
  *
- * @description Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+ * @description Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
  *
  * @param request ModifyDefenseRuleStatusRequest
  * @return ModifyDefenseRuleStatusResponse
@@ -14708,6 +14746,10 @@ ModifyDefenseSceneConfigResponse Client::modifyDefenseSceneConfig(const ModifyDe
 ModifyDefenseTemplateResponse Client::modifyDefenseTemplateWithOptions(const ModifyDefenseTemplateRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDescription()) {
     query["Description"] = request.getDescription();
   }
@@ -14778,6 +14820,10 @@ ModifyDefenseTemplateResponse Client::modifyDefenseTemplate(const ModifyDefenseT
 ModifyDefenseTemplateStatusResponse Client::modifyDefenseTemplateStatusWithOptions(const ModifyDefenseTemplateStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDryRun()) {
     query["DryRun"] = request.getDryRun();
   }
@@ -15611,9 +15657,9 @@ ModifyHybridCloudServerResponse Client::modifyHybridCloudServer(const ModifyHybr
 }
 
 /**
- * @summary Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+ * @summary Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
  *
- * @description Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+ * @description Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
  *
  * @param request ModifyLogAutoScalePolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15668,9 +15714,9 @@ ModifyLogAutoScalePolicyResponse Client::modifyLogAutoScalePolicyWithOptions(con
 }
 
 /**
- * @summary Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+ * @summary Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
  *
- * @description Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+ * @description Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
  *
  * @param request ModifyLogAutoScalePolicyRequest
  * @return ModifyLogAutoScalePolicyResponse
@@ -16098,6 +16144,10 @@ ModifyResourceLogStatusResponse Client::modifyResourceLogStatusWithOptions(const
   }
 
   json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
   if (!!request.hasDryRun()) {
     query["DryRun"] = request.getDryRun();
   }
@@ -16159,7 +16209,7 @@ ModifyResourceLogStatusResponse Client::modifyResourceLogStatus(const ModifyReso
 }
 
 /**
- * @summary Associates or disassociates protected resources with or from a protection template.
+ * @summary Binds or unbinds protection resources to or from a protection template.
  *
  * @param request ModifyTemplateResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16178,6 +16228,10 @@ ModifyTemplateResourcesResponse Client::modifyTemplateResourcesWithOptions(const
 
   if (!!request.hasBindResources()) {
     query["BindResources"] = request.getBindResources();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
   }
 
   if (!!request.hasDryRun()) {
@@ -16230,7 +16284,7 @@ ModifyTemplateResourcesResponse Client::modifyTemplateResourcesWithOptions(const
 }
 
 /**
- * @summary Associates or disassociates protected resources with or from a protection template.
+ * @summary Binds or unbinds protection resources to or from a protection template.
  *
  * @param request ModifyTemplateResourcesRequest
  * @return ModifyTemplateResourcesResponse

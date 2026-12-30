@@ -14,6 +14,7 @@ namespace Models
   class CreateDefenseTemplateRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateDefenseTemplateRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DefenseScene, defenseScene_);
       DARABONBA_PTR_TO_JSON(DefenseSubScene, defenseSubScene_);
       DARABONBA_PTR_TO_JSON(Description, description_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(UnbindResources, unbindResources_);
     };
     friend void from_json(const Darabonba::Json& j, CreateDefenseTemplateRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DefenseScene, defenseScene_);
       DARABONBA_PTR_FROM_JSON(DefenseSubScene, defenseSubScene_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
@@ -56,10 +58,17 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->defenseScene_ == nullptr
-        && this->defenseSubScene_ == nullptr && this->description_ == nullptr && this->detail_ == nullptr && this->dryRun_ == nullptr && this->instanceId_ == nullptr
-        && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr && this->templateName_ == nullptr && this->templateOrigin_ == nullptr && this->templateStatus_ == nullptr
-        && this->templateType_ == nullptr && this->unbindResourceGroups_ == nullptr && this->unbindResources_ == nullptr; };
+    virtual bool empty() const override { return this->clientToken_ == nullptr
+        && this->defenseScene_ == nullptr && this->defenseSubScene_ == nullptr && this->description_ == nullptr && this->detail_ == nullptr && this->dryRun_ == nullptr
+        && this->instanceId_ == nullptr && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr && this->templateName_ == nullptr && this->templateOrigin_ == nullptr
+        && this->templateStatus_ == nullptr && this->templateType_ == nullptr && this->unbindResourceGroups_ == nullptr && this->unbindResources_ == nullptr; };
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline CreateDefenseTemplateRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
     // defenseScene Field Functions 
     bool hasDefenseScene() const { return this->defenseScene_ != nullptr;};
     void deleteDefenseScene() { this->defenseScene_ = nullptr;};
@@ -163,38 +172,50 @@ namespace Models
 
 
   protected:
+    // The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. You can use the client to generate the value, and you must ensure that the value is unique among different requests. Use a UUID. The token must be 1 to 64 characters in length, and can contain only English letters, digits, and hyphens (-). The token is case-sensitive.
+    // 
+    // - When you retry a request, use the same **ClientToken** and keep other business request parameters unchanged.
+    // 
+    // - Within the idempotence validity period, if the original request is successfully executed, a repeated request returns the business result of the original request.
+    // 
+    // - If the original request is being processed, the **IdempotentRequestInProgress** error is returned. Try again later.
+    // 
+    // - If you use the same **ClientToken** but different business request parameters, the **IdempotentParameterMismatch** error is returned.
+    // 
+    // - The idempotence record of a successful request is valid for **10** minutes. A repeated request may be re-executed after the validity period expires.
+    shared_ptr<string> clientToken_ {};
     // The protection scenario. For more information, see the **DefenseScene** parameter in [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html).
     // 
     // This parameter is required.
     shared_ptr<string> defenseScene_ {};
-    // The sub-scenario of security protection template. This parameter is required only when security protection scenario (**DefenseScene**) is set to **bot_manager** or **apisec_shield**. For other protection scenarios, you do not need to specify this parameter.
+    // The sub-scenario of security protection template. This parameter is required only when security protection scenario (**DefenseScene**) is **bot_manager** or **apisec_shield**. You do not need to specify this parameter for other protection scenarios.
     //  
-    // Valid values when **DefenseScene** is set to **bot_manager** (Bot Management):
+    // When **DefenseScene** is set to **bot_manager** (Bot Management), valid values:
     //  
-    // - **web**: the Web scenario template
-    // - **app**: the App scenario template
-    // - **bot_custom_acl**: the advanced custom rule template
+    // - **web**: web scenario template.
+    // - **app**: app scenario template.
+    // - **bot_custom_acl**: advanced custom rule template.
     //  
-    // Valid values when **DefenseScene** is set to **apisec_shield** (API Security):
+    // When **DefenseScene** is set to **apisec_shield** (API Security Shield), valid values:
     //  
-    // - **sensimask**: the sensitive data masking template
-    // - **swagger**: the API contract validation template
+    // - **sensimask**: sensitive data masking template.
+    // - **swagger**: API contract validation template.
     shared_ptr<string> defenseSubScene_ {};
-    // The description of the protection template to create.
+    // The description of the protection template to be created.
     shared_ptr<string> description_ {};
-    // The detailed template information, which is a JSON-formatted string. Different key-value pairs represent different attributes of the protected object. For more information, see the Detail description.
+    // The detailed template information. The value is a JSON string. Different key-value pairs indicate different attributes of the protected object. For more information, see the Detail parameter description.
     // 
-    // > This parameter applies only to the new version of basic protection (**waf_base**) and the new version of bot management (**bot_manager**) protection scenarios. This parameter is required for the new version of bot management (**bot_manager**) protection scenario.
+    // > This parameter applies only to the new basic protection (**waf_base**) and new Bot Management (**bot_manager**) scenarios. This parameter is required for the new Bot Management (**bot_manager**) scenario.
     shared_ptr<string> detail_ {};
-    // Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:
+    // Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is initiated. Valid values:
     // 
-    // - **true**: A dry run request is sent. The system checks whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+    // - **true**: A dry run request is initiated to check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
     // 
-    // - **false**: A normal request is sent. The specified operation is performed after the request passes the check.
+    // - **false**: A normal request is initiated. The specified operation is performed after the check succeeds.
     shared_ptr<bool> dryRun_ {};
     // The ID of the WAF instance.
     // 
-    // > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to obtain the ID of the current WAF instance.
+    // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -206,33 +227,33 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The name of the protection template to create. The name must be 1 to 255 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-).
+    // The name of the protection template to be created. The name must be 1 to 255 characters in length, and can contain Chinese characters, English letters, digits, underscores (_), periods (.), and hyphens (-).
     // 
-    // > Template names must be unique within the same protection scenario (**DefenseScene**).
+    // > Template names for the same protection scenario (**DefenseScene**) must be unique.
     // 
     // This parameter is required.
     shared_ptr<string> templateName_ {};
-    // The source of the protection template to create. Set the value to **custom**, which indicates user-defined.
+    // The source of the protection template to be created. Set the value to **custom**, which indicates user-defined.
     // 
     // This parameter is required.
     shared_ptr<string> templateOrigin_ {};
-    // The status of the protection template to create. Valid values:
-    // - **0**: Disabled.
-    // - **1**: Enabled.
+    // The status of the protection template to be created. Valid values:
+    // - **0**: disabled.
+    // - **1**: enabled.
     // 
     // This parameter is required.
     shared_ptr<int32_t> templateStatus_ {};
-    // The templatetype of the protection template to create. Valid values:
-    // - **user_default**: default protection.
-    // - **user_custom**: custom protection.
+    // The type of the protection template to be created. Valid values:
+    // - **user_default**: user default protection.
+    // - **user_custom**: user custom protection.
     // 
     // This parameter is required.
     shared_ptr<string> templateType_ {};
-    // The protected object groups to unbind when creating a default protection template. Use the format [**"group1","group2",……**].
-    // > This parameter takes effect only when creating a **default template** (when **TemplateType** is set to **user_default**).
+    // The protected object groups to be unbound when you create a default protection template. Use the [**"group1","group2",...**] format.
+    // > This parameter takes effect only when you create a **default template** (set **TemplateType** to **user_default**).
     shared_ptr<vector<string>> unbindResourceGroups_ {};
-    // The protected objects to unbind when creating a default protection template. Use the format [**"XX1","XX2",……**].
-    // > This parameter takes effect only when creating a **default template** (when **TemplateType** is set to **user_default**).
+    // The protected objects to be unbound when you create a default protection template. Use the [**"XX1","XX2",...**] format.
+    // > This parameter takes effect only when you create a **default template** (set **TemplateType** to **user_default**).
     shared_ptr<vector<string>> unbindResources_ {};
   };
 

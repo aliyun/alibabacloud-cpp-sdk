@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether automatic log expansion is enabled. Valid values:
+    // Indicates whether automatic capacity expansion for logs is enabled. Valid values:
     // 
     // - **true**: enabled.
     // 
@@ -83,9 +83,9 @@ namespace Models
     shared_ptr<bool> expandEnabled_ {};
     // The maximum capacity for automatic log expansion. Unit: TB.
     shared_ptr<double> expandMaxCapacityTB_ {};
-    // The log capacity increased per expansion. Unit: TB.
+    // The log capacity increment for each expansion. Unit: TB.
     shared_ptr<double> expandStepTB_ {};
-    // The log usage threshold that triggers expansion. Unit: %.
+    // The log usage threshold that triggers capacity expansion. Unit: percentage.
     shared_ptr<int32_t> expandThresholdPercent_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
