@@ -17,9 +17,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AppCriteria, appCriteria_);
       DARABONBA_PTR_TO_JSON(AuthItem, authItem_);
       DARABONBA_PTR_TO_JSON(AutoBind, autoBind_);
+      DARABONBA_PTR_TO_JSON(AutoOpenServerless, autoOpenServerless_);
       DARABONBA_PTR_TO_JSON(BindAll, bindAll_);
       DARABONBA_PTR_TO_JSON(BindAppList, bindAppList_);
       DARABONBA_PTR_TO_JSON(BindAssetType, bindAssetType_);
+      DARABONBA_PTR_TO_JSON(BindTemplateIdList, bindTemplateIdList_);
       DARABONBA_PTR_TO_JSON(BindUuidList, bindUuidList_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(Criteria, criteria_);
@@ -30,15 +32,18 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PreBindOrderId, preBindOrderId_);
       DARABONBA_PTR_TO_JSON(ResourceDirectoryUid, resourceDirectoryUid_);
       DARABONBA_PTR_TO_JSON(UnBindAppList, unBindAppList_);
+      DARABONBA_PTR_TO_JSON(UnBindTemplateIdList, unBindTemplateIdList_);
       DARABONBA_PTR_TO_JSON(UnBindUuidList, unBindUuidList_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyServerlessAuthToMachineRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AppCriteria, appCriteria_);
       DARABONBA_PTR_FROM_JSON(AuthItem, authItem_);
       DARABONBA_PTR_FROM_JSON(AutoBind, autoBind_);
+      DARABONBA_PTR_FROM_JSON(AutoOpenServerless, autoOpenServerless_);
       DARABONBA_PTR_FROM_JSON(BindAll, bindAll_);
       DARABONBA_PTR_FROM_JSON(BindAppList, bindAppList_);
       DARABONBA_PTR_FROM_JSON(BindAssetType, bindAssetType_);
+      DARABONBA_PTR_FROM_JSON(BindTemplateIdList, bindTemplateIdList_);
       DARABONBA_PTR_FROM_JSON(BindUuidList, bindUuidList_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(Criteria, criteria_);
@@ -49,6 +54,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PreBindOrderId, preBindOrderId_);
       DARABONBA_PTR_FROM_JSON(ResourceDirectoryUid, resourceDirectoryUid_);
       DARABONBA_PTR_FROM_JSON(UnBindAppList, unBindAppList_);
+      DARABONBA_PTR_FROM_JSON(UnBindTemplateIdList, unBindTemplateIdList_);
       DARABONBA_PTR_FROM_JSON(UnBindUuidList, unBindUuidList_);
     };
     ModifyServerlessAuthToMachineRequest() = default ;
@@ -63,10 +69,10 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->appCriteria_ == nullptr
-        && this->authItem_ == nullptr && this->autoBind_ == nullptr && this->bindAll_ == nullptr && this->bindAppList_ == nullptr && this->bindAssetType_ == nullptr
-        && this->bindUuidList_ == nullptr && this->clientToken_ == nullptr && this->criteria_ == nullptr && this->dryRun_ == nullptr && this->logicalExp_ == nullptr
-        && this->ntmVersion_ == nullptr && this->preBind_ == nullptr && this->preBindOrderId_ == nullptr && this->resourceDirectoryUid_ == nullptr && this->unBindAppList_ == nullptr
-        && this->unBindUuidList_ == nullptr; };
+        && this->authItem_ == nullptr && this->autoBind_ == nullptr && this->autoOpenServerless_ == nullptr && this->bindAll_ == nullptr && this->bindAppList_ == nullptr
+        && this->bindAssetType_ == nullptr && this->bindTemplateIdList_ == nullptr && this->bindUuidList_ == nullptr && this->clientToken_ == nullptr && this->criteria_ == nullptr
+        && this->dryRun_ == nullptr && this->logicalExp_ == nullptr && this->ntmVersion_ == nullptr && this->preBind_ == nullptr && this->preBindOrderId_ == nullptr
+        && this->resourceDirectoryUid_ == nullptr && this->unBindAppList_ == nullptr && this->unBindTemplateIdList_ == nullptr && this->unBindUuidList_ == nullptr; };
     // appCriteria Field Functions 
     bool hasAppCriteria() const { return this->appCriteria_ != nullptr;};
     void deleteAppCriteria() { this->appCriteria_ = nullptr;};
@@ -86,6 +92,13 @@ namespace Models
     void deleteAutoBind() { this->autoBind_ = nullptr;};
     inline int32_t getAutoBind() const { DARABONBA_PTR_GET_DEFAULT(autoBind_, 0) };
     inline ModifyServerlessAuthToMachineRequest& setAutoBind(int32_t autoBind) { DARABONBA_PTR_SET_VALUE(autoBind_, autoBind) };
+
+
+    // autoOpenServerless Field Functions 
+    bool hasAutoOpenServerless() const { return this->autoOpenServerless_ != nullptr;};
+    void deleteAutoOpenServerless() { this->autoOpenServerless_ = nullptr;};
+    inline bool getAutoOpenServerless() const { DARABONBA_PTR_GET_DEFAULT(autoOpenServerless_, false) };
+    inline ModifyServerlessAuthToMachineRequest& setAutoOpenServerless(bool autoOpenServerless) { DARABONBA_PTR_SET_VALUE(autoOpenServerless_, autoOpenServerless) };
 
 
     // bindAll Field Functions 
@@ -109,6 +122,15 @@ namespace Models
     void deleteBindAssetType() { this->bindAssetType_ = nullptr;};
     inline string getBindAssetType() const { DARABONBA_PTR_GET_DEFAULT(bindAssetType_, "") };
     inline ModifyServerlessAuthToMachineRequest& setBindAssetType(string bindAssetType) { DARABONBA_PTR_SET_VALUE(bindAssetType_, bindAssetType) };
+
+
+    // bindTemplateIdList Field Functions 
+    bool hasBindTemplateIdList() const { return this->bindTemplateIdList_ != nullptr;};
+    void deleteBindTemplateIdList() { this->bindTemplateIdList_ = nullptr;};
+    inline const vector<string> & getBindTemplateIdList() const { DARABONBA_PTR_GET_CONST(bindTemplateIdList_, vector<string>) };
+    inline vector<string> getBindTemplateIdList() { DARABONBA_PTR_GET(bindTemplateIdList_, vector<string>) };
+    inline ModifyServerlessAuthToMachineRequest& setBindTemplateIdList(const vector<string> & bindTemplateIdList) { DARABONBA_PTR_SET_VALUE(bindTemplateIdList_, bindTemplateIdList) };
+    inline ModifyServerlessAuthToMachineRequest& setBindTemplateIdList(vector<string> && bindTemplateIdList) { DARABONBA_PTR_SET_RVALUE(bindTemplateIdList_, bindTemplateIdList) };
 
 
     // bindUuidList Field Functions 
@@ -185,6 +207,15 @@ namespace Models
     inline ModifyServerlessAuthToMachineRequest& setUnBindAppList(vector<string> && unBindAppList) { DARABONBA_PTR_SET_RVALUE(unBindAppList_, unBindAppList) };
 
 
+    // unBindTemplateIdList Field Functions 
+    bool hasUnBindTemplateIdList() const { return this->unBindTemplateIdList_ != nullptr;};
+    void deleteUnBindTemplateIdList() { this->unBindTemplateIdList_ = nullptr;};
+    inline const vector<string> & getUnBindTemplateIdList() const { DARABONBA_PTR_GET_CONST(unBindTemplateIdList_, vector<string>) };
+    inline vector<string> getUnBindTemplateIdList() { DARABONBA_PTR_GET(unBindTemplateIdList_, vector<string>) };
+    inline ModifyServerlessAuthToMachineRequest& setUnBindTemplateIdList(const vector<string> & unBindTemplateIdList) { DARABONBA_PTR_SET_VALUE(unBindTemplateIdList_, unBindTemplateIdList) };
+    inline ModifyServerlessAuthToMachineRequest& setUnBindTemplateIdList(vector<string> && unBindTemplateIdList) { DARABONBA_PTR_SET_RVALUE(unBindTemplateIdList_, unBindTemplateIdList) };
+
+
     // unBindUuidList Field Functions 
     bool hasUnBindUuidList() const { return this->unBindUuidList_ != nullptr;};
     void deleteUnBindUuidList() { this->unBindUuidList_ = nullptr;};
@@ -198,52 +229,56 @@ namespace Models
     // The query conditions for applications.
     shared_ptr<string> appCriteria_ {};
     // The instance type. Valid values:
-    // - **SERVERLESS**: Serverless assets.
+    // - **SERVERLESS**: Serverless asset.
     shared_ptr<string> authItem_ {};
-    // Specifies whether to enable automatic binding. Valid values:
+    // Specifies whether to enable auto-binding. Valid values:
     // 
-    // - **0**: Disabled.
-    // - **1**: Enabled.
+    // - **0**: disabled.
+    // - **1**: enabled.
     shared_ptr<int32_t> autoBind_ {};
+    // A value of true indicates that the pay-as-you-go and Serverless modules are automatically enabled before binding. This may incur fees and requires customer confirmation. In FUNCTION mode, enabling may be triggered even if there are no pods, as long as valid function bindings exist. Other modes require valid assets to be bound. Unbinding only does not trigger enabling. If this parameter is not specified or is set to false, the original behavior is maintained. This parameter cannot be used together with PreBind=1. If ServerlessOpening is returned, retry the binding later.
+    shared_ptr<bool> autoOpenServerless_ {};
     // Specifies whether to bind all assets. Default value: **false**. Valid values:
     // 
-    // - **true**: Yes.
-    // - **false**: No.
+    // - **true**: yes.
+    // - **false**: no.
     shared_ptr<bool> bindAll_ {};
     // The list of application IDs to bind.
     // 
     // > You can obtain the application IDs by calling the [ListMachineApps](~~ListMachineApps~~) operation.
     shared_ptr<vector<string>> bindAppList_ {};
-    // The Asset Type to operate. Valid values:
-    // - **INSTANCE**: Instance.
-    // - **APP**: Application.
+    // The asset type to operate. Valid values:
+    // - **INSTANCE**: instance.
+    // - **APP**: application.
     // 
     // This parameter is required when you manage Serverless asset authorizations.
     shared_ptr<string> bindAssetType_ {};
+    // Specifies the MicroSandbox template IDs for TEMPLATE mode or the Function Compute (FC) function IDs of the current account for FUNCTION mode. Each ID can be up to 64 characters in length. You can bind a function even if it has no running instances. Subsequent instances inherit the authorization based on the AutoBind rule.
+    shared_ptr<vector<string>> bindTemplateIdList_ {};
     // The list of asset UUIDs to bind.
     shared_ptr<vector<string>> bindUuidList_ {};
-    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies the conditions for searching assets. The value must be in JSON format and is case-sensitive.
-    // > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+    // Specifies the conditions for searching assets. This parameter is in JSON format. Pay attention to the case sensitivity when entering the parameter.
+    // > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> criteria_ {};
-    // Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and no actual operation is performed. A value of false indicates that the request is executed. Default value: false.
+    // Specifies whether to only precheck the request. Valid values: true: only prechecks the request and does not perform the actual operation. false: performs the actual operation.
     shared_ptr<bool> dryRun_ {};
     // Specifies the logical relationship among multiple search conditions. Valid values:
-    // - **OR**: The conditions have an OR relationship.
-    // - **AND**: The conditions have an AND relationship.
+    // - **OR**: indicates the logical **OR** relationship among multiple conditions.
+    // - **AND**: indicates the logical **AND** relationship among multiple conditions.
     shared_ptr<string> logicalExp_ {};
-    // The NTM version code used for pre-binding.
+    // The NTM version code for pre-binding.
     shared_ptr<string> ntmVersion_ {};
-    // Specifies whether to perform a pre-binding operation. Valid values:
+    // Specifies whether to perform a pre-bind operation. Valid values:
     // 
-    // - **0**: No.
-    // - **1**: Yes.
+    // - **0**: no.
+    // - **1**: yes.
     // 
     // 
-    // > After you enable pre-binding, the system automatically binds the corresponding version of authorizations to the specified server after the purchase is completed.
+    // > After pre-binding is enabled, the system automatically binds the corresponding version of authorizations to the specified server after the purchase is completed.
     shared_ptr<int32_t> preBind_ {};
-    // The ID of the pre-binding order.
+    // The ID of the pre-bind order.
     shared_ptr<int64_t> preBindOrderId_ {};
     // The UID of the associated resource directory.
     shared_ptr<int64_t> resourceDirectoryUid_ {};
@@ -251,6 +286,8 @@ namespace Models
     // 
     // > You can obtain the application IDs by calling the [ListMachineApps](~~ListMachineApps~~) operation.
     shared_ptr<vector<string>> unBindAppList_ {};
+    // Specifies the MicroSandbox template IDs to unbind and deactivate the corresponding continuous binding rules when BindAssetType is set to TEMPLATE. For FUNCTION mode, specifies the FC function IDs of the current customer. Each ID can be up to 64 characters in length. This unbinds the matched pods and stops subsequent authorization inheritance.
+    shared_ptr<vector<string>> unBindTemplateIdList_ {};
     // The list of asset UUIDs to unbind.
     shared_ptr<vector<string>> unBindUuidList_ {};
   };

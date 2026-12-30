@@ -70,11 +70,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> id_ {};
-    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // Specifies the language for the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member account (Alibaba Cloud account) in the resource directory.
+    // >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<string> resourceDirectoryAccountId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};

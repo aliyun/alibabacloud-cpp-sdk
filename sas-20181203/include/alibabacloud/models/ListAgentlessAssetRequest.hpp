@@ -124,7 +124,7 @@ namespace Models
 
 
   protected:
-    // The page number of the current page during paging for a paged query.
+    // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // The cloud disk type. Valid values:
     // 
@@ -138,20 +138,22 @@ namespace Models
     shared_ptr<vector<string>> instanceIds_ {};
     // The name of the asset instance.
     shared_ptr<string> instanceName_ {};
-    // The maximum number of entries to return per page during paging for a paged query.
+    // The maximum number of entries to return on each page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The operating system type.
     shared_ptr<string> platform_ {};
+    // The ID of the Alibaba Cloud account that belongs to the member accounts in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The region ID.
     shared_ptr<string> scanRegionId_ {};
-    // The object type. Valid values:
+    // The object type to scan. Valid values:
     // 
     // - **3**: user snapshot
     // 
     // - **4**: custom image
     // 
-    // This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).
+    // This parameter is required. If it is not provided, the service returns InvalidTargetTypeParam (HTTP 400).
     shared_ptr<int32_t> targetType_ {};
   };
 

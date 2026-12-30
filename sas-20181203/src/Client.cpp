@@ -20,6 +20,7 @@ namespace Sas20181203
 {
 
 AlibabaCloud::Sas20181203::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "Sas";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
@@ -67,6 +68,15 @@ AlibabaCloud::Sas20181203::Client::Client(Config &config): OpenApiClient(config)
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("sas", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -1599,7 +1609,7 @@ AddTagWithUuidResponse Client::addTagWithUuid(const AddTagWithUuidRequest &reque
 }
 
 /**
- * @summary Adds servers from which you want to uninstall the Security Center agent.
+ * @summary Adds the client uninstallation instance name.
  *
  * @param request AddUninstallClientsByUuidsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1650,7 +1660,7 @@ AddUninstallClientsByUuidsResponse Client::addUninstallClientsByUuidsWithOptions
 }
 
 /**
- * @summary Adds servers from which you want to uninstall the Security Center agent.
+ * @summary Adds the client uninstallation instance name.
  *
  * @param request AddUninstallClientsByUuidsRequest
  * @return AddUninstallClientsByUuidsResponse
@@ -39374,7 +39384,7 @@ ListAegisForLingjunStatusResponse Client::listAegisForLingjunStatus(const ListAe
 }
 
 /**
- * @summary Queries the assets for agentless scanning.
+ * @summary Queries agentless scan assets.
  *
  * @description Queries the list of assets for agentless scanning.
  *
@@ -39443,7 +39453,7 @@ ListAgentlessAssetResponse Client::listAgentlessAssetWithOptions(const ListAgent
 }
 
 /**
- * @summary Queries the assets for agentless scanning.
+ * @summary Queries agentless scan assets.
  *
  * @description Queries the list of assets for agentless scanning.
  *
@@ -51264,6 +51274,10 @@ ModifyServerlessAuthToMachineResponse Client::modifyServerlessAuthToMachineWithO
     query["AutoBind"] = request.getAutoBind();
   }
 
+  if (!!request.hasAutoOpenServerless()) {
+    query["AutoOpenServerless"] = request.getAutoOpenServerless();
+  }
+
   if (!!request.hasBindAll()) {
     query["BindAll"] = request.getBindAll();
   }
@@ -51274,6 +51288,10 @@ ModifyServerlessAuthToMachineResponse Client::modifyServerlessAuthToMachineWithO
 
   if (!!request.hasBindAssetType()) {
     query["BindAssetType"] = request.getBindAssetType();
+  }
+
+  if (!!request.hasBindTemplateIdList()) {
+    query["BindTemplateIdList"] = request.getBindTemplateIdList();
   }
 
   if (!!request.hasBindUuidList()) {
@@ -51314,6 +51332,10 @@ ModifyServerlessAuthToMachineResponse Client::modifyServerlessAuthToMachineWithO
 
   if (!!request.hasUnBindAppList()) {
     query["UnBindAppList"] = request.getUnBindAppList();
+  }
+
+  if (!!request.hasUnBindTemplateIdList()) {
+    query["UnBindTemplateIdList"] = request.getUnBindTemplateIdList();
   }
 
   if (!!request.hasUnBindUuidList()) {
@@ -59199,7 +59221,7 @@ UpdateMaliciousFileWhitelistConfigResponse Client::updateMaliciousFileWhitelistC
 }
 
 /**
- * @summary Modifies the allocation of authorizations in multi-account authorization management.
+ * @summary Modifies the authorization allocation in multi-account authorization management.
  *
  * @param request UpdateMultiUserInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -59234,7 +59256,7 @@ UpdateMultiUserInstancesResponse Client::updateMultiUserInstancesWithOptions(con
 }
 
 /**
- * @summary Modifies the allocation of authorizations in multi-account authorization management.
+ * @summary Modifies the authorization allocation in multi-account authorization management.
  *
  * @param request UpdateMultiUserInstancesRequest
  * @return UpdateMultiUserInstancesResponse

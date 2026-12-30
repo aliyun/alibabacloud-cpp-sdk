@@ -398,7 +398,7 @@ namespace Sas20181203
       Models::AddTagWithUuidResponse addTagWithUuid(const Models::AddTagWithUuidRequest &request);
 
       /**
-       * @summary Adds servers from which you want to uninstall the Security Center agent.
+       * @summary Adds the client uninstallation instance name.
        *
        * @param request AddUninstallClientsByUuidsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -407,7 +407,7 @@ namespace Sas20181203
       Models::AddUninstallClientsByUuidsResponse addUninstallClientsByUuidsWithOptions(const Models::AddUninstallClientsByUuidsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds servers from which you want to uninstall the Security Center agent.
+       * @summary Adds the client uninstallation instance name.
        *
        * @param request AddUninstallClientsByUuidsRequest
        * @return AddUninstallClientsByUuidsResponse
@@ -12195,7 +12195,7 @@ namespace Sas20181203
       Models::ListAegisForLingjunStatusResponse listAegisForLingjunStatus(const Models::ListAegisForLingjunStatusRequest &request);
 
       /**
-       * @summary Queries the assets for agentless scanning.
+       * @summary Queries agentless scan assets.
        *
        * @description Queries the list of assets for agentless scanning.
        *
@@ -12206,7 +12206,7 @@ namespace Sas20181203
       Models::ListAgentlessAssetResponse listAgentlessAssetWithOptions(const Models::ListAgentlessAssetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the assets for agentless scanning.
+       * @summary Queries agentless scan assets.
        *
        * @description Queries the list of assets for agentless scanning.
        *
@@ -18012,7 +18012,7 @@ namespace Sas20181203
       Models::UpdateMaliciousFileWhitelistConfigResponse updateMaliciousFileWhitelistConfig(const Models::UpdateMaliciousFileWhitelistConfigRequest &request);
 
       /**
-       * @summary Modifies the allocation of authorizations in multi-account authorization management.
+       * @summary Modifies the authorization allocation in multi-account authorization management.
        *
        * @param request UpdateMultiUserInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -18021,7 +18021,7 @@ namespace Sas20181203
       Models::UpdateMultiUserInstancesResponse updateMultiUserInstancesWithOptions(const Models::UpdateMultiUserInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the allocation of authorizations in multi-account authorization management.
+       * @summary Modifies the authorization allocation in multi-account authorization management.
        *
        * @param request UpdateMultiUserInstancesRequest
        * @return UpdateMultiUserInstancesResponse

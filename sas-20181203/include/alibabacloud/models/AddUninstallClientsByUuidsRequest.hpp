@@ -86,16 +86,17 @@ namespace Models
   protected:
     // The method name. Default value: init.
     shared_ptr<string> callMethod_ {};
-    // The feedback.
+    // The feedback information.
     shared_ptr<string> feedback_ {};
-    // The region in which the server resides.
+    // The region where the server is located.
     shared_ptr<string> region_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+    // The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
     shared_ptr<string> sourceIp_ {};
-    // The UUID of the server that you want to unbind. Separate multiple UUIDs with commas (,).
-    // 
-    // >  You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to query the UUIDs of servers.
+    // The UUIDs of the non-Alibaba Cloud servers to unbind. Separate multiple UUIDs with commas (,).
+    // > Call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> uuids_ {};

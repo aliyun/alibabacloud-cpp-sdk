@@ -44,6 +44,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ImageScanCapacity, imageScanCapacity_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_TO_JSON(OptType, optType_);
+        DARABONBA_PTR_TO_JSON(OrderId, orderId_);
         DARABONBA_PTR_TO_JSON(RaspCapacity, raspCapacity_);
         DARABONBA_PTR_TO_JSON(SdkCapacity, sdkCapacity_);
         DARABONBA_PTR_TO_JSON(SlsCapacity, slsCapacity_);
@@ -64,6 +65,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ImageScanCapacity, imageScanCapacity_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_FROM_JSON(OptType, optType_);
+        DARABONBA_PTR_FROM_JSON(OrderId, orderId_);
         DARABONBA_PTR_FROM_JSON(RaspCapacity, raspCapacity_);
         DARABONBA_PTR_FROM_JSON(SdkCapacity, sdkCapacity_);
         DARABONBA_PTR_FROM_JSON(SlsCapacity, slsCapacity_);
@@ -132,9 +134,9 @@ namespace Models
 
 
       protected:
-        // The number of core authorizations allocated to the member.
+        // The number of authorized cores allocated to the member.
         shared_ptr<int64_t> coreCount_ {};
-        // The number of ECS instance authorizations allocated to the member.
+        // The number of authorized instances allocated to the member.
         shared_ptr<int64_t> ecsCount_ {};
         // The Security Center edition of the member accounts. Valid values:  
         // - **1**: Free Edition 
@@ -142,16 +144,16 @@ namespace Models
         // - **5**: Premium Edition
         // - **6**: Anti-virus Edition    
         // - **7**: Ultimate Edition   
-        // - **8**: Multi-edition   
+        // - **8**: Multiple editions   
         // - **10**: Value-added services only
         shared_ptr<int32_t> version_ {};
       };
 
       virtual bool empty() const override { return this->aliUid_ == nullptr
         && this->antiRansomwareCapacity_ == nullptr && this->chargeType_ == nullptr && this->cspmCapacity_ == nullptr && this->cspmInstanceCapacity_ == nullptr && this->honeypotCapacity_ == nullptr
-        && this->imageScanCapacity_ == nullptr && this->instanceId_ == nullptr && this->optType_ == nullptr && this->raspCapacity_ == nullptr && this->sdkCapacity_ == nullptr
-        && this->slsCapacity_ == nullptr && this->status_ == nullptr && this->threatAnalysisCapacity_ == nullptr && this->threatAnalysisFlow_ == nullptr && this->version_ == nullptr
-        && this->versionSummary_ == nullptr && this->webLockCapacity_ == nullptr; };
+        && this->imageScanCapacity_ == nullptr && this->instanceId_ == nullptr && this->optType_ == nullptr && this->orderId_ == nullptr && this->raspCapacity_ == nullptr
+        && this->sdkCapacity_ == nullptr && this->slsCapacity_ == nullptr && this->status_ == nullptr && this->threatAnalysisCapacity_ == nullptr && this->threatAnalysisFlow_ == nullptr
+        && this->version_ == nullptr && this->versionSummary_ == nullptr && this->webLockCapacity_ == nullptr; };
       // aliUid Field Functions 
       bool hasAliUid() const { return this->aliUid_ != nullptr;};
       void deleteAliUid() { this->aliUid_ = nullptr;};
@@ -213,6 +215,13 @@ namespace Models
       void deleteOptType() { this->optType_ = nullptr;};
       inline string getOptType() const { DARABONBA_PTR_GET_DEFAULT(optType_, "") };
       inline MemberInstances& setOptType(string optType) { DARABONBA_PTR_SET_VALUE(optType_, optType) };
+
+
+      // orderId Field Functions 
+      bool hasOrderId() const { return this->orderId_ != nullptr;};
+      void deleteOrderId() { this->orderId_ = nullptr;};
+      inline int64_t getOrderId() const { DARABONBA_PTR_GET_DEFAULT(orderId_, 0L) };
+      inline MemberInstances& setOrderId(int64_t orderId) { DARABONBA_PTR_SET_VALUE(orderId_, orderId) };
 
 
       // raspCapacity Field Functions 
@@ -286,9 +295,8 @@ namespace Models
       // The anti-ransomware capacity allocated to the member. Unit: GB.
       shared_ptr<int64_t> antiRansomwareCapacity_ {};
       // The billing method. Valid values:
-      // - **PREPAID**: subscription.
-      // - **POSTPAID**: pay-as-you-go.
-      // Default value: POSTPAID.
+      // - **PREPAID**: subscription
+      // - **POSTPAID** (default): pay-as-you-go
       shared_ptr<string> chargeType_ {};
       // The number of cloud platform configuration check scans allocated to the member. Unit: scans per month.
       shared_ptr<int64_t> cspmCapacity_ {};
@@ -298,14 +306,16 @@ namespace Models
       shared_ptr<int64_t> honeypotCapacity_ {};
       // The number of image scan authorizations allocated to the member.
       shared_ptr<int64_t> imageScanCapacity_ {};
-      // The Security Center instance ID purchased by the member accounts.
+      // The instance ID of the Security Center purchased by the member accounts.
       shared_ptr<string> instanceId_ {};
       // The operation type. Valid values:  
       // - **ADD**: add 
       // - **CHANGE**: change
       // - **DEL**: delete
       shared_ptr<string> optType_ {};
-      // The number of application protection authorizations allocated to the member. Unit: authorizations per month.
+      // The synthetic order ID pre-registered by the frontend for custom binding during new purchases. This is not a real transaction order ID. If you specify this parameter, the system uses it and skips the default binding. If you do not specify this parameter, the backend generates an ID and performs the default binding.
+      shared_ptr<int64_t> orderId_ {};
+      // The application protection quota allocated to the member. Unit: quotas per month.
       shared_ptr<int64_t> raspCapacity_ {};
       // The number of malicious file detection SDK authorizations allocated to the member.
       shared_ptr<int64_t> sdkCapacity_ {};
@@ -317,9 +327,9 @@ namespace Models
       shared_ptr<int32_t> status_ {};
       // The threat analysis capacity allocated to the member. Unit: GB.
       shared_ptr<int64_t> threatAnalysisCapacity_ {};
-      // The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.
+      // The log ingestion traffic for Cloud Threat Detection and Response allocated to the member. Unit: GB per day.
       shared_ptr<int64_t> threatAnalysisFlow_ {};
-      // The Security Center edition to be bound. Valid values:  
+      // The Security Center edition to bind. Valid values:  
       // - **1**: Free Edition 
       // - **3**: Enterprise Edition
       // - **5**: Premium Edition
@@ -354,7 +364,7 @@ namespace Models
     // The member instances.
     shared_ptr<vector<UpdateMultiUserInstancesRequest::MemberInstances>> memberInstances_ {};
     // The ID of the member accounts in the resource folder (Alibaba Cloud account).
-    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
