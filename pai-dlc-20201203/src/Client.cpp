@@ -20,6 +20,7 @@ namespace PaiDlc20201203
 {
 
 AlibabaCloud::PaiDlc20201203::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "pai-dlc";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
@@ -71,6 +72,15 @@ AlibabaCloud::PaiDlc20201203::Client::Client(Config &config): OpenApiClient(conf
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("pai-dlc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -2730,9 +2740,9 @@ ListJobsResponse Client::listJobs(const ListJobsRequest &request) {
 }
 
 /**
- * @summary Retrieves a paginated list of RL trajectory samples for a DLC job.
+ * @summary Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
  *
- * @description Retrieves a paginated list of RL trajectory samples for a DLC job.
+ * @description Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
  *
  * @param request ListRLSamplesRequest
  * @param headers map
@@ -2746,6 +2756,10 @@ ListRLSamplesResponse Client::listRLSamplesWithOptions(const string &JobId, cons
     query["EndTime"] = request.getEndTime();
   }
 
+  if (!!request.hasGlobalStep()) {
+    query["GlobalStep"] = request.getGlobalStep();
+  }
+
   if (!!request.hasPageNumber()) {
     query["PageNumber"] = request.getPageNumber();
   }
@@ -2756,6 +2770,10 @@ ListRLSamplesResponse Client::listRLSamplesWithOptions(const string &JobId, cons
 
   if (!!request.hasStartTime()) {
     query["StartTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasTask()) {
+    query["Task"] = request.getTask();
   }
 
   if (!!request.hasTrajectoryKind()) {
@@ -2781,9 +2799,9 @@ ListRLSamplesResponse Client::listRLSamplesWithOptions(const string &JobId, cons
 }
 
 /**
- * @summary Retrieves a paginated list of RL trajectory samples for a DLC job.
+ * @summary Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
  *
- * @description Retrieves a paginated list of RL trajectory samples for a DLC job.
+ * @description Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
  *
  * @param request ListRLSamplesRequest
  * @return ListRLSamplesResponse

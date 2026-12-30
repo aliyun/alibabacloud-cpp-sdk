@@ -13,6 +13,7 @@ namespace Models
   class RLSample : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const RLSample& obj) { 
+      DARABONBA_PTR_TO_JSON(GlobalStep, globalStep_);
       DARABONBA_PTR_TO_JSON(LatestDetail, latestDetail_);
       DARABONBA_PTR_TO_JSON(LatestStage, latestStage_);
       DARABONBA_PTR_TO_JSON(LatestStatus, latestStatus_);
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(TraceCount, traceCount_);
     };
     friend void from_json(const Darabonba::Json& j, RLSample& obj) { 
+      DARABONBA_PTR_FROM_JSON(GlobalStep, globalStep_);
       DARABONBA_PTR_FROM_JSON(LatestDetail, latestDetail_);
       DARABONBA_PTR_FROM_JSON(LatestStage, latestStage_);
       DARABONBA_PTR_FROM_JSON(LatestStatus, latestStatus_);
@@ -43,9 +45,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->latestDetail_ == nullptr
-        && this->latestStage_ == nullptr && this->latestStatus_ == nullptr && this->latestTimestampMs_ == nullptr && this->promptUid_ == nullptr && this->sampleIndex_ == nullptr
-        && this->terminalState_ == nullptr && this->traceCount_ == nullptr; };
+    virtual bool empty() const override { return this->globalStep_ == nullptr
+        && this->latestDetail_ == nullptr && this->latestStage_ == nullptr && this->latestStatus_ == nullptr && this->latestTimestampMs_ == nullptr && this->promptUid_ == nullptr
+        && this->sampleIndex_ == nullptr && this->terminalState_ == nullptr && this->traceCount_ == nullptr; };
+    // globalStep Field Functions 
+    bool hasGlobalStep() const { return this->globalStep_ != nullptr;};
+    void deleteGlobalStep() { this->globalStep_ = nullptr;};
+    inline string getGlobalStep() const { DARABONBA_PTR_GET_DEFAULT(globalStep_, "") };
+    inline RLSample& setGlobalStep(string globalStep) { DARABONBA_PTR_SET_VALUE(globalStep_, globalStep) };
+
+
     // latestDetail Field Functions 
     bool hasLatestDetail() const { return this->latestDetail_ != nullptr;};
     void deleteLatestDetail() { this->latestDetail_ = nullptr;};
@@ -103,6 +112,8 @@ namespace Models
 
 
   protected:
+    // The global step to which the latest matched evaluation reward event belongs when GlobalStep or Task is specified. The value is returned as a decimal string. This field is omitted if the global step is not recorded for the event.
+    shared_ptr<string> globalStep_ {};
     // The detail of the latest event.
     shared_ptr<string> latestDetail_ {};
     // The stage of the latest event.
@@ -113,11 +124,16 @@ namespace Models
     shared_ptr<int64_t> latestTimestampMs_ {};
     // The sample UID.
     shared_ptr<string> promptUid_ {};
-    // The trajectory index (numeric string).
+    // The trajectory index represented as a numeric string.
     shared_ptr<string> sampleIndex_ {};
-    // A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.
+    // Valid values:
+    // - trained: Training is completed.
+    // - eval: Evaluation trajectory.
+    // - discarded: Discarded.
+    // - cancelled: Cancelled.
+    // An empty string indicates that the terminal state is not yet recorded.
     shared_ptr<string> terminalState_ {};
-    // The number of event records associated with the trajectory.
+    // The number of event records for the trajectory within the query window. When GlobalStep or Task is specified, only matched evaluation reward events are counted.
     shared_ptr<int64_t> traceCount_ {};
   };
 

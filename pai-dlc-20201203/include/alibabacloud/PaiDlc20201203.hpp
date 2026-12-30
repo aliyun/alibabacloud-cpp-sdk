@@ -827,9 +827,9 @@ namespace PaiDlc20201203
       Models::ListJobsResponse listJobs(const Models::ListJobsRequest &request);
 
       /**
-       * @summary Retrieves a paginated list of RL trajectory samples for a DLC job.
+       * @summary Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
        *
-       * @description Retrieves a paginated list of RL trajectory samples for a DLC job.
+       * @description Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
        *
        * @param request ListRLSamplesRequest
        * @param headers map
@@ -839,9 +839,9 @@ namespace PaiDlc20201203
       Models::ListRLSamplesResponse listRLSamplesWithOptions(const string &JobId, const Models::ListRLSamplesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a paginated list of RL trajectory samples for a DLC job.
+       * @summary Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
        *
-       * @description Retrieves a paginated list of RL trajectory samples for a DLC job.
+       * @description Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.
        *
        * @param request ListRLSamplesRequest
        * @return ListRLSamplesResponse
