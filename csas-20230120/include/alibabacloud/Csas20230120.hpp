@@ -2599,7 +2599,7 @@ namespace Csas20230120
       Models::ListPopTrafficStatisticsResponse listPopTrafficStatistics(const Models::ListPopTrafficStatisticsRequest &request);
 
       /**
-       * @summary Queries the Layer 7 switches for internal access applications.
+       * @summary Queries the Layer 7 switches for internal access applications in batches.
        *
        * @param request ListPrivateAccessApplicationL7SwitchesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2608,7 +2608,7 @@ namespace Csas20230120
       Models::ListPrivateAccessApplicationL7SwitchesResponse listPrivateAccessApplicationL7SwitchesWithOptions(const Models::ListPrivateAccessApplicationL7SwitchesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the Layer 7 switches for internal access applications.
+       * @summary Queries the Layer 7 switches for internal access applications in batches.
        *
        * @param request ListPrivateAccessApplicationL7SwitchesRequest
        * @return ListPrivateAccessApplicationL7SwitchesResponse
@@ -3678,11 +3678,11 @@ namespace Csas20230120
       /**
        * @summary Updates the Layer 7 switch for an internal access application.
        *
-       * @param request UpdatePrivateAccessApplicationL7SwitchRequest
+       * @param tmpReq UpdatePrivateAccessApplicationL7SwitchRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdatePrivateAccessApplicationL7SwitchResponse
        */
-      Models::UpdatePrivateAccessApplicationL7SwitchResponse updatePrivateAccessApplicationL7SwitchWithOptions(const Models::UpdatePrivateAccessApplicationL7SwitchRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::UpdatePrivateAccessApplicationL7SwitchResponse updatePrivateAccessApplicationL7SwitchWithOptions(const Models::UpdatePrivateAccessApplicationL7SwitchRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Updates the Layer 7 switch for an internal access application.

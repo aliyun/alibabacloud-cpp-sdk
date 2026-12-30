@@ -680,6 +680,7 @@
 #include <alibabacloud/models/UpdatePrivateAccessApplicationResponseBody.hpp>
 #include <alibabacloud/models/UpdatePrivateAccessApplicationResponse.hpp>
 #include <alibabacloud/models/UpdatePrivateAccessApplicationL7SwitchRequest.hpp>
+#include <alibabacloud/models/UpdatePrivateAccessApplicationL7SwitchShrinkRequest.hpp>
 #include <alibabacloud/models/UpdatePrivateAccessApplicationL7SwitchResponseBody.hpp>
 #include <alibabacloud/models/UpdatePrivateAccessApplicationL7SwitchResponse.hpp>
 #include <alibabacloud/models/UpdatePrivateAccessPolicyRequest.hpp>

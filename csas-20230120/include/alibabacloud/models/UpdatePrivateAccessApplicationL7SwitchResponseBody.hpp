@@ -42,6 +42,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(SrcIpMarkStatus, srcIpMarkStatus_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(TimeoutSec, timeoutSec_);
+        DARABONBA_PTR_TO_JSON(UrlAccessMode, urlAccessMode_);
+        DARABONBA_PTR_TO_JSON(UrlAccessPathLimit, urlAccessPathLimit_);
         DARABONBA_PTR_TO_JSON(UrlAccessPaths, urlAccessPaths_);
         DARABONBA_PTR_TO_JSON(UserMarkStatus, userMarkStatus_);
         DARABONBA_PTR_TO_JSON(ZeroTrustStatus, zeroTrustStatus_);
@@ -54,6 +56,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(SrcIpMarkStatus, srcIpMarkStatus_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(TimeoutSec, timeoutSec_);
+        DARABONBA_PTR_FROM_JSON(UrlAccessMode, urlAccessMode_);
+        DARABONBA_PTR_FROM_JSON(UrlAccessPathLimit, urlAccessPathLimit_);
         DARABONBA_PTR_FROM_JSON(UrlAccessPaths, urlAccessPaths_);
         DARABONBA_PTR_FROM_JSON(UserMarkStatus, userMarkStatus_);
         DARABONBA_PTR_FROM_JSON(ZeroTrustStatus, zeroTrustStatus_);
@@ -113,7 +117,7 @@ namespace Models
       protected:
         // The list of HTTP request methods allowed for the paths in this group. An empty value indicates that request methods are not restricted.
         shared_ptr<vector<string>> allowMethods_ {};
-        // The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.
+        // The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.
         shared_ptr<vector<string>> urls_ {};
       };
 
@@ -163,7 +167,8 @@ namespace Models
 
       virtual bool empty() const override { return this->applicationId_ == nullptr
         && this->devTagMarkStatus_ == nullptr && this->downloadAuditStatus_ == nullptr && this->portRanges_ == nullptr && this->srcIpMarkStatus_ == nullptr && this->status_ == nullptr
-        && this->timeoutSec_ == nullptr && this->urlAccessPaths_ == nullptr && this->userMarkStatus_ == nullptr && this->zeroTrustStatus_ == nullptr; };
+        && this->timeoutSec_ == nullptr && this->urlAccessMode_ == nullptr && this->urlAccessPathLimit_ == nullptr && this->urlAccessPaths_ == nullptr && this->userMarkStatus_ == nullptr
+        && this->zeroTrustStatus_ == nullptr; };
       // applicationId Field Functions 
       bool hasApplicationId() const { return this->applicationId_ != nullptr;};
       void deleteApplicationId() { this->applicationId_ = nullptr;};
@@ -215,6 +220,20 @@ namespace Models
       inline L7Switch& setTimeoutSec(int32_t timeoutSec) { DARABONBA_PTR_SET_VALUE(timeoutSec_, timeoutSec) };
 
 
+      // urlAccessMode Field Functions 
+      bool hasUrlAccessMode() const { return this->urlAccessMode_ != nullptr;};
+      void deleteUrlAccessMode() { this->urlAccessMode_ = nullptr;};
+      inline string getUrlAccessMode() const { DARABONBA_PTR_GET_DEFAULT(urlAccessMode_, "") };
+      inline L7Switch& setUrlAccessMode(string urlAccessMode) { DARABONBA_PTR_SET_VALUE(urlAccessMode_, urlAccessMode) };
+
+
+      // urlAccessPathLimit Field Functions 
+      bool hasUrlAccessPathLimit() const { return this->urlAccessPathLimit_ != nullptr;};
+      void deleteUrlAccessPathLimit() { this->urlAccessPathLimit_ = nullptr;};
+      inline int64_t getUrlAccessPathLimit() const { DARABONBA_PTR_GET_DEFAULT(urlAccessPathLimit_, 0L) };
+      inline L7Switch& setUrlAccessPathLimit(int64_t urlAccessPathLimit) { DARABONBA_PTR_SET_VALUE(urlAccessPathLimit_, urlAccessPathLimit) };
+
+
       // urlAccessPaths Field Functions 
       bool hasUrlAccessPaths() const { return this->urlAccessPaths_ != nullptr;};
       void deleteUrlAccessPaths() { this->urlAccessPaths_ = nullptr;};
@@ -249,7 +268,7 @@ namespace Models
       // - **Enabled**: Enabled.
       // - **Disabled**: Disabled.
       shared_ptr<string> downloadAuditStatus_ {};
-      // The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the port ranges already configured for the internal access application. An empty set is returned when Status is set to **Disabled**.
+      // The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the configured port ranges of the internal access application. If Status is set to **Disabled**, an empty set is returned.
       shared_ptr<vector<L7Switch::PortRanges>> portRanges_ {};
       // The source IP marking switch. Valid values:
       // - **Enabled**: Enabled.
@@ -261,13 +280,17 @@ namespace Models
       shared_ptr<string> status_ {};
       // The request timeout period in seconds.
       shared_ptr<int32_t> timeoutSec_ {};
-      // The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and the method meet any group of rules at the same time. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by an access policy.
+      // The URL list type of the application. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted.
+      shared_ptr<string> urlAccessMode_ {};
+      // The maximum number of paths that the current tenant can configure in each URL rule group. Default value: 20. Exact paths and wildcard paths are counted together. A value of 0 indicates that only request methods can be configured.
+      shared_ptr<int64_t> urlAccessPathLimit_ {};
+      // The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when both the request path and the method match any rule group. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by the access policy.
       shared_ptr<vector<L7Switch::UrlAccessPaths>> urlAccessPaths_ {};
       // The user marking switch. Valid values:
       // - **Enabled**: Enabled.
       // - **Disabled**: Disabled.
       shared_ptr<string> userMarkStatus_ {};
-      // The host bypass prevention switch. Valid values:
+      // The host anti-bypass switch. Valid values:
       // - **Enabled**: Enabled.
       // - **Disabled**: Disabled.
       shared_ptr<string> zeroTrustStatus_ {};

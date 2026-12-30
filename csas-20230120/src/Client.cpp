@@ -19,6 +19,7 @@ namespace Csas20230120
 {
 
 AlibabaCloud::Csas20230120::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "csas";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
@@ -29,6 +30,15 @@ AlibabaCloud::Csas20230120::Client::Client(Config &config): OpenApiClient(config
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("csas", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -7551,7 +7561,7 @@ ListPopTrafficStatisticsResponse Client::listPopTrafficStatistics(const ListPopT
 }
 
 /**
- * @summary Queries the Layer 7 switches for internal access applications.
+ * @summary Queries the Layer 7 switches for internal access applications in batches.
  *
  * @param request ListPrivateAccessApplicationL7SwitchesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7578,7 +7588,7 @@ ListPrivateAccessApplicationL7SwitchesResponse Client::listPrivateAccessApplicat
 }
 
 /**
- * @summary Queries the Layer 7 switches for internal access applications.
+ * @summary Queries the Layer 7 switches for internal access applications in batches.
  *
  * @param request ListPrivateAccessApplicationL7SwitchesRequest
  * @return ListPrivateAccessApplicationL7SwitchesResponse
@@ -10779,12 +10789,18 @@ UpdatePrivateAccessApplicationResponse Client::updatePrivateAccessApplication(co
 /**
  * @summary Updates the Layer 7 switch for an internal access application.
  *
- * @param request UpdatePrivateAccessApplicationL7SwitchRequest
+ * @param tmpReq UpdatePrivateAccessApplicationL7SwitchRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return UpdatePrivateAccessApplicationL7SwitchResponse
  */
-UpdatePrivateAccessApplicationL7SwitchResponse Client::updatePrivateAccessApplicationL7SwitchWithOptions(const UpdatePrivateAccessApplicationL7SwitchRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+UpdatePrivateAccessApplicationL7SwitchResponse Client::updatePrivateAccessApplicationL7SwitchWithOptions(const UpdatePrivateAccessApplicationL7SwitchRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdatePrivateAccessApplicationL7SwitchShrinkRequest request = UpdatePrivateAccessApplicationL7SwitchShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasUrlAccessPathsV2()) {
+    request.setUrlAccessPathsV2Shrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getUrlAccessPathsV2(), "UrlAccessPathsV2", "json"));
+  }
+
   json body = {};
   if (!!request.hasApplicationId()) {
     body["ApplicationId"] = request.getApplicationId();
@@ -10815,8 +10831,16 @@ UpdatePrivateAccessApplicationL7SwitchResponse Client::updatePrivateAccessApplic
     body["TimeoutSec"] = request.getTimeoutSec();
   }
 
+  if (!!request.hasUrlAccessMode()) {
+    body["UrlAccessMode"] = request.getUrlAccessMode();
+  }
+
   if (!!request.hasUrlAccessPaths()) {
     bodyFlat["UrlAccessPaths"] = request.getUrlAccessPaths();
+  }
+
+  if (!!request.hasUrlAccessPathsV2Shrink()) {
+    body["UrlAccessPathsV2"] = request.getUrlAccessPathsV2Shrink();
   }
 
   if (!!request.hasUserMarkStatus()) {
