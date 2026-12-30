@@ -14,10 +14,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyVulTargetRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Config, config_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Target, target_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyVulTargetRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Config, config_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Target, target_);
     };
     ModifyVulTargetRequest() = default ;
@@ -32,12 +34,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->config_ == nullptr
-        && this->target_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->target_ == nullptr; };
     // config Field Functions 
     bool hasConfig() const { return this->config_ != nullptr;};
     void deleteConfig() { this->config_ = nullptr;};
     inline string getConfig() const { DARABONBA_PTR_GET_DEFAULT(config_, "") };
     inline ModifyVulTargetRequest& setConfig(string config) { DARABONBA_PTR_SET_VALUE(config_, config) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline string getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, "") };
+    inline ModifyVulTargetRequest& setResourceDirectoryAccountId(string resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // target Field Functions 
@@ -56,6 +65,7 @@ namespace Models
     //   - **cms**: Web-CMS vulnerability.
     //   - **emg**: Emergency vulnerability.
     shared_ptr<string> config_ {};
+    shared_ptr<string> resourceDirectoryAccountId_ {};
     // The operation target. This parameter is in JSON format and contains the following fields:
     // 
     // - **target**: The UUID of the target machine.

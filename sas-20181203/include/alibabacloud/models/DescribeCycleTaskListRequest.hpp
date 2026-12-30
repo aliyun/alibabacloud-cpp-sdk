@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ConfigId, configId_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TaskName, taskName_);
       DARABONBA_PTR_TO_JSON(TaskType, taskType_);
     };
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ConfigId, configId_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TaskName, taskName_);
       DARABONBA_PTR_FROM_JSON(TaskType, taskType_);
     };
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->configId_ == nullptr
-        && this->currentPage_ == nullptr && this->pageSize_ == nullptr && this->taskName_ == nullptr && this->taskType_ == nullptr; };
+        && this->currentPage_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->taskName_ == nullptr && this->taskType_ == nullptr; };
     // configId Field Functions 
     bool hasConfigId() const { return this->configId_ != nullptr;};
     void deleteConfigId() { this->configId_ = nullptr;};
@@ -60,6 +62,13 @@ namespace Models
     inline DescribeCycleTaskListRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeCycleTaskListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // taskName Field Functions 
     bool hasTaskName() const { return this->taskName_ != nullptr;};
     void deleteTaskName() { this->taskName_ = nullptr;};
@@ -76,20 +85,23 @@ namespace Models
 
   protected:
     // The ID of the configuration.
-    // > You can obtain this parameter by calling the [CreateCycleTask](~~CreateCycleTask~~) operation.
+    // > You can call the [CreateCycleTask](~~CreateCycleTask~~) operation to obtain this parameter.
     shared_ptr<string> configId_ {};
-    // The page number of the current page for a paging query.
+    // The page number of the current page in a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries to return on each page for a paging query. Default value: 20.
+    // The maximum number of entries to return on each page in a paging query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The task name. Valid values:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The node name. Valid values:
     // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
-    // - **IMAGE_SCAN**: image scan.
+    // - **IMAGE_SCAN**: image scanning.
     // - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
     shared_ptr<string> taskName_ {};
-    // The task type. Valid values:
+    // The node type. Valid values:
     // - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
-    // - **IMAGE_SCAN**: image scan.
+    // - **IMAGE_SCAN**: image scanning.
     // - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
     shared_ptr<string> taskType_ {};
   };

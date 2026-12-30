@@ -1642,6 +1642,12 @@
 #include <alibabacloud/models/GetAttackPathWhitelistRequest.hpp>
 #include <alibabacloud/models/GetAttackPathWhitelistResponseBody.hpp>
 #include <alibabacloud/models/GetAttackPathWhitelistResponse.hpp>
+#include <alibabacloud/models/GetAttackSurfaceBillingStatisticsRequest.hpp>
+#include <alibabacloud/models/GetAttackSurfaceBillingStatisticsResponseBody.hpp>
+#include <alibabacloud/models/GetAttackSurfaceBillingStatisticsResponse.hpp>
+#include <alibabacloud/models/GetAttackSurfaceConfigRequest.hpp>
+#include <alibabacloud/models/GetAttackSurfaceConfigResponseBody.hpp>
+#include <alibabacloud/models/GetAttackSurfaceConfigResponse.hpp>
 #include <alibabacloud/models/GetAttackSurfaceStatisticsRequest.hpp>
 #include <alibabacloud/models/GetAttackSurfaceStatisticsResponseBody.hpp>
 #include <alibabacloud/models/GetAttackSurfaceStatisticsResponse.hpp>
@@ -2480,6 +2486,9 @@
 #include <alibabacloud/models/ModifyAssetImportantRequest.hpp>
 #include <alibabacloud/models/ModifyAssetImportantResponseBody.hpp>
 #include <alibabacloud/models/ModifyAssetImportantResponse.hpp>
+#include <alibabacloud/models/ModifyAttackSurfacePaidSwitchRequest.hpp>
+#include <alibabacloud/models/ModifyAttackSurfacePaidSwitchResponseBody.hpp>
+#include <alibabacloud/models/ModifyAttackSurfacePaidSwitchResponse.hpp>
 #include <alibabacloud/models/ModifyAttestorRequest.hpp>
 #include <alibabacloud/models/ModifyAttestorResponseBody.hpp>
 #include <alibabacloud/models/ModifyAttestorResponse.hpp>
@@ -2545,6 +2554,9 @@
 #include <alibabacloud/models/ModifyCycleTaskRequest.hpp>
 #include <alibabacloud/models/ModifyCycleTaskResponseBody.hpp>
 #include <alibabacloud/models/ModifyCycleTaskResponse.hpp>
+#include <alibabacloud/models/ModifyDeleteVulWhitelistRequest.hpp>
+#include <alibabacloud/models/ModifyDeleteVulWhitelistResponseBody.hpp>
+#include <alibabacloud/models/ModifyDeleteVulWhitelistResponse.hpp>
 #include <alibabacloud/models/ModifyDingTalkStatusRequest.hpp>
 #include <alibabacloud/models/ModifyDingTalkStatusResponseBody.hpp>
 #include <alibabacloud/models/ModifyDingTalkStatusResponse.hpp>

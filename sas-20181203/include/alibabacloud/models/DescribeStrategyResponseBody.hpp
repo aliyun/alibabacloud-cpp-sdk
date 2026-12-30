@@ -130,17 +130,17 @@ namespace Models
 
 
       protected:
-        // Specifies whether the strategy applies to the asset group. Valid values:
+        // Specifies whether the policy applies to the asset group. Valid values:
         // 
-        // - **add**: The strategy applies to the asset group.
-        // - **del**: The strategy does not apply to the asset group.
+        // - **add**: The policy applies to the asset group.
+        // - **del**: The policy does not apply to the asset group.
         shared_ptr<string> flag_ {};
-        // The group ID or UUID of the asset to which the strategy applies.
+        // The group ID or UUID of the asset to which the policy applies.
         shared_ptr<string> target_ {};
-        // The method used to add the assets to which the strategy applies. Valid values:
+        // The method used to add the assets to which the policy applies. Valid values:
         // 
-        // - **groupId**: Add by asset group.
-        // - **uuid**: Add by individual asset.
+        // - **groupId**: added by asset group
+        // - **uuid**: added by individual asset
         shared_ptr<string> targetType_ {};
       };
 
@@ -271,16 +271,16 @@ namespace Models
 
 
     protected:
-      // The information about the assets to which the strategy applies.
+      // The information about the assets to which the policy applies.
       shared_ptr<vector<Strategies::ConfigTargets>> configTargets_ {};
-      // The type of the strategy. Valid values:
+      // The type of the policy. Valid values:
       // 
-      // - **common**: standard strategy
-      // - **custom**: custom strategy
+      // - **common**: standard policy
+      // - **custom**: custom policy
       shared_ptr<string> customType_ {};
       // The cycle of the baseline check. Valid values:
       // 
-      // - **1**: every 1 day
+      // - **1**: every day
       // - **3**: every 3 days
       // - **7**: every 7 days
       // - 30: every 30 days
@@ -292,40 +292,40 @@ namespace Models
       // - **12**: 12:00 to 18:00
       // - **18**: 18:00 to 24:00
       shared_ptr<int32_t> cycleStartTime_ {};
-      // The number of assets to which the strategy applies.
+      // The number of assets to which the policy applies.
       shared_ptr<int32_t> ecsCount_ {};
-      // The end time of the baseline check strategy execution. The format is HH:mm:ss.
+      // The end time of the baseline check policy execution. The format is HH:mm:ss.
       shared_ptr<string> endTime_ {};
-      // The execution status of the baseline check strategy. Valid values:
+      // The execution status of the baseline check policy. Valid values:
       // 
       // - **1**: not executed
       // - **2**: executing
       shared_ptr<int32_t> execStatus_ {};
       // The trigger method of the baseline scan. Valid values:
       // 
-      // - **Schedule**: Triggered by a periodic scheduled task.
-      // - **Manual**: Triggered manually.
+      // - **Schedule**: triggered by a periodic scheduled task
+      // - **Manual**: triggered manually
       shared_ptr<string> executionType_ {};
-      // The ID of the strategy.
+      // The ID of the policy.
       shared_ptr<int32_t> id_ {};
-      // The name of the strategy.
+      // The name of the policy.
       shared_ptr<string> name_ {};
-      // The percentage of baselines with risks detected by the baseline check strategy.
+      // The percentage of baselines with risks detected by the baseline check policy.
       shared_ptr<int32_t> passRate_ {};
-      // The check progress of the baselines being checked. This parameter is returned only when ExecStatus is set to 2.
+      // The check progress of the baseline. This parameter is returned only when ExecStatus is set to 2.
       shared_ptr<string> percent_ {};
-      // The number of assets for which the baseline check is completed.
+      // The number of assets that have completed the baseline check.
       shared_ptr<int32_t> processRate_ {};
-      // The number of baseline check items included in the strategy.
+      // The number of baseline check items included in the policy.
       shared_ptr<int32_t> riskCount_ {};
-      // The start time of the baseline check strategy execution. The format is HH:mm:ss.
+      // The start time of the baseline check policy execution. The format is HH:mm:ss.
       shared_ptr<string> startTime_ {};
-      // The source type of the strategy. Valid values:
+      // The source type of the policy. Valid values:
       // 
-      // - **1**: System-provided strategy. This is the default baseline check strategy executed by Security Center.
-      // - **2**: User-added strategy. This includes standard and custom strategies created by users.
+      // - **1**: built-in policy. This is the default baseline check policy executed by Security Center.
+      // - **2**: user-added policy. This includes standard policies and custom policies created by users.
       shared_ptr<int32_t> type_ {};
-      // The last modification time of the baseline check strategy. The value is a UNIX timestamp in milliseconds.
+      // The last modification time of the baseline check policy. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> userModifyTime_ {};
     };
 
@@ -348,9 +348,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request. The ID is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The details of the strategies.
+    // The details of the policies.
     shared_ptr<vector<DescribeStrategyResponseBody::Strategies>> strategies_ {};
   };
 

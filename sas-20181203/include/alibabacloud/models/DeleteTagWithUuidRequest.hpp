@@ -13,10 +13,12 @@ namespace Models
   class DeleteTagWithUuidRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DeleteTagWithUuidRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TagName, tagName_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteTagWithUuidRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TagName, tagName_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->tagName_ == nullptr
-        && this->uuidList_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->tagName_ == nullptr && this->uuidList_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteTagWithUuidRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // tagName Field Functions 
     bool hasTagName() const { return this->tagName_ != nullptr;};
     void deleteTagName() { this->tagName_ = nullptr;};
@@ -48,12 +57,15 @@ namespace Models
 
 
   protected:
-    // The tag name.
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The name of the tag.
     // 
     // This parameter is required.
     shared_ptr<string> tagName_ {};
-    // The list of server UUIDs.
-    // > If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is empty, Security Center deletes the tag from all servers.
+    // The UUIDs of the servers.
+    // > If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is left empty, Security Center deletes the tag from all servers.
     shared_ptr<string> uuidList_ {};
   };
 

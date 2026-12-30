@@ -81,14 +81,14 @@ namespace Models
 
 
     protected:
-      // The flag. This field can be empty.
+      // The flag, which can be empty.
       shared_ptr<string> flag_ {};
-      // The target, which is the UUID of the server or the ID of the server group.
+      // The target, which is the server UUID or server group ID.
       shared_ptr<string> target_ {};
       // The target type. Valid values:
       // 
-      // - **uuid**: add a single asset
-      // - **groupId**: add a server group
+      // - **uuid**: single asset
+      // - **groupId**: server group
       shared_ptr<string> targetType_ {};
     };
 
@@ -120,9 +120,9 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The machine settings corresponding to the vulnerability type.
+    // The machine settings for the vulnerability type.
     shared_ptr<vector<DescribeTargetResponseBody::Targets>> targets_ {};
-    // The total number of queried machine configurations.
+    // The total number of machine configurations returned.
     shared_ptr<int32_t> totalCount_ {};
   };
 

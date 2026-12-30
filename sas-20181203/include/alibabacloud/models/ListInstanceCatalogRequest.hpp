@@ -14,19 +14,23 @@ namespace Models
   class ListInstanceCatalogRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListInstanceCatalogRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AllType, allType_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(OnlyCustom, onlyCustom_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(RequirementIds, requirementIds_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StandardIds, standardIds_);
       DARABONBA_PTR_TO_JSON(TaskSources, taskSources_);
       DARABONBA_PTR_TO_JSON(Types, types_);
     };
     friend void from_json(const Darabonba::Json& j, ListInstanceCatalogRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AllType, allType_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(OnlyCustom, onlyCustom_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(RequirementIds, requirementIds_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StandardIds, standardIds_);
       DARABONBA_PTR_FROM_JSON(TaskSources, taskSources_);
       DARABONBA_PTR_FROM_JSON(Types, types_);
@@ -42,9 +46,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->lang_ == nullptr
-        && this->onlyCustom_ == nullptr && this->regionId_ == nullptr && this->requirementIds_ == nullptr && this->standardIds_ == nullptr && this->taskSources_ == nullptr
-        && this->types_ == nullptr; };
+    virtual bool empty() const override { return this->allType_ == nullptr
+        && this->lang_ == nullptr && this->onlyCustom_ == nullptr && this->regionId_ == nullptr && this->requirementIds_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->standardIds_ == nullptr && this->taskSources_ == nullptr && this->types_ == nullptr; };
+    // allType Field Functions 
+    bool hasAllType() const { return this->allType_ != nullptr;};
+    void deleteAllType() { this->allType_ = nullptr;};
+    inline bool getAllType() const { DARABONBA_PTR_GET_DEFAULT(allType_, false) };
+    inline ListInstanceCatalogRequest& setAllType(bool allType) { DARABONBA_PTR_SET_VALUE(allType_, allType) };
+
+
     // lang Field Functions 
     bool hasLang() const { return this->lang_ != nullptr;};
     void deleteLang() { this->lang_ = nullptr;};
@@ -75,6 +86,13 @@ namespace Models
     inline ListInstanceCatalogRequest& setRequirementIds(vector<int64_t> && requirementIds) { DARABONBA_PTR_SET_RVALUE(requirementIds_, requirementIds) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListInstanceCatalogRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // standardIds Field Functions 
     bool hasStandardIds() const { return this->standardIds_ != nullptr;};
     void deleteStandardIds() { this->standardIds_ = nullptr;};
@@ -103,27 +121,34 @@ namespace Models
 
 
   protected:
-    // The language of the request and response. Valid values:
+    // Specifies whether to skip filtering the currently effective predefined asset scope. Valid values:
+    // - **true**: Skips filtering.
+    // - **false**: Filters the scope. This is the default value.
+    shared_ptr<bool> allType_ {};
+    // The language of the request and response messages. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // Specifies whether to filter assets that support custom checks. Valid values:
     // 
     // - **true**: Filters assets that support custom checks.
-    // - **false**: All checked assets. This is the default value.
+    // - **false**: Includes all checked assets. This is the default value.
     shared_ptr<bool> onlyCustom_ {};
-    // The ID of the region where the instances to query reside. Valid values:
+    // The region ID of the instance to query. Valid values:
     // 
-    // - **cn-hangzhou**: Center.
-    // - **ap-southeast-1**: Singapore.
+    // - **cn-hangzhou**: Center
+    // - **ap-southeast-1**: Singapore
     shared_ptr<string> regionId_ {};
-    // The list of requirement IDs.
+    // The IDs of the requirements.
     shared_ptr<vector<int64_t>> requirementIds_ {};
-    // The list of standard IDs.
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The IDs of the standards.
     shared_ptr<vector<int64_t>> standardIds_ {};
-    // The list of task sources.
+    // The sources of the tasks.
     shared_ptr<vector<string>> taskSources_ {};
-    // The list of types to which the check standards belong.
+    // The types of the check standards.
     shared_ptr<vector<string>> types_ {};
   };
 

@@ -52,8 +52,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> exportId_ {};
-    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
-    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

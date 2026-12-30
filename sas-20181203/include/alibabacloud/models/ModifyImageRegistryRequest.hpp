@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Password, password_);
       DARABONBA_PTR_TO_JSON(Port, port_);
       DARABONBA_PTR_TO_JSON(RegistryHostIp, registryHostIp_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TransPerHour, transPerHour_);
       DARABONBA_PTR_TO_JSON(UserName, userName_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Password, password_);
       DARABONBA_PTR_FROM_JSON(Port, port_);
       DARABONBA_PTR_FROM_JSON(RegistryHostIp, registryHostIp_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TransPerHour, transPerHour_);
       DARABONBA_PTR_FROM_JSON(UserName, userName_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->domainName_ == nullptr
-        && this->id_ == nullptr && this->password_ == nullptr && this->port_ == nullptr && this->registryHostIp_ == nullptr && this->transPerHour_ == nullptr
-        && this->userName_ == nullptr; };
+        && this->id_ == nullptr && this->password_ == nullptr && this->port_ == nullptr && this->registryHostIp_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->transPerHour_ == nullptr && this->userName_ == nullptr; };
     // domainName Field Functions 
     bool hasDomainName() const { return this->domainName_ != nullptr;};
     void deleteDomainName() { this->domainName_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
     inline ModifyImageRegistryRequest& setRegistryHostIp(string registryHostIp) { DARABONBA_PTR_SET_VALUE(registryHostIp_, registryHostIp) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyImageRegistryRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // transPerHour Field Functions 
     bool hasTransPerHour() const { return this->transPerHour_ != nullptr;};
     void deleteTransPerHour() { this->transPerHour_ = nullptr;};
@@ -96,7 +105,7 @@ namespace Models
   protected:
     // The domain name.
     shared_ptr<string> domainName_ {};
-    // The ID of the image registry. You can call the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain the ID.
+    // The ID of the image registry. You can obtain the image registry ID by calling the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation.
     shared_ptr<int64_t> id_ {};
     // The password.
     shared_ptr<string> password_ {};
@@ -104,6 +113,9 @@ namespace Models
     shared_ptr<int32_t> port_ {};
     // The IP address of the registry.
     shared_ptr<string> registryHostIp_ {};
+    // The ID of the member account in the resource folder (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The number of images scanned per hour.
     shared_ptr<int32_t> transPerHour_ {};
     // The username.

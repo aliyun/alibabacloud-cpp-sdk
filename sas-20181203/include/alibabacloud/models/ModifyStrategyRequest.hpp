@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EndTime, endTime_);
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(Name, name_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskCustomParams, riskCustomParams_);
       DARABONBA_PTR_TO_JSON(RiskSubTypeName, riskSubTypeName_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskCustomParams, riskCustomParams_);
       DARABONBA_PTR_FROM_JSON(RiskSubTypeName, riskSubTypeName_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
@@ -51,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->customType_ == nullptr
         && this->cycleDays_ == nullptr && this->cycleStartTime_ == nullptr && this->endTime_ == nullptr && this->id_ == nullptr && this->name_ == nullptr
-        && this->riskCustomParams_ == nullptr && this->riskSubTypeName_ == nullptr && this->sourceIp_ == nullptr && this->startTime_ == nullptr && this->targetType_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->riskCustomParams_ == nullptr && this->riskSubTypeName_ == nullptr && this->sourceIp_ == nullptr && this->startTime_ == nullptr
+        && this->targetType_ == nullptr; };
     // customType Field Functions 
     bool hasCustomType() const { return this->customType_ != nullptr;};
     void deleteCustomType() { this->customType_ = nullptr;};
@@ -94,6 +97,13 @@ namespace Models
     inline ModifyStrategyRequest& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline string getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, "") };
+    inline ModifyStrategyRequest& setResourceDirectoryAccountId(string resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskCustomParams Field Functions 
     bool hasRiskCustomParams() const { return this->riskCustomParams_ != nullptr;};
     void deleteRiskCustomParams() { this->riskCustomParams_ = nullptr;};
@@ -130,14 +140,14 @@ namespace Models
 
 
   protected:
-    // The policy type. Valid values:
+    // The type of the policy. Valid values:
     // 
     // - **custom**: custom policy.
     // - **common**: standard policy.
     // 
     // This parameter is required.
     shared_ptr<string> customType_ {};
-    // The cycle of the baseline check. Valid values:
+    // The cycle for the baseline check. Valid values:
     // 
     // - **1**: Every 1 day.
     // - **3**: Every 3 days.
@@ -148,53 +158,56 @@ namespace Models
     shared_ptr<string> cycleDays_ {};
     // The start time of the baseline check. Valid values:
     // 
-    // - **0**: The baseline check starts between 00:00 and 06:00.
-    // - **6**: The baseline check starts between 06:00 and 12:00.
-    // - **12**: The baseline check starts between 12:00 and 18:00.
-    // - **18**: The baseline check starts between 18:00 and 24:00.
+    // - **0**: The baseline check starts at 00:00 and ends at 06:00.
+    // - **6**: The baseline check starts at 06:00 and ends at 12:00.
+    // - **12**: The baseline check starts at 12:00 and ends at 18:00.
+    // - **18**: The baseline check starts at 18:00 and ends at 24:00.
     // 
     // > This parameter is deprecated.
     // 
-    // The value indicates the start hour of the daily check period, in hours.
+    // This value indicates the start hour of the daily check period, in hours.
     shared_ptr<string> cycleStartTime_ {};
-    // The end time of the policy execution. Format: hh:mm:ss.
+    // The end time of the policy execution. The format is hh:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The ID of the baseline check policy.
+    // The ID of the baseline policy.
     shared_ptr<string> id_ {};
     // The name of the baseline check policy.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The custom configuration of baseline check items. The value is in JSON format and contains the following parameters:
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
+    shared_ptr<string> resourceDirectoryAccountId_ {};
+    // The custom configurations for baseline check items. The value is in JSON format and includes the following parameters:
     // 
-    // - **typeName**: The baseline name.
+    // - **typeName**: The name of the baseline.
     // - **checkDetails**: The check details. The value is in JSON format.
     // 
     //     - **checkId**: The ID of the check item.
-    //     - **rules**: The policy configuration. The value is in JSON format.
+    //     - **rules**: The policy configurations. The value is in JSON format.
     // 
     //         - **ruleId**: The ID of the policy configuration.
-    //         - **paramList**: The collection of policy parameter settings. The value is in JSON format.
+    //         - **paramList**: The policy parameter configurations. The value is in JSON format.
     // 
-    //             - **paramName**: The parameter name.
-    //             - **value**: The parameter settings value.
+    //             - **paramName**: The name of the parameter.
+    //             - **value**: The value of the parameter settings.
     shared_ptr<string> riskCustomParams_ {};
-    // The subtype of the check item. You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain the subtype.
+    // The subtype of the check item. You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain the value.
     // 
     // This parameter is required.
     shared_ptr<string> riskSubTypeName_ {};
-    // The source IP address of the request.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The start time of the policy execution. Format: hh:mm:ss.
+    // The start time of the policy execution. The format is hh:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
     // The scan method of the policy. Valid values:
     // 
-    // - **groupId**: group-based scan.
-    // - **uuid**: asset-based scan.
+    // - **groupId**: group scan.
+    // - **uuid**: asset scan.
     // 
     // This parameter is required.
     shared_ptr<string> targetType_ {};

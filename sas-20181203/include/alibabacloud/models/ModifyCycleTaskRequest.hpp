@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IntervalPeriod, intervalPeriod_);
       DARABONBA_PTR_TO_JSON(Param, param_);
       DARABONBA_PTR_TO_JSON(PeriodUnit, periodUnit_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TargetEndTime, targetEndTime_);
       DARABONBA_PTR_TO_JSON(TargetStartTime, targetStartTime_);
       DARABONBA_PTR_TO_JSON(TaskName, taskName_);
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IntervalPeriod, intervalPeriod_);
       DARABONBA_PTR_FROM_JSON(Param, param_);
       DARABONBA_PTR_FROM_JSON(PeriodUnit, periodUnit_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TargetEndTime, targetEndTime_);
       DARABONBA_PTR_FROM_JSON(TargetStartTime, targetStartTime_);
       DARABONBA_PTR_FROM_JSON(TaskName, taskName_);
@@ -49,7 +51,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->configId_ == nullptr
         && this->enable_ == nullptr && this->firstDateStr_ == nullptr && this->intervalPeriod_ == nullptr && this->param_ == nullptr && this->periodUnit_ == nullptr
-        && this->targetEndTime_ == nullptr && this->targetStartTime_ == nullptr && this->taskName_ == nullptr && this->taskType_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->targetEndTime_ == nullptr && this->targetStartTime_ == nullptr && this->taskName_ == nullptr && this->taskType_ == nullptr; };
     // configId Field Functions 
     bool hasConfigId() const { return this->configId_ != nullptr;};
     void deleteConfigId() { this->configId_ = nullptr;};
@@ -90,6 +92,13 @@ namespace Models
     void deletePeriodUnit() { this->periodUnit_ = nullptr;};
     inline string getPeriodUnit() const { DARABONBA_PTR_GET_DEFAULT(periodUnit_, "") };
     inline ModifyCycleTaskRequest& setPeriodUnit(string periodUnit) { DARABONBA_PTR_SET_VALUE(periodUnit_, periodUnit) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyCycleTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // targetEndTime Field Functions 
@@ -140,6 +149,9 @@ namespace Models
     // - **day**: day.
     // - **hour**: hour.
     shared_ptr<string> periodUnit_ {};
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The end time of the task, in hours.
     shared_ptr<int32_t> targetEndTime_ {};
     // The start time of the task, in hours.

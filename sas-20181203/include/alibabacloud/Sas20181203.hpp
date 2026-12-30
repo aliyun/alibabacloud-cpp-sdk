@@ -2981,7 +2981,7 @@ namespace Sas20181203
       /**
        * @summary Deletes the custom tags bound to assets.
        *
-       * @description Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.
+       * @description Asset tags are classified into asset importance tags and custom tags. When you call this operation, you can only delete custom tags bound to assets. Asset importance tags cannot be deleted.
        *
        * @param request DeleteTagWithUuidRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2992,7 +2992,7 @@ namespace Sas20181203
       /**
        * @summary Deletes the custom tags bound to assets.
        *
-       * @description Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.
+       * @description Asset tags are classified into asset importance tags and custom tags. When you call this operation, you can only delete custom tags bound to assets. Asset importance tags cannot be deleted.
        *
        * @param request DeleteTagWithUuidRequest
        * @return DeleteTagWithUuidResponse
@@ -4372,7 +4372,7 @@ namespace Sas20181203
       Models::DescribeCommonTargetResultListResponse describeCommonTargetResultList(const Models::DescribeCommonTargetResultListRequest &request);
 
       /**
-       * @summary Queries the remediation necessity of vulnerabilities of concern.
+       * @summary Queries the necessity of fixing concerned vulnerabilities.
        *
        * @param request DescribeConcernNecessityRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4381,7 +4381,7 @@ namespace Sas20181203
       Models::DescribeConcernNecessityResponse describeConcernNecessityWithOptions(const Models::DescribeConcernNecessityRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the remediation necessity of vulnerabilities of concern.
+       * @summary Queries the necessity of fixing concerned vulnerabilities.
        *
        * @param request DescribeConcernNecessityRequest
        * @return DescribeConcernNecessityResponse
@@ -4758,7 +4758,7 @@ namespace Sas20181203
       Models::DescribeCustomizedStrategyTargetsResponse describeCustomizedStrategyTargets(const Models::DescribeCustomizedStrategyTargetsRequest &request);
 
       /**
-       * @summary Queries the list of general scheduled tasks, including image scans, emergency vulnerability scanning, and virus scanning.
+       * @summary Queries the list of general scheduled nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
        *
        * @param request DescribeCycleTaskListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4767,7 +4767,7 @@ namespace Sas20181203
       Models::DescribeCycleTaskListResponse describeCycleTaskListWithOptions(const Models::DescribeCycleTaskListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of general scheduled tasks, including image scans, emergency vulnerability scanning, and virus scanning.
+       * @summary Queries the list of general scheduled nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
        *
        * @param request DescribeCycleTaskListRequest
        * @return DescribeCycleTaskListResponse
@@ -6322,7 +6322,7 @@ namespace Sas20181203
       Models::DescribeLogShipperStatusResponse describeLogShipperStatus(const Models::DescribeLogShipperStatusRequest &request);
 
       /**
-       * @summary Queries the configuration of unusual logon detection rules for servers.
+       * @summary Queries the configurations of unusual logon detection rules for servers.
        *
        * @param request DescribeLoginBaseConfigsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6331,7 +6331,7 @@ namespace Sas20181203
       Models::DescribeLoginBaseConfigsResponse describeLoginBaseConfigsWithOptions(const Models::DescribeLoginBaseConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the configuration of unusual logon detection rules for servers.
+       * @summary Queries the configurations of unusual logon detection rules for servers.
        *
        * @param request DescribeLoginBaseConfigsRequest
        * @return DescribeLoginBaseConfigsResponse
@@ -6819,7 +6819,7 @@ namespace Sas20181203
       Models::DescribePropertySoftwareItemResponse describePropertySoftwareItem(const Models::DescribePropertySoftwareItemRequest &request);
 
       /**
-       * @summary Queries the middleware types for Asset Fingerprints.
+       * @summary Queries the middleware types in Asset Fingerprints.
        *
        * @param request DescribePropertyTypeScaItemRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6828,7 +6828,7 @@ namespace Sas20181203
       Models::DescribePropertyTypeScaItemResponse describePropertyTypeScaItemWithOptions(const Models::DescribePropertyTypeScaItemRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the middleware types for Asset Fingerprints.
+       * @summary Queries the middleware types in Asset Fingerprints.
        *
        * @param request DescribePropertyTypeScaItemRequest
        * @return DescribePropertyTypeScaItemResponse
@@ -7141,7 +7141,7 @@ namespace Sas20181203
       Models::DescribeRiskListCheckResultResponse describeRiskListCheckResult(const Models::DescribeRiskListCheckResultRequest &request);
 
       /**
-       * @summary Queries baseline types.
+       * @summary Queries the baseline types.
        *
        * @param request DescribeRiskTypeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7150,7 +7150,7 @@ namespace Sas20181203
       Models::DescribeRiskTypeResponse describeRiskTypeWithOptions(const Models::DescribeRiskTypeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries baseline types.
+       * @summary Queries the baseline types.
        *
        * @param request DescribeRiskTypeRequest
        * @return DescribeRiskTypeResponse
@@ -7209,7 +7209,7 @@ namespace Sas20181203
       Models::DescribeSasLeftConditionResponse describeSasLeftCondition(const Models::DescribeSasLeftConditionRequest &request);
 
       /**
-       * @summary Queries the O&M plug-in status list.
+       * @summary Queries the status list of O&M plugins.
        *
        * @param request DescribeSasPmAgentListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7218,7 +7218,7 @@ namespace Sas20181203
       Models::DescribeSasPmAgentListResponse describeSasPmAgentListWithOptions(const Models::DescribeSasPmAgentListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the O&M plug-in status list.
+       * @summary Queries the status list of O&M plugins.
        *
        * @param request DescribeSasPmAgentListRequest
        * @return DescribeSasPmAgentListResponse
@@ -7640,7 +7640,7 @@ namespace Sas20181203
       Models::DescribeSoarSubscribedStrategyResponse describeSoarSubscribedStrategy(const Models::DescribeSoarSubscribedStrategyRequest &request);
 
       /**
-       * @summary Queries baseline check strategies.
+       * @summary Queries baseline check policies.
        *
        * @param request DescribeStrategyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7649,7 +7649,7 @@ namespace Sas20181203
       Models::DescribeStrategyResponse describeStrategyWithOptions(const Models::DescribeStrategyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries baseline check strategies.
+       * @summary Queries baseline check policies.
        *
        * @param request DescribeStrategyRequest
        * @return DescribeStrategyResponse
@@ -7691,7 +7691,7 @@ namespace Sas20181203
       Models::DescribeStrategyExecDetailResponse describeStrategyExecDetail(const Models::DescribeStrategyExecDetailRequest &request);
 
       /**
-       * @summary Queries the information about the assets to which the baseline check policy is applied.
+       * @summary Queries the information about the assets to which a baseline check policy is applied.
        *
        * @param request DescribeStrategyTargetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7700,7 +7700,7 @@ namespace Sas20181203
       Models::DescribeStrategyTargetResponse describeStrategyTargetWithOptions(const Models::DescribeStrategyTargetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about the assets to which the baseline check policy is applied.
+       * @summary Queries the information about the assets to which a baseline check policy is applied.
        *
        * @param request DescribeStrategyTargetRequest
        * @return DescribeStrategyTargetResponse
@@ -8167,7 +8167,7 @@ namespace Sas20181203
       Models::DescribeUserBaselineAuthorizationResponse describeUserBaselineAuthorization(const Models::DescribeUserBaselineAuthorizationRequest &request);
 
       /**
-       * @summary Retrieves user-defined configurations for baseline checks.
+       * @summary Retrieves the custom configurations for baseline checks.
        *
        * @param request DescribeUserSettingRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8176,7 +8176,7 @@ namespace Sas20181203
       Models::DescribeUserSettingResponse describeUserSettingWithOptions(const Models::DescribeUserSettingRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves user-defined configurations for baseline checks.
+       * @summary Retrieves the custom configurations for baseline checks.
        *
        * @param request DescribeUserSettingRequest
        * @return DescribeUserSettingResponse
@@ -8358,7 +8358,7 @@ namespace Sas20181203
       Models::DescribeVulCheckTaskStatusDetailResponse describeVulCheckTaskStatusDetail(const Models::DescribeVulCheckTaskStatusDetailRequest &request);
 
       /**
-       * @summary Queries the vulnerability management configurations.
+       * @summary Queries the vulnerability management configuration information.
        *
        * @param request DescribeVulConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8367,7 +8367,7 @@ namespace Sas20181203
       Models::DescribeVulConfigResponse describeVulConfigWithOptions(const Models::DescribeVulConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the vulnerability management configurations.
+       * @summary Queries the vulnerability management configuration information.
        *
        * @param request DescribeVulConfigRequest
        * @return DescribeVulConfigResponse
@@ -8411,7 +8411,7 @@ namespace Sas20181203
       /**
        * @summary Queries the progress of a vulnerability export task.
        *
-       * @description A download link is returned when the status of the export task is success.
+       * @description Returns a download link when the export task status is success.
        *
        * @param request DescribeVulExportInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8422,7 +8422,7 @@ namespace Sas20181203
       /**
        * @summary Queries the progress of a vulnerability export task.
        *
-       * @description A download link is returned when the status of the export task is success.
+       * @description Returns a download link when the export task status is success.
        *
        * @param request DescribeVulExportInfoRequest
        * @return DescribeVulExportInfoResponse
@@ -8515,7 +8515,7 @@ namespace Sas20181203
       Models::DescribeVulNumStatisticsResponse describeVulNumStatistics(const Models::DescribeVulNumStatisticsRequest &request);
 
       /**
-       * @summary Queries the configurations of the vulnerability scan feature for a server.
+       * @summary Retrieves the vulnerability switch configuration for a single server.
        *
        * @param request DescribeVulTargetConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8524,7 +8524,7 @@ namespace Sas20181203
       Models::DescribeVulTargetConfigResponse describeVulTargetConfigWithOptions(const Models::DescribeVulTargetConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the configurations of the vulnerability scan feature for a server.
+       * @summary Retrieves the vulnerability switch configuration for a single server.
        *
        * @param request DescribeVulTargetConfigRequest
        * @return DescribeVulTargetConfigResponse
@@ -9760,6 +9760,40 @@ namespace Sas20181203
       Models::GetAttackPathWhitelistResponse getAttackPathWhitelist(const Models::GetAttackPathWhitelistRequest &request);
 
       /**
+       * @summary Queries the billing statistics information for attack surface analysis. Returns the total number of assets and billable assets (AssetTotal) based on the specified query scenarios, and the daily trend of excess usage calculated by asset count (PostPaidTrendLicense) or credit quota (PostPaidTrendCredits). Supports querying multiple scenarios simultaneously.
+       *
+       * @param request GetAttackSurfaceBillingStatisticsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAttackSurfaceBillingStatisticsResponse
+       */
+      Models::GetAttackSurfaceBillingStatisticsResponse getAttackSurfaceBillingStatisticsWithOptions(const Models::GetAttackSurfaceBillingStatisticsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the billing statistics information for attack surface analysis. Returns the total number of assets and billable assets (AssetTotal) based on the specified query scenarios, and the daily trend of excess usage calculated by asset count (PostPaidTrendLicense) or credit quota (PostPaidTrendCredits). Supports querying multiple scenarios simultaneously.
+       *
+       * @param request GetAttackSurfaceBillingStatisticsRequest
+       * @return GetAttackSurfaceBillingStatisticsResponse
+       */
+      Models::GetAttackSurfaceBillingStatisticsResponse getAttackSurfaceBillingStatistics(const Models::GetAttackSurfaceBillingStatisticsRequest &request);
+
+      /**
+       * @summary Queries the attack surface analysis billing configuration of the current Alibaba Cloud account, including the instance status, version, authorization quota, credit quota, and elastic switch of the upfront instance, and the pay-as-you-go instance information. When a resource folder (RD) member is billed by the purchaser, the billing type and actual billing account information are returned.
+       *
+       * @param request GetAttackSurfaceConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAttackSurfaceConfigResponse
+       */
+      Models::GetAttackSurfaceConfigResponse getAttackSurfaceConfigWithOptions(const Models::GetAttackSurfaceConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the attack surface analysis billing configuration of the current Alibaba Cloud account, including the instance status, version, authorization quota, credit quota, and elastic switch of the upfront instance, and the pay-as-you-go instance information. When a resource folder (RD) member is billed by the purchaser, the billing type and actual billing account information are returned.
+       *
+       * @param request GetAttackSurfaceConfigRequest
+       * @return GetAttackSurfaceConfigResponse
+       */
+      Models::GetAttackSurfaceConfigResponse getAttackSurfaceConfig(const Models::GetAttackSurfaceConfigRequest &request);
+
+      /**
        * @summary Queries the statistics information of the asset overview for attack surface management, and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
        *
        * @param request GetAttackSurfaceStatisticsRequest
@@ -10888,7 +10922,7 @@ namespace Sas20181203
       /**
        * @summary Queries the Security Center client installation code for a specified asset by UUID.
        *
-       * @description Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.
+       * @description Prerequisites: The Uuid must belong to an existing third-party cloud provider asset under the current account. You can query this by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system automatically creates and returns it.
        *
        * @param request GetInstallCodeForUuidRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -10899,7 +10933,7 @@ namespace Sas20181203
       /**
        * @summary Queries the Security Center client installation code for a specified asset by UUID.
        *
-       * @description Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.
+       * @description Prerequisites: The Uuid must belong to an existing third-party cloud provider asset under the current account. You can query this by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system automatically creates and returns it.
        *
        * @param request GetInstallCodeForUuidRequest
        * @return GetInstallCodeForUuidResponse
@@ -14595,9 +14629,9 @@ namespace Sas20181203
       /**
        * @summary Modifies an asset group.
        *
-       * @description This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group of a server.
-       * ### QPS limit
-       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+       * @description This operation modifies the group of one or more servers. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group to which servers belong.
+       * ### QPS limits
+       * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request ModifyAssetGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -14608,9 +14642,9 @@ namespace Sas20181203
       /**
        * @summary Modifies an asset group.
        *
-       * @description This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group of a server.
-       * ### QPS limit
-       * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+       * @description This operation modifies the group of one or more servers. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group to which servers belong.
+       * ### QPS limits
+       * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
        *
        * @param request ModifyAssetGroupRequest
        * @return ModifyAssetGroupResponse
@@ -14633,6 +14667,23 @@ namespace Sas20181203
        * @return ModifyAssetImportantResponse
        */
       Models::ModifyAssetImportantResponse modifyAssetImportant(const Models::ModifyAssetImportantRequest &request);
+
+      /**
+       * @summary Modifies the master switch for elastic metering of an Attack Surface Management (ASM) instance. The system automatically distinguishes between subscription and pay-as-you-go instances based on the instance ID prefix, where pay-as-you-go instances use the asm-postpaid- prefix. Enabling the switch starts elastic metering billing, and disabling it stops the billing. If unreleased subscription instances exist, you cannot enable the metering switch for pay-as-you-go instances.
+       *
+       * @param request ModifyAttackSurfacePaidSwitchRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyAttackSurfacePaidSwitchResponse
+       */
+      Models::ModifyAttackSurfacePaidSwitchResponse modifyAttackSurfacePaidSwitchWithOptions(const Models::ModifyAttackSurfacePaidSwitchRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the master switch for elastic metering of an Attack Surface Management (ASM) instance. The system automatically distinguishes between subscription and pay-as-you-go instances based on the instance ID prefix, where pay-as-you-go instances use the asm-postpaid- prefix. Enabling the switch starts elastic metering billing, and disabling it stops the billing. If unreleased subscription instances exist, you cannot enable the metering switch for pay-as-you-go instances.
+       *
+       * @param request ModifyAttackSurfacePaidSwitchRequest
+       * @return ModifyAttackSurfacePaidSwitchResponse
+       */
+      Models::ModifyAttackSurfacePaidSwitchResponse modifyAttackSurfacePaidSwitch(const Models::ModifyAttackSurfacePaidSwitchRequest &request);
 
       /**
        * @summary Modifies the information of an existing attester in the container image signing feature.
@@ -15000,6 +15051,23 @@ namespace Sas20181203
       Models::ModifyCycleTaskResponse modifyCycleTask(const Models::ModifyCycleTaskRequest &request);
 
       /**
+       * @summary Invokes the ModifyDeleteVulWhitelist operation to remove a vulnerability whitelist from the whitelist. After the vulnerability is removed from the whitelist, Security Center resumes detection and alerting for it.
+       *
+       * @param request ModifyDeleteVulWhitelistRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyDeleteVulWhitelistResponse
+       */
+      Models::ModifyDeleteVulWhitelistResponse modifyDeleteVulWhitelistWithOptions(const Models::ModifyDeleteVulWhitelistRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Invokes the ModifyDeleteVulWhitelist operation to remove a vulnerability whitelist from the whitelist. After the vulnerability is removed from the whitelist, Security Center resumes detection and alerting for it.
+       *
+       * @param request ModifyDeleteVulWhitelistRequest
+       * @return ModifyDeleteVulWhitelistResponse
+       */
+      Models::ModifyDeleteVulWhitelistResponse modifyDeleteVulWhitelist(const Models::ModifyDeleteVulWhitelistRequest &request);
+
+      /**
        * @summary Changes the notification status of a DingTalk chatbot.
        *
        * @description You can call this operation only if you use Security Center Enterprise.
@@ -15140,7 +15208,7 @@ namespace Sas20181203
       Models::ModifyImageFixCycleConfigResponse modifyImageFixCycleConfig(const Models::ModifyImageFixCycleConfigRequest &request);
 
       /**
-       * @summary Modifies the transfer time configuration of an image registry.
+       * @summary Modifies the transmission time configuration of an image registry.
        *
        * @param request ModifyImageRegistryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -15149,7 +15217,7 @@ namespace Sas20181203
       Models::ModifyImageRegistryResponse modifyImageRegistryWithOptions(const Models::ModifyImageRegistryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the transfer time configuration of an image registry.
+       * @summary Modifies the transmission time configuration of an image registry.
        *
        * @param request ModifyImageRegistryRequest
        * @return ModifyImageRegistryResponse
@@ -15610,7 +15678,7 @@ namespace Sas20181203
       Models::ModifyStartVulScanResponse modifyStartVulScan(const Models::ModifyStartVulScanRequest &request);
 
       /**
-       * @summary Modifies a baseline check policy.
+       * @summary Modifies the baseline check policy.
        *
        * @param request ModifyStrategyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -15619,7 +15687,7 @@ namespace Sas20181203
       Models::ModifyStrategyResponse modifyStrategyWithOptions(const Models::ModifyStrategyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies a baseline check policy.
+       * @summary Modifies the baseline check policy.
        *
        * @param request ModifyStrategyRequest
        * @return ModifyStrategyResponse

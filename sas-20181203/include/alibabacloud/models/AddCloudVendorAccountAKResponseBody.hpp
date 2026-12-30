@@ -143,25 +143,25 @@ namespace Models
 
 
       protected:
-        // The module exception information.
+        // The module exception message.
         shared_ptr<string> message_ {};
-        // The module code. Valid values:
-        // - **HOST**: Host.
-        // - **CSPM**: Cloud product configuration check.
-        // - **SIEM**: Cloud SIEM.
-        // - **TRIAL**: Log audit.
+        // The code of the module. Valid values:
+        // - **HOST**: host
+        // - **CSPM**: cloud product configuration check
+        // - **SIEM**: CloudSiem
+        // - **TRIAL**: log audit
         shared_ptr<string> module_ {};
         // The description of the cloud assets associated with the module.
         shared_ptr<string> moduleAssetType_ {};
         // The display name of the module.
         shared_ptr<string> moduleDisp_ {};
         // The module status. Valid values:
-        // - **0**: In use.
-        // - **1**: Usage exception.
-        // - **2**: Validity verification in progress.
-        // - **3**: Validity verification timed out.
+        // - **0**: in use
+        // - **1**: abnormal
+        // - **2**: validating
+        // - **3**: validation timed out
         shared_ptr<int32_t> moduleServiceStatus_ {};
-        // The description of the associated permissions for the module.
+        // The description of the associate permissions for the module.
         shared_ptr<string> moduleStatement_ {};
       };
 
@@ -241,52 +241,52 @@ namespace Models
 
 
     protected:
-      // The AK type. Valid values:
+      // The AccessKey type. Valid values:
       // 
-      // - **primary**: Primary account.
-      // - **sub**: Sub-account.
+      // - **primary**: primary account
+      // - **sub**: sub-account
       shared_ptr<string> akType_ {};
-      // The unique ID of the AK.
+      // The unique ID of the AccessKey.
       shared_ptr<int64_t> authId_ {};
-      // The list of modules associated with the AK.
+      // The list of modules associated with the AccessKey.
       shared_ptr<vector<Data::AuthModules>> authModules_ {};
       // The account ID.
       // 
       // > The account ID of the connected cloud vendor.
       shared_ptr<string> ctdrCloudUserId_ {};
-      // The AK exception information.
+      // The AccessKey exception message.
       shared_ptr<string> message_ {};
-      // The AK parameter ID.
+      // The AccessKey ID.
       shared_ptr<string> secretId_ {};
-      // The usage status of the AK. Valid values:
-      // - **0**: In use.
-      // - **1**: Usage exception.
-      // - **2**: Validity verification in progress.
-      // - **3**: Validity verification timed out.
+      // The usage status of the AccessKey. Valid values:
+      // - **0**: in use
+      // - **1**: abnormal
+      // - **2**: validating
+      // - **3**: validation timed out
       shared_ptr<int32_t> serviceStatus_ {};
-      // The AK status. Valid values:
-      // - **0**: Enabled.
-      // - **1**: Disabled.
+      // The AccessKey status. Valid values:
+      // - **0**: enabled
+      // - **1**: disabled
       shared_ptr<int32_t> status_ {};
       // The cloud asset vendor. Valid values:
-      // - **Tencent**: Tencent Cloud.
-      // - **HUAWEICLOUD**: Huawei Cloud.
-      // - **Azure**: Azure.
-      // - **AWS**: AWS.
-      // - **VOLCENGINE**: Volcengine.
-      // - **google**: Google Cloud.
-      // - **CHAITIN**: Chaitin Tech.
-      // - **FORTINET**: Fortinet.
-      // - **THREATBOOK**: ThreatBook.
-      // - **KingsoftCloud**: Kingsoft Cloud.
-      // - **UCloud**: UCloud.
-      // - **BaiduCloud**: Baidu AI Cloud.
-      // - **WIZ**: Wiz.
-      // - **OracleCloud**: Oracle Cloud.
-      // - **StateCloud**: e-Surfing Cloud.
+      // - **Tencent**: Tencent Cloud
+      // - **HUAWEICLOUD**: Huawei Cloud
+      // - **Azure**: Azure
+      // - **AWS**: AWS
+      // - **VOLCENGINE**: Volcengine
+      // - **google**: Google Cloud
+      // - **CHAITIN**: Chaitin Tech
+      // - **FORTINET**: Fortinet
+      // - **THREATBOOK**: ThreatBook
+      // - **KingsoftCloud**: Kingsoft Cloud
+      // - **UCloud**: UCloud
+      // - **BaiduCloud**: Baidu AI Cloud
+      // - **WIZ**: Wiz
+      // - **OracleCloud**: Oracle Cloud
+      // - **StateCloud**: e-Surfing Cloud
       shared_ptr<string> vendor_ {};
-      // The name of the AK account.
-      // >This parameter is used to identify the account information to which the third-party host assets belong.
+      // The name of the AccessKey account.
+      // >This parameter is used to identify the account to which the third-party host assets belong.
       shared_ptr<string> vendorAuthAlias_ {};
     };
 
@@ -309,7 +309,7 @@ namespace Models
 
 
   protected:
-    // The added AK information.
+    // The added AccessKey information.
     shared_ptr<AddCloudVendorAccountAKResponseBody::Data> data_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

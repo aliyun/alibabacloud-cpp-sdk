@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page for a paging query.
+      // The number of entries returned on the current page in a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page for a paging query.
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned on each page for a paging query.
+      // The maximum number of entries returned per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -233,8 +233,8 @@ namespace Models
       // The ID of the configuration.
       shared_ptr<string> configId_ {};
       // Specifies whether the task is enabled. Valid values:
-      // - **1**: enabled
-      // - **0**: disabled
+      // - **1**: enabled.
+      // - **0**: disabled.
       shared_ptr<int32_t> enable_ {};
       // The first execution time.
       shared_ptr<int64_t> firstDateStr_ {};
@@ -247,12 +247,12 @@ namespace Models
       // The extended information field.
       shared_ptr<string> param_ {};
       // The unit of the scan period. Valid values:
-      // - **day**: day
-      // - **hour**: hour
+      // - **day**: day.
+      // - **hour**: hour.
       shared_ptr<string> periodUnit_ {};
-      // The end time of the task, in hours.
+      // The end time of the task (in hours).
       shared_ptr<int32_t> targetEndTime_ {};
-      // The start time of the task, in hours.
+      // The start time of the task (in hours).
       shared_ptr<int32_t> targetStartTime_ {};
       // The task name.
       shared_ptr<string> taskName_ {};

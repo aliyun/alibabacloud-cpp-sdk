@@ -457,18 +457,18 @@ namespace Models
 
     protected:
       // The asset type. Valid values:  
-      // - **0**: Elastic Compute Service (ECS) server
-      // - **1**: Server Load Balancer (SLB)
+      // - **0**: ECS instance
+      // - **1**: SLB instance
       // - **2**: NAT gateway
-      // - **3**: RDS database
-      // - **4**: MongoDB database
-      // - **5**: Redis database
+      // - **3**: ApsaraDB RDS instance
+      // - **4**: ApsaraDB for MongoDB instance
+      // - **5**: ApsaraDB for Redis instance
       // - **6**: Container image
       // - **7**: Container
       shared_ptr<string> assetType_ {};
       // The timestamp when the asset authorization was bound. Unit: milliseconds.
       shared_ptr<int64_t> authModifyTime_ {};
-      // The authorization version of the asset. Valid values:
+      // The authorization edition of the asset. Valid values:
       // 
       // - **1**: Free Edition (unauthorized)
       // - **6**: Anti-virus Edition
@@ -481,20 +481,20 @@ namespace Models
       // - **true**: The asset is bound to an authorization.
       // - **false**: The asset is not bound to an authorization.
       shared_ptr<bool> bind_ {};
-      // The status of the Security Center agent. Valid values:  
-      // - **pause**: Protection paused.
-      // - **online**: Protected.
-      // - **offline**: Unprotected.
+      // The status of the agent. Valid values:  
+      // - **pause**: protection paused
+      // - **online**: protected
+      // - **offline**: unprotected
       shared_ptr<string> clientStatus_ {};
       // The sub-status of the agent on the instance. Valid values:
       // 
-      // - **online**: Online. This indicates that the Security Center agent on the asset is **enabled**.
-      // - **offline**: Offline. This indicates that the Security Center agent on the asset is **disabled**.
-      // - **pause**: Paused. This indicates that the Security Center agent on the asset is **paused for protection**.
-      // - **uninstalled**: Uninstalled. This indicates that the Security Center agent is **not installed** on the asset.
-      // - **stopped**: Stopped. This indicates that the server where the asset resides is **shut down**.
+      // - **online**: Online, which indicates that the agent is **enabled**.
+      // - **offline**: Offline, which indicates that the agent is **disabled**.
+      // - **pause**: Paused, which indicates that the agent protection is **paused**.
+      // - **uninstalled**: Uninstalled, which indicates that the agent is **not installed**.
+      // - **stopped**: Stopped, which indicates that the server is **shut down**.
       shared_ptr<string> clientSubStatus_ {};
-      // The version of the Security Center agent.
+      // The version of the agent.
       shared_ptr<string> clientVersion_ {};
       // The number of CPU cores.
       shared_ptr<int32_t> cpu_ {};
@@ -523,7 +523,7 @@ namespace Models
       shared_ptr<string> intranetIp_ {};
       // The IP address assigned to the ECS instance.
       shared_ptr<string> ip_ {};
-      // The IP addresses of the server.
+      // The list of IP addresses of the server.
       shared_ptr<vector<string>> ipList_ {};
       // The kernel version of the operating system.
       shared_ptr<string> kernel_ {};
@@ -535,7 +535,7 @@ namespace Models
       shared_ptr<int64_t> memory_ {};
       // The operating system type of the server.
       shared_ptr<string> os_ {};
-      // The bit version of the operating system on the server.
+      // The bit length of the server operating system version.
       shared_ptr<string> osDetail_ {};
       // The name of the server operating system.
       shared_ptr<string> osName_ {};
@@ -552,9 +552,9 @@ namespace Models
       // The UUID of the server.
       shared_ptr<string> uuid_ {};
       // The name of the account to which the AccessKey pair belongs.
-      // > This parameter is returned only for third-party host assets. If the value of this parameter is empty, it is not returned.
+      // > This parameter is returned only for third-party host assets. If the value is empty, this parameter is not returned.
       shared_ptr<string> vendorAuthAlias_ {};
-      // The instance ID of the VPC-connected instance where the server resides.
+      // The ID of the VPC where the server resides.
       shared_ptr<string> vpcInstanceId_ {};
     };
 

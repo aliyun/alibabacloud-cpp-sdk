@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CallMethod, callMethod_);
       DARABONBA_PTR_TO_JSON(Feedback, feedback_);
       DARABONBA_PTR_TO_JSON(Region, region_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
     };
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CallMethod, callMethod_);
       DARABONBA_PTR_FROM_JSON(Feedback, feedback_);
       DARABONBA_PTR_FROM_JSON(Region, region_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
     };
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->callMethod_ == nullptr
-        && this->feedback_ == nullptr && this->region_ == nullptr && this->sourceIp_ == nullptr && this->uuids_ == nullptr; };
+        && this->feedback_ == nullptr && this->region_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->uuids_ == nullptr; };
     // callMethod Field Functions 
     bool hasCallMethod() const { return this->callMethod_ != nullptr;};
     void deleteCallMethod() { this->callMethod_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     void deleteRegion() { this->region_ = nullptr;};
     inline string getRegion() const { DARABONBA_PTR_GET_DEFAULT(region_, "") };
     inline AddUninstallClientsByUuidsRequest& setRegion(string region) { DARABONBA_PTR_SET_VALUE(region_, region) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddUninstallClientsByUuidsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // sourceIp Field Functions 
@@ -81,6 +90,7 @@ namespace Models
     shared_ptr<string> feedback_ {};
     // The region in which the server resides.
     shared_ptr<string> region_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
     shared_ptr<string> sourceIp_ {};
     // The UUID of the server that you want to unbind. Separate multiple UUIDs with commas (,).

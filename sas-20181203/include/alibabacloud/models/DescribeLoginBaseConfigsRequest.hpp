@@ -15,12 +15,14 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DescribeLoginBaseConfigsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Target, target_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeLoginBaseConfigsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Target, target_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->pageSize_ == nullptr && this->target_ == nullptr && this->type_ == nullptr; };
+        && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->target_ == nullptr && this->type_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline DescribeLoginBaseConfigsRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeLoginBaseConfigsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // target Field Functions 
@@ -66,26 +75,29 @@ namespace Models
 
 
   protected:
-    // The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Settings for paged query. The number of logon configuration entries to display on each page during paging. Default value: **5**, which indicates that five logon configuration entries are displayed on each page.
+    // The Settings for the number of logon configurations to return on each page during paging in a paged query. Default value: **5**, which indicates that 5 logon configurations are displayed on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The selection mode for the assets on which the policy takes effect. This parameter is in JSON format and contains the following fields:
+    // The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The selection mode of the assets to which the policy applies. This parameter is in JSON format and contains the following fields:
     // 
-    // - **Target**: the UUID of the server to add or delete, or the ID of the server group.
+    // - **Target**: the UUID of the server to add or remove, or the ID of the server group to which the server belongs.
     // 
-    // > If the targetType parameter is set to uuid, this parameter specifies the UUID of the server. If the targetType parameter is set to groupId, this parameter specifies the ID of the server group. If the targetType parameter is set to global, this parameter is set to a hyphen (-).
+    // > If the targetType parameter is set to uuid, set this parameter to the UUID of the server. If the targetType parameter is set to groupId, set this parameter to the ID of the server group. If the targetType parameter is set to global, set this parameter to a hyphen (-).
     // 
-    // - **targetType**: the selection mode for the assets on which the policy takes effect. Valid values:
-    //     - **uuid**: queries by individual server.
-    //     - **groupId**: queries by server group.
-    //     - **global**: queries all servers.
+    // - **targetType**: the selection mode of the assets to which the policy applies. Valid values:
+    //     - **uuid**: Queries by server.
+    //     - **groupId**: Queries by server group.
+    //     - **global**: Queries all servers.
     shared_ptr<string> target_ {};
-    // The type of logon configuration to query. Valid values:
-    // - **login_common_location**: common logon location.
-    // - **login_common_ip**: common logon IP address.
-    // - **login_common_time**: common logon time.
-    // - **login_common_account**: common logon account.
+    // The type of the logon configuration to query. Valid values:
+    // - **login_common_location**: Common logon location.
+    // - **login_common_ip**: Common logon IP address.
+    // - **login_common_time**: Common logon time.
+    // - **login_common_account**: Common logon account.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};
