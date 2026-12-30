@@ -99,6 +99,10 @@
 #include <alibabacloud/models/GetUserInfoHeaders.hpp>
 #include <alibabacloud/models/GetUserInfoRequest.hpp>
 #include <alibabacloud/models/GetUserInfoResponse.hpp>
+#include <alibabacloud/models/ListAssumableCloudAccountRolesHeaders.hpp>
+#include <alibabacloud/models/ListAssumableCloudAccountRolesRequest.hpp>
+#include <alibabacloud/models/ListAssumableCloudAccountRolesResponseBody.hpp>
+#include <alibabacloud/models/ListAssumableCloudAccountRolesResponse.hpp>
 #include <alibabacloud/models/ListAuthenticationTokensHeaders.hpp>
 #include <alibabacloud/models/ListAuthenticationTokensRequest.hpp>
 #include <alibabacloud/models/ListAuthenticationTokensResponseBody.hpp>

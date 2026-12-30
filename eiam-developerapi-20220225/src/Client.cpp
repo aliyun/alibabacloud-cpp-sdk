@@ -21,12 +21,22 @@ namespace EiamDeveloperapi20220225
 {
 
 AlibabaCloud::EiamDeveloperapi20220225::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "Eiam-developerapi";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("eiam-developerapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -1862,6 +1872,86 @@ GetUserInfoResponse Client::getUserInfo(const string &instanceId, const string &
 }
 
 /**
+ * @summary Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.
+ *
+ * @description ## Prerequisites
+ * Use an access token issued by IDaaS. The token must have the "Obtain cloud role access credentials" permission in Privileged Access Management (PAM), which corresponds to the OAuth scope `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`. The query target is determined by the token, so you do not need to pass a user ID or application ID.
+ * ## Query scope
+ * - To query only directly authorized cloud roles, omit `includePermissionTemplateRoles` or set it to `false`.
+ * - To also query cloud roles authorized through permission templates, pass `includePermissionTemplateRoles=true` on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.
+ * ## Pagination and credential exchange
+ * Do not pass `nextToken` in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the `nextToken` returned from the previous page as is. When switching the query mode, restart the query from the first page.
+ * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from `entities` and pass its `cloudAccountRoleExternalId` to `ObtainCloudAccountRoleAccessCredential`. Access permissions are re-verified during credential exchange.
+ *
+ * @param request ListAssumableCloudAccountRolesRequest
+ * @param headers ListAssumableCloudAccountRolesHeaders
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAssumableCloudAccountRolesResponse
+ */
+ListAssumableCloudAccountRolesResponse Client::listAssumableCloudAccountRolesWithOptions(const string &instanceId, const ListAssumableCloudAccountRolesRequest &request, const ListAssumableCloudAccountRolesHeaders &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasIncludePermissionTemplateRoles()) {
+    query["includePermissionTemplateRoles"] = request.getIncludePermissionTemplateRoles();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  map<string, string> realHeaders = {};
+  if (!!headers.hasCommonHeaders()) {
+    realHeaders = headers.getCommonHeaders();
+  }
+
+  if (!!headers.hasAuthorization()) {
+    realHeaders["Authorization"] = Darabonba::Convert::stringVal(headers.getAuthorization());
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , realHeaders},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAssumableCloudAccountRoles"},
+    {"version" , "2022-02-25"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v2/" , Darabonba::Encode::Encoder::percentEncode(instanceId) , "/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles")},
+    {"method" , "GET"},
+    {"authType" , "Anonymous"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(doROARequest(params.getAction(), params.getVersion(), params.getProtocol(), params.getMethod(), params.getAuthType(), params.getPathname(), params.getBodyType(), req, runtime)).get<ListAssumableCloudAccountRolesResponse>();
+}
+
+/**
+ * @summary Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.
+ *
+ * @description ## Prerequisites
+ * Use an access token issued by IDaaS. The token must have the "Obtain cloud role access credentials" permission in Privileged Access Management (PAM), which corresponds to the OAuth scope `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`. The query target is determined by the token, so you do not need to pass a user ID or application ID.
+ * ## Query scope
+ * - To query only directly authorized cloud roles, omit `includePermissionTemplateRoles` or set it to `false`.
+ * - To also query cloud roles authorized through permission templates, pass `includePermissionTemplateRoles=true` on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.
+ * ## Pagination and credential exchange
+ * Do not pass `nextToken` in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the `nextToken` returned from the previous page as is. When switching the query mode, restart the query from the first page.
+ * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from `entities` and pass its `cloudAccountRoleExternalId` to `ObtainCloudAccountRoleAccessCredential`. Access permissions are re-verified during credential exchange.
+ *
+ * @param request ListAssumableCloudAccountRolesRequest
+ * @return ListAssumableCloudAccountRolesResponse
+ */
+ListAssumableCloudAccountRolesResponse Client::listAssumableCloudAccountRoles(const string &instanceId, const ListAssumableCloudAccountRolesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  ListAssumableCloudAccountRolesHeaders headers = ListAssumableCloudAccountRolesHeaders();
+  return listAssumableCloudAccountRolesWithOptions(instanceId, request, headers, runtime);
+}
+
+/**
  * @summary Lists authentication tokens.
  *
  * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
@@ -2308,10 +2398,10 @@ ListUsersForGroupResponse Client::listUsersForGroup(const string &instanceId, co
 }
 
 /**
- * @summary Retrieves temporary access credentials for a cloud role.
+ * @summary Retrieves the temporary access credentials for a cloud account role.
  *
- * @description This API performs authentication and authorization based on an access token issued by IDaaS.
- * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
+ * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+ * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.
  * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
  *
  * @param request ObtainCloudAccountRoleAccessCredentialRequest
@@ -2358,10 +2448,10 @@ ObtainCloudAccountRoleAccessCredentialResponse Client::obtainCloudAccountRoleAcc
 }
 
 /**
- * @summary Retrieves temporary access credentials for a cloud role.
+ * @summary Retrieves the temporary access credentials for a cloud account role.
  *
- * @description This API performs authentication and authorization based on an access token issued by IDaaS.
- * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
+ * @description This API authenticates and authorizes requests based on an access token issued by IDaaS.
+ * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.
  * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
  *
  * @param request ObtainCloudAccountRoleAccessCredentialRequest

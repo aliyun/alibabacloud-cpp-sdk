@@ -120,13 +120,13 @@ namespace Models
 
 
       protected:
-        // The expiration time of the STS token in UTC.
+        // The time when the STS token expires. The time is displayed in UTC.
         shared_ptr<string> expiration_ {};
-        // The access key ID.
+        // The AccessKey ID.
         shared_ptr<string> tmpSecretId_ {};
         // The secret access key.
         shared_ptr<string> tmpSecretKey_ {};
-        // The session token of the temporary credential.
+        // The session token.
         shared_ptr<string> token_ {};
       };
 
@@ -186,13 +186,13 @@ namespace Models
 
 
       protected:
-        // The access key ID.
+        // The AccessKey ID.
         shared_ptr<string> accessKeyId_ {};
-        // The expiration time of the STS token in UTC.
+        // The time when the STS token expires. The time is displayed in UTC.
         shared_ptr<string> expiration_ {};
         // The secret access key.
         shared_ptr<string> secretAccessKey_ {};
-        // The session token of the temporary credential.
+        // The session token.
         shared_ptr<string> sessionToken_ {};
       };
 
@@ -256,7 +256,7 @@ namespace Models
         shared_ptr<string> accessKeyId_ {};
         // The AccessKey secret.
         shared_ptr<string> accessKeySecret_ {};
-        // The expiration time of the token in UTC.
+        // The time when the token expires. The time is displayed in UTC.
         shared_ptr<string> expiration_ {};
         // The security token.
         shared_ptr<string> securityToken_ {};
@@ -299,10 +299,10 @@ namespace Models
 
 
     protected:
-      // The expiration time of the temporary access credential for the cloud role. The value is a UNIX timestamp in seconds.
+      // The expiration time of the temporary access credentials for the cloud account role. The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> accessCredentialExpiresAt_ {};
       // The temporary identity credential (STS token) used to assume the Alibaba Cloud RAM role.
-      // > This parameter is returned only when the cloud account type associated with the cloud role is Alibaba Cloud (alibaba_cloud).
+      // > This parameter is returned only when the cloud account type associated with the cloud account role is Alibaba Cloud (alibaba_cloud).
       shared_ptr<CloudAccountRoleAccessCredential::AlibabaCloudStsToken> alibabaCloudStsToken_ {};
       // The STS token for the AWS role.
       shared_ptr<CloudAccountRoleAccessCredential::AwsStsToken> awsStsToken_ {};
@@ -359,13 +359,13 @@ namespace Models
   protected:
     // The cloud account ID.
     shared_ptr<string> cloudAccountId_ {};
-    // The temporary access credential that can be used to assume the cloud role.
+    // The temporary access credentials that can be used to assume the cloud account role.
     shared_ptr<ObtainCloudAccountRoleAccessCredentialResponseBody::CloudAccountRoleAccessCredential> cloudAccountRoleAccessCredential_ {};
-    // The business identifier of the cloud role.
+    // The business identifier of the cloud account role.
     shared_ptr<string> cloudAccountRoleExternalId_ {};
-    // The cloud role ID.
+    // The cloud account role ID.
     shared_ptr<string> cloudAccountRoleId_ {};
-    // The cloud role name.
+    // The name of the cloud account role.
     shared_ptr<string> cloudAccountRoleName_ {};
     // The cloud account type. Valid values:
     // - alibaba_cloud: Alibaba Cloud.
