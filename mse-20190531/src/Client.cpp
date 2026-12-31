@@ -19,12 +19,22 @@ namespace Mse20190531
 {
 
 AlibabaCloud::Mse20190531::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "mse";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("mse", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -15102,6 +15112,96 @@ UpdateGatewayDomainResponse Client::updateGatewayDomainWithOptions(const UpdateG
 UpdateGatewayDomainResponse Client::updateGatewayDomain(const UpdateGatewayDomainRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateGatewayDomainWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the elastic policy of a cloud-native gateway.
+ *
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/) of cloud-native gateways.**
+ * You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+ * Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke [GetGateway](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway) to query the current elastic policy and the number of nodes.
+ * When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see [Configure auto scaling for a cloud-native gateway](https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity).
+ *
+ * @param tmpReq UpdateGatewayElasticPolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateGatewayElasticPolicyResponse
+ */
+UpdateGatewayElasticPolicyResponse Client::updateGatewayElasticPolicyWithOptions(const UpdateGatewayElasticPolicyRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateGatewayElasticPolicyShrinkRequest request = UpdateGatewayElasticPolicyShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasEnableScaleTimePolicyList()) {
+    request.setEnableScaleTimePolicyListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getEnableScaleTimePolicyList(), "EnableScaleTimePolicyList", "json"));
+  }
+
+  if (!!tmpReq.hasTimePolicyList()) {
+    request.setTimePolicyListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTimePolicyList(), "TimePolicyList", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAcceptLanguage()) {
+    query["AcceptLanguage"] = request.getAcceptLanguage();
+  }
+
+  if (!!request.hasElastic()) {
+    query["Elastic"] = request.getElastic();
+  }
+
+  if (!!request.hasElasticType()) {
+    query["ElasticType"] = request.getElasticType();
+  }
+
+  if (!!request.hasEnableScaleTimePolicyListShrink()) {
+    query["EnableScaleTimePolicyList"] = request.getEnableScaleTimePolicyListShrink();
+  }
+
+  if (!!request.hasGatewayUniqueId()) {
+    query["GatewayUniqueId"] = request.getGatewayUniqueId();
+  }
+
+  if (!!request.hasLoadWarningThreshold()) {
+    query["LoadWarningThreshold"] = request.getLoadWarningThreshold();
+  }
+
+  if (!!request.hasMaxReplica()) {
+    query["MaxReplica"] = request.getMaxReplica();
+  }
+
+  if (!!request.hasTimePolicyListShrink()) {
+    query["TimePolicyList"] = request.getTimePolicyListShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateGatewayElasticPolicy"},
+    {"version" , "2019-05-31"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateGatewayElasticPolicyResponse>();
+}
+
+/**
+ * @summary Updates the elastic policy of a cloud-native gateway.
+ *
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/) of cloud-native gateways.**
+ * You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+ * Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke [GetGateway](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway) to query the current elastic policy and the number of nodes.
+ * When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see [Configure auto scaling for a cloud-native gateway](https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity).
+ *
+ * @param request UpdateGatewayElasticPolicyRequest
+ * @return UpdateGatewayElasticPolicyResponse
+ */
+UpdateGatewayElasticPolicyResponse Client::updateGatewayElasticPolicy(const UpdateGatewayElasticPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateGatewayElasticPolicyWithOptions(request, runtime);
 }
 
 /**

@@ -735,6 +735,10 @@
 #include <alibabacloud/models/UpdateGatewayDomainShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateGatewayDomainResponseBody.hpp>
 #include <alibabacloud/models/UpdateGatewayDomainResponse.hpp>
+#include <alibabacloud/models/UpdateGatewayElasticPolicyRequest.hpp>
+#include <alibabacloud/models/UpdateGatewayElasticPolicyShrinkRequest.hpp>
+#include <alibabacloud/models/UpdateGatewayElasticPolicyResponseBody.hpp>
+#include <alibabacloud/models/UpdateGatewayElasticPolicyResponse.hpp>
 #include <alibabacloud/models/UpdateGatewayFlowRuleRequest.hpp>
 #include <alibabacloud/models/UpdateGatewayFlowRuleResponseBody.hpp>
 #include <alibabacloud/models/UpdateGatewayFlowRuleResponse.hpp>
