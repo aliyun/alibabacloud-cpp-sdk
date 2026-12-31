@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(channelType, channelType_);
       DARABONBA_PTR_TO_JSON(maxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(nextToken, nextToken_);
+      DARABONBA_PTR_TO_JSON(serviceEndpointId, serviceEndpointId_);
       DARABONBA_PTR_TO_JSON(status, status_);
     };
     friend void from_json(const Darabonba::Json& j, ListAgentIMChannelsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(channelType, channelType_);
       DARABONBA_PTR_FROM_JSON(maxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(nextToken, nextToken_);
+      DARABONBA_PTR_FROM_JSON(serviceEndpointId, serviceEndpointId_);
       DARABONBA_PTR_FROM_JSON(status, status_);
     };
     ListAgentIMChannelsRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->channelType_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->status_ == nullptr; };
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->serviceEndpointId_ == nullptr && this->status_ == nullptr; };
     // channelType Field Functions 
     bool hasChannelType() const { return this->channelType_ != nullptr;};
     void deleteChannelType() { this->channelType_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     inline ListAgentIMChannelsRequest& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
 
 
+    // serviceEndpointId Field Functions 
+    bool hasServiceEndpointId() const { return this->serviceEndpointId_ != nullptr;};
+    void deleteServiceEndpointId() { this->serviceEndpointId_ = nullptr;};
+    inline string getServiceEndpointId() const { DARABONBA_PTR_GET_DEFAULT(serviceEndpointId_, "") };
+    inline ListAgentIMChannelsRequest& setServiceEndpointId(string serviceEndpointId) { DARABONBA_PTR_SET_VALUE(serviceEndpointId_, serviceEndpointId) };
+
+
     // status Field Functions 
     bool hasStatus() const { return this->status_ != nullptr;};
     void deleteStatus() { this->status_ = nullptr;};
@@ -70,9 +79,11 @@ namespace Models
     shared_ptr<string> channelType_ {};
     // The maximum number of entries to return on a single page. Default value: 20. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Leave this parameter empty for the first call. For subsequent calls, use the nextToken value returned in the previous response.
+    // The pagination token. You do not need to specify this parameter for the first call. For subsequent calls, use the nextToken value returned in the previous response.
     shared_ptr<string> nextToken_ {};
-    // The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+    // Filters the results by the destination endpoint currently configured for the channel, excluding original endpoints retained only by rebind snapshots. If this parameter is not specified, all channels of the agent are queried.
+    shared_ptr<string> serviceEndpointId_ {};
+    // The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
     shared_ptr<string> status_ {};
   };
 

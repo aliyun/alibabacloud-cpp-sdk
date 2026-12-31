@@ -143,10 +143,12 @@ namespace Models
       class ChannelConfig : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ChannelConfig& obj) { 
+          DARABONBA_PTR_TO_JSON(groupSession, groupSession_);
           DARABONBA_PTR_TO_JSON(showThinking, showThinking_);
           DARABONBA_PTR_TO_JSON(showToolCalls, showToolCalls_);
         };
         friend void from_json(const Darabonba::Json& j, ChannelConfig& obj) { 
+          DARABONBA_PTR_FROM_JSON(groupSession, groupSession_);
           DARABONBA_PTR_FROM_JSON(showThinking, showThinking_);
           DARABONBA_PTR_FROM_JSON(showToolCalls, showToolCalls_);
         };
@@ -161,8 +163,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->showThinking_ == nullptr
-        && this->showToolCalls_ == nullptr; };
+        virtual bool empty() const override { return this->groupSession_ == nullptr
+        && this->showThinking_ == nullptr && this->showToolCalls_ == nullptr; };
+        // groupSession Field Functions 
+        bool hasGroupSession() const { return this->groupSession_ != nullptr;};
+        void deleteGroupSession() { this->groupSession_ = nullptr;};
+        inline bool getGroupSession() const { DARABONBA_PTR_GET_DEFAULT(groupSession_, false) };
+        inline ChannelConfig& setGroupSession(bool groupSession) { DARABONBA_PTR_SET_VALUE(groupSession_, groupSession) };
+
+
         // showThinking Field Functions 
         bool hasShowThinking() const { return this->showThinking_ != nullptr;};
         void deleteShowThinking() { this->showThinking_ = nullptr;};
@@ -178,6 +187,8 @@ namespace Models
 
 
       protected:
+        // If enabled, members in the same group chat share the session context. Disabled by default.
+        shared_ptr<bool> groupSession_ {};
         // Indicates whether to display the thinking process in IM messages. Default value: false.
         shared_ptr<bool> showThinking_ {};
         // Indicates whether to display the tool calling process in IM messages. Default value: false.
@@ -301,17 +312,17 @@ namespace Models
       shared_ptr<string> channelType_ {};
       // The creation time in RFC 3339 format.
       shared_ptr<string> createTime_ {};
-      // The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+      // The summary of the channel credentials. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
       shared_ptr<Items::CredentialSummary> credentialSummary_ {};
       // Indicates whether the IM channel is enabled. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // The public network access URL of the attached ServiceEndpoint.
+      // The public network access address of the attached service endpoint.
       shared_ptr<string> endpointUrl_ {};
       // The IM channel ID.
       shared_ptr<string> imChannelId_ {};
-      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.
+      // The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
       shared_ptr<string> serviceEndpointId_ {};
-      // The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+      // The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
       shared_ptr<string> status_ {};
       // The reason for the current status of the IM channel.
       shared_ptr<string> statusReason_ {};
@@ -396,7 +407,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of IM channels.
     shared_ptr<vector<ListAgentIMChannelsResponseBody::Items>> items_ {};
-    // The maximum number of entries returned on a single page for this request.
+    // The maximum number of entries returned on a single page for the current request.
     shared_ptr<int32_t> maxResults_ {};
     // The message about the request processing result.
     shared_ptr<string> message_ {};
@@ -406,7 +417,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of records that match the query conditions.
+    // The total number of records that meet the specified conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

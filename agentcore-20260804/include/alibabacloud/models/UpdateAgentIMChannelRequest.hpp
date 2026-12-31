@@ -59,10 +59,12 @@ namespace Models
       class ChannelConfig : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ChannelConfig& obj) { 
+          DARABONBA_PTR_TO_JSON(groupSession, groupSession_);
           DARABONBA_PTR_TO_JSON(showThinking, showThinking_);
           DARABONBA_PTR_TO_JSON(showToolCalls, showToolCalls_);
         };
         friend void from_json(const Darabonba::Json& j, ChannelConfig& obj) { 
+          DARABONBA_PTR_FROM_JSON(groupSession, groupSession_);
           DARABONBA_PTR_FROM_JSON(showThinking, showThinking_);
           DARABONBA_PTR_FROM_JSON(showToolCalls, showToolCalls_);
         };
@@ -77,8 +79,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->showThinking_ == nullptr
-        && this->showToolCalls_ == nullptr; };
+        virtual bool empty() const override { return this->groupSession_ == nullptr
+        && this->showThinking_ == nullptr && this->showToolCalls_ == nullptr; };
+        // groupSession Field Functions 
+        bool hasGroupSession() const { return this->groupSession_ != nullptr;};
+        void deleteGroupSession() { this->groupSession_ = nullptr;};
+        inline bool getGroupSession() const { DARABONBA_PTR_GET_DEFAULT(groupSession_, false) };
+        inline ChannelConfig& setGroupSession(bool groupSession) { DARABONBA_PTR_SET_VALUE(groupSession_, groupSession) };
+
+
         // showThinking Field Functions 
         bool hasShowThinking() const { return this->showThinking_ != nullptr;};
         void deleteShowThinking() { this->showThinking_ = nullptr;};
@@ -94,6 +103,8 @@ namespace Models
 
 
       protected:
+        // Specifies whether members in the same group chat share the session context. Default value: false.
+        shared_ptr<bool> groupSession_ {};
         // Specifies whether to display the thinking process in IM messages. Default value: false.
         shared_ptr<bool> showThinking_ {};
         // Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -135,9 +146,9 @@ namespace Models
     protected:
       // The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.
       shared_ptr<Body::ChannelConfig> channelConfig_ {};
-      // Specifies whether to enable the IM channel. Default value: true.
+      // Specifies whether the IM channel is enabled. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.
+      // Optional. If omitted, the original protocol is used. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after the configuration is saved.
       shared_ptr<string> protocolType_ {};
       // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
       shared_ptr<string> serviceEndpointId_ {};

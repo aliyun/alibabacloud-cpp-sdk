@@ -57,6 +57,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(statusReason, statusReason_);
         DARABONBA_PTR_TO_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_TO_JSON(webhookUrl, webhookUrl_);
         DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
@@ -73,6 +74,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(statusReason, statusReason_);
         DARABONBA_PTR_FROM_JSON(updateTime, updateTime_);
+        DARABONBA_PTR_FROM_JSON(webhookUrl, webhookUrl_);
         DARABONBA_PTR_FROM_JSON(workspaceId, workspaceId_);
       };
       Data() = default ;
@@ -137,10 +139,12 @@ namespace Models
       class ChannelConfig : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ChannelConfig& obj) { 
+          DARABONBA_PTR_TO_JSON(groupSession, groupSession_);
           DARABONBA_PTR_TO_JSON(showThinking, showThinking_);
           DARABONBA_PTR_TO_JSON(showToolCalls, showToolCalls_);
         };
         friend void from_json(const Darabonba::Json& j, ChannelConfig& obj) { 
+          DARABONBA_PTR_FROM_JSON(groupSession, groupSession_);
           DARABONBA_PTR_FROM_JSON(showThinking, showThinking_);
           DARABONBA_PTR_FROM_JSON(showToolCalls, showToolCalls_);
         };
@@ -155,8 +159,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->showThinking_ == nullptr
-        && this->showToolCalls_ == nullptr; };
+        virtual bool empty() const override { return this->groupSession_ == nullptr
+        && this->showThinking_ == nullptr && this->showToolCalls_ == nullptr; };
+        // groupSession Field Functions 
+        bool hasGroupSession() const { return this->groupSession_ != nullptr;};
+        void deleteGroupSession() { this->groupSession_ = nullptr;};
+        inline bool getGroupSession() const { DARABONBA_PTR_GET_DEFAULT(groupSession_, false) };
+        inline ChannelConfig& setGroupSession(bool groupSession) { DARABONBA_PTR_SET_VALUE(groupSession_, groupSession) };
+
+
         // showThinking Field Functions 
         bool hasShowThinking() const { return this->showThinking_ != nullptr;};
         void deleteShowThinking() { this->showThinking_ = nullptr;};
@@ -172,6 +183,8 @@ namespace Models
 
 
       protected:
+        // Specifies whether members in the same group chat share the session context. This feature is disabled by default.
+        shared_ptr<bool> groupSession_ {};
         // Specifies whether to display the thinking process in IM messages. Default value: false.
         shared_ptr<bool> showThinking_ {};
         // Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -181,7 +194,7 @@ namespace Models
       virtual bool empty() const override { return this->agentId_ == nullptr
         && this->appliedProtocolType_ == nullptr && this->channelConfig_ == nullptr && this->channelType_ == nullptr && this->createTime_ == nullptr && this->credentialSummary_ == nullptr
         && this->enabled_ == nullptr && this->endpointUrl_ == nullptr && this->imChannelId_ == nullptr && this->serviceEndpointId_ == nullptr && this->status_ == nullptr
-        && this->statusReason_ == nullptr && this->updateTime_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->statusReason_ == nullptr && this->updateTime_ == nullptr && this->webhookUrl_ == nullptr && this->workspaceId_ == nullptr; };
       // agentId Field Functions 
       bool hasAgentId() const { return this->agentId_ != nullptr;};
       void deleteAgentId() { this->agentId_ = nullptr;};
@@ -277,6 +290,13 @@ namespace Models
       inline Data& setUpdateTime(string updateTime) { DARABONBA_PTR_SET_VALUE(updateTime_, updateTime) };
 
 
+      // webhookUrl Field Functions 
+      bool hasWebhookUrl() const { return this->webhookUrl_ != nullptr;};
+      void deleteWebhookUrl() { this->webhookUrl_ = nullptr;};
+      inline string getWebhookUrl() const { DARABONBA_PTR_GET_DEFAULT(webhookUrl_, "") };
+      inline Data& setWebhookUrl(string webhookUrl) { DARABONBA_PTR_SET_VALUE(webhookUrl_, webhookUrl) };
+
+
       // workspaceId Field Functions 
       bool hasWorkspaceId() const { return this->workspaceId_ != nullptr;};
       void deleteWorkspaceId() { this->workspaceId_ = nullptr;};
@@ -287,30 +307,38 @@ namespace Models
     protected:
       // The agent ID.
       shared_ptr<string> agentId_ {};
-      // The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+      // The protocol that is configured for the channel in AppFlow. The value is null if no connection flow is configured.
       shared_ptr<string> appliedProtocolType_ {};
-      // The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
+      // The channel behavior configuration.
       shared_ptr<Data::ChannelConfig> channelConfig_ {};
       // The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
       shared_ptr<string> channelType_ {};
       // The creation time in RFC 3339 format.
       shared_ptr<string> createTime_ {};
-      // The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
+      // The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
       shared_ptr<Data::CredentialSummary> credentialSummary_ {};
       // Specifies whether to enable the IM channel. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // The public network access address of the attached ServiceEndpoint.
+      // The public network access address of the attached service endpoint.
       shared_ptr<string> endpointUrl_ {};
       // The IM channel ID.
       shared_ptr<string> imChannelId_ {};
-      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+      // The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
       shared_ptr<string> serviceEndpointId_ {};
-      // The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
+      // The IM channel status. Valid values:
+      // - CREATING: creating
+      // - READY: ready
+      // - UPDATING: updating
+      // - FAILED: failed
+      // - DELETING: deleting
+      // - DELETE_FAILED: deletion failed
       shared_ptr<string> status_ {};
       // The reason for the current status of the IM channel.
       shared_ptr<string> statusReason_ {};
       // The update time in RFC 3339 format.
       shared_ptr<string> updateTime_ {};
+      // This parameter is returned only when you call GetAgentIMChannel to query a ready TEAMS channel and the query is successful. Configure this address as the message endpoint for the Teams bot.
+      shared_ptr<string> webhookUrl_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
     };
@@ -364,11 +392,11 @@ namespace Models
   protected:
     // The business status code. The value is SUCCESS if the request is successful.
     shared_ptr<string> code_ {};
-    // The IM channel information after creation.
+    // The information about the created IM channel.
     shared_ptr<CreateAgentIMChannelResponseBody::Data> data_ {};
     // The HTTP status code. The value is 200 if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request processing result message.
+    // The message about the request processing result.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

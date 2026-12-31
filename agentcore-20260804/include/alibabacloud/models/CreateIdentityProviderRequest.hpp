@@ -99,9 +99,9 @@ namespace Models
 
 
       protected:
-        // When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
+        // When the mode is SelectedDepartments, this parameter must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
         shared_ptr<vector<string>> departmentIds_ {};
-        // AllAuthorized: the full authorized scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
+        // AllAuthorized: the entire authorized scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
         shared_ptr<string> mode_ {};
       };
 
@@ -225,27 +225,27 @@ namespace Models
 
 
       protected:
-        // The identifier of the custom application used by WeCom. This parameter is required when creating a WeCom binding.
+        // The identifier of the self-built application used by WeCom. Required when creating a WeCom binding.
         shared_ptr<string> agentId_ {};
-        // The App ID of the Lark application. This parameter is required when the binding type is Feishu.
+        // The App ID of the Lark application. Required when the binding type is Feishu.
         shared_ptr<string> appId_ {};
-        // The AppKey of the DingTalk application. This parameter is required when the binding type is DingTalk.
+        // The AppKey of the DingTalk application. Required when the binding type is DingTalk.
         shared_ptr<string> appKey_ {};
-        // Required. The secret of the external identity provider application. This parameter is used only for writing and is not returned by query operations.
+        // Required. The secret of the external identity provider application. Used only for writing. This field is not returned by query operations.
         shared_ptr<string> appSecret_ {};
-        // The signature verification token for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.
+        // The signature verification token for the WeCom address book event server. Required when enabling WeCom incremental synchronization. This is a sensitive input and is not echoed in the response.
         shared_ptr<string> callbackToken_ {};
-        // The secret for WeCom address book synchronization. This parameter is required when creating a WeCom binding. This is a sensitive input and is not echoed in the response.
+        // The secret for WeCom address book synchronization. Required when creating a WeCom binding. This is a sensitive input and is not echoed in the response.
         shared_ptr<string> contactSyncSecret_ {};
-        // The CorpId of the DingTalk enterprise. This parameter is required when the binding type is DingTalk.
+        // The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
         shared_ptr<string> corpId_ {};
-        // The 43-character message encryption key for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.
+        // The 43-character message encryption key for the WeCom address book event server. Required when enabling WeCom incremental synchronization. This is a sensitive input and is not echoed in the response.
         shared_ptr<string> encodingAesKey_ {};
-        // The data encryption key for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.
+        // The data encryption key for event subscription. The value must be consistent with the configuration in the external identity provider application. Used only for writing. This field is not returned by query operations.
         shared_ptr<string> encryptKey_ {};
-        // The HTTP or HTTPS address of the customer-built proxy used to call the WeCom API. This parameter is required when creating a WeCom binding.
+        // The HTTP or HTTPS address of the customer\"s self-built proxy, used to call WeCom APIs. Required when creating a WeCom binding.
         shared_ptr<string> proxyUrl_ {};
-        // The verification token for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.
+        // The verification token for event subscription. The value must be consistent with the configuration in the external identity provider application. Used only for writing. This field is not returned by query operations.
         shared_ptr<string> verificationToken_ {};
       };
 
@@ -304,13 +304,13 @@ namespace Models
       shared_ptr<string> identityProviderType_ {};
       // Specifies whether to allow workspace users to log on through the external identity provider.
       shared_ptr<bool> loginEnabled_ {};
-      // The application configuration of the external identity provider. When binding DingTalk, you must provide appKey, appSecret, and corpId. When binding Lark, you must provide appId and appSecret.
+      // The application configuration of the external identity provider. When binding DingTalk, you must provide appKey, appSecret, and corpId. When binding Feishu, you must provide appId and appSecret.
       shared_ptr<Body::Metadata> metadata_ {};
       // Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by the external identity provider.
       shared_ptr<bool> syncEnabled_ {};
-      // Controls the initial synchronization when DingTalk or Lark is bound. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull channel.
+      // Controls the initial synchronization when binding DingTalk or Feishu. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization must be explicitly triggered later. CustomSSO does not use the vendor pull pipeline.
       shared_ptr<bool> syncOnBind_ {};
-      // Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
+      // Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
       shared_ptr<Body::SyncScope> syncScope_ {};
     };
 

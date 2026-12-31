@@ -64,10 +64,12 @@ namespace Models
       class ChannelConfig : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ChannelConfig& obj) { 
+          DARABONBA_PTR_TO_JSON(groupSession, groupSession_);
           DARABONBA_PTR_TO_JSON(showThinking, showThinking_);
           DARABONBA_PTR_TO_JSON(showToolCalls, showToolCalls_);
         };
         friend void from_json(const Darabonba::Json& j, ChannelConfig& obj) { 
+          DARABONBA_PTR_FROM_JSON(groupSession, groupSession_);
           DARABONBA_PTR_FROM_JSON(showThinking, showThinking_);
           DARABONBA_PTR_FROM_JSON(showToolCalls, showToolCalls_);
         };
@@ -82,8 +84,15 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->showThinking_ == nullptr
-        && this->showToolCalls_ == nullptr; };
+        virtual bool empty() const override { return this->groupSession_ == nullptr
+        && this->showThinking_ == nullptr && this->showToolCalls_ == nullptr; };
+        // groupSession Field Functions 
+        bool hasGroupSession() const { return this->groupSession_ != nullptr;};
+        void deleteGroupSession() { this->groupSession_ = nullptr;};
+        inline bool getGroupSession() const { DARABONBA_PTR_GET_DEFAULT(groupSession_, false) };
+        inline ChannelConfig& setGroupSession(bool groupSession) { DARABONBA_PTR_SET_VALUE(groupSession_, groupSession) };
+
+
         // showThinking Field Functions 
         bool hasShowThinking() const { return this->showThinking_ != nullptr;};
         void deleteShowThinking() { this->showThinking_ = nullptr;};
@@ -99,6 +108,8 @@ namespace Models
 
 
       protected:
+        // Specifies whether members in the same group chat share the session context. This feature is disabled by default.
+        shared_ptr<bool> groupSession_ {};
         // Specifies whether to display the thinking process in IM messages. Default value: false.
         shared_ptr<bool> showThinking_ {};
         // Specifies whether to display the tool calling process in IM messages. Default value: false.
@@ -154,21 +165,21 @@ namespace Models
 
 
     protected:
-      // The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
+      // The channel behavior configuration.
       shared_ptr<Body::ChannelConfig> channelConfig_ {};
       // The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
       // 
       // This parameter is required.
       shared_ptr<string> channelType_ {};
-      // The channel credentials. All fields must be provided and their values must be non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
+      // The channel credentials. You must specify all required fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
       // 
       // This parameter is required.
       shared_ptr<map<string, string>> credential_ {};
       // Specifies whether to enable the IM channel. Default value: true.
       shared_ptr<bool> enabled_ {};
-      // Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If not specified, the protocol is automatically selected. If both protocols are supported, AG-UI is preferred.
+      // Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.
       shared_ptr<string> protocolType_ {};
-      // The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+      // The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
       // 
       // This parameter is required.
       shared_ptr<string> serviceEndpointId_ {};
