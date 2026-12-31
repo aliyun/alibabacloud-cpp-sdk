@@ -160,7 +160,7 @@ namespace VpcIpam20230228
       /**
        * @summary Creates an IPAM pool.
        *
-       * @description - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
+       * @description - By default, the maximum number of public IPv6 top-level pools for each ISP type in each region is 1.
        *
        * @param request CreateIpamPoolRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -171,7 +171,7 @@ namespace VpcIpam20230228
       /**
        * @summary Creates an IPAM pool.
        *
-       * @description - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
+       * @description - By default, the maximum number of public IPv6 top-level pools for each ISP type in each region is 1.
        *
        * @param request CreateIpamPoolRequest
        * @return CreateIpamPoolResponse

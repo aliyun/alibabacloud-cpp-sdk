@@ -19,12 +19,22 @@ namespace VpcIpam20230228
 {
 
 AlibabaCloud::VpcIpam20230228::Client::Client(Config &config): OpenApiClient(config){
+  string endpointSource_ = this->_endpoint;
   this->_productId = "VpcIpam";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("vpcipam", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+  map<string, string> userAgentMetadata_ = this->_attributeMap.hasKey() ?
+      this->_attributeMap.getKey() : map<string, string>();
+#ifdef DARABONBA_PRODUCT_VERSION
+  userAgentMetadata_["productVersion"] = DARABONBA_PRODUCT_VERSION;
+#else
+  userAgentMetadata_["productVersion"] = "u";
+#endif
+  userAgentMetadata_["endpointSource"] = this->_endpoint.empty() ? "u" : (this->_endpoint != endpointSource_ ? "l" : "p");
+  this->_attributeMap.setKey(userAgentMetadata_);
 }
 
 
@@ -457,7 +467,7 @@ CreateIpamResponse Client::createIpam(const CreateIpamRequest &request) {
 /**
  * @summary Creates an IPAM pool.
  *
- * @description - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
+ * @description - By default, the maximum number of public IPv6 top-level pools for each ISP type in each region is 1.
  *
  * @param request CreateIpamPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -508,6 +518,10 @@ CreateIpamPoolResponse Client::createIpamPoolWithOptions(const CreateIpamPoolReq
 
   if (!!request.hasIpv6Isp()) {
     query["Ipv6Isp"] = request.getIpv6Isp();
+  }
+
+  if (!!request.hasIpv6NetworkBorderGroup()) {
+    query["Ipv6NetworkBorderGroup"] = request.getIpv6NetworkBorderGroup();
   }
 
   if (!!request.hasOwnerAccount()) {
@@ -566,7 +580,7 @@ CreateIpamPoolResponse Client::createIpamPoolWithOptions(const CreateIpamPoolReq
 /**
  * @summary Creates an IPAM pool.
  *
- * @description - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
+ * @description - By default, the maximum number of public IPv6 top-level pools for each ISP type in each region is 1.
  *
  * @param request CreateIpamPoolRequest
  * @return CreateIpamPoolResponse
@@ -1862,6 +1876,10 @@ ListIpamPoolsResponse Client::listIpamPoolsWithOptions(const ListIpamPoolsReques
 
   if (!!request.hasIpv6Isp()) {
     query["Ipv6Isp"] = request.getIpv6Isp();
+  }
+
+  if (!!request.hasIpv6NetworkBorderGroup()) {
+    query["Ipv6NetworkBorderGroup"] = request.getIpv6NetworkBorderGroup();
   }
 
   if (!!request.hasIsShared()) {

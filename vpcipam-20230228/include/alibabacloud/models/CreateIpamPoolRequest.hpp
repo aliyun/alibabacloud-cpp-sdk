@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IpamPoolName, ipamPoolName_);
       DARABONBA_PTR_TO_JSON(IpamScopeId, ipamScopeId_);
       DARABONBA_PTR_TO_JSON(Ipv6Isp, ipv6Isp_);
+      DARABONBA_PTR_TO_JSON(Ipv6NetworkBorderGroup, ipv6NetworkBorderGroup_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_TO_JSON(PoolRegionId, poolRegionId_);
@@ -47,6 +48,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IpamPoolName, ipamPoolName_);
       DARABONBA_PTR_FROM_JSON(IpamScopeId, ipamScopeId_);
       DARABONBA_PTR_FROM_JSON(Ipv6Isp, ipv6Isp_);
+      DARABONBA_PTR_FROM_JSON(Ipv6NetworkBorderGroup, ipv6NetworkBorderGroup_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
       DARABONBA_PTR_FROM_JSON(PoolRegionId, poolRegionId_);
@@ -108,7 +110,7 @@ namespace Models
     protected:
       // The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
       // 
-      // The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+      // The tag key can be up to 64 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       // 
       // > You must specify at least one of the **ResourceId.N** and **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) parameters.
       shared_ptr<string> key_ {};
@@ -123,8 +125,8 @@ namespace Models
     virtual bool empty() const override { return this->allocationDefaultCidrMask_ == nullptr
         && this->allocationMaxCidrMask_ == nullptr && this->allocationMinCidrMask_ == nullptr && this->autoImport_ == nullptr && this->clientToken_ == nullptr && this->dryRun_ == nullptr
         && this->ipVersion_ == nullptr && this->ipamPoolDescription_ == nullptr && this->ipamPoolName_ == nullptr && this->ipamScopeId_ == nullptr && this->ipv6Isp_ == nullptr
-        && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->poolRegionId_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->sourceIpamPoolId_ == nullptr && this->tag_ == nullptr; };
+        && this->ipv6NetworkBorderGroup_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->poolRegionId_ == nullptr && this->regionId_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->sourceIpamPoolId_ == nullptr && this->tag_ == nullptr; };
     // allocationDefaultCidrMask Field Functions 
     bool hasAllocationDefaultCidrMask() const { return this->allocationDefaultCidrMask_ != nullptr;};
     void deleteAllocationDefaultCidrMask() { this->allocationDefaultCidrMask_ = nullptr;};
@@ -202,6 +204,13 @@ namespace Models
     inline CreateIpamPoolRequest& setIpv6Isp(string ipv6Isp) { DARABONBA_PTR_SET_VALUE(ipv6Isp_, ipv6Isp) };
 
 
+    // ipv6NetworkBorderGroup Field Functions 
+    bool hasIpv6NetworkBorderGroup() const { return this->ipv6NetworkBorderGroup_ != nullptr;};
+    void deleteIpv6NetworkBorderGroup() { this->ipv6NetworkBorderGroup_ = nullptr;};
+    inline string getIpv6NetworkBorderGroup() const { DARABONBA_PTR_GET_DEFAULT(ipv6NetworkBorderGroup_, "") };
+    inline CreateIpamPoolRequest& setIpv6NetworkBorderGroup(string ipv6NetworkBorderGroup) { DARABONBA_PTR_SET_VALUE(ipv6NetworkBorderGroup_, ipv6NetworkBorderGroup) };
+
+
     // ownerAccount Field Functions 
     bool hasOwnerAccount() const { return this->ownerAccount_ != nullptr;};
     void deleteOwnerAccount() { this->ownerAccount_ = nullptr;};
@@ -268,15 +277,15 @@ namespace Models
 
 
   protected:
-    // The default network mask to allocate from the IPAM pool.
+    // The default network mask for allocations from the IPAM pool.
     // 
     // > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
     shared_ptr<int32_t> allocationDefaultCidrMask_ {};
-    // The maximum network mask to allocate from the IPAM pool.
+    // The maximum network mask for allocations from the IPAM pool.
     // 
     // > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
     shared_ptr<int32_t> allocationMaxCidrMask_ {};
-    // The minimum network mask to allocate from the IPAM pool.
+    // The minimum network mask for allocations from the IPAM pool.
     // 
     // > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
     shared_ptr<int32_t> allocationMinCidrMask_ {};
@@ -284,12 +293,12 @@ namespace Models
     shared_ptr<bool> autoImport_ {};
     // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
+    // > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to only precheck the request. Valid values:
     // 
-    // - **true**: prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, an error message is returned. If the request passes the precheck, the DryRunOperation error code is returned.
-    // - **false** (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
+    // - **true**: The system prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
+    // - **false** (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.
     shared_ptr<bool> dryRun_ {};
     // The IP version. Valid values:
     // 
@@ -299,7 +308,7 @@ namespace Models
     shared_ptr<string> ipVersion_ {};
     // The description of the IPAM pool.
     // 
-    // The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
+    // The description must be 1 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty.
     shared_ptr<string> ipamPoolDescription_ {};
     // The name of the IPAM pool.
     // 
@@ -316,8 +325,10 @@ namespace Models
     // - **ChinaUnicom**: China Unicom (single line).
     // - **ChinaTelecom**: China Telecom (single line).
     // 
-    // > If you are added to the whitelist for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
+    // > If you are granted permissions to use single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
     shared_ptr<string> ipv6Isp_ {};
+    // The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+    shared_ptr<string> ipv6NetworkBorderGroup_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The region where the IPAM pool takes effect.

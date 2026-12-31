@@ -59,6 +59,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(IpamScopeId, ipamScopeId_);
         DARABONBA_PTR_TO_JSON(IpamScopeType, ipamScopeType_);
         DARABONBA_PTR_TO_JSON(Ipv6Isp, ipv6Isp_);
+        DARABONBA_PTR_TO_JSON(Ipv6NetworkBorderGroup, ipv6NetworkBorderGroup_);
         DARABONBA_PTR_TO_JSON(IsShared, isShared_);
         DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
         DARABONBA_PTR_TO_JSON(PoolDepth, poolDepth_);
@@ -86,6 +87,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(IpamScopeId, ipamScopeId_);
         DARABONBA_PTR_FROM_JSON(IpamScopeType, ipamScopeType_);
         DARABONBA_PTR_FROM_JSON(Ipv6Isp, ipv6Isp_);
+        DARABONBA_PTR_FROM_JSON(Ipv6NetworkBorderGroup, ipv6NetworkBorderGroup_);
         DARABONBA_PTR_FROM_JSON(IsShared, isShared_);
         DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
         DARABONBA_PTR_FROM_JSON(PoolDepth, poolDepth_);
@@ -155,8 +157,8 @@ namespace Models
         && this->allocationMaxCidrMask_ == nullptr && this->allocationMinCidrMask_ == nullptr && this->autoImport_ == nullptr && this->cidrs_ == nullptr && this->createTime_ == nullptr
         && this->hasSubPool_ == nullptr && this->ipVersion_ == nullptr && this->ipamId_ == nullptr && this->ipamPoolDescription_ == nullptr && this->ipamPoolId_ == nullptr
         && this->ipamPoolName_ == nullptr && this->ipamRegionId_ == nullptr && this->ipamScopeId_ == nullptr && this->ipamScopeType_ == nullptr && this->ipv6Isp_ == nullptr
-        && this->isShared_ == nullptr && this->ownerId_ == nullptr && this->poolDepth_ == nullptr && this->poolRegionId_ == nullptr && this->regionId_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->sourceIpamPoolId_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr; };
+        && this->ipv6NetworkBorderGroup_ == nullptr && this->isShared_ == nullptr && this->ownerId_ == nullptr && this->poolDepth_ == nullptr && this->poolRegionId_ == nullptr
+        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->sourceIpamPoolId_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr; };
       // allocationDefaultCidrMask Field Functions 
       bool hasAllocationDefaultCidrMask() const { return this->allocationDefaultCidrMask_ != nullptr;};
       void deleteAllocationDefaultCidrMask() { this->allocationDefaultCidrMask_ = nullptr;};
@@ -271,6 +273,13 @@ namespace Models
       inline IpamPools& setIpv6Isp(string ipv6Isp) { DARABONBA_PTR_SET_VALUE(ipv6Isp_, ipv6Isp) };
 
 
+      // ipv6NetworkBorderGroup Field Functions 
+      bool hasIpv6NetworkBorderGroup() const { return this->ipv6NetworkBorderGroup_ != nullptr;};
+      void deleteIpv6NetworkBorderGroup() { this->ipv6NetworkBorderGroup_ = nullptr;};
+      inline string getIpv6NetworkBorderGroup() const { DARABONBA_PTR_GET_DEFAULT(ipv6NetworkBorderGroup_, "") };
+      inline IpamPools& setIpv6NetworkBorderGroup(string ipv6NetworkBorderGroup) { DARABONBA_PTR_SET_VALUE(ipv6NetworkBorderGroup_, ipv6NetworkBorderGroup) };
+
+
       // isShared Field Functions 
       bool hasIsShared() const { return this->isShared_ != nullptr;};
       void deleteIsShared() { this->isShared_ = nullptr;};
@@ -337,17 +346,17 @@ namespace Models
 
 
     protected:
-      // The default network mask to allocate from the IPAM pool.
+      // The default network mask allocated from the IPAM pool.
       shared_ptr<int32_t> allocationDefaultCidrMask_ {};
-      // The maximum network mask to allocate from the IPAM pool.
+      // The maximum network mask allocated from the IPAM pool.
       shared_ptr<int32_t> allocationMaxCidrMask_ {};
-      // The minimum network mask to allocate from the IPAM pool.
+      // The minimum network mask allocated from the IPAM pool.
       shared_ptr<int32_t> allocationMinCidrMask_ {};
-      // Indicates whether the automatic import feature is enabled for the IPAM pool.
+      // Indicates whether the automatic import feature is enabled for the pool.
       shared_ptr<bool> autoImport_ {};
-      // The preset CIDR blocks of the IPAM pool.
+      // The preset CIDR blocks of the pool.
       shared_ptr<vector<string>> cidrs_ {};
-      // The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.
+      // The time when the IPAM pool was created. The time follows the ISO 8601 standard in the UTC time zone.
       shared_ptr<string> createTime_ {};
       // Indicates whether the IPAM pool has subpools. Valid values:
       // - **true**: yes.
@@ -374,6 +383,8 @@ namespace Models
       shared_ptr<string> ipamScopeType_ {};
       // The ISP type of the IPv6 CIDR block.
       shared_ptr<string> ipv6Isp_ {};
+      // The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+      shared_ptr<string> ipv6NetworkBorderGroup_ {};
       // Specifies whether the IPAM pool is shared.
       shared_ptr<bool> isShared_ {};
       // The Alibaba Cloud account ID of the owner of the IPAM pool.
@@ -382,7 +393,7 @@ namespace Models
       shared_ptr<int32_t> poolDepth_ {};
       // The ID of the region where the queried IPAM pool takes effect.
       shared_ptr<string> poolRegionId_ {};
-      // The ID of the current region for the query request.
+      // The region ID of the request.
       shared_ptr<string> regionId_ {};
       // The ID of the resource group to which the IPAM pool belongs.
       shared_ptr<string> resourceGroupId_ {};
@@ -390,13 +401,13 @@ namespace Models
       shared_ptr<string> sourceIpamPoolId_ {};
       // The status of the IPAM pool. Valid values:
       // 
-      // - **Creating**: The IPAM pool is being created.
-      // - **Created**: The IPAM pool is created.
-      // - **Modifying**: The IPAM pool is being modified.
-      // - **Deleting**: The IPAM pool is being deleted.
-      // - **Deleted**: The IPAM pool is deleted.
+      // - **Creating**: The pool is being created.
+      // - **Created**: The pool is created.
+      // - **Modifying**: The pool is being modified.
+      // - **Deleting**: The pool is being deleted.
+      // - **Deleted**: The pool is deleted.
       shared_ptr<string> status_ {};
-      // The tags.
+      // The tag list.
       shared_ptr<vector<IpamPools::Tags>> tags_ {};
     };
 
@@ -453,9 +464,9 @@ namespace Models
     shared_ptr<vector<ListIpamPoolsResponseBody::IpamPools>> ipamPools_ {};
     // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token for the next query. Valid values:
+    // The token for the next query. Valid values:
     // - If **NextToken** is empty, no next query is required.
-    // - If **NextToken** returns a value, the value is the token for the next query.
+    // - If **NextToken** returns a value, the value indicates the token for the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

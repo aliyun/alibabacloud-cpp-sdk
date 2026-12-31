@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IpamPoolName, ipamPoolName_);
       DARABONBA_PTR_TO_JSON(IpamScopeId, ipamScopeId_);
       DARABONBA_PTR_TO_JSON(Ipv6Isp, ipv6Isp_);
+      DARABONBA_PTR_TO_JSON(Ipv6NetworkBorderGroup, ipv6NetworkBorderGroup_);
       DARABONBA_PTR_TO_JSON(IsShared, isShared_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IpamPoolName, ipamPoolName_);
       DARABONBA_PTR_FROM_JSON(IpamScopeId, ipamScopeId_);
       DARABONBA_PTR_FROM_JSON(Ipv6Isp, ipv6Isp_);
+      DARABONBA_PTR_FROM_JSON(Ipv6NetworkBorderGroup, ipv6NetworkBorderGroup_);
       DARABONBA_PTR_FROM_JSON(IsShared, isShared_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
@@ -102,7 +104,7 @@ namespace Models
     protected:
       // The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
       // 
-      // A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+      // A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
       // The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
       // 
@@ -111,10 +113,10 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->ipVersion_ == nullptr
-        && this->ipamPoolIds_ == nullptr && this->ipamPoolName_ == nullptr && this->ipamScopeId_ == nullptr && this->ipv6Isp_ == nullptr && this->isShared_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr && this->poolRegionId_ == nullptr
-        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->sourceIpamPoolId_ == nullptr
-        && this->tags_ == nullptr; };
+        && this->ipamPoolIds_ == nullptr && this->ipamPoolName_ == nullptr && this->ipamScopeId_ == nullptr && this->ipv6Isp_ == nullptr && this->ipv6NetworkBorderGroup_ == nullptr
+        && this->isShared_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
+        && this->poolRegionId_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr
+        && this->sourceIpamPoolId_ == nullptr && this->tags_ == nullptr; };
     // ipVersion Field Functions 
     bool hasIpVersion() const { return this->ipVersion_ != nullptr;};
     void deleteIpVersion() { this->ipVersion_ = nullptr;};
@@ -150,6 +152,13 @@ namespace Models
     void deleteIpv6Isp() { this->ipv6Isp_ = nullptr;};
     inline string getIpv6Isp() const { DARABONBA_PTR_GET_DEFAULT(ipv6Isp_, "") };
     inline ListIpamPoolsRequest& setIpv6Isp(string ipv6Isp) { DARABONBA_PTR_SET_VALUE(ipv6Isp_, ipv6Isp) };
+
+
+    // ipv6NetworkBorderGroup Field Functions 
+    bool hasIpv6NetworkBorderGroup() const { return this->ipv6NetworkBorderGroup_ != nullptr;};
+    void deleteIpv6NetworkBorderGroup() { this->ipv6NetworkBorderGroup_ = nullptr;};
+    inline string getIpv6NetworkBorderGroup() const { DARABONBA_PTR_GET_DEFAULT(ipv6NetworkBorderGroup_, "") };
+    inline ListIpamPoolsRequest& setIpv6NetworkBorderGroup(string ipv6NetworkBorderGroup) { DARABONBA_PTR_SET_VALUE(ipv6NetworkBorderGroup_, ipv6NetworkBorderGroup) };
 
 
     // isShared Field Functions 
@@ -256,19 +265,21 @@ namespace Models
     // The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:
     // 
     // - **BGP** (default): Alibaba Cloud BGP IPv6.
-    // - **ChinaMobile**: China Mobile (single ISP).
-    // - **ChinaUnicom**: China Unicom (single ISP).
-    // - **ChinaTelecom**: China Telecom (single ISP).
+    // - **ChinaMobile**: China Mobile (single line).
+    // - **ChinaUnicom**: China Unicom (single line).
+    // - **ChinaTelecom**: China Telecom (single line).
     // 
-    // > If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
+    // > If you are added to the whitelist for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
     shared_ptr<string> ipv6Isp_ {};
+    // The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+    shared_ptr<string> ipv6NetworkBorderGroup_ {};
     // Specifies whether the IPAM pool is shared.
     shared_ptr<bool> isShared_ {};
     // The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. Valid values:
-    // - If this is the first query or no next query is required, leave this parameter empty.
-    // - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
+    // The token for the next query. Valid values:
+    // - If this is the first query or no next query is required, you do not need to specify this parameter.
+    // - If a next query is required, set the value to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -284,7 +295,7 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The instance ID of the source IPAM pool.
     shared_ptr<string> sourceIpamPoolId_ {};
-    // The tags.
+    // The tag list.
     shared_ptr<vector<ListIpamPoolsRequest::Tags>> tags_ {};
   };
 
