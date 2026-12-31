@@ -422,6 +422,84 @@ namespace DataphinPublic20230630
       Models::CheckResourcePermissionResponse checkResourcePermission(const Models::CheckResourcePermissionRequest &request);
 
       /**
+       * @summary Clears the knowledge graph data.
+       *
+       * @param tmpReq ClearKgDataRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ClearKgDataResponse
+       */
+      Models::ClearKgDataResponse clearKgDataWithOptions(const Models::ClearKgDataRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Clears the knowledge graph data.
+       *
+       * @param request ClearKgDataRequest
+       * @return ClearKgDataResponse
+       */
+      Models::ClearKgDataResponse clearKgData(const Models::ClearKgDataRequest &request);
+
+      /**
+       * @summary Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.
+       *
+       * @description If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+       * To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+       * The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+       * Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.
+       * ```json
+       * {
+       *   "CompareCommand": {
+       *     "PipelineId": 12345
+       *   }
+       * }
+       * ```
+       * The corresponding response snippet.
+       * ```json
+       * {
+       *   "Data": {
+       *     "BasicInfoEqual": true,
+       *     "ScheduleConfigEqual": false,
+       *     "PipelineConfigEqual": true
+       *   }
+       * }
+       * ```
+       *
+       * @param tmpReq ComparePipelineVersionsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ComparePipelineVersionsResponse
+       */
+      Models::ComparePipelineVersionsResponse comparePipelineVersionsWithOptions(const Models::ComparePipelineVersionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.
+       *
+       * @description If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+       * To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+       * The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+       * Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.
+       * ```json
+       * {
+       *   "CompareCommand": {
+       *     "PipelineId": 12345
+       *   }
+       * }
+       * ```
+       * The corresponding response snippet.
+       * ```json
+       * {
+       *   "Data": {
+       *     "BasicInfoEqual": true,
+       *     "ScheduleConfigEqual": false,
+       *     "PipelineConfigEqual": true
+       *   }
+       * }
+       * ```
+       *
+       * @param request ComparePipelineVersionsRequest
+       * @return ComparePipelineVersionsResponse
+       */
+      Models::ComparePipelineVersionsResponse comparePipelineVersions(const Models::ComparePipelineVersionsRequest &request);
+
+      /**
        * @summary Creates an ad hoc query file.
        *
        * @param tmpReq CreateAdHocFileRequest
@@ -891,6 +969,23 @@ namespace DataphinPublic20230630
        * @return CreateKgRelationResponse
        */
       Models::CreateKgRelationResponse createKgRelation(const Models::CreateKgRelationRequest &request);
+
+      /**
+       * @summary Creates a knowledge graph workspace.
+       *
+       * @param tmpReq CreateKgWorkspaceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateKgWorkspaceResponse
+       */
+      Models::CreateKgWorkspaceResponse createKgWorkspaceWithOptions(const Models::CreateKgWorkspaceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a knowledge graph workspace.
+       *
+       * @param request CreateKgWorkspaceRequest
+       * @return CreateKgWorkspaceResponse
+       */
+      Models::CreateKgWorkspaceResponse createKgWorkspace(const Models::CreateKgWorkspaceRequest &request);
 
       /**
        * @summary Creates a general data backfill task that supports list mode and massive mode. This operation generates data backfill instances that may affect the data output of related tables and runs nodes that incur computing and storage costs.
@@ -1646,6 +1741,23 @@ namespace DataphinPublic20230630
        * @return DeleteKgRelationResponse
        */
       Models::DeleteKgRelationResponse deleteKgRelation(const Models::DeleteKgRelationRequest &request);
+
+      /**
+       * @summary Deletes table management synchronously.
+       *
+       * @param tmpReq DeleteManageTableRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteManageTableResponse
+       */
+      Models::DeleteManageTableResponse deleteManageTableWithOptions(const Models::DeleteManageTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes table management synchronously.
+       *
+       * @param request DeleteManageTableRequest
+       * @return DeleteManageTableResponse
+       */
+      Models::DeleteManageTableResponse deleteManageTable(const Models::DeleteManageTableRequest &request);
 
       /**
        * @summary Deletes a project. This applies to both Basic and Dev-Prod projects.
@@ -3309,6 +3421,23 @@ namespace DataphinPublic20230630
       Models::GetKgAuthorizedWorkspacesResponse getKgAuthorizedWorkspaces(const Models::GetKgAuthorizedWorkspacesRequest &request);
 
       /**
+       * @summary Retrieves the knowledge graph data purge results.
+       *
+       * @param request GetKgDataClearResultRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetKgDataClearResultResponse
+       */
+      Models::GetKgDataClearResultResponse getKgDataClearResultWithOptions(const Models::GetKgDataClearResultRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the knowledge graph data purge results.
+       *
+       * @param request GetKgDataClearResultRequest
+       * @return GetKgDataClearResultResponse
+       */
+      Models::GetKgDataClearResultResponse getKgDataClearResult(const Models::GetKgDataClearResultRequest &request);
+
+      /**
        * @summary Retrieves the details of a knowledge graph entity record. Available since version 6.1.1.
        *
        * @param request GetKgEntityRequest
@@ -4701,6 +4830,23 @@ namespace DataphinPublic20230630
       Models::GrantResourcePermissionResponse grantResourcePermission(const Models::GrantResourcePermissionRequest &request);
 
       /**
+       * @summary Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.
+       *
+       * @param tmpReq HandleApprovalTaskRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return HandleApprovalTaskResponse
+       */
+      Models::HandleApprovalTaskResponse handleApprovalTaskWithOptions(const Models::HandleApprovalTaskRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.
+       *
+       * @param request HandleApprovalTaskRequest
+       * @return HandleApprovalTaskResponse
+       */
+      Models::HandleApprovalTaskResponse handleApprovalTask(const Models::HandleApprovalTaskRequest &request);
+
+      /**
        * @summary Imports the knowledge graph model definition. Release version: v6.1.1.
        *
        * @param tmpReq ImportKgSchemaRequest
@@ -5438,6 +5584,77 @@ namespace DataphinPublic20230630
        * @return ListOperationRecordResponse
        */
       Models::ListOperationRecordResponse listOperationRecord(const Models::ListOperationRecordRequest &request);
+
+      /**
+       * @summary Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.
+       *
+       * @description Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+       * Use a pipeline ID to query version records.
+       * ```json
+       * {
+       *   "QueryId": {
+       *     "PipelineId": 12345
+       *   }
+       * }
+       * ```
+       * Corresponding response snippet.
+       * ```json
+       * {
+       *   "Data": {
+       *     "Versions": [
+       *       {
+       *         "Version": 8,
+       *         "Published": true
+       *       },
+       *       {
+       *         "Version": 7,
+       *         "Published": true
+       *       }
+       *     ]
+       *   }
+       * }
+       * ```
+       *
+       * @param tmpReq ListPipelineVersionsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListPipelineVersionsResponse
+       */
+      Models::ListPipelineVersionsResponse listPipelineVersionsWithOptions(const Models::ListPipelineVersionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.
+       *
+       * @description Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+       * Use a pipeline ID to query version records.
+       * ```json
+       * {
+       *   "QueryId": {
+       *     "PipelineId": 12345
+       *   }
+       * }
+       * ```
+       * Corresponding response snippet.
+       * ```json
+       * {
+       *   "Data": {
+       *     "Versions": [
+       *       {
+       *         "Version": 8,
+       *         "Published": true
+       *       },
+       *       {
+       *         "Version": 7,
+       *         "Published": true
+       *       }
+       *     ]
+       *   }
+       * }
+       * ```
+       *
+       * @param request ListPipelineVersionsRequest
+       * @return ListPipelineVersionsResponse
+       */
+      Models::ListPipelineVersionsResponse listPipelineVersions(const Models::ListPipelineVersionsRequest &request);
 
       /**
        * @summary Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows such as data ingestion, offline workflows, and real-time workflows. Supports filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator. Returns paginated results.
@@ -6521,6 +6738,23 @@ namespace DataphinPublic20230630
       Models::QueryPipelineSubmitResultResponse queryPipelineSubmitResult(const Models::QueryPipelineSubmitResultRequest &request);
 
       /**
+       * @summary Refreshes the metadata of a table by using manual synchronization based on the asset inventory.
+       *
+       * @param tmpReq RefreshTableMetadataRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RefreshTableMetadataResponse
+       */
+      Models::RefreshTableMetadataResponse refreshTableMetadataWithOptions(const Models::RefreshTableMetadataRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Refreshes the metadata of a table by using manual synchronization based on the asset inventory.
+       *
+       * @param request RefreshTableMetadataRequest
+       * @return RefreshTableMetadataResponse
+       */
+      Models::RefreshTableMetadataResponse refreshTableMetadata(const Models::RefreshTableMetadataRequest &request);
+
+      /**
        * @summary Deletes a regular member from a data service application. Only the application owner can perform this operation. Available since v6.0.0.
        *
        * @param tmpReq RemoveDataServiceAppMemberRequest
@@ -7066,6 +7300,23 @@ namespace DataphinPublic20230630
        * @return SubmitRectifyFlowForReviewResponse
        */
       Models::SubmitRectifyFlowForReviewResponse submitRectifyFlowForReview(const Models::SubmitRectifyFlowForReviewRequest &request);
+
+      /**
+       * @summary Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).
+       *
+       * @param tmpReq SwitchBatchTaskTypeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SwitchBatchTaskTypeResponse
+       */
+      Models::SwitchBatchTaskTypeResponse switchBatchTaskTypeWithOptions(const Models::SwitchBatchTaskTypeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).
+       *
+       * @param request SwitchBatchTaskTypeRequest
+       * @return SwitchBatchTaskTypeResponse
+       */
+      Models::SwitchBatchTaskTypeResponse switchBatchTaskType(const Models::SwitchBatchTaskTypeRequest &request);
 
       /**
        * @summary Synchronizes department information.
@@ -7790,6 +8041,179 @@ namespace DataphinPublic20230630
        * @return UpdatePipelineByAsyncResponse
        */
       Models::UpdatePipelineByAsyncResponse updatePipelineByAsync(const Models::UpdatePipelineByAsyncRequest &request);
+
+      /**
+       * @summary Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.
+       *
+       * @description Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.
+       * - In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.
+       * - Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.
+       * - Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.
+       * - In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.
+       * - When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+       * For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.
+       * ```json
+       * {"UpdateCommand":{"NodeInfo":{"PipelineId":12345},"ScheduleConfig":"{\\"cronExpression\\":\\"0 0 4 * * ?\\"}","Submit":false}}
+       * ```
+       * To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.
+       * ```json
+       * {
+       *   "UpdateCommand": {
+       *     "NodeInfo": {
+       *       "PipelineId": 12345
+       *     },
+       *     "ScheduleConfig": "{\\"rerunable\\":false}"
+       *   }
+       * }
+       * ```
+       * **Move a task and modify the scheduling time at the same time**
+       * The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.
+       * ```json
+       * {
+       *   "UpdateCommand": {
+       *     "NodeInfo": {
+       *       "PipelineId": 12345,
+       *       "Directory": "/orders"
+       *     },
+       *     "ScheduleConfig": "{\\"cronExpression\\":\\"0 0 4 * * ?\\"}",
+       *     "Submit": false
+       *   }
+       * }
+       * ```
+       * A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+       * **Construct a scheduling increment**
+       * Java callers can use the following method to generate a string that contains only one scheduling field.
+       * ```java
+       * String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+       *     .cronExpression("0 0 4 * * ?")
+       *     .build()
+       *     .toJsonString();
+       * ```
+       * **Construct steps in graph mode**
+       * The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.
+       * ```json
+       * {
+       *   "StepName": "read_orders",
+       *   "StepType": "input",
+       *   "Key": "mysqlinput",
+       *   "PluginConfig": "{\\"column\\":[{\\"name\\":\\"id\\",\\"type\\":\\"BIGINT\\"}],\\"dataSourceCategory\\":\\"DATA_SOURCE\\",\\"dsId\\":\\"123\\",\\"multiTable\\":false,\\"prefix\\":\\"orders\\",\\"tables\\":[\\"orders\\"],\\"timeZoneFrom\\":\\"datasource\\"}"
+       * }
+       * ```
+       * Java callers can use OAStepConfig.builder().stepName("read_orders").pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+       * **Combination rules for scheduling fields**
+       * The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.
+       * - To pause scheduling, pass `{"paused":true}`. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.
+       * - opsOwnerList and developOwnerList are string arrays of user IDs for O&M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.
+       * - rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.
+       * - validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.
+       * - When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.
+       * - After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.
+       * - Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+       * The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+       * The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.
+       * ```json
+       * {
+       *   "UpdateCommand": {
+       *     "NodeInfo": {
+       *       "PipelineId": 12345
+       *     },
+       *     "ScheduleConfig": "{\\"executeRerunConfig\\":{\\"followSystem\\":false,\\"customRerunTimes\\":\\"4\\"}}",
+       *     "Settings": "{\\"speed\\":{\\"concurrent\\":5}}"
+       *   }
+       * }
+       * ```
+       *
+       * @param tmpReq UpdatePipelineIncrementallyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdatePipelineIncrementallyResponse
+       */
+      Models::UpdatePipelineIncrementallyResponse updatePipelineIncrementallyWithOptions(const Models::UpdatePipelineIncrementallyRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.
+       *
+       * @description Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.
+       * - In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.
+       * - Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.
+       * - Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.
+       * - In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.
+       * - When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+       * For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.
+       * ```json
+       * {"UpdateCommand":{"NodeInfo":{"PipelineId":12345},"ScheduleConfig":"{\\"cronExpression\\":\\"0 0 4 * * ?\\"}","Submit":false}}
+       * ```
+       * To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.
+       * ```json
+       * {
+       *   "UpdateCommand": {
+       *     "NodeInfo": {
+       *       "PipelineId": 12345
+       *     },
+       *     "ScheduleConfig": "{\\"rerunable\\":false}"
+       *   }
+       * }
+       * ```
+       * **Move a task and modify the scheduling time at the same time**
+       * The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.
+       * ```json
+       * {
+       *   "UpdateCommand": {
+       *     "NodeInfo": {
+       *       "PipelineId": 12345,
+       *       "Directory": "/orders"
+       *     },
+       *     "ScheduleConfig": "{\\"cronExpression\\":\\"0 0 4 * * ?\\"}",
+       *     "Submit": false
+       *   }
+       * }
+       * ```
+       * A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+       * **Construct a scheduling increment**
+       * Java callers can use the following method to generate a string that contains only one scheduling field.
+       * ```java
+       * String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+       *     .cronExpression("0 0 4 * * ?")
+       *     .build()
+       *     .toJsonString();
+       * ```
+       * **Construct steps in graph mode**
+       * The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.
+       * ```json
+       * {
+       *   "StepName": "read_orders",
+       *   "StepType": "input",
+       *   "Key": "mysqlinput",
+       *   "PluginConfig": "{\\"column\\":[{\\"name\\":\\"id\\",\\"type\\":\\"BIGINT\\"}],\\"dataSourceCategory\\":\\"DATA_SOURCE\\",\\"dsId\\":\\"123\\",\\"multiTable\\":false,\\"prefix\\":\\"orders\\",\\"tables\\":[\\"orders\\"],\\"timeZoneFrom\\":\\"datasource\\"}"
+       * }
+       * ```
+       * Java callers can use OAStepConfig.builder().stepName("read_orders").pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+       * **Combination rules for scheduling fields**
+       * The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.
+       * - To pause scheduling, pass `{"paused":true}`. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.
+       * - opsOwnerList and developOwnerList are string arrays of user IDs for O&M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.
+       * - rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.
+       * - validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.
+       * - When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.
+       * - After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.
+       * - Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+       * The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+       * The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.
+       * ```json
+       * {
+       *   "UpdateCommand": {
+       *     "NodeInfo": {
+       *       "PipelineId": 12345
+       *     },
+       *     "ScheduleConfig": "{\\"executeRerunConfig\\":{\\"followSystem\\":false,\\"customRerunTimes\\":\\"4\\"}}",
+       *     "Settings": "{\\"speed\\":{\\"concurrent\\":5}}"
+       *   }
+       * }
+       * ```
+       *
+       * @param request UpdatePipelineIncrementallyRequest
+       * @return UpdatePipelineIncrementallyResponse
+       */
+      Models::UpdatePipelineIncrementallyResponse updatePipelineIncrementally(const Models::UpdatePipelineIncrementallyRequest &request);
 
       /**
        * @summary Modifies the configuration of a specified task asynchronously and returns an asynchronous operation ID. Use GetPipelineAsyncResult to query the final processing result.
